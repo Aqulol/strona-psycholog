@@ -1,8 +1,8 @@
 {
   "/": {
     "date": "2026-11-26",
-    "fingerprint": "v1:cd07adf37539fb4ace001269aa4eeca085f3c53a482bde4dc89e34fae8400360",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "fingerprint": "v1:b874d64710d0c2b286e9c4eb2882952f759e0d91edff5adc0ddc271402006d84",
+    "evidence": "Osobista strona główna: przedstawienie psychologa, konsultacja i kontakt"
   },
   "/baza-wiedzy/": {
     "date": "2026-11-26",
@@ -38,6 +38,11 @@
     "date": "2026-11-26",
     "fingerprint": "v1:b39220a823cc58039cb2b9e5265e458c081dc832169980a5a121da5983f9d829",
     "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+  },
+  "/faq/": {
+    "date": "2026-11-26",
+    "fingerprint": "v1:b87009642644586b0b069970898ff73c331a4e35b29164fb8dda0079b6981d70",
+    "evidence": "Przeniesiono odpowiedzi o pierwszej konsultacji, skierowaniu i decyzji o terapii"
   },
   "/gabinet-wroclaw/": {
     "date": "2026-11-26",
@@ -76,8 +81,8 @@
   },
   "/oferta/": {
     "date": "2026-11-26",
-    "fingerprint": "v1:b612083ebbafb72f0206e1d024a7f13f9f99f64ba8a0ea93a4465e3e6355177f",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "fingerprint": "v1:5f2a7aa80d4aada95333eb603482f4afb2c48b501e540ce5889590bf567c6c4d",
+    "evidence": "Doprecyzowano zakres standardowej konsultacji po przeniesieniu treści z homepage"
   },
   "/polityka-prywatnosci/": {
     "date": "2026-11-26",

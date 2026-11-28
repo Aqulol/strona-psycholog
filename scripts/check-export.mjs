@@ -85,14 +85,13 @@ for (const path of paths) {
   }
 }
 
-// Featured articles must be in the static export and discoverable from the blog and homepage.
+// Featured articles must be in the static export and discoverable from the blog and relevant service page.
 const sitemapXml = read('out/sitemap.xml');
 const publicationDate = '2026-11-26';
 for (const slug of ['samotnosc', 'poczucie-wlasnej-wartosci']) {
   const path = `/blog/${slug}/`;
   const html = read(file(path));
   assert.ok(paths.includes(path));
-  assert.ok(homepage.includes(`href="${path}"`));
   assert.ok(read(file('/blog/')).includes(`href="${path}"`));
   assert.ok(read(file('/psychoterapia-dorosli/')).includes(`href="${path}"`));
   assert.ok(html.includes('Literatura i źródła'));
@@ -211,10 +210,10 @@ for (const path of [...blogPaths, ...helpPaths]) {
   const estimateAt = html.indexOf('<span class="reading-time">');
   assert.ok(headingEnd >= 0 && estimateAt > headingEnd && estimateAt < html.indexOf('<h2', headingEnd), `${path}: estimate under H1`);
 }
-for (const indexPath of ['/', '/blog/']) {
+for (const indexPath of ['/blog/']) {
   const cards = [...read(file(indexPath)).matchAll(/<article\b[^>]*>(.*?)<\/article>/gs)]
     .map(([, card]) => [card.match(/href="(\/blog\/[^/]+\/)"/)?.[1], card]).filter(([path]) => path);
-  assert.equal(cards.length, indexPath === '/' ? 3 : blogPaths.length);
+  assert.equal(cards.length, blogPaths.length);
   for (const [path, card] of cards) {
     assert.deepEqual(readingLabels(card), readingLabels(read(file(path))), `${indexPath}: card matches ${path}`);
   }
@@ -245,7 +244,7 @@ for (const path of guideRoutes) {
   assert.ok(!offerMain.includes(`href="${path}"`));
   assert.ok(read(file('/psycholog-wroclaw/')).includes(`href="${path}"`));
 }
-for (const [selector, hub] of [['Psycholog','/psycholog-wroclaw/'],['Psychoterapeuta','/psychoterapeuta-wroclaw/'],['Baza wiedzy','/baza-wiedzy/']]) {
+for (const [selector, hub] of [['Oferta','/oferta/'],['Baza wiedzy','/baza-wiedzy/']]) {
   assert.ok(homepage.includes(`<a href="${hub}">${selector}</a><button type="button" aria-label="Podmenu: ${selector}" aria-expanded="false" aria-controls="`));
 }
 console.log('Offer catalogue: diagnosis links, guarded prices/bookings, informational routes and split menu controls checked.');
@@ -269,28 +268,36 @@ console.log('Therapy: one offer with method, approach and delivery links; one in
 
 const knowledgeHub = read(file('/baza-wiedzy/'));
 const knowledgeDestinations = ['/blog/', '/slownik-psychologiczny/', '/informacje-dla-pacjentow/'];
-for (const [html, className, heading] of [[homepage, 'home-facts home-knowledge-grid', 3], [knowledgeHub, 'knowledge-grid', 2]]) {
-  const grid = html.split(`class="${className}">`)[1];
-  // Homepage role is serialized after class; get the grid by its opening tag instead.
-  const content = grid ?? html.match(new RegExp(`class="${className}"[^>]*>([\\s\\S]*)`))?.[1];
-  assert.ok(content, `Knowledge grid: ${className}`);
-  const cards = content.split(className === 'knowledge-grid' ? '</section></div>' : '</ul>')[0];
-  assert.deepEqual([...cards.matchAll(new RegExp(`<h${heading}><a href="([^"]+)"`, 'g'))].map(match => match[1]), knowledgeDestinations);
-}
+const grid = knowledgeHub.split('class="knowledge-grid">')[1]?.split('</section></div>')[0];
+assert.ok(grid);
+assert.deepEqual([...grid.matchAll(/<h2><a href="([^"]+)"/g)].map(match => match[1]), knowledgeDestinations);
 for (const destination of ['/faq/', '/kiedy-zglosic-sie-na-terapie/']) {
   assert.ok(knowledgeHub.match(/<main\b[\s\S]*?<\/main>/)?.[0].includes(`href="${destination}"`));
 }
 
 // Existing booking placements only; no third-party frames or consent gate.
-for (const path of ['/', '/kontakt/', ...helpPaths]) {
+for (const path of ['/kontakt/', ...helpPaths]) {
   const html = read(file(path));
   assert.equal((html.match(/class="practice-booking"/g) ?? []).length,1,`${path}: one booking card`);
   assert.match(html, /rel="noreferrer">Sprawdź dostępne terminy<\/a>/);
   assert.doesNotMatch(html, /booksy\.com\/widget|gabinet-booksy-consent/);
 }
-for (const path of ['/', '/kontakt/', '/o-mnie/']) {
+for (const path of ['/kontakt/', '/o-mnie/']) {
   const main = read(file(path)).replaceAll('<!-- -->','').match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   for (const label of ['Booksy','ZnanyLekarz','TwójPsycholog','Psycheo','Facebook','Instagram']) {
     assert.ok(main.includes(`rel="noreferrer">${label} <svg`),`${path}: ${label} link with icon`);
   }
 }
+
+const homeMain = homepage.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
+assert.equal((homeMain.match(/<section\b/g) ?? []).length, 6);
+assert.match(homeMain, /<h1[^>]*>Grzegorz Plebaniak<\/h1>/);
+assert.match(homeMain, /Nie musisz wiedzieć, jak nazwać swoje trudności, aby umówić się na spotkanie\./);
+assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|practice-booking|<form\b|"@type":"FAQPage"/);
+assert.equal((homeMain.match(/class="booking" href="https:\/\/booksy\.com/g) ?? []).length, 2);
+for(const anchor of ['/oferta/','/psycholog-wroclaw/','/psychoterapeuta-wroclaw/',...diagnosisRoutes,
+  '/psychoedukacja/','/psychoterapia-dorosli/','/psychoterapia-mlodziezy-od-15-roku-zycia/','/psychoterapia-online/',...knowledgeDestinations,'/faq/']) {
+  assert.ok(homepage.match(/<header\b[\s\S]*?<\/header>/)?.[0].includes(`href="${anchor}"`),anchor);
+}
+assert.match(read(file('/faq/')), /bez skierowania i wcześniejszej diagnozy/);
+assert.match(read(file('/faq/')), /Czy konsultacja zobowiązuje do rozpoczęcia psychoterapii\?/);

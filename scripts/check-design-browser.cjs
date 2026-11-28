@@ -7,7 +7,7 @@ const output=process.env.DESIGN_TEST_OUTPUT||'/tmp/design-shots';
 mkdirSync(output,{recursive:true});
 const failures=[],violations=[];
 for(const [mode,base] of [['przed',process.env.DESIGN_BASELINE||'http://127.0.0.1:3001'],['po',process.env.DESIGN_URL||'http://127.0.0.1:3000']]) {const ctx=await b.newContext({reducedMotion:'reduce'});const page=await ctx.newPage();
- for(const width of mode==='po'?[320,375,390,430,768,1024,1280,1440,1920]:[375,1440]){
+ for(const width of mode==='po'?[320,375,390,430,768,1024,1152,1280,1440,1920]:[375,1440]){
   await page.setViewportSize({width,height:900});
   for(const [key,path] of Object.entries(routes)){
    const response=await page.goto(base+path);assert.equal(response.status(),200,path);

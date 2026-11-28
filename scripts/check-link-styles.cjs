@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const routes=[
- ['/', 'main p a[data-context-link]', 600],
+ ['/', 'main .personal-link', 650],
  ['/blog/adhd-u-doroslych/', 'main p a[data-context-link]', 600],
  ['/slownik-psychologiczny/agresja/', 'main section:has(+nav[aria-label="Sąsiednie hasła"]) li a', 500],
  ['/blog/adhd-u-doroslych/', '.article-sources li a', 500],
@@ -11,7 +11,7 @@ const routes=[
  ['/baza-wiedzy/', '.knowledge-grid h2 a', null, false],
  ['/cennik/', 'main a.underline', 600],
  ['/faq/', 'footer nav a', 600],
- ['/polityka-prywatnosci/', 'main a[href^="https://www.znanylekarz.pl"]', 600],
+ ['/polityka-prywatnosci/', 'main a[href^="https://booksy.com/pl-pl/p/privacy"]', 600, false],
  ['/w-czym-pomagam/radzenie-sobie-ze-zloscia/', 'main p a[data-context-link]', 600],
 ];
 const base=process.env.PREVIEW_URL??'http://127.0.0.1:3010';

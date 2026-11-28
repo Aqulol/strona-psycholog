@@ -30,8 +30,8 @@ const comparison = '/jaka-forme-pomocy-wybrac/';
      await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Powiększ zdjęcie: Wnętrze gabinetu');
     }
    }
-   const glossaryInput=page.locator('main input[type=search]'); await glossaryInput.fill('transferencja');
-   await page.getByText('Wyniki: 1',{exact:true}).waitFor();
+   assert.equal(await page.locator('main input[type=search]').count(),0);
+   await page.locator('main a[href="/slownik-psychologiczny/przeniesienie/"]').first().waitFor();
    await page.goto(site+'/baza-wiedzy/');
    if(await page.locator('.site-menu > summary').isVisible()) await page.locator('.site-menu > summary').press('Enter');
    const submenu=page.getByRole('button',{name:'Podmenu: Baza wiedzy'}).filter({visible:true});
@@ -42,9 +42,9 @@ const comparison = '/jaka-forme-pomocy-wybrac/';
    const search=page.getByRole('button',{name:'Szukaj w witrynie'});await search.press('Enter');
    const input=page.getByRole('dialog').getByRole('searchbox'); await input.fill('diagnoza adhd');
    await page.getByRole('dialog').locator('a[href="/diagnoza-adhd-wroclaw/"]').waitFor(); await page.keyboard.press('Escape');
-   await page.goto(site+'/kontakt/'); assert.equal(await page.locator('main form, main iframe').count(),0);
+   await page.goto(site+'/kontakt/'); assert.equal(await page.locator('main form').count(),1); assert.equal(await page.locator('main iframe').count(),0);
    assert.deepEqual(remote,[]);
-   await page.getByRole('button',{name:'Pokaż kalendarz Booksy'}).click(); await page.locator('main iframe').waitFor();
+   await page.getByRole('link',{name:'Sprawdź dostępne terminy'}).click(); await page.waitForURL('https://booksy.com/**');
    await page.waitForLoadState('networkidle'); assert.equal(remote.length,1); assert.equal((await remote[0].allHeaders()).referer,undefined);
    assert.deepEqual(errors,[]); await context.close();console.log(`${width} px: OK`);
   }

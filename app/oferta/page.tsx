@@ -19,7 +19,7 @@ export default function OfferPage() {
     <nav aria-label="Kategorie oferty" className="page-toc"><ul>{Object.entries(categoryNames).map(([key,name])=><li key={key}><a href={`#oferta-${key}`}>{name}</a></li>)}</ul></nav>
     <OfferGroups categories={['support','diagnosis','education','therapy','online']}/>
     <section className="diagnostic-note"><h2>Tematy rozmowy i oceny</h2>
-      <p>Wsparcie w kryzysie życiowym, omówienie sytuacji nastolatka z rodzicem, trudności w relacjach lub pytania o wybór psychoterapii to możliwe tematy rozmowy, nie osobne wizyty z inną stawką. Więcej wyjaśniam w <a href="/psycholog-wroclaw/">przewodniku po konsultacjach</a>.</p>
+      <p>O emocjach, relacjach i kryzysie życiowym można rozmawiać podczas standardowej konsultacji. Omówienie sytuacji nastolatka z rodzicem czy pytania o wybór psychoterapii także nie są osobnymi wizytami z inną stawką. Więcej wyjaśniam w <a href="/psycholog-wroclaw/">przewodniku po konsultacjach</a>.</p>
       <p>W ocenie psychologicznej można omawiać m.in. trudności nastroju i lękowe. Pytania o borderline są omówione w kontekście <a data-context-link href={services.personality.href}>diagnozy osobowości</a>. Nie są to osobne pakiety diagnostyczne. {assessmentTerms} Zobacz <a href="/cennik/">cennik standardowych spotkań</a>.</p>
     </section>
     <section className="diagnostic-note"><h2>Dla kogo?</h2><ul>

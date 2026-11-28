@@ -36,7 +36,7 @@ const check=()=>p.getByRole('checkbox',{name:'Zgadzam się na pomiar skutecznoś
 const close=privacy;
 await p.goto(base+'/?private=synthetic-sensitive');
 assert.equal(ext.length,0);
-if(mobile){await p.locator('.site-menu > summary').click();await p.locator('.mobile-menu-panel').getByRole('button',{name:'Podmenu: Psycholog'}).click();await p.keyboard.press('Escape');}
+if(mobile){await p.locator('.site-menu > summary').click();await p.locator('.mobile-menu-panel').getByRole('button',{name:'Podmenu: Oferta'}).click();await p.keyboard.press('Escape');}
 await p.getByRole('button',{name:'Szukaj w witrynie'}).click();await p.locator('#search-query').fill('diagnoza adhd');await p.locator('dialog a[href="/diagnoza-adhd-wroclaw/"]').first().waitFor();await p.keyboard.press('Escape');
 await booking(); assert.deepEqual(hits,[]);
 await p.goto(base+'/kontakt/?private=synthetic-sensitive');
