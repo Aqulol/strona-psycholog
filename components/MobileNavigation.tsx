@@ -1,12 +1,20 @@
 'use client';
 
 import { Menu, X } from 'lucide-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export default function MobileNavigation({children}: {children:ReactNode}) {
   const id = useId();
   const [open,setOpen] = useState(false);
-  return <details className="site-menu" onToggle={event => setOpen(event.currentTarget.open)} onKeyDown={event => {
+  const disclosure = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const dismiss = (event: PointerEvent) => {
+      if (disclosure.current?.open && !disclosure.current.contains(event.target as Node)) disclosure.current.open = false;
+    };
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, []);
+  return <details ref={disclosure} className="site-menu" onToggle={event => setOpen(event.currentTarget.open)} onKeyDown={event => {
     if (event.key !== 'Escape' || !event.currentTarget.open) return;
     event.preventDefault();
     event.currentTarget.open = false;

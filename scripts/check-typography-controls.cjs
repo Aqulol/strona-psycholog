@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   const fit=async(label)=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}: ${label}`);
   await page.goto(base);
   const mobile=page.locator('.site-menu>summary');if(await mobile.isVisible())await mobile.click();
-  const toggle=page.getByRole('button',{name:'Podmenu: Psycholog',exact:true});await toggle.click();
+  const toggle=page.getByRole('button',{name:'Podmenu: Oferta',exact:true});await toggle.click();
   const menu=page.locator(`#${await toggle.getAttribute('aria-controls')}`);
   const category=menu.locator('summary').first();await category.click();await fit('mega menu');
   for(const link of await menu.locator('a:visible').all()){

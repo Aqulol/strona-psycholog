@@ -19,4 +19,4 @@ export function responsiveSrcSet(name: keyof typeof widthsByPhoto | 'logo') {
 // the landscape margins that would otherwise be clipped by object-fit.
 export const heroPortraitSrcSet = [288, 360, 428, 576, 720, 855]
   .map(width => `/images/responsive/portret-hero-${width}.webp ${width}w`).join(', ');
-export const heroPortraitSizes = '(min-width: 760px) min(428px, calc((min(100vw - 2 * clamp(16px, 4vw, 60px), 1232px) - clamp(32px, 5vw, 80px)) * .4187)), min(428px, calc(100vw - 2 * clamp(16px, 4vw, 60px)))';
+export const heroPortraitSizes = '(min-width: 760px) min(428px, calc((min(100vw - 2 * clamp(16px, 4vw, 60px), 1232px) - clamp(32px, 6vw, 104px)) / 2.25)), min(300px, 92vw)';
