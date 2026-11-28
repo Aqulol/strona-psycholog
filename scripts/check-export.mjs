@@ -17,6 +17,14 @@ for (const path of paths) {
   assert.ok(html.includes(`rel="canonical" href="${root}${path}"`), `${path}: canonical`);
   assert.ok(html.includes('name="twitter:card"'), `${path}: Twitter card`);
   assert.ok(!/name="ai-/.test(html), `${path}: no AI meta tags`);
+  // The site-wide booking CTA must work as an ordinary link, without a widget gate.
+  const bookingHost = 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw';
+  const header = html.match(/<header\b[^>]*class="[^"]*site-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
+  const tags = [...header.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
+  assert.ok(tags.some(tag => tag.includes(`href="${bookingHost}"`) && tag.includes('rel="noreferrer"')),
+    `${path}: site-wide header opens Booksy directly`);
+  assert.doesNotMatch(html, /<iframe\b[^>]*booksy\.com|booksy\.com\/widget|gabinet-booksy-consent/i,
+    `${path}: no embedded Booksy or legacy confirmation`);
   const plain = (text) => text.replace(/&(?:[a-z]+|#\d+);/gi, 'x');
   const title = plain(html.match(/<title>([^<]+)<\/title>/)[1]);
   const description = plain(html.match(/<meta name="description" content="([^"]+)"/)[1]);
