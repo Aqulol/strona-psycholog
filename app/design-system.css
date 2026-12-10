@@ -8,7 +8,7 @@
  /* Krawędzie: druk, nie aplikacja. */
  --edge:2px; --edge-card:2px;
  /* Linie: trzy stopnie (dekoracyjna, podział sekcji, kontrolka ≥3:1). */
- --rule:#2A2F3A; --rule-section:#363B47; --strong-rule:var(--control-rule);
+ --rule:#363B55; --rule-section:#424862; --strong-rule:var(--control-rule);
  --card-hover:#3E4554;
  /* Skala typografii: pięć stopni nagłówków + treść + metadane. */
  --fs-display:clamp(2.75rem,6.2vw,5.5rem);
@@ -29,7 +29,7 @@
  /* Ikony w CSS (strzałka, chevron) rysowane tym samym piórem co components/icons. */
  --icon-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --arrow-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFAF4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
- --arrow-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1D38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+ --arrow-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2034' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --icon-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5'/%3E%3C/svg%3E");
 }
 
@@ -79,7 +79,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 .booking,.help-cta-button { --chip:var(--night-page); background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
 .booking:hover,.help-cta-button:hover { background:#E4DED3; border-color:#E4DED3; color:var(--night-page); }
 .tone-light :is(.booking,.help-cta-button) { --chip:var(--ivory); background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
-.tone-light :is(.booking,.help-cta-button):hover { background:#1F3560; border-color:#1F3560; color:var(--ivory); }
+.tone-light :is(.booking,.help-cta-button):hover { background:#353C66; border-color:#353C66; color:var(--ivory); }
 .button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 60%,transparent); }
 .button-secondary:hover:hover { background:color-mix(in srgb,var(--ivory) 8%,transparent); border-color:var(--ivory); color:var(--ivory); }
 .tone-light .button-secondary { color:var(--night-page); border-color:var(--night-page); }
@@ -255,12 +255,12 @@ main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 
 /* ---------- Kierunek B: granat, kość słoniowa, łuk (10.12) ---------- */
 em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
-.tone-light { --ink:#14203A; --deep:#14203A; --muted:#4A5468; --pine:#1F416F; --rule:#D7D0C4; --rule-section:#CFC7B9; --mist:#5B6B85; --link-color:#1F416F; background:#F4EFE8; color:var(--ink); }
+.tone-light { --ink:#1C2034; --deep:#1C2034; --muted:#4C5068; --pine:#353C66; --rule:#CFCBD6; --rule-section:#C4C0CC; --mist:#5E6380; --link-color:#353C66; background:#E9E6EC; color:var(--ink); }
 .tone-light :is(h2,h3,.footer-closing-title,.personal-concerns li) { color:var(--deep); }
 .tone-light :is(.personal-link,.footer-closing-actions>a:not(.booking)) { color:var(--pine); }
 .tone-light .personal-link:hover { color:var(--deep); }
 .tone-light .footer-closing-copy { color:var(--muted); }
-.footer-closing.tone-light { box-shadow:0 0 0 100vmax #F4EFE8; clip-path:inset(0 -100vmax); border-bottom:0; }
+.footer-closing.tone-light { box-shadow:0 0 0 100vmax #E9E6EC; clip-path:inset(0 -100vmax); border-bottom:0; }
 /* Strona główna */
 .editorial-home .personal-location { display:inline-flex; align-items:center; gap:.6rem; color:var(--ivory); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .editorial-home .personal-location::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
@@ -269,13 +269,10 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .editorial-home .personal-portrait { aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; border-radius:999px 999px 0 0; }
 .editorial-home .personal-option,.editorial-home .personal-option-paid { background:transparent; border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:var(--s5) 0 0; }
 .editorial-home .personal-options { gap:var(--s6); }
-.editorial-home .personal-concerns { counter-reset:c; }
-.editorial-home .personal-concerns li { counter-increment:c; display:flex; gap:var(--s4); }
-.editorial-home .personal-concerns li::before { content:counter(c,decimal-leading-zero); flex:none; min-width:2rem; padding-top:.2em; font-style:italic; font-size:.9rem; color:var(--muted); }
 .editorial-home .personal-steps { counter-reset:s; }
 .editorial-home .personal-steps li { counter-increment:s; }
 .editorial-home .personal-steps li::before { content:counter(s,decimal-leading-zero); display:block; margin-bottom:var(--s3); font-family:var(--font-heading); font-style:italic; color:var(--muted); }
-.editorial-home .tone-light,.tone-light { background:#F4EFE8; }
+.editorial-home .tone-light,.tone-light { background:#E9E6EC; }
 :is(.editorial-card,.service-directory-card,.home-offer-card,.personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call,.visit-details,.service-masthead,.help-cta) { border-radius:16px; }
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
@@ -290,3 +287,48 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .nav-mega-column { min-width:0; padding:.35rem .85rem; }
 .nav-mega-column .menu-category-link { display:block; padding:.6rem 0; font-family:var(--font-heading); font-size:1.05rem; font-weight:400; color:var(--ivory); }
 .topic-page .see-also { max-width:var(--measure); }
+
+/* ---------- v5: bliżej Miry (10.12, 22:51) ---------- */
+a[href^="tel:"] { white-space:nowrap; }
+/* Przyciski: wyraźny, spokojny hover – kółko ze strzałką rośnie, tło się rozjaśnia. */
+.booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 260ms var(--ease-out); }
+main a.booking::after,.site-footer a.booking::after { transition:transform 320ms var(--ease-out); }
+main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px) scale(1.12); }
+.button-secondary:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
+:is(.booking,.button-secondary,.help-cta-button):active { transform:scale(.97); }
+/* Menu: kreska rysuje się pod linkiem przy najechaniu. */
+.desktop-menu :is(.nav-items>li>a,.nav-parent>a) { position:relative; }
+.desktop-menu :is(.nav-items>li>a,.nav-parent>a)::after { content:''; position:absolute; left:0; right:0; bottom:-.3rem; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 300ms var(--ease-out); }
+.desktop-menu :is(.nav-items>li>a,.nav-parent>a):hover::after { transform:scaleX(1); }
+@media (hover:none),(prefers-reduced-motion:reduce) { .desktop-menu :is(.nav-items>li>a,.nav-parent>a)::after { transition:none; } }
+/* Strona główna: przezroczysty nagłówek nad zdjęciem, który ciemnieje po przewinięciu. */
+body:has(.editorial-home) .site-header { position:fixed; inset:0 0 auto; background:transparent; border-bottom-color:transparent; transition:transform 320ms var(--ease-out),background-color 320ms var(--ease-out),border-color 320ms var(--ease-out); }
+body:has(.editorial-home) .site-header.is-scrolled { background:var(--paper); border-bottom-color:var(--rule); }
+/* Hero: zdjęcie od góry do dołu ekranu, do prawej krawędzi, z płaskim przyciemnieniem. */
+.editorial-home .personal-opening { position:relative; min-height:100svh; display:flex; align-items:center; overflow:hidden; }
+.editorial-home .personal-hero { position:static; width:min(100% - 2 * var(--gutter),var(--shell)); padding-block:calc(81px + clamp(2rem,6vh,4rem)) clamp(3rem,8vh,5rem); }
+.editorial-home .personal-figure { position:absolute; top:0; right:0; bottom:0; width:50%; max-width:none; margin:0; }
+.editorial-home .personal-figure::after { content:''; position:absolute; inset:0; background:rgba(28,32,52,.34); pointer-events:none; }
+.editorial-home .personal-portrait { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; object-position:50% 22%; border-radius:0; }
+.editorial-home .personal-figure figcaption { position:absolute; left:clamp(1.25rem,3vw,2.5rem); right:clamp(1.25rem,3vw,2.5rem); bottom:clamp(1.25rem,3vw,2.5rem); z-index:1; margin:0; padding:0; border:0; max-width:34rem; color:var(--ivory); font-size:var(--fs-meta); }
+@media(min-width:760px){ .editorial-home .personal-hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .editorial-home .personal-intro { padding-right:clamp(1.5rem,4vw,4rem); } }
+@media(max-width:759px){
+ .editorial-home .personal-opening { display:block; min-height:0; }
+ .editorial-home .personal-figure { position:relative; width:auto; height:72svh; margin:0 calc(-1 * var(--gutter)); order:-1; }
+ .editorial-home .personal-hero { padding-top:0; display:flex; flex-direction:column; gap:var(--s6); }
+}
+/* Rezerwacja: tekst po lewej, kalendarz po prawej, na pełnej szerokości. */
+.reservation-layout { display:grid; gap:clamp(2rem,5vw,5rem); margin-top:var(--s5); align-items:start; }
+@media(min-width:960px){ .reservation-layout { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); } }
+.reservation-page .reservation-layout .availability-calendar { margin-top:0; }
+.reservation-intro h1 { font-size:var(--fs-h1); line-height:1.06; }
+.reservation-facts { display:flex; flex-wrap:wrap; gap:var(--s4) var(--s7); margin:var(--s6) 0; padding-block:var(--s5); border-block:1px solid var(--rule-section); }
+.reservation-facts dt { font-size:var(--fs-meta); color:var(--muted); }
+.reservation-facts dd { margin:0; font-family:var(--font-heading); font-size:1.35rem; color:var(--ivory); }
+.reservation-alt h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
+.reservation-alt ul { list-style:none; padding:0; margin:0 0 var(--s4); display:grid; gap:var(--s2); }
+body:has(.reservation-page) .footer-closing { display:none; }
+main.reservation-page { width:min(100% - 2 * var(--gutter),76rem); max-width:none; }
+.reservation-page .reservation-intro h1 { font-size:var(--fs-h1); margin-bottom:var(--s4); }
+@media(max-width:959px){ .reservation-intro { display:contents; } .reservation-alt { order:2; } }
+body:has(.reservation-page) .site-footer { padding-top:var(--s7); }

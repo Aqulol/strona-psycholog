@@ -10,16 +10,16 @@
  --night:#04050B;     /* tło wizytówki czarnej */
  --mist:#9CAAB6;      /* linia pod specjalizacją */
  /* Pochodne dla ciemnego motywu (baza: czarna wizytówka) */
- --night-page:#0F1D38; --night-raised:#16284A; --night-band:#0C182F; --navy-panel:#16284A;
- --ivory-soft:#F1ECE5; --steel-light:#C6D3E4; --mist-light:#C9D1DB; --mist-muted:#BFC6CF;
- --hairline:#2A3B5E; --control-rule:#8494B0;
+ --night-page:#1C2034; --night-raised:#252A41; --night-band:#191C2E; --navy-panel:#252A41;
+ --ivory-soft:#E4E1E8; --steel-light:#C9CDE0; --mist-light:#C9D1DB; --mist-muted:#B3B7C8;
+ --hairline:#363B55; --control-rule:#8C91AB;
  /* Role (używane w komponentach) */
  --paper:var(--night-page);--surface:var(--night-raised);--deep:var(--ivory);--pine:var(--steel-light);
  --sage:var(--navy-panel);--sand:var(--night-band);--gold:var(--mist);--ink:var(--ivory-soft);--muted:var(--mist-muted);
  --rule:var(--hairline);--strong-rule:var(--control-rule);--focus:var(--ivory);--white:#fff;
- --on-accent:var(--night);--field:#132443;--on-dark:var(--ivory);--on-dark-muted:var(--mist-light);
+ --on-accent:var(--night);--field:#20243A;--on-dark:var(--ivory);--on-dark-muted:var(--mist-light);
  --font-heading:'Lora',Georgia,serif;--font-body:'Lato',system-ui,sans-serif;
- --gutter:clamp(1rem,4vw,3.75rem);--shell:77rem;--measure:69ch;
+ --gutter:clamp(1.25rem,4vw,3.5rem);--shell:96rem;--measure:69ch;
  --section-space:clamp(3.6rem,7vw,7rem);--edge:.25rem;--edge-card:.375rem;
  --ease-out:cubic-bezier(.22,1,.36,1);--motion:180ms var(--ease-out);--motion-slow:420ms var(--ease-out);
  --display:clamp(2.1rem,5.6vw,4.75rem);--heading:clamp(1.7rem,3.3vw,2.85rem);
@@ -565,7 +565,7 @@ body{font-family:var(--font-body);color:var(--ink);font-size:1.0625rem;line-heig
 .help-hero,.article-editorial h1{border-top-color:var(--mist)}
 
 /* Stopka = wizytówka ciemna: czerń, monogram i tekst w ivory. */
-.site-footer{background:#0A1428;color:var(--on-dark);border-top:1px solid var(--hairline)}
+.site-footer{background:#15182A;color:var(--on-dark);border-top:1px solid var(--hairline)}
 .footer-monogram{display:block;width:48px;height:48px;color:var(--ivory);margin-bottom:1.1rem}
 .site-footer .footer-name{font-family:var(--font-body);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.25rem);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
 .footer-menu p{color:var(--on-dark-muted)}
