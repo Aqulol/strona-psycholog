@@ -11,7 +11,7 @@ import {comparisonPath} from '../../lib/knowledge';
 export default function OfferPage() {
   return <main id="tresc" className="shell reading offer-shell">
     <Crumbs path={offerPath} title="Oferta"/><Json data={webPage(offerPath,title,description)}/>
-    <p className="eyebrow">Prywatny gabinet · Wrocław</p><h1>{title}</h1>
+    <h1>{title}</h1>
     <p className="hero-copy">Prowadzę konsultacje, diagnozę psychologiczną i psychoterapię indywidualną. Psychoedukacja jest metodą pracy podczas konsultacji i psychoterapii. Poniżej można porównać ich cele i sprawdzić, jak zapytać o spotkanie.</p>
     <p>Gabinet prowadzi <a href={paths.about}>Grzegorz Plebaniak</a>, psycholog i psychoterapeuta (w trakcie szkolenia).</p>
     <p><a className="text-link" href="/jakiej-pomocy-potrzebuje/">Nie wiem, jakiej pomocy potrzebuję</a></p>
