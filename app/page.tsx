@@ -1,8 +1,8 @@
-import {ClipboardList, Mail, MapPin, MessageCircle, Phone, UsersRound, type LucideIcon} from 'lucide-react';
+import {Brain, ClipboardList, Mail, MapPin, MessageCircle, Phone, UserRound, UsersRound, type LucideIcon} from 'lucide-react';
 import BookingLink from '../components/BookingLink';
 import ContactForm from '../components/ContactForm';
 import GlossaryLink from '../components/GlossaryLink';
-import IntroCall, {introCallSchema} from '../components/IntroCall';
+import {introCallSchema} from '../components/IntroCall';
 import IntroCallForm from '../components/IntroCallForm';
 import LazyAvailabilityCalendar from '../components/LazyAvailabilityCalendar';
 import {Json} from '../components/Site';
@@ -26,7 +26,6 @@ export default function Home() {
     <Json data={webPage('/', homeTitle, homeDescription)}/>
     <Json data={{'@context':'https://schema.org','@graph':[
       {'@type':'WebSite','@id':websiteId,url:domain+'/',name:config.name,alternateName:'Psycholog Plebaniak'},
-      {'@id':officeId, '@type':'LocalBusiness', areaServed:{'@type':'City',name:'Wrocław'}},
       {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja w gabinecie we Wrocławiu lub online.', url:domain + paths.consult, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:config.twojPsychologUrl}},
       introCallSchema,
     ]}}/>
@@ -48,7 +47,7 @@ export default function Home() {
             <a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację</a>
             <More href="#home-konsultacja">Jak wygląda konsultacja?</More>
           </article>
-          <article className="personal-option personal-option-free">
+          <article id="rozmowa-organizacyjna" className="personal-option personal-option-free">
             <p className="personal-option-label">Bezpłatna rozmowa</p>
             <p className="personal-option-meta">Bez zobowiązań <span>·</span> 15 minut</p>
             <p>Krótka rozmowa wstępna przez telefon, żeby łatwiej zdecydować o pierwszym kroku.</p>
@@ -76,16 +75,16 @@ export default function Home() {
             <More href={`tel:${config.phoneInternational}`} icon={Phone}>{config.phone}</More>
             <More href={`mailto:${config.email}`} icon={Mail}>{config.email}</More>
           </div>
+          <p className="intro-call-note">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia zadzwoń pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
         </div>
       </div>
-      <div className="shell intro-call-home"><IntroCall/></div>
     </section>
 
     <section className="shell personal-calendar-home" aria-labelledby="home-calendar-heading">
       <div className="personal-calendar-intro">
-        <p className="personal-section-label">Dostępne terminy</p>
-        <h2 id="home-calendar-heading">Kalendarz rezerwacji</h2>
-        <p>Wybierz dogodną godzinę konsultacji. Zarezerwujesz ją od razu po podaniu imienia, adresu e-mail i numeru telefonu.</p>
+        <h2 id="home-calendar-heading">Wolne terminy konsultacji</h2>
+        <p>Wybierz dogodną godzinę konsultacji wstępnej ({consultationRate.price} zł, {consultationRate.duration}). Zarezerwujesz ją od razu po podaniu imienia, adresu e-mail i numeru telefonu.</p>
+        <p>Wolisz inny sposób? <a href={config.twojPsychologUrl} rel="noreferrer">Terminy w TwojPsycholog</a> lub telefon <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
       </div>
       <LazyAvailabilityCalendar />
     </section>
@@ -108,8 +107,10 @@ export default function Home() {
           <h3>Formy pomocy</h3>
           <div className="personal-actions">
             <More href={paths.consult} icon={MessageCircle}>Konsultacje psychologiczne</More>
-            <More href={paths.method} icon={UsersRound}>Psychoterapia psychodynamiczna</More>
+            <More href="/psychoterapia-indywidualna-wroclaw/" icon={UsersRound}>Psychoterapia indywidualna</More>
+            <More href={paths.youth} icon={UserRound}>Psychoterapia młodzieży od 15 lat</More>
             <More href="/diagnoza-psychologiczna-wroclaw/" icon={ClipboardList}>Diagnoza psychologiczna</More>
+            <More href="/diagnoza-adhd-wroclaw/" icon={Brain}>Diagnoza ADHD</More>
           </div>
         </div>
       </div>

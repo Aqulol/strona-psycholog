@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function CalendarAdminPage() {
-  return <main id="tresc" className="editorial-page admin-calendar-page"><div className="page-shell narrow-shell"><p className="eyebrow">Panel prywatny</p><h1>Panel kalendarza</h1><p className="page-lead">Dodawaj wolne terminy i zmieniaj ich status po odwołaniu lub zmianie dostępności.</p><CalendarAdmin /></div></main>;
+  return <main id="tresc" className="container section max-w-3xl admin-calendar-page"><div><p className="eyebrow">Panel prywatny</p><h1>Panel kalendarza</h1><p className="page-lead">Dodawaj wolne terminy i zmieniaj ich status po odwołaniu lub zmianie dostępności.</p><CalendarAdmin /></div></main>;
 }

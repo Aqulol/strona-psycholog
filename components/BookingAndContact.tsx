@@ -1,4 +1,5 @@
 import { config } from '../lib/config';
+import { calendarPath } from '../lib/site';
 import ContactForm from './ContactForm';
 import TwojPsychologWidget from './TwojPsychologWidget';
 
@@ -8,6 +9,7 @@ export default function BookingAndContact() {
       <h3>Umów konsultację</h3>
       <p>Wybierz dogodny termin konsultacji bezpośrednio w profilu rezerwacji.</p>
       <TwojPsychologWidget/>
+      <p>Wolne terminy są też w <a href={calendarPath}>kalendarzu rezerwacji gabinetu</a>, gdzie konsultację rezerwujesz bez zakładania konta.</p>
     </section>
     <section className="editorial-card">
       <h3>Formularz kontaktowy</h3>

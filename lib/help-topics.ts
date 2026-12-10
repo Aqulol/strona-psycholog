@@ -285,12 +285,18 @@ function relatedTopics(links: string[]): Topic['related'] {
   });
 }
 
+// Najdłuższy wariant, który mieści się w ~60 znakach wyświetlanych w wynikach wyszukiwania.
+function topicTitle(label: string) {
+  return [`${label} – konsultacja psychologiczna Wrocław`, `${label} – konsultacja psychologiczna`, `${label} – konsultacja`]
+    .find(title => title.length <= 60) ?? label;
+}
+
 export const helpTopics: Topic[] = [
   ...existingTopics,
   ...[...additions, ...newTopics].map(({ group, links, ...topic }): Topic => ({
     ...topic,
     group: helpGroups[group],
-    title: topic.label.length <= 45 ? `${topic.label} - konsultacja` : topic.label,
+    title: topicTitle(topic.label),
     related: relatedTopics(links),
   })),
   ...consultationTopics.map(({ links, ...topic }): Topic => ({

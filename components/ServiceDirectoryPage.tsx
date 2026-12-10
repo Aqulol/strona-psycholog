@@ -11,7 +11,7 @@ import { OfferGroups, TherapyReadingLinks } from './ServiceCards';
 type Kind = keyof typeof servicePaths;
 const metadataByKind = {
   psychologist: {
-    h1: 'Konsultacje i diagnostyka psychologiczna we Wrocławiu', title: 'Konsultacje i diagnostyka psychologiczna Wrocław | Plebaniak',
+    h1: 'Usługi psychologiczne we Wrocławiu', title: 'Usługi psychologiczne we Wrocławiu | Grzegorz Plebaniak',
     description: 'Prywatny gabinet psychologa we Wrocławiu. Poznaj dostępne konsultacje, diagnostykę psychologiczną i indywidualną psychoedukację oraz zasady kontaktu.',
   },
   therapist: {
