@@ -8,9 +8,9 @@ import MobileNavigation from './MobileNavigation';
 import { servicePaths } from '../lib/service-paths';
 import { responsiveSrcSet } from '../lib/responsive-images';
 import { config } from '../lib/config';
-import { domain, paths } from '../lib/site';
+import { calendarPath, domain, paths } from '../lib/site';
 export function Json({data}:{data:object}) {return <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data).replace(/</g,'\\u003c')}}/>;}
-export function Booking(){return <a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację <span aria-hidden="true">↗</span></a>;}
+export function Booking(){return <a className="booking" href={calendarPath}>Umów konsultację</a>;}
 export function SiteHeader(){return <header className="site-header"><div className="shell mast">
   <a href="/" className="header-brand"><picture><source media="(max-width: 30rem)" srcSet="/favicon-192.png" width="192" height="192"/><img src="/logo.webp" srcSet={responsiveSrcSet('logo')} sizes="(min-width: 1020px) 224px, (min-width: 610px) 22vw, 134px" width="1434" height="258" alt="Grzegorz Plebaniak – strona główna"/></picture></a>
   <div className="mast-actions"><Booking/><MobileNavigation><MainNavigation {...navigation}/></MobileNavigation></div>

@@ -13,7 +13,7 @@ import {heroPortraitSizes, heroPortraitSrcSet} from '../lib/responsive-images';
 import {calendarPath, domain, meta, paths} from '../lib/site';
 
 const homeTitle = 'Psycholog Wrocław – konsultacje | Grzegorz Plebaniak';
-const homeDescription = 'Konsultacje, psychoterapia psychodynamiczna i diagnoza psychologiczna. Dorośli i młodzież od 15. roku życia, we Wrocławiu i online. Rezerwacja w TwojPsycholog.';
+const homeDescription = 'Konsultacje, psychoterapia psychodynamiczna i diagnoza psychologiczna. Dorośli i młodzież od 15. roku życia, we Wrocławiu i online. Rezerwacja terminu online.';
 export const metadata = meta('/', homeTitle, homeDescription);
 
 function More({href, children, icon: Icon}: {href: string; children: React.ReactNode; icon?: LucideIcon}) {
@@ -26,7 +26,7 @@ export default function Home() {
     <Json data={webPage('/', homeTitle, homeDescription)}/>
     <Json data={{'@context':'https://schema.org','@graph':[
       {'@type':'WebSite','@id':websiteId,url:domain+'/',name:config.name,alternateName:'Psycholog Plebaniak'},
-      {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja w gabinecie we Wrocławiu lub online.', url:domain + paths.consult, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:config.twojPsychologUrl}},
+      {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja w gabinecie we Wrocławiu lub online.', url:domain + paths.consult, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:domain + calendarPath}},
       introCallSchema,
     ]}}/>
     <section className="personal-opening" aria-labelledby="home-name">
@@ -44,7 +44,7 @@ export default function Home() {
             <p className="personal-option-label">Konsultacja wstępna</p>
             <p className="personal-option-meta">{consultationRate.price} zł <span>·</span> {consultationRate.duration}</p>
             <p>Spotkanie w gabinecie lub online. Pomaga uporządkować bieżącą sytuację i ustalić dalsze kroki.</p>
-            <a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację</a>
+            <a className="booking" href={calendarPath}>Umów konsultację</a>
             <More href="#home-konsultacja">Jak wygląda konsultacja?</More>
           </article>
           <article id="rozmowa-organizacyjna" className="personal-option personal-option-free">
@@ -70,7 +70,6 @@ export default function Home() {
         <div id="home-booking" className="personal-panel">
           <h3>Rezerwacja konsultacji wstępnej</h3>
           <BookingLink label="Umów konsultację wstępną"/>
-          <a className="calendar-cta" href={calendarPath}>Wybierz termin w kalendarzu</a>
           <div className="personal-actions">
             <More href={`tel:${config.phoneInternational}`} icon={Phone}>{config.phone}</More>
             <More href={`mailto:${config.email}`} icon={Mail}>{config.email}</More>
@@ -84,7 +83,7 @@ export default function Home() {
       <div className="personal-calendar-intro">
         <h2 id="home-calendar-heading">Wolne terminy konsultacji</h2>
         <p>Wybierz dogodną godzinę konsultacji wstępnej ({consultationRate.price} zł, {consultationRate.duration}). Zarezerwujesz ją od razu po podaniu imienia, adresu e-mail i numeru telefonu.</p>
-        <p>Wolisz inny sposób? <a href={config.twojPsychologUrl} rel="noreferrer">Terminy w TwojPsycholog</a> lub telefon <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
+        <p>Wolisz inny sposób? Termin można też wybrać <a href={config.twojPsychologUrl} rel="noreferrer">w TwojPsycholog</a> lub umówić telefonicznie: <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
       </div>
       <LazyAvailabilityCalendar />
     </section>
@@ -141,6 +140,7 @@ export default function Home() {
         <p>Gabinet mieści się w oficynie Centrum Równowagi.</p>
         <address>
           <span>{config.address}</span>
+          <span>Godziny przyjęć: {config.openingHoursText}</span>
           <More href={`tel:${config.phoneInternational}`} icon={Phone}>{config.phone}</More>
           <More href={`mailto:${config.email}`} icon={Mail}>{config.email}</More>
         </address>
