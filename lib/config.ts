@@ -27,6 +27,8 @@ export const config = {
   googleBusinessUrl: `https://maps.google.com/?cid=${googleCid}`,
   // Godziny przyjęć: wtorek–czwartek.
   openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
+  // Współrzędne budynku Krasińskiego 13A (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
+  geo: { latitude: 51.1066977, longitude: 17.0429464 },
   openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00',
 
   booksyUrl: 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw',

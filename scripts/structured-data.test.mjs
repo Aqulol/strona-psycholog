@@ -14,3 +14,10 @@ test('LocalBusiness JSON-LD includes visible image and price range', () => {
   assert.equal(office.image, 'https://psychologplebaniak.pl/images/portret2.webp');
   assert.equal(office.priceRange, '200 zł / 50 min');
 });
+
+test('LocalBusiness JSON-LD includes geo coordinates of the office', () => {
+  const office = localBusinesses[0];
+  assert.equal(office.geo?.['@type'], 'GeoCoordinates');
+  assert.ok(Math.abs(office.geo.latitude - 51.1067) < 0.001);
+  assert.ok(Math.abs(office.geo.longitude - 17.0429) < 0.001);
+});
