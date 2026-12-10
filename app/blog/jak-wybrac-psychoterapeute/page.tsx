@@ -30,7 +30,7 @@ export default function Page() {
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
         <Crumbs path="/blog/jak-wybrac-psychoterapeute/" title={'Jak wybrać psychoterapeutę? Praktyczny przewodnik'}/>
-        <h1 className="mt-8 text-5xl leading-tight text-navy md:text-6xl">
+        <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">
           Jak wybrać psychoterapeutę? Praktyczny przewodnik
         </h1>
         <ArticleByline/>

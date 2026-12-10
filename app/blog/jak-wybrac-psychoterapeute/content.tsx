@@ -27,7 +27,7 @@ export const body = <>
           przewodnik, który pomoże zawęzić wybór i dobrze wykorzystać pierwsze spotkanie.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Psycholog, psychoterapeuta czy psychiatra?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Psycholog, psychoterapeuta czy psychiatra?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Wykształcenie psychologiczne nie jest tym samym co szkolenie do prowadzenia psychoterapii.
           Warto zapytać o etap takiego szkolenia, o superwizję i o certyfikat, jeśli ktoś się na niego powołuje.
@@ -39,7 +39,7 @@ export const body = <>
           co jest potrzebne w Pana/Pani sytuacji.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Czy nurt terapii ma znaczenie?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Czy nurt terapii ma znaczenie?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Nurt opisuje sposób rozumienia trudności i charakter pracy. Oprócz nazwy podejścia warto wziąć pod uwagę także jakość kontaktu podczas konsultacji:
         </p>
@@ -64,7 +64,7 @@ export const body = <>
           Dobry terapeuta potrafi w prostych słowach opisać, na czym polega jego praca.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Na co zwrócić uwagę przy wyborze</h2>
+        <h2 className="mt-12 text-4xl text-accent">Na co zwrócić uwagę przy wyborze</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Przed umówieniem pierwszej wizyty, warto sprawdzić kilka rzeczy - to standard,
           a nie przejaw braku zaufania:
@@ -91,7 +91,7 @@ export const body = <>
           </li>
         </ul>
 
-        <h2 className="mt-12 text-4xl text-navy">Pierwsza konsultacja - jak ją wykorzystać</h2>
+        <h2 className="mt-12 text-4xl text-accent">Pierwsza konsultacja - jak ją wykorzystać</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Pierwsze spotkanie to nie egzamin, tylko wzajemne poznanie. Konsultacja trwa 50 minut
           i nie zobowiązuje do rozpoczęcia psychoterapii. Może Pan/Pani przygotować sobie kilka pytań
@@ -118,7 +118,7 @@ export const body = <>
           można budować dalszą pracę.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Co powinno wzbudzić wątpliwości?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Co powinno wzbudzić wątpliwości?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Warto zwrócić uwagę na poniższe zachowania, niezależnie od tytułów
           i referencji:
@@ -135,7 +135,7 @@ export const body = <>
           poniżaniu, manipulacji ani strachu.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Logistyka: online czy stacjonarnie?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Logistyka: online czy stacjonarnie?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Terapia online sprawdza się dobrze w wielu przypadkach - eliminuje dojazdy i
           ułatwia regularność. Terapia stacjonarna daje pełny kontakt, własną przestrzeń
@@ -147,40 +147,40 @@ export const body = <>
           Przyjmuję w gabinecie przy ul. {config.address}. Prowadzę również sesje online.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Ile to kosztuje?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Ile to kosztuje?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Ceny są zróżnicowane i zależą od miasta, doświadczenia i formy pracy. Ceny i różnice między konsultacją a regularną psychoterapią opisuję w{' '}
-          <a href="/cennik/" className="text-navy underline">
+          <a href="/cennik/" className="text-accent underline">
             cenniku
           </a>.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Najczęściej zadawane pytania</h2>
+        <h2 className="mt-12 text-4xl text-accent">Najczęściej zadawane pytania</h2>
         {faq.map(([q, a]) => (
           <div key={q}>
-            <h3 className="mt-6 text-2xl text-navy">{q}</h3>
+            <h3 className="mt-6 text-2xl text-accent">{q}</h3>
             <p className="mt-2 leading-8 text-ink/80">{a}</p>
           </div>
         ))}
 
         <ArticleBookingCta />
 
-        <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
+        <h2 data-reading-ignore className="mt-12 text-4xl text-accent">Zobacz także</h2>
         <ul data-reading-ignore className="mt-4 space-y-4">
           <li>
-            <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/" className="text-lg font-medium text-navy underline hover:text-navy/80">
+            <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/" className="text-lg font-medium text-accent underline hover:text-accent/80">
               Co dzieje się między pacjentem a terapeutą? Relacja terapeutyczna jako źródło zmiany
             </a>
             <p className="mt-1 leading-7 text-ink/70">jak wygląda praca w relacji terapeutycznej</p>
           </li>
           <li>
-            <a href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/" className="text-lg font-medium text-navy underline hover:text-navy/80">
+            <a href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/" className="text-lg font-medium text-accent underline hover:text-accent/80">
               „Wiem, skąd to się bierze, ale nadal tak robię” - dlaczego sama świadomość nie wystarcza?
             </a>
             <p className="mt-1 leading-7 text-ink/70">czym różni się rozumienie od przepracowania</p>
           </li>
           <li>
-            <a href="/cennik/" className="text-lg font-medium text-navy underline hover:text-navy/80">
+            <a href="/cennik/" className="text-lg font-medium text-accent underline hover:text-accent/80">
               Cennik wizyt - Wrocław
             </a>
             <p className="mt-1 leading-7 text-ink/70">konsultacja i psychoterapia, stacjonarnie i online</p>
