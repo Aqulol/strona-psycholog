@@ -253,6 +253,11 @@
         "type": 301
       },
       {
+        "source": "/blog/jak-zakonczyc-psychoterapie.html",
+        "destination": "/blog/jak-zakonczyc-psychoterapie/",
+        "type": 301
+      },
+      {
         "source": "/blog/myslenie-czarno-biale-w-relacjach.html",
         "destination": "/blog/myslenie-czarno-biale-w-relacjach/",
         "type": 301

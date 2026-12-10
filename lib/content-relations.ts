@@ -19,7 +19,9 @@ const feelings=article('uczucia-wobec-terapeuty','Uczucia wobec terapeuty');
 const splitting=article('myslenie-czarno-biale-w-relacjach','Myślenie czarno-białe w relacjach');
 const procrastination=article('prokrastynacja','Prokrastynacja: dlaczego odkładam ważne sprawy?');
 const jealousy=article('zazdrosc-w-zwiazku','Zazdrość w związku');
+const ending=article('jak-zakonczyc-psychoterapie','Jak zakończyć psychoterapię?');
 const relations:Record<string,Relation[]>={
+ '/blog/jak-zakonczyc-psychoterapie/':[progress,feelings,talk],
  '/blog/prokrastynacja/':[adhd,help('odpoczynek-i-przeciazenie','Trudności z odpoczynkiem'),help('poczucie-niewystarczalnosci','Poczucie bycia niewystarczającym')],
  '/blog/zazdrosc-w-zwiazku/':[help('samotnosc-w-zwiazku','Samotność w związku'),help('zaleznosc-emocjonalna','Zależność emocjonalna'),splitting],
  '/w-czym-pomagam/perfekcjonizm/':[procrastination],
@@ -46,12 +48,12 @@ const relations:Record<string,Relation[]>={
  '/blog/adhd-u-doroslych/':[prepare,compare,procrastination,help('trudnosci-ze-snem','Jak trudności ze snem mogą wpływać na uwagę?'),term('F','Funkcje wykonawcze w indeksie pojęć')],
  '/blog/tfp-dla-kogo/':[help('borderline','Edukacja o borderline'),term('P','Przeniesienie w indeksie pojęć')],
  '/blog/narcyzm-wrazliwy/':[personality,term('O','Organizacja osobowości w indeksie pojęć')],
- [services.individual.href]:[progress,anger,talk],
+ [services.individual.href]:[progress,anger,talk,ending],
  '/blog/relacja-terapeutyczna-zrodlo-zmiany/':[progress,anger,feelings],
  '/blog/jak-przygotowac-sie-do-diagnozy-adhd/':[adhd,compare],
  '/blog/cechy-borderline-a-zaburzenie-osobowosci/':[compare,splitting,personality],
  '/blog/adhd-a-borderline-u-doroslych/':[traits,prepare],
- '/blog/jak-rozpoznac-postepy-w-psychoterapii/':[anger,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
+ '/blog/jak-rozpoznac-postepy-w-psychoterapii/':[ending,anger,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
  '/blog/czy-mozna-zloscic-sie-na-psychoterapeute/':[feelings,talk,progress,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
  '/blog/pierwsze-spotkanie-mlodziez-rodzic/':[form(paths.youth,'Pomoc dla młodzieży od 15. roku życia')],
 };
