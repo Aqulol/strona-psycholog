@@ -106,7 +106,7 @@ export function checkRobots(text) {
       agents = [];
     }
   }
-  assert.deepEqual(groups, new Map([['googlebot', [['allow', '/']]], ['google-inspectiontool', [['allow', '/']]], ['googleother', [['allow', '/']]], ['*', [['allow', '/']]], ['gptbot', [['disallow', '/']]], ['claudebot', [['disallow', '/']]]]));
+  assert.deepEqual(groups, new Map([['googlebot', [['allow', '/']]], ['google-inspectiontool', [['allow', '/']]], ['googleother', [['allow', '/']]], ['*', [['allow', '/']]]]));  // Roboty AI odblokowane decyzją właściciela (10.12.2026).
 }
 
 function walk(directory, prefix = '') {
