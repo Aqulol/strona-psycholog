@@ -17,7 +17,16 @@ const anger=article('czy-mozna-zloscic-sie-na-psychoterapeute','Czy można zło�
 const talk=article('o-czym-mowic-na-terapii','O czym mówić na terapii?');
 const feelings=article('uczucia-wobec-terapeuty','Uczucia wobec terapeuty');
 const splitting=article('myslenie-czarno-biale-w-relacjach','Myślenie czarno-białe w relacjach');
+const procrastination=article('prokrastynacja','Prokrastynacja: dlaczego odkładam ważne sprawy?');
+const jealousy=article('zazdrosc-w-zwiazku','Zazdrość w związku');
 const relations:Record<string,Relation[]>={
+ '/blog/prokrastynacja/':[adhd,help('odpoczynek-i-przeciazenie','Trudności z odpoczynkiem'),help('poczucie-niewystarczalnosci','Poczucie bycia niewystarczającym')],
+ '/blog/zazdrosc-w-zwiazku/':[help('samotnosc-w-zwiazku','Samotność w związku'),help('zaleznosc-emocjonalna','Zależność emocjonalna'),splitting],
+ '/w-czym-pomagam/perfekcjonizm/':[procrastination],
+ '/w-czym-pomagam/lek-przed-porazka/':[procrastination],
+ '/w-czym-pomagam/trudnosci-z-zaufaniem/':[jealousy],
+ '/w-czym-pomagam/kryzys-w-zwiazku/':[jealousy],
+ '/w-czym-pomagam/doswiadczenie-zdrady/':[jealousy],
  '/blog/o-czym-mowic-na-terapii/':[feelings,anger,progress],
  '/blog/uczucia-wobec-terapeuty/':[anger,splitting,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
  '/blog/myslenie-czarno-biale-w-relacjach/':[traits,article('tfp-dla-kogo','TFP: dla kogo jest to podejście?'),help('intensywne-emocje','Intensywne emocje'),help('lek-przed-odrzuceniem','Lęk przed odrzuceniem')],
@@ -34,7 +43,7 @@ const relations:Record<string,Relation[]>={
  [services.personality.href]:[traits,compare,article('tfp-dla-kogo','TFP: na czym polega i kiedy je rozważyć?'),term('O','Organizacja osobowości w indeksie pojęć')],
  [services.adhd.href]:[prepare,compare,adhd,term('F','Funkcje wykonawcze w indeksie pojęć')],
  [services.eduAdhd.href]:[adhd,compare,term('F','Funkcje wykonawcze w indeksie pojęć')],
- '/blog/adhd-u-doroslych/':[prepare,compare,help('trudnosci-ze-snem','Jak trudności ze snem mogą wpływać na uwagę?'),term('F','Funkcje wykonawcze w indeksie pojęć')],
+ '/blog/adhd-u-doroslych/':[prepare,compare,procrastination,help('trudnosci-ze-snem','Jak trudności ze snem mogą wpływać na uwagę?'),term('F','Funkcje wykonawcze w indeksie pojęć')],
  '/blog/tfp-dla-kogo/':[help('borderline','Edukacja o borderline'),term('P','Przeniesienie w indeksie pojęć')],
  '/blog/narcyzm-wrazliwy/':[personality,term('O','Organizacja osobowości w indeksie pojęć')],
  [services.individual.href]:[progress,anger,talk],

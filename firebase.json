@@ -278,6 +278,11 @@
         "type": 301
       },
       {
+        "source": "/blog/prokrastynacja.html",
+        "destination": "/blog/prokrastynacja/",
+        "type": 301
+      },
+      {
         "source": "/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie.html",
         "destination": "/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie/",
         "type": 301
@@ -300,6 +305,11 @@
       {
         "source": "/blog/uczucia-wobec-terapeuty.html",
         "destination": "/blog/uczucia-wobec-terapeuty/",
+        "type": 301
+      },
+      {
+        "source": "/blog/zazdrosc-w-zwiazku.html",
+        "destination": "/blog/zazdrosc-w-zwiazku/",
         "type": 301
       },
       {
