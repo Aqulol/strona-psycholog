@@ -7,7 +7,6 @@ import { editorial, type EditorialKey } from '../lib/service-editorial';
 import { adhdAssessment, assessmentKeys, categoryNames, services } from '../lib/services';
 import { calendarPath, meta, paths } from '../lib/site';
 import { Crumbs, Json, Questions } from './Site';
-import { ServiceIcon } from './ServiceCards';
 
 function fields(id:EditorialKey) {
   const text = editorial[id];
@@ -25,7 +24,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
     <Crumbs path={href} title={h1}/>
     <Json data={{...webPage(href,h1,description,status === 'provided' ? name : undefined,id === 'adhd' ? {price:adhdAssessment.price, duration:adhdAssessment.duration, description:'Cały proces diagnostyczny, stacjonarnie we Wrocławiu. Pierwsza konsultacja w cenie; dokumentacja pisemna dodatkowo płatna.'} : rate ?? undefined),...(category !== 'diagnosis' ? {author:{'@id':personId}} : {})}}/>
     <div className="service-masthead"><p className="eyebrow">{status === 'guide' ? 'Przewodnik po konsultacjach' : categoryNames[category]}</p>
-    <ServiceIcon name={icon}/><h1>{h1}</h1><p className="hero-copy">{intro}</p>
+    <h1>{h1}</h1><p className="hero-copy">{intro}</p>
     <p className="offer-meta">{category === 'diagnosis' ? 'Gabinet prowadzi: ' : 'Opracowanie: '}<a href={paths.about}>{config.name}</a>, psycholog</p></div>
     {id === 'individual' && <VisitDetails therapy/>}
     {status === 'guide' && <div className="diagnostic-note"><p>Materiał informacyjny. Nie jest to osobna pozycja do rezerwacji. Na <a data-context-link href={services.consult.href}>standardowej konsultacji psychologicznej</a> można omówić swoją sytuację i możliwy dalszy krok.</p></div>}
