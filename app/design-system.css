@@ -170,7 +170,8 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .topic-booking { padding:clamp(1.25rem,2.5vw,1.75rem); }
 .topic-safety,.diagnostic-note,.article-contents,.diagnostic-toc,.lexicon-definition,.glossary-intro { border-radius:var(--edge-card); }
 .diagnostic-note { background:transparent; border-color:var(--rule-section); padding:clamp(1.25rem,2.5vw,1.75rem); }
-.reading .diagnostic-note h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
+.diagnostic-note h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
+.help-cta p:not(.eyebrow) { margin-inline:0; }
 .diagnostic-note h3 { font-family:var(--font-body); font-size:var(--fs-meta); font-weight:600; color:var(--muted); letter-spacing:.01em; margin:var(--s4) 0 var(--s1); }
 .reading .diagnostic-note ul { list-style:none; padding:0; margin:0; }
 .service-masthead { border-radius:var(--edge-card); }
@@ -221,7 +222,6 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 /* Telefon: bez szarego błysku przy dotknięciu – stan :active przycisków daje własne potwierdzenie. */
 a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 /* Czarne znaki Facebook/Instagram były niewidoczne na czerni: odwrócone do jasnej szarości. */
-img:is([src*="profiles/facebook.svg"],[src*="profiles/instagram.svg"]) { filter:invert(1) brightness(.85); opacity:.8; }
 /* Najdłuższy tytuł („psychoterapeutycznego”, 21 liter) musi zmieścić się w całości od 320 px. */
 @media(max-width:430px){ .offer-shell>h1 { font-size:clamp(1.5rem,7.5vw,2rem); } }
 /* Kalendarz: wielka litera tylko na początku („Sobota, 19 grudnia”), godziny bez łamania. */
@@ -237,6 +237,9 @@ img:is([src*="profiles/facebook.svg"],[src*="profiles/instagram.svg"]) { filter:
 .reading :is(.assessment-panel,.diagnostic-toc)>h2 { font-size:var(--fs-h3); }
 /* Jeden kontener: wąskie kolumny tekstu zaczynają się na tej samej linii co logo, nie na środku. */
 :is(.reading,main.price-editorial,main.container.max-w-3xl) { margin-left:max(var(--gutter),calc((100% - var(--shell)) / 2)); margin-right:auto; }
+main.container.max-w-3xl { max-width:min(48rem,calc(100% - 2 * var(--gutter))); padding-inline:0; }
+main.container.max-w-3xl:not(.price-editorial) > h2 { font-size:var(--fs-h2); }
+main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 /* Spis treści i inne rozwijane bloki: ten sam chevron co w FAQ. */
 :is(.article-contents,.help-more,.nav-mega-grid details) > summary { list-style:none; }
 :is(.article-contents,.nav-mega-grid details) > summary::-webkit-details-marker { display:none; }

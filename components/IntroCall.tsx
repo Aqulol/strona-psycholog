@@ -22,7 +22,7 @@ export default function IntroCall({privacy = false}: {privacy?: boolean}) {
     <h2 id="intro-call-heading">{introCallName}</h2>
     <p>{introCallDescription}</p>
     <IntroCallForm/>
-    {privacy && <p className="intro-call-note">Numer, proponowaną porę i adres e-mail, jeśli z niego piszesz, wykorzystuję do ustalenia i przeprowadzenia rozmowy. Korespondencję organizacyjną przechowuję do czasu obsługi sprawy, maksymalnie 12 miesięcy od ostatniego kontaktu. Nie zapisuję opisów trudności na potrzeby umawiania rozmowy. <a href="/polityka-prywatnosci/">Polityka prywatności</a>.</p>}
-    <p className="intro-call-note">W nagłym zagrożeniu zadzwoń pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
+    {privacy && <p className="intro-call-note">Numer, proponowaną porę i adres e-mail (jeśli został podany) wykorzystuję do ustalenia i przeprowadzenia rozmowy. Korespondencję organizacyjną przechowuję do czasu obsługi sprawy, maksymalnie 12 miesięcy od ostatniego kontaktu. Nie zapisuję opisów trudności na potrzeby umawiania rozmowy. <a href="/polityka-prywatnosci/">Polityka prywatności</a>.</p>}
+    <p className="intro-call-note">W nagłym zagrożeniu proszę dzwonić pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
   </section>;
 }
