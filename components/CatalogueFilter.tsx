@@ -24,10 +24,10 @@ export default function CatalogueFilter({children,categories,label}:{children:Re
   setCount(rows.filter(row=>!row.hidden).length);
   return ()=>{rows.forEach(row=>{row.hidden=false;});groups.forEach(group=>{group.hidden=false;});};
  },[id,ready,query,selected]);
- return <>{ready&&<div className="catalogue-tools">
+ return <><div className="catalogue-tools" data-ready={ready} inert={!ready}>
   <label> {label}<input type="search" autoComplete="off" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)}/></label>
   <label>Kategoria<select value={selected} onChange={e=>setSelected(e.target.value)}><option value="">Wszystkie kategorie</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
   <button type="button" onClick={()=>{setQuery('');setSelected('');}}>Wyczyść filtry</button>
-  <p role="status">Wyniki: {count}</p>
- </div>}<div id={id}>{children}</div></>;
+  <p role="status">{ready ? `Wyniki: ${count}` : '\u00a0'}</p>
+ </div><div id={id}>{children}</div></>;
 }
