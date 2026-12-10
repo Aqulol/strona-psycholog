@@ -8,7 +8,7 @@ export default function TwojPsychologWidget() {
       data-twoj-psycholog-therapist-id="11609"
       data-twoj-psycholog-variant="simple"
       data-twoj-psycholog-return-url="psychologplebaniak.pl"
-      data-twoj-psycholog-button-background="#19672c"
+      data-twoj-psycholog-button-background="#01285A"
       data-twoj-psycholog-button-text-color="#ffffff"
     />
     <Script

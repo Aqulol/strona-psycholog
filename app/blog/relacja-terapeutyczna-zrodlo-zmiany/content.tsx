@@ -11,7 +11,7 @@ export const body = <>
         uchwycenia wyłącznie poprzez opowiadanie o nich.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Ramy, które tworzą bezpieczeństwo</h2>
+      <h2 className="mt-12 text-4xl text-navy">Ramy, które tworzą bezpieczeństwo</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Relacja terapeutyczna opiera się na ustalonych ramach: regularnych spotkaniach, określonym czasie sesji,
         poufności, zasadach odwoływania wizyt i granicach kontaktu. Te elementy mogą wydawać się techniczne,
@@ -24,7 +24,7 @@ export const body = <>
         własnymi potrzebami i poddaje pracę refleksji klinicznej, między innymi w superwizji.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Czym jest przeniesienie?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Czym jest przeniesienie?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Przeniesienie to tendencja do przeżywania aktualnej relacji przez pryzmat wcześniejszych doświadczeń,
         oczekiwań i fantazji. W terapii może pojawić się przekonanie, że terapeuta jest rozczarowany, znudzony,
@@ -37,7 +37,7 @@ export const body = <>
         znaczenie pojawia się teraz i jak wpływa na kontakt?”.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Terapeuta nie jest pustym ekranem</h2>
+      <h2 className="mt-12 text-4xl text-navy">Terapeuta nie jest pustym ekranem</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Relacja terapeutyczna jest realna. Terapeuta ma własny styl, popełnia pomyłki i wpływa na przebieg
         spotkania. Podejście psychodynamiczne nie zakłada, że każda reakcja pacjenta pochodzi wyłącznie z
@@ -51,7 +51,7 @@ export const body = <>
         namysłu klinicznego.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Czy terapeuta powinien doradzać?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Czy terapeuta powinien doradzać?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Psychoterapia psychodynamiczna zwykle nie polega na podejmowaniu decyzji za pacjenta. Szybka rada mogłaby
         przynieść chwilową ulgę, ale również pominąć konflikt, znaczenie wyboru i zdolność osoby w terapii do
@@ -65,7 +65,7 @@ export const body = <>
         wyborów.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Pęknięcie i naprawa relacji</h2>
+      <h2 className="mt-12 text-4xl text-navy">Pęknięcie i naprawa relacji</h2>
       <p className="mt-4 leading-8 text-ink/80">
         W każdej ważnej relacji zdarzają się nieporozumienia. Pacjent może poczuć się pominięty, źle zrozumiany
         lub zirytowany sposobem wypowiedzi terapeuty. Taki moment nie musi oznaczać, że terapia przestała
@@ -78,7 +78,7 @@ export const body = <>
         gotowości terapeuty do przyjęcia odpowiedzialności za własny udział.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Relacja jako miejsce zmiany, nie cel sam w sobie</h2>
+      <h2 className="mt-12 text-4xl text-navy">Relacja jako miejsce zmiany, nie cel sam w sobie</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Dobra więź terapeutyczna nie musi oznaczać stałej sympatii ani pełnej zgody. Powinna umożliwiać
         szczerość, refleksję i stopniowe podejmowanie tematów, które wcześniej były zbyt zagrażające. Z czasem
@@ -93,18 +93,18 @@ export const body = <>
         przekształcać.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Najczęściej zadawane pytania</h2>
-      <h3 className="mt-6 text-2xl text-green">Czy przywiązanie do terapeuty jest czymś niewłaściwym?</h3>
+      <h2 className="mt-12 text-4xl text-navy">Najczęściej zadawane pytania</h2>
+      <h3 className="mt-6 text-2xl text-navy">Czy przywiązanie do terapeuty jest czymś niewłaściwym?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Nie. Uczucia wobec terapeuty są naturalną częścią znaczącej, regularnej relacji. Ważne jest, aby mogły
         zostać omówione przy zachowaniu profesjonalnych granic.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Czy można powiedzieć terapeucie o złości lub rozczarowaniu?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Czy można powiedzieć terapeucie o złości lub rozczarowaniu?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Tak. Rozmowa o trudnych reakcjach może dostarczyć ważnych informacji i pomóc naprawić nieporozumienie.
         Terapeuta powinien przyjąć taki temat z ciekawością, a nie odwetem.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Po czym poznać bezpieczne ramy terapii?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Po czym poznać bezpieczne ramy terapii?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Zasady są jasne, poufność omówiona, a granice konsekwentne. Terapeuta nie wykorzystuje relacji do
         zaspokajania własnych potrzeb i jest otwarty na pytania dotyczące sposobu pracy.
@@ -112,12 +112,12 @@ export const body = <>
 
       <ArticleBookingCta />
 
-      <h2 data-reading-ignore className="mt-12 text-4xl text-green">Zobacz także</h2>
+      <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
       <ul data-reading-ignore className="mt-4 space-y-4">
         <li>
           <a
             href="/blog/jak-wybrac-psychoterapeute/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Jak wybrać psychoterapeutę? Praktyczny przewodnik
           </a>
@@ -126,7 +126,7 @@ export const body = <>
         <li>
           <a
             href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Dlaczego sama świadomość problemu nie wystarcza?
           </a>
@@ -135,14 +135,14 @@ export const body = <>
         <li>
           <a
             href="/blog/czy-przeszlosc-ma-znaczenie/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Czy przeszłość naprawdę ma aż takie znaczenie?
           </a>
           <p className="mt-1 leading-7 text-ink/70">wpływ wcześniejszych relacji na teraźniejszość</p>
         </li>
         <li>
-          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-green underline hover:text-green/80">
+          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-navy underline hover:text-navy/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
           <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>

@@ -46,7 +46,7 @@ export default function Page() {
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
       <Crumbs path="/blog/relacja-terapeutyczna-zrodlo-zmiany/" title={'Relacja terapeutyczna jako źródło zmiany'}/>
-      <h1 className="mt-8 text-5xl leading-tight text-green md:text-6xl">
+      <h1 className="mt-8 text-5xl leading-tight text-navy md:text-6xl">
         Relacja terapeutyczna jako źródło zmiany
       </h1>
         <ArticleByline/>
