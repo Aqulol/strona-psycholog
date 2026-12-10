@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <main id="tresc" className="container section max-w-3xl">
       <Crumbs path="/polityka-prywatnosci/" title="Polityka prywatności"/>
-      <h1 className="mt-8 text-6xl text-navy">Polityka prywatności</h1>
+      <h1 className="mt-8 text-6xl text-accent">Polityka prywatności</h1>
 
       <h2 className="mt-8 text-3xl">Administrator</h2>
       <p className="mt-3 leading-8">
@@ -21,7 +21,7 @@ export default function Page() {
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
           e-mail:{' '}
-          <a className="text-navy underline" href="mailto:gpplebaniak@gmail.com">
+          <a className="text-accent underline" href="mailto:gpplebaniak@gmail.com">
             gpplebaniak@gmail.com
           </a>
         </li>
@@ -88,7 +88,7 @@ export default function Page() {
         <li className="leading-8">
           <strong>ZnanyLekarz</strong> - odnośnik do zewnętrznego profilu. Po przejściu do serwisu
           ZnanyLekarz obowiązuje jego polityka prywatności (
-          <a className="text-navy underline" href="https://www.znanylekarz.pl/prywatnosc" rel="noopener noreferrer">
+          <a className="text-accent underline" href="https://www.znanylekarz.pl/prywatnosc" rel="noopener noreferrer">
             https://www.znanylekarz.pl/prywatnosc
           </a>
           );
@@ -138,7 +138,7 @@ export default function Page() {
       </ul>
       <p className="mt-3 leading-8">
         Aby skorzystać z tych praw, proszę o wiadomość na adres{' '}
-        <a className="text-navy underline" href="mailto:gpplebaniak@gmail.com">
+        <a className="text-accent underline" href="mailto:gpplebaniak@gmail.com">
           gpplebaniak@gmail.com
         </a>
         . Odpowiadam w ciągu miesiąca od otrzymania zgłoszenia.
@@ -148,7 +148,7 @@ export default function Page() {
       <p className="mt-3 leading-8">
         Jeśli uważa Pani/Pan, że przetwarzanie danych narusza przepisy RODO, przysługuje prawo wniesienia skargi do
         Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa,{' '}
-        <a className="text-navy underline" href="https://uodo.gov.pl" rel="noopener noreferrer">
+        <a className="text-accent underline" href="https://uodo.gov.pl" rel="noopener noreferrer">
           https://uodo.gov.pl
         </a>
         .

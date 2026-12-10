@@ -34,7 +34,7 @@ export default function Page() {
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
         <Crumbs path="/blog/narcyzm-wrazliwy/" title={headline}/>
-        <h1 className="mt-8 text-5xl leading-tight text-navy md:text-6xl">{headline}</h1>
+        <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">{headline}</h1>
         <ArticleByline/>
         <p className="mt-4 text-sm text-ink/70">14 października 2026 <ReadingTime minutes={readingMinutes(body)}/></p>
         {layout.contents}{layout.body}

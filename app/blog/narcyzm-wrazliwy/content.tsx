@@ -18,7 +18,7 @@ export const body = <>
           Są to określenia opisujące pewien sposób funkcjonowania, a nie nazwy odrębnych diagnoz.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Kiedy krytyka boli bardziej</h2>
+        <h2 className="mt-12 text-4xl text-accent">Kiedy krytyka boli bardziej</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Dla osoby z wrażliwym sposobem funkcjonowania narcystycznego krytyka może mieć szczególne znaczenie.
           Nawet niewielka uwaga może zostać przeżyta jako sygnał, że jest się niewystarczająco dobrym, gorszym lub
@@ -34,7 +34,7 @@ export const body = <>
           miała na myśli.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Poczucie własnej wartości może się zmieniać</h2>
+        <h2 className="mt-12 text-4xl text-accent">Poczucie własnej wartości może się zmieniać</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Jedną z ważnych cech narcystycznego funkcjonowania jest niestabilne poczucie własnej wartości.
         </p>
@@ -56,7 +56,7 @@ export const body = <>
           ograniczenia.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Dlaczego porównywanie się może być tak ważne?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Dlaczego porównywanie się może być tak ważne?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Inni ludzie mogą stać się ważnym punktem odniesienia dla własnej wartości.
         </p>
@@ -70,7 +70,7 @@ export const body = <>
           wartości, kiedy porównanie z drugą osobą stało się bolesne.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Można jednocześnie potrzebować bliskości i się jej obawiać</h2>
+        <h2 className="mt-12 text-4xl text-accent">Można jednocześnie potrzebować bliskości i się jej obawiać</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Narcyzm wrażliwy może być szczególnie widoczny w relacjach.
         </p>
@@ -87,7 +87,7 @@ export const body = <>
           Kiedy tak się nie dzieje, poczucie niezrozumienia może jeszcze bardziej narastać.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Idealizacja i rozczarowanie</h2>
+        <h2 className="mt-12 text-4xl text-accent">Idealizacja i rozczarowanie</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Ważną rolę może odgrywać również sposób postrzegania innych ludzi.
         </p>
@@ -104,7 +104,7 @@ export const body = <>
           wady, dobre intencje i rozczarowujące zachowania.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Złość nie zawsze wygląda jak wybuch</h2>
+        <h2 className="mt-12 text-4xl text-accent">Złość nie zawsze wygląda jak wybuch</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Złość związana z narcystycznym zranieniem może mieć różne formy.
         </p>
@@ -121,7 +121,7 @@ export const body = <>
           własnej niewystarczalności.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Dlaczego trudno rozpoznać narcyzm wrażliwy?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Dlaczego trudno rozpoznać narcyzm wrażliwy?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Ponieważ z zewnątrz może przypominać wiele innych trudności.
         </p>
@@ -139,7 +139,7 @@ export const body = <>
           pod wpływem uznania, krytyki czy odrzucenia.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Dwie strony tego samego doświadczenia</h2>
+        <h2 className="mt-12 text-4xl text-accent">Dwie strony tego samego doświadczenia</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Wrażliwy i bardziej wielkościowy sposób funkcjonowania nie muszą oznaczać dwóch zupełnie różnych
           problemów. U części osób te sposoby przeżywania siebie mogą współwystępować albo pojawiać się w różnych
@@ -163,7 +163,7 @@ export const body = <>
           „Mogę być rozczarowany drugą osobą i nadal widzieć w niej coś dobrego”.
         </blockquote>
 
-        <h2 className="mt-12 text-4xl text-navy">Co może pomóc?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Co może pomóc?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Pierwszym krokiem jest zauważenie powtarzających się sytuacji.
         </p>
@@ -183,7 +183,7 @@ export const body = <>
           różnych przyczyn.
         </p>
 
-        <h2 className="mt-12 text-4xl text-navy">Jak psychoterapia może pomóc?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Jak psychoterapia może pomóc?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           W psychoterapii psychodynamicznej można przyglądać się temu, co dzieje się w relacjach - zarówno tych
           poza gabinetem, jak i w samej relacji terapeutycznej.
@@ -215,12 +215,12 @@ export const body = <>
         <ArticleBookingCta />
 
         <p className="mt-6 leading-8">Wahania samooceny mogą mieć różne przyczyny. O tym, jak na <a href="/blog/poczucie-wlasnej-wartosci/" className="text-link">poczucie własnej wartości</a> wpływają krytyka, uznanie i relacje, piszę w osobnym artykule.</p>
-      <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
+      <h2 data-reading-ignore className="mt-12 text-4xl text-accent">Zobacz także</h2>
         <ul data-reading-ignore className="mt-4 space-y-4">
           <li>
             <a
               href="/blog/dlaczego-wybieram-podobnych-partnerow/"
-              className="text-lg font-medium text-navy underline hover:text-navy/80"
+              className="text-lg font-medium text-accent underline hover:text-accent/80"
             >
               Dlaczego ciągle wybieram podobnych partnerów?
             </a>
@@ -229,7 +229,7 @@ export const body = <>
           <li>
             <a
               href="/blog/relacja-terapeutyczna-zrodlo-zmiany/"
-              className="text-lg font-medium text-navy underline hover:text-navy/80"
+              className="text-lg font-medium text-accent underline hover:text-accent/80"
             >
               Relacja terapeutyczna jako źródło zmiany
             </a>
@@ -241,7 +241,7 @@ export const body = <>
             description of pathological narcissism across clinical theory, social/personality psychology, and
             psychiatric diagnosis. <em>Clinical Psychology Review, 28</em>(4), 638-656.{' '}
             <a
-              className="text-navy underline"
+              className="text-accent underline"
               href="https://doi.org/10.1016/j.cpr.2007.09.006"
               target="_blank"
               rel="noopener noreferrer"
@@ -253,7 +253,7 @@ export const body = <>
             Pincus, A. L., &amp; Lukowitsky, M. R. (2010). Pathological narcissism and narcissistic personality
             disorder. <em>Annual Review of Clinical Psychology, 6</em>, 421-446.{' '}
             <a
-              className="text-navy underline"
+              className="text-accent underline"
               href="https://doi.org/10.1146/annurev.clinpsy.121208.131215"
               target="_blank"
               rel="noopener noreferrer"

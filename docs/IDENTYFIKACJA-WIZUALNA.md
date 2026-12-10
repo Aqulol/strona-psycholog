@@ -4,6 +4,45 @@
 
 Kierunek: **Luxury Editorial**. Szeryfowe nagłówki (Lora), treść w Lato jak na karcie, granat jako jedyny kolor marki, czerń z ivory w stopce (odpowiednik czarnej wizytówki), cienka linia w stalowej mgle jako ornament. Ruch tylko subtelny (krótkie przejścia koloru, łagodne wejście treści, `prefers-reduced-motion` wyłącza animacje).
 
+## 0. Aktualnie: ciemny motyw (od 10.12.2026, na prośbę właściciela)
+
+Strona korzysta z ciemnego motywu opartego na **czarnej wizytówce**: tło w czerni, tekst i monogram w ivory, granat jako tło wyróżnionych paneli, stalowa mgła jako ornament i kolor opisów. Paleta bazowa poniżej się nie zmienia; zmieniły się tylko role w `:root` (`app/editorial.css`).
+
+| Rola | Token | HEX |
+|---|---|---|
+| Tło strony | `--night-page` | `#06070C` |
+| Karty | `--night-raised` | `#10131A` |
+| Pasy sekcji | `--night-band` | `#0B0D13` |
+| Panele wyróżnione | `--navy-panel` | `#0B1A33` |
+| Nagłówki, przyciski | `--ivory` | `#FFFAF4` |
+| Tekst treści | `--ivory-soft` | `#E8E3DC` |
+| Linki, etykiety | `--steel-light` | `#B9C8DC` |
+| Opisy | `--mist-muted` | `#A9B1BC` |
+| Linie | `--hairline` | `#23262F` |
+| Obrys kontrolek | `--control-rule` | `#7A8494` |
+| Pola formularzy | `--field` | `#151922` |
+
+Kontrast WCAG 2.2 (wszystko co najmniej AA, tekst AAA):
+
+| Para | Kolory | Kontrast |
+|---|---|---|
+| Tekst treści na tle strony | #E8E3DC / #06070C | 15.77:1 |
+| Nagłówki na tle strony | #FFFAF4 / #06070C | 19.39:1 |
+| Linki i etykiety na tle strony | #B9C8DC / #06070C | 11.84:1 |
+| Opisy na tle strony | #A9B1BC / #06070C | 9.30:1 |
+| Tekst na karcie | #E8E3DC / #10131A | 14.56:1 |
+| Opisy na karcie | #A9B1BC / #10131A | 8.59:1 |
+| Tekst na panelu granatowym | #E8E3DC / #0B1A33 | 13.60:1 |
+| Linki na panelu granatowym | #B9C8DC / #0B1A33 | 10.22:1 |
+| Przycisk: czerń na ivory | #04050B / #FFFAF4 | 19.61:1 |
+| Przycisk hover: czerń na mgle jasnej | #04050B / #C9D1DB | 13.21:1 |
+| Obrys pól na tle / na polu | #7A8494 / #06070C, #151922 | 5.32:1, 4.65:1 |
+| Fokus (obrys ivory) | #FFFAF4 / #06070C | 19.39:1 |
+
+**Monogram** jest narysowany na siatce 48 px (grubość linii 4 px, pion, belka i podstawa na pełnych pikselach), więc w nagłówku i stopce (48 px) ma ostre krawędzie także na ekranach bez skalowania. Favicon 32 px ma osobną wersję na siatce 24 px; dodatkowo `favicon.svg`.
+
+Sekcje 1–2 poniżej opisują paletę bazową i pierwszą, jasną wersję.
+
 ## 1. Paleta
 
 ### Kolory bazowe (z wizytówki)
@@ -88,4 +127,4 @@ Pozostałe tokeny: promienie `--edge` 4 px i `--edge-card` 6 px (prawie proste k
 
 ## 7. Zrzuty przed / po
 
-Katalog `docs/identyfikacja/`: strona główna (desktop, telefon, cała strona), oferta, kontakt, podstrona psychoterapii na telefonie.
+Katalog `docs/identyfikacja/`: przed/po dla ciemnego motywu (strona główna desktop, telefon i całość, oferta, psychoterapia na telefonie) oraz zbliżenie logo.
