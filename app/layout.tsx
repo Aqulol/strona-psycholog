@@ -4,7 +4,6 @@ import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import './editorial.css';
 import './twojpsycholog-widget.css';
-import './illustrations.css';
 import {Json, SiteFooter, SiteHeader} from '../components/Site';
 import {domain} from '../lib/site';
 import {conversionsEnabled} from '../lib/conversions';

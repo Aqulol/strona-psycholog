@@ -27,24 +27,9 @@ Nie znaleziono: zdjęć stockowych, grafik z AI, obrazów o złych proporcjach (
 
 **AVIF**: nie wprowadzony. Jedyne źródła zdjęć to już skompresowane WebP (brak oryginalnych JPG na dysku), więc ponowne kodowanie do AVIF obniżyłoby jakość twarzy na zdjęciu przy zysku kilkunastu KB. Jeśli pojawi się oryginał z aparatu: `HERO_PORTRAIT_SOURCE=plik.jpg sh scripts/resize-site-images.sh`, wtedy warto dodać też AVIF.
 
-## 2. Ilustracje redakcyjne (nowe)
+## 2. Ilustracje
 
-Autorski zestaw line-art, generowany kodem (`scripts/generate-illustrations.py`), więc powtarzalny i edytowalny. Format SVG: ostre na każdym ekranie, 1–16 KB, `loading="lazy"`, wymiary podane (bez przesunięć układu). Kadr 2:1, tło przezroczyste.
-
-Styl: jedna kreska ivory 1,5 px (lekko drżąca, jak pióro), linie pomocnicze w stalowej mgle, **jedna** plama granatu na ilustrację jako akcent znaczenia. Bez gradientów, cieni, postaci.
-
-| Plik | Strona | Metafora |
-|---|---|---|
-| `relacja.svg` | Strona główna, „Jak pracuję?” | Dwa otwarte okręgi; ich część wspólna to przestrzeń relacji |
-| `wzorzec.svg` | Psychoterapia psychodynamiczna | Powtarzające się pętle; przy ostatniej linia zmienia kierunek |
-| `przeniesienie.svg` | Terapia TFP | Kształt rzutowany na płaszczyznę wraca powiększony i zmieniony |
-| `granice.svg` | Psychoterapia dorosłych | Linia z przerwą, przez którą biegnie nić między dwiema formami |
-| `tozsamosc.svg` | Psychoterapia młodzieży | Fragmenty składają się w spójną formę |
-| `odleglosc.svg` | Psychoterapia online | Dwa odległe okna połączone jedną linią |
-| `porzadek.svg` | Konsultacje psychologiczne | Rozrzucone kreski układają się w równe linie |
-| `prog.svg` | Kontakt | Uchylone drzwi i smuga światła: pierwszy krok |
-
-Wstawianie: `<EditorialFigure name="…"/>` (`components/EditorialFigure.tsx`), teksty alternatywne w `lib/illustrations.ts`, styl w `app/illustrations.css`. Strony usługowe dostają ilustrację automatycznie, jeśli ich klucz jest w `lib/illustrations.ts`.
+Próba z zestawem abstrakcyjnych ilustracji line-art (grudzień 2026) została odrzucona przez właściciela: wyglądały słabo i nie wnosiły treści. Wniosek: na stronie nie stosujemy ilustracji „dla ozdoby”. Jedyne obrazy, które mają tu realną funkcję, to prawdziwe zdjęcia (właściciel, gabinet, wejście).
 
 ## 3. Czego brakuje (do zrobienia przez właściciela)
 

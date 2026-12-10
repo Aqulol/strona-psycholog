@@ -1,7 +1,7 @@
 import {officeId} from '../../lib/entities';
 import IntroCall from '../../components/IntroCall';
-import {Crumbs} from '../../components/Site';
-import {details,meta} from '../../lib/site';
+import {Booking, Crumbs} from '../../components/Site';
+import {meta} from '../../lib/site';
 import { adhdAssessment, adhdDuration, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
 import { config } from '../../lib/config';
 
@@ -46,8 +46,8 @@ export default function CennikPage() {
           Cennik konsultacji, psychoterapii i diagnozy
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/80">
-          Stawki standardowej konsultacji i sesji psychoterapii dotyczą zarówno wizyt stacjonarnych
-          w gabinecie przy ul. {config.address} (szczegóły placówki:{' '}
+          Konsultacja psychologiczna i sesja psychoterapii kosztują tyle samo w gabinecie przy
+          ul. {config.address} (placówka:{' '}
           <a
             className="text-accent underline"
             href={config.officeUrl}
@@ -56,7 +56,8 @@ export default function CennikPage() {
           >
             centrumrownowagi.com
           </a>
-          ), jak i sesji online. Diagnoza ADHD odbywa się wyłącznie stacjonarnie.
+          ) i online. Diagnoza ADHD odbywa się wyłącznie stacjonarnie. Pierwszym krokiem jest
+          zawsze konsultacja, więc nie trzeba z góry wybierać rodzaju pomocy.
         </p>
 
         <div className="price-ledger">
@@ -67,39 +68,40 @@ export default function CennikPage() {
               <p className="mt-1 text-sm text-ink/70">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
               <p className="mt-4 leading-7 text-ink/80">
                 {p.category === 'diagnosis' ? `Cena całego procesu obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
-                  ? 'Spotkanie konsultacyjne, podczas którego omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Zwykle poprzedza ją kilka konsultacji, po których ustalamy dalszą formę pomocy.'
-                  : 'Psychoterapia indywidualna w nurcie psychodynamicznym z wykorzystaniem TFP. Stawka dotyczy sesji w gabinecie lub online, nie osobnego wariantu terapii.'}
+                  ? 'Spotkanie, na którym omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Psychoterapię poprzedzają zwykle cztery konsultacje, po których wspólnie ustalamy dalszą formę pomocy.'
+                  : 'Regularne sesje psychoterapii indywidualnej w nurcie psychodynamicznym z wykorzystaniem TFP, raz lub dwa razy w tygodniu. Ta sama stawka obowiązuje w gabinecie i online.'}
               </p>
             </div>
           ))}
         </div>
 
-        <IntroCall/>
-        <section className="diagnostic-note"><h2>Diagnoza psychologiczna i diagnoza osobowości</h2>
-          <p><a href={services.general.href}>Diagnoza psychologiczna</a> i <a href={services.personality.href}>diagnoza osobowości</a>: pierwsza konsultacja {firstAssessmentConsult}. Dalszy zakres ustalamy indywidualnie.</p>
+        <section className="diagnostic-note"><h2>Pozostałe diagnozy i psychoedukacja</h2>
+          <p>Pierwsza konsultacja w ramach <a href={services.general.href}>diagnozy psychologicznej</a> lub <a href={services.personality.href}>diagnozy osobowości</a>: {firstAssessmentConsult}. Dalszy zakres ustalamy indywidualnie.</p>
           <p>{psychoeducationTerms} Nie ma odrębnej stawki.</p>
         </section>
-        <p className="mt-8 text-lg leading-8 text-ink/80">
-          {details}
+        <IntroCall/>
+
+        <h2 className="mt-14 text-4xl text-accent">Czym różni się konsultacja od psychoterapii?</h2>
+        <p className="mt-4 leading-8 text-ink/80">
+          Konsultacje, zwykle cztery, służą poznaniu sytuacji i wspólnej decyzji o dalszych krokach.
+          Nie zobowiązują do terapii. Psychoterapia to regularna, długoterminowa praca w nurcie
+          psychodynamicznym, nastawiona na głębsze rozumienie emocji, relacji i powtarzających się
+          wzorców. Jej zasady ustalamy po konsultacjach.
         </p>
 
-        <p className="mt-8"><a className="text-link" href="/kontakt/">Dane kontaktowe</a></p>
-
-        <h2 className="mt-14 text-4xl text-accent">Jak często odbywają się spotkania?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Jak często odbywają się spotkania?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Zwykle spotykamy się raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość
+          Sesje psychoterapii odbywają się zwykle raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość
           zależy od potrzeb, możliwości i ustaleń kontraktu terapeutycznego. Niektóre osoby
           korzystają z kilku konsultacji, inne decydują się na dłuższą, regularną pracę.
         </p>
 
-        <h2 className="mt-12 text-4xl text-accent">Czym różni się konsultacja od psychoterapii?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Jak umówić wizytę?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Konsultacja to zwykle kilka spotkań konsultacyjnych, podczas których przyglądamy się temu, co
-          skłoniło do kontaktu, i wspólnie decydujemy o dalszych krokach. Po zakończeniu konsultacji
-          omawiamy możliwość rozpoczęcia regularnej psychoterapii, jej cele oraz zasady współpracy.
-          Psychoterapia to regularna, długofalowa praca w nurcie psychodynamicznym, ukierunkowana na głębsze
-          rozumienie emocji, relacji i powtarzających się wzorców.
+          Termin konsultacji można wybrać w kalendarzu rezerwacji, bez zakładania konta. W sprawie
+          diagnozy lub gdy żaden termin nie pasuje, zapraszam do <a className="text-accent underline" href="/kontakt/">kontaktu telefonicznego lub mailowego</a>.
         </p>
+        <p className="mt-6"><Booking/></p>
 
         <h2 className="mt-12 text-4xl text-accent">Zobacz także</h2>
         <ul className="mt-4 space-y-4">

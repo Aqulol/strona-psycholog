@@ -1,7 +1,6 @@
 import {Brain, ClipboardList, Mail, MapPin, MessageCircle, Phone, UserRound, UsersRound, type LucideIcon} from 'lucide-react';
 import BookingLink from '../components/BookingLink';
 import ContactForm from '../components/ContactForm';
-import EditorialFigure from '../components/EditorialFigure';
 import GlossaryLink from '../components/GlossaryLink';
 import {introCallSchema} from '../components/IntroCall';
 import IntroCallForm from '../components/IntroCallForm';
@@ -121,7 +120,6 @@ export default function Home() {
 
     <section className="shell personal-method" aria-labelledby="home-method">
       <h2 id="home-method">Jak pracuję?</h2>
-      <EditorialFigure name="home"/>
       <ul className="personal-steps" role="list">
         <li>
           <h3>Psychoterapia psychodynamiczna</h3>
