@@ -12,7 +12,7 @@ import { calendarPath, domain, paths } from '../lib/site';
 export function Json({data}:{data:object}) {return <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data).replace(/</g,'\\u003c')}}/>;}
 export function Booking(){return <a className="booking" href={calendarPath}>Umów konsultację</a>;}
 export function SiteHeader(){return <header className="site-header"><div className="shell mast">
-  <a href="/" className="header-brand" aria-label="Grzegorz Plebaniak Psycholog – strona główna"><BrandLockup/></a>
+  <a href="/" className="header-brand" aria-label="Grzegorz Plebaniak, psycholog – strona główna"><BrandLockup/></a>
   <nav className="desktop-menu" aria-label="Menu główne"><MainNavigation {...navigation} desktop/></nav>
   <div className="mast-actions"><Booking/><MobileNavigation><MainNavigation {...navigation}/></MobileNavigation></div>
   </div></header>;}

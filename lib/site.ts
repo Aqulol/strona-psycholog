@@ -13,9 +13,9 @@ export const faq = [
  ['Czy z góry ustalamy koniec terapii?', 'Nie określam z góry liczby sesji. Proponuję psychoterapię długoterminową, a jej przebieg jest indywidualny.'],
  ['Co zrobić, jeśli w kalendarzu nie ma odpowiednich terminów?', 'Terminy są też w TwojPsycholog. Można również zadzwonić lub napisać.'],
  ['Gdzie zapytać o sprawy organizacyjne?', details],
- ['Jak wygląda pierwsza konsultacja?', 'Rozmawiamy o tym, co skłoniło Cię do szukania pomocy. Jest też czas na pytania o zasady spotkań i możliwe dalsze kroki.'],
- ['Czy potrzebuję skierowania lub wcześniejszej diagnozy?', 'Na prywatną konsultację możesz umówić się bez skierowania i wcześniejszej diagnozy.'],
- ['Czy konsultacja zobowiązuje do rozpoczęcia psychoterapii?', 'Nie. Po konsultacji wspólnie omawiamy możliwości, a decyzja o dalszych spotkaniach należy do Ciebie.'],
+ ['Jak wygląda pierwsza konsultacja?', 'Rozmawiamy o tym, co skłoniło do szukania pomocy. Jest też czas na pytania o zasady spotkań i możliwe dalsze kroki.'],
+ ['Czy potrzebuję skierowania lub wcześniejszej diagnozy?', 'Na prywatną konsultację można umówić się bez skierowania i wcześniejszej diagnozy.'],
+ ['Czy konsultacja zobowiązuje do rozpoczęcia psychoterapii?', 'Nie. Po konsultacji wspólnie omawiamy możliwości, a decyzja o dalszych spotkaniach należy do Pana/Pani.'],
 ];
 export const articles = [
  ['narcyzm-wrazliwy','Narcyzm wrażliwy a relacje'],

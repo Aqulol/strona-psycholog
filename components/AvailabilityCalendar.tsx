@@ -6,14 +6,13 @@ import { isBookableWithLead } from '../lib/calendar/model.mjs';
 import { reserveSlot, watchPublicSlots, type BookingDetails, type CalendarSlot } from '../lib/calendar/client';
 import CalendarBookingForm from './CalendarBookingForm';
 
-const plural = new Intl.PluralRules('pl');
-const freeForms: Partial<Record<Intl.LDMLPluralRule, string>> = { one: 'wolny', few: 'wolne', many: 'wolnych' };
-const freeLabel = (count: number) => `${count} ${freeForms[plural.select(count)] ?? 'wolnego'}`;
-
 const dayFormatter = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Warsaw' });
 const monthFormatter = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
 const timeFormatter = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 const weekdayLabels = ['PN', 'WT', 'ŚR', 'CZ', 'PT', 'SO', 'ND'];
+const pluralRules = new Intl.PluralRules('pl-PL');
+/** 1 wolny, 2–4 wolne, 5+ wolnych (polska odmiana). */
+function freeLabel(count: number) { const form = pluralRules.select(count); return `${count} ${form === 'one' ? 'wolny' : form === 'few' ? 'wolne' : 'wolnych'}`; }
 const dateKeyFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Europe/Warsaw' });
 const monthKeyFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'Europe/Warsaw' });
 const dateKey = (value: string) => dateKeyFormatter.format(new Date(value));
