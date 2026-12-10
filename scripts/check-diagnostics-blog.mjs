@@ -22,7 +22,7 @@ for (const path of [...diagnostic,consultation,'/psychoedukacja-adhd/']) {
 assert.match(main('/cennik/'),/700 zł/);
 for(const path of ['/psychoedukacja/','/psychoedukacja-adhd/']) {
   const page=main(path);
-  assert.match(page,/nie osobną usługą ani rezerwacją/);
+  assert.match(page,/Nie rezerwuje się jej osobno/);
   assert.doesNotMatch(page,/"@type":"(?:Service|Offer)"|href="https:\/\/booksy\.com/);
 }
 

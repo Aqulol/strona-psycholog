@@ -17,7 +17,7 @@ export const adhdAssessment = {key:'diagnoza-adhd',price:700, meetings:3, durati
 export const adhdDuration = `${adhdAssessment.meetings} spotkania po ${adhdAssessment.duration.replace(' min',' minut')}`;
 export const adhdDocumentation = 'Dokumentacja pisemna dodatkowo płatna; cena ustalana indywidualnie.';
 export const firstAssessmentConsult = `${consultationRate.price} zł / ${consultationRate.duration}`;
-export const psychoeducationTerms = 'Psychoedukacja jest metodą stosowaną podczas konsultacji psychologicznych i psychoterapii, nie osobną usługą ani rezerwacją.';
+export const psychoeducationTerms = 'Psychoedukacja jest częścią konsultacji psychologicznych i psychoterapii. Nie rezerwuje się jej osobno.';
 export const assessmentTerms = 'Cena standardowej konsultacji nie jest ceną pełnej diagnozy.';
 type ServiceSpec = {
   name: string; href: string; category: Category; icon: string; description: string;

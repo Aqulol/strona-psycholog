@@ -183,6 +183,16 @@
         "type": 301
       },
       {
+        "source": "/w-czym-pomagam",
+        "destination": "/kiedy-zglosic-sie-na-terapie/",
+        "type": 301
+      },
+      {
+        "source": "/w-czym-pomagam/",
+        "destination": "/kiedy-zglosic-sie-na-terapie/",
+        "type": 301
+      },
+      {
         "source": "/blog/wypalenie-zawodowe.html",
         "destination": "/w-czym-pomagam/wypalenie-zawodowe/",
         "type": 301

@@ -168,7 +168,7 @@ export default function Home() {
         <h3>Pytania przed wizytą</h3>
         <p>W sprawach organizacyjnych można zadzwonić lub napisać na podany adres e-mail.</p>
         <More href={paths.faq}>Najczęstsze pytania</More>
-        <p>Jeśli potrzebujesz natychmiastowego wsparcia, sprawdź <a href="/pomoc-w-kryzysie/">gdzie szukać pilnej pomocy</a>.</p>
+        <p>Natychmiastowe wsparcie: <a href="/pomoc-w-kryzysie/">gdzie szukać pilnej pomocy</a>.</p>
       </div>}
     </section>
   </main>;
