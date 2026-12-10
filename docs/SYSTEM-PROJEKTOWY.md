@@ -50,3 +50,17 @@ Siatka 4 px: `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 24 · `--s
 - **Pytania (FAQ)**: cienka linia, chevron obraca się przy otwarciu.
 - **Stopka**: zdanie zamykające „Umów konsultację” z przyciskiem i telefonem, potem monogram, kolumny i informacja o pilnej pomocy.
 - **Powierzchnie przeglądarki**: zaznaczenie tekstu w granacie, kursor i kontrolki w ivory, pasek przewijania w tonacji strony.
+
+## Ruch (`app/motion.css`, `components/MotionReveal.tsx`)
+
+| Gdzie | Co | Czas | Po co |
+|---|---|---|---|
+| Sekcje strony głównej | cienka linia nad sekcją rysuje się od lewej, treść pojawia się z 14 px | 1100 / 640 ms, raz | jedyny autorski moment: linia z wizytówki prowadzi przez stronę |
+| Karty usług, obszarów pomocy, bazy wiedzy | pojawienie się jako lista, opóźnienie 0/70/140 ms | 640 ms, raz | lista czyta się jako całość |
+| Przyciski | kolor 200 ms, nacisk `scale(.98)` 120 ms, strzałka +3 px | 120–200 ms | potwierdzenie działania |
+| Karty i listy tematów | obrys jaśnieje, strzałka +3 px | 200 ms | pokazuje, co jest klikalne |
+| Pola formularzy | obrys i tło przy najechaniu i fokusie | 200 ms | stan pola |
+| Menu, podmenu, rozwijane listy, FAQ | krótkie wejście, obrót chevronu | 180–200 ms | ciągłość |
+| Przejście między stronami | przenikanie (View Transitions, gdzie przeglądarka wspiera) | 180 ms | płynna nawigacja |
+
+Zasady: tylko `transform` i `opacity`; treść jest widoczna bez JavaScriptu; ukrywane są wyłącznie elementy poniżej pierwszego ekranu (brak migania i przesunięć, CLS = 0); hero, artykuły i strony tematów nie mają animacji wejścia. Przy `prefers-reduced-motion: reduce` znika cały ruch przestrzenny i przejście stron; zostają zmiany koloru. Na ekranach dotykowych strzałki nie reagują na „hover”.
