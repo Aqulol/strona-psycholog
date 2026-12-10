@@ -4,7 +4,7 @@ import { Crumbs, Json, SeeAlso } from '../../components/Site';
 import { config } from '../../lib/config';
 import { webPage } from '../../lib/entities';
 import { pages } from '../../lib/pages';
-import { meta, paths } from '../../lib/site';
+import { calendarPath, meta, paths } from '../../lib/site';
 
 const page = pages.signs;
 export const metadata = meta(paths.signs, page.title, page.description);
@@ -25,7 +25,7 @@ export default function Page() {
       <h2 id="help-cta-heading">Gdy trudno nazwać powód zgłoszenia</h2>
       <p>Nie trzeba mieć gotowej odpowiedzi. Podczas pierwszej konsultacji można opowiedzieć o obecnej sytuacji i wspólnie zastanowić się nad dalszymi krokami.</p>
       <p className="help-cta-note">Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii.</p>
-      <a className="help-cta-button" href={config.twojPsychologUrl} rel="noreferrer"><HelpTopicIcon name="CalendarDays"/> Umów pierwszą konsultację</a>
+      <a className="help-cta-button" href={calendarPath}><HelpTopicIcon name="CalendarDays"/> Umów pierwszą konsultację</a>
       <div className="help-contact">
         <a href={`tel:${config.phoneInternational}`}><HelpTopicIcon name="Phone" size={17}/> {config.phone}</a>
         <a href={`mailto:${config.email}`}><HelpTopicIcon name="Mail" size={17}/> {config.email}</a>

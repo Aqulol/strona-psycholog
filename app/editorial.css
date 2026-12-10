@@ -494,3 +494,6 @@ html{-webkit-tap-highlight-color:transparent}
 .personal-calendar-home .calendar-heading-block,.reservation-page .calendar-heading-block{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main.reservation-page,main.admin-calendar-page{width:min(100% - 2 * var(--gutter),53rem);max-width:53rem;padding-block:1.55rem 4rem}
 .reservation-page h1{font-size:var(--display);line-height:1.06;color:var(--deep);letter-spacing:-.038em}
+.practice-booking .booking-alternative{margin-top:.6rem;font-size:.95rem}
+.practice-booking .booking-alternative a{display:inline;min-height:0;padding:0;background:none;border:0}
+.practice-booking .booking-alternative .booking-brand{display:inline-block;margin:0 .3rem 0 0;vertical-align:-3px}

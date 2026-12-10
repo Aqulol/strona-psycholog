@@ -93,3 +93,16 @@ Pozostaje: TBT /rezerwacja/ ~270 ms (Firebase po hydratacji; dalsza redukcja wym
 **Poza kodem:** wdrożenie (`firebase deploy` po akceptacji PR), sprawdzenie danych strukturalnych w Rich Results Test po wdrożeniu, zgłoszenie sitemap w GSC/Bing, porównanie CWV w GSC po 28 dniach. „Dodatkowo" 1–3 i 5 (zapytania N+1, indeksy, cache danych, optimistic UI) nie dotyczą statycznej strony bez bazy danych; cache plików ustawia już Firebase Hosting. Obrazy poniżej pierwszego ekranu były już ładowane leniwie.
 
 **Konkurencja:** wyniki wyszukiwania na „psycholog psychoterapeuta Wrocław psychodynamiczna" zajmują katalogi (ZnanyLekarz). Wniosek: profile w katalogach i wizytówka Google mają duże znaczenie lokalne; spójne NAP i link do strony w każdym profilu. Nie podaję pozycji konkurentów – brak zweryfikowanych danych.
+
+## Aktualizacja 10.12.2026 – decyzje właściciela (PR po #99)
+
+- **Rezerwacja:** główny kanał to kalendarz na stronie (`/rezerwacja/`). Wszystkie główne przyciski (nagłówek, strona główna, usługi, diagnozy, tematy, kontakt) prowadzą do kalendarza. TwojPsycholog zostaje jako alternatywa obok przycisków i jako widget na stronie kontaktu. Kliknięcia w kalendarz liczą się jako `booking_click` (tylko przy włączonym, zgodnym pomiarze). Teksty o rezerwacji, FAQ i opisy meta zaktualizowane.
+- **Roboty:** usunięta blokada GPTBot i ClaudeBot; wszystkie roboty mają dostęp do treści publicznych. Test `scripts/sitemap-lib.mjs` dostosowany.
+- **Wizytówka Google:** link „Otwórz w Mapach Google" i mapa na stronie gabinetu prowadziły do wyszukiwania adresu (pokazywało Centrum Równowagi). Teraz prowadzą do wizytówki po stałym identyfikatorze CID (`https://maps.google.com/?cid=16343293861462547648`, ustalony z linku udostępniania). Ten adres jest też w `sameAs` i `hasMap` gabinetu.
+- **Godziny przyjęć:** wtorek–czwartek 10:00–14:00 i 16:00–20:00 w `OpeningHoursSpecification`, na stronie głównej, kontaktu, gabinetu i w llms.txt.
+
+Do poprawienia ręcznie w Profilu Firmy w Google (spójność NAP):
+- adres w wizytówce to „Zygmunta Krasińskiego 13", na stronie „Zygmunta Krasińskiego 13A Oficyna" – ujednolicić;
+- godziny w wizytówce (otwarcie we wtorek o 9:00) różnią się od podanych 10–14 i 16–20.
+
+Uwaga do polityki prywatności (niezmieniona merytorycznie): zdanie „Witryna nie osadza kalendarza TwojPsycholog" nie zgadza się z widgetem TwojPsycholog na stronie kontaktu (był tam już wcześniej). Do decyzji: zmienić zdanie albo zostawić sam link.

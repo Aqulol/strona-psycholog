@@ -1,6 +1,6 @@
 import {config, consultationRate, therapyRate} from '../lib/config';
 import {services} from '../lib/services';
-import {paths} from '../lib/site';
+import {calendarPath, paths} from '../lib/site';
 
 export default function VisitDetails({therapy = false}: {therapy?: boolean}) {
   return <section className="visit-details" aria-labelledby="visit-details-heading">
@@ -13,7 +13,8 @@ export default function VisitDetails({therapy = false}: {therapy?: boolean}) {
     </dl>
     {therapy && <p>Psychoterapię poprzedzają zwykle cztery konsultacje. Pierwsze spotkanie nie zobowiązuje do rozpoczęcia terapii.</p>}
     <div className="visit-details-actions">
-      <a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację wstępną</a>
+      <a className="booking" href={calendarPath}>Umów konsultację wstępną</a>
+      <a href={config.twojPsychologUrl} rel="noreferrer">Terminy w TwojPsycholog</a>
       <a href="/cennik/">Zobacz cennik</a>
     </div>
   </section>;
