@@ -42,6 +42,8 @@
  .help-youth-cta:hover>svg,.offer-actions .text-link:hover>svg,.help-links a:hover>svg { transform:none; }
 }
 
+@media print { .reveal-pending { opacity:1; transform:none; } }
+
 @media (prefers-reduced-motion:reduce) {
  .reveal-pending { opacity:1; transform:none; }
  .reveal-in { transition:none; }

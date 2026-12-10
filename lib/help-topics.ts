@@ -79,7 +79,7 @@ const existingTopics: Topic[] = [
     related: [tfp, [topicPath('borderline'), 'Zaburzenie osobowości borderline'], ['/blog/narcyzm-wrazliwy/', 'Artykuł o narcyzmie wrażliwym']], sources: [['https://www.who.int/publications/i/item/9789240077263', 'WHO: opisy kliniczne i wymagania diagnostyczne ICD-11']],
   },
   {
-    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Zaburzenie osobowości borderline - konsultacje i psychoterapia we Wrocławiu', title: 'Borderline - konsultacja i psychoterapia we Wrocławiu',
+    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Zaburzenie osobowości borderline', title: 'Borderline - konsultacja i psychoterapia we Wrocławiu',
     description: 'Na konsultacji można omówić rozpoznanie borderline, dotychczasową pomoc i możliwości leczenia, w tym to, czy psychoterapia TFP odpowiada potrzebom.',
     intro: 'Po rozpoznaniu borderline można mieć pytania o dotychczasowe leczenie albo o to, jakiej pomocy szukać dalej. W rozmowie można zacząć od tego, co w obecnej sytuacji jest najtrudniejsze.',
     sections: [
