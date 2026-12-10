@@ -109,12 +109,12 @@ export default function Home() {
           <More href={paths.signs}>Kiedy warto rozważyć konsultację</More>
           <h3>Formy pomocy</h3>
           <div className="personal-actions">
-            <More href={paths.consult} icon="dialogue">Konsultacje psychologiczne</More>
-            <More href="/psychoterapia-indywidualna-wroclaw/" icon="brain">Psychoterapia indywidualna</More>
-            <More href={paths.youth} icon="growth">Psychoterapia młodzieży od 15 lat</More>
-            <More href="/diagnoza-psychologiczna-wroclaw/" icon="fileSearch">Diagnoza psychologiczna</More>
-            <More href="/diagnoza-adhd-wroclaw/" icon="brainSearch">Diagnoza ADHD</More>
-            <More href={paths.online} icon="screen">Psychoterapia online</More>
+            <More href={paths.consult}>Konsultacje psychologiczne</More>
+            <More href="/psychoterapia-indywidualna-wroclaw/">Psychoterapia indywidualna</More>
+            <More href={paths.youth}>Psychoterapia młodzieży od 15 lat</More>
+            <More href="/diagnoza-psychologiczna-wroclaw/">Diagnoza psychologiczna</More>
+            <More href="/diagnoza-adhd-wroclaw/">Diagnoza ADHD</More>
+            <More href={paths.online}>Psychoterapia online</More>
           </div>
         </div>
       </div>
