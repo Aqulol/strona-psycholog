@@ -68,7 +68,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 .crumbs li+li::before { content:'/'; color:var(--rule-section); margin-inline:.1rem .45rem; }
 
 /* ---------- Przyciski ---------- */
-.booking,.button-secondary,.help-cta-button,.calendar-cta {
+.booking,.button-secondary,.help-cta-button {
  min-height:48px; padding:.75rem 1.35rem; border-radius:var(--edge);
  font-size:var(--fs-small); font-weight:600; letter-spacing:.01em; line-height:1.2;
  transition:background-color var(--motion),border-color var(--motion),color var(--motion);
@@ -76,8 +76,8 @@ main h3,.editorial-home h3 { font-weight:500; }
 .booking { background:var(--ivory); color:var(--night); border:1px solid var(--ivory); }
 .booking:hover { background:var(--mist-light); border-color:var(--mist-light); }
 .booking:active { background:var(--mist); border-color:var(--mist); }
-.button-secondary,.calendar-cta { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 55%,transparent); }
-.button-secondary:hover,.calendar-cta:hover { background:transparent; border-color:var(--ivory); color:var(--ivory); }
+.button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 55%,transparent); }
+.button-secondary:hover:hover { background:transparent; border-color:var(--ivory); color:var(--ivory); }
 .booking:disabled,.button-secondary:disabled { opacity:.55; cursor:not-allowed; }
 /* Strzałka przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. */
 main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-youth-cta>svg,.personal-link>.icon:last-child {
@@ -117,8 +117,8 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .site-header .nav-items>li>a:hover,.site-header .nav-parent>a:hover { color:var(--ivory); }
 .site-header .nav-submenu { border-color:var(--rule-section); box-shadow:none; }
 .site-header .mast-actions .booking { min-height:44px; height:44px; padding-inline:1.1rem; font-size:.875rem; }
-.search-trigger,.site-menu>summary { border-radius:var(--edge); border-color:var(--rule-section); transition:border-color var(--motion),background-color var(--motion); }
-.search-trigger:hover,.site-menu>summary:hover,.site-menu[open]>summary { background:transparent; border-color:var(--mist); }
+.site-menu>summary { border-radius:var(--edge); border-color:var(--rule-section); transition:border-color var(--motion),background-color var(--motion); }
+.site-menu>summary:hover,.site-menu[open]>summary { background:transparent; border-color:var(--mist); }
 
 /* ---------- Strona główna ---------- */
 .editorial-home .personal-hero { padding-block:clamp(2.5rem,7vw,6.5rem) clamp(3rem,7vw,6rem); align-items:start; }
@@ -177,7 +177,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .see-also { border-top-color:var(--rule-section); margin-top:var(--s7); padding-top:var(--s4); }
 
 /* ---------- Formularze ---------- */
-:is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form,.site-search,.catalogue-tools) :is(input,textarea,select) {
+:is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form,.catalogue-tools) :is(input,textarea,select) {
  border-radius:var(--edge); transition:border-color var(--motion),background-color var(--motion);
 }
 :is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form) :is(input,textarea):hover { border-color:var(--mist); }

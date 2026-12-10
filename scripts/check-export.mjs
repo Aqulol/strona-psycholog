@@ -76,7 +76,7 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
 // The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
-assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak Psycholog – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
 for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
@@ -200,7 +200,7 @@ const clinicalSections = helpPaths.map(path => {
 assert.equal(new Set(clinicalSections).size, helpPaths.length, 'Distinct clinical explanation for every topic');
 
 assert.doesNotMatch(helpIndex, /Wszystkie tematy:/);
-const catalogueNames = [...helpIndex.matchAll(/href="(\/w-czym-pomagam\/[^"]+)"[^>]*><svg[^>]*>.*?<\/svg><span>([^<]+)<\/span>/gs)];
+const catalogueNames = [...helpIndex.matchAll(/href="(\/w-czym-pomagam\/[^"]+)"[^>]*>(?:<svg[^>]*>.*?<\/svg>)?<span>([^<]+)<\/span>/gs)];
 assert.equal(catalogueNames.length, 74);
 assert.deepEqual(catalogueNames.map(([, path]) => path).sort(), [...helpPaths].sort());
 for (const [, path, label] of catalogueNames) {
