@@ -280,3 +280,13 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
 .site-menu>summary { border-radius:999px; }
+/* Nagłówek przyklejony; chowa się przy przewijaniu w dół. */
+.site-header { position:sticky; top:0; z-index:20; transition:transform 320ms var(--ease-out); }
+.site-header.is-hidden { transform:translateY(-100%); }
+@media (prefers-reduced-motion:reduce) { .site-header { transition:none; } }
+/* Strony tematów: bloki pomocnicze bez ramek, na szerokości tekstu. */
+.topic-page .diagnostic-note { max-width:var(--measure); border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:var(--s5) 0 0; margin-block:var(--s7) 0; }
+/* Menu Oferta na komputerze: nagłówek kolumny jest linkiem, bez rozwijania. */
+.nav-mega-column { min-width:0; padding:.35rem .85rem; }
+.nav-mega-column .menu-category-link { display:block; padding:.6rem 0; font-family:var(--font-heading); font-size:1.05rem; font-weight:400; color:var(--ivory); }
+.topic-page .see-also { max-width:var(--measure); }
