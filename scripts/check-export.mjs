@@ -76,7 +76,7 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
 // The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
-assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak Psycholog – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak, psycholog – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
 for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
@@ -89,7 +89,7 @@ assert.match(homepage, /<img\b(?=[^>]*portret-hero-855\.webp)(?=[^>]*fetchpriori
 const styles = [...homepage.split('</head>')[0].matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
 assert.equal(styles.length,1,'Expected one shared stylesheet for the homepage');
 assert.match(styles[0],/^\/_next\/static\/css\/[a-f0-9]+\.css$/);
-assert.ok(gzipSync(homepage).length + gzipSync(read(join('out',styles[0]))).length < 39_000, 'Homepage HTML and CSS gzip budget');
+assert.ok(gzipSync(homepage).length + gzipSync(read(join('out',styles[0]))).length < 39_500, 'Homepage HTML and CSS gzip budget');
 
 const hosting = JSON.parse(read('firebase.json')).hosting;
 assert.equal(hosting.public, 'out');

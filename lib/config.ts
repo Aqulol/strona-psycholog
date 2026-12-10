@@ -29,7 +29,7 @@ export const config = {
   openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
   // Współrzędne budynku Krasińskiego 13 (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
   geo: { latitude: 51.1066977, longitude: 17.0429464 },
-  openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00',
+  openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00 oraz w wybrane weekendy',
 
   booksyUrl: 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw',
   twojPsychologUrl: 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609',
