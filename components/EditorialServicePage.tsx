@@ -41,7 +41,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
       {assessmentKeys.filter(key=>key!==id).map(key=><li key={key}><a href={services[key].href}>{services[key].name}</a></li>)}
       <li><a href={services.diagnostic.href}>Czym jest konsultacja diagnostyczna?</a></li>
     </ul></section>}
-    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <p><a href={paths.contact}>Kontakt w sprawie diagnozy ADHD</a></p> : id !== 'individual' &&
+    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <section><h2>Jak zacząć diagnozę ADHD?</h2><p>Proszę wybrać termin pierwszej konsultacji w <a href={calendarPath}>kalendarzu rezerwacji</a> i przed wizytą potwierdzić, że ma ona rozpocząć diagnostykę ADHD. Jeśli nie ma pewności, czy diagnoza ADHD jest właściwym krokiem, można o tym porozmawiać na <a href={services.diagnostic.href}>konsultacji diagnostycznej</a> albo <a href={paths.contact}>zadzwonić lub napisać</a>.</p></section> : id !== 'individual' &&
     <section><h2>{category === 'diagnosis' ? 'Kontakt i konsultacja' : 'Informacje praktyczne'}</h2>
       {audience && <p>{audience}.</p>}
       {rate && <p>Stawka: {rate.price} zł / {rate.duration}. Więcej w <a href="/cennik/">cenniku</a>.</p>}
