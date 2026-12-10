@@ -1,4 +1,4 @@
-import {Brain, ClipboardList, Mail, MapPin, MessageCircle, Phone, UserRound, UsersRound, type LucideIcon} from 'lucide-react';
+import {Icon, type IconName} from '../components/icons/Icon';
 import BookingLink from '../components/BookingLink';
 import ContactForm from '../components/ContactForm';
 import GlossaryLink from '../components/GlossaryLink';
@@ -16,8 +16,8 @@ const homeTitle = 'Psycholog Wrocław – konsultacje | Grzegorz Plebaniak';
 const homeDescription = 'Konsultacje, psychoterapia psychodynamiczna i diagnoza psychologiczna. Dorośli i młodzież od 15. roku życia, we Wrocławiu i online. Rezerwacja terminu online.';
 export const metadata = meta('/', homeTitle, homeDescription);
 
-function More({href, children, icon: Icon}: {href: string; children: React.ReactNode; icon?: LucideIcon}) {
-  return <a className="personal-link" href={href}>{Icon && <Icon size={17} aria-hidden="true"/>}{children}</a>;
+function More({href, children, icon}: {href: string; children: React.ReactNode; icon?: IconName}) {
+  return <a className="personal-link" href={href}>{icon && <Icon name={icon} size={18}/>}{children}</a>;
 }
 
 export default function Home() {
@@ -74,8 +74,8 @@ export default function Home() {
           <h3>Rezerwacja konsultacji wstępnej</h3>
           <BookingLink label="Umów konsultację wstępną"/>
           <div className="personal-actions">
-            <More href={`tel:${config.phoneInternational}`} icon={Phone}>{config.phone}</More>
-            <More href={`mailto:${config.email}`} icon={Mail}>{config.email}</More>
+            <More href={`tel:${config.phoneInternational}`} icon="phone">{config.phone}</More>
+            <More href={`mailto:${config.email}`} icon="mail">{config.email}</More>
           </div>
           <p className="intro-call-note">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia zadzwoń pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
         </div>
@@ -108,11 +108,11 @@ export default function Home() {
           <More href={paths.signs}>Kiedy warto rozważyć konsultację</More>
           <h3>Formy pomocy</h3>
           <div className="personal-actions">
-            <More href={paths.consult} icon={MessageCircle}>Konsultacje psychologiczne</More>
-            <More href="/psychoterapia-indywidualna-wroclaw/" icon={UsersRound}>Psychoterapia indywidualna</More>
-            <More href={paths.youth} icon={UserRound}>Psychoterapia młodzieży od 15 lat</More>
-            <More href="/diagnoza-psychologiczna-wroclaw/" icon={ClipboardList}>Diagnoza psychologiczna</More>
-            <More href="/diagnoza-adhd-wroclaw/" icon={Brain}>Diagnoza ADHD</More>
+            <More href={paths.consult} icon="dialogue">Konsultacje psychologiczne</More>
+            <More href="/psychoterapia-indywidualna-wroclaw/" icon="brain">Psychoterapia indywidualna</More>
+            <More href={paths.youth} icon="growth">Psychoterapia młodzieży od 15 lat</More>
+            <More href="/diagnoza-psychologiczna-wroclaw/" icon="fileSearch">Diagnoza psychologiczna</More>
+            <More href="/diagnoza-adhd-wroclaw/" icon="brainSearch">Diagnoza ADHD</More>
           </div>
         </div>
       </div>
@@ -153,11 +153,11 @@ export default function Home() {
         <address>
           <span>{config.address}</span>
           <span>Godziny przyjęć: {config.openingHoursText}</span>
-          <More href={`tel:${config.phoneInternational}`} icon={Phone}>{config.phone}</More>
-          <More href={`mailto:${config.email}`} icon={Mail}>{config.email}</More>
+          <More href={`tel:${config.phoneInternational}`} icon="phone">{config.phone}</More>
+          <More href={`mailto:${config.email}`} icon="mail">{config.email}</More>
         </address>
         <div className="personal-actions">
-          <More href={paths.office} icon={MapPin}>Wskazówki dojazdu</More>
+          <More href={paths.office} icon="pin">Wskazówki dojazdu</More>
           <a className="personal-link map-route-link" href={config.mapsLink} rel="noreferrer"><img src="/images/profiles/google-maps.svg" alt="" width="16" height="16" loading="lazy" decoding="async"/>Otwórz w Mapach Google</a>
         </div>
       </div>

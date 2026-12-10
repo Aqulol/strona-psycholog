@@ -2,117 +2,117 @@ import type { ReactNode } from 'react';
 import { helpTopics, topicPath } from '../lib/help-topics';
 import { paths } from '../lib/site';
 import HelpCategoryCard, { HelpBadge, HelpLinks, type HelpCategory } from './help/HelpCategoryCard';
-import HelpTopicIcon from './help/HelpTopicIcon';
+import { Icon } from './icons/Icon';
 
 // Presentation only: topic pages retain their own taxonomy, text and metadata.
 const groups = [
-  ['Nastrój i emocje', 'CloudSun', 'sand', [
-    ['depresja', 'CloudRain'],
-    ['poczucie-pustki', 'CircleDashed'],
-    ['brak-satysfakcji-z-zycia', 'BatteryMedium'],
-    ['trudnosci-emocjonalne', 'SlidersHorizontal'],
-    ['rozpoznawanie-emocji', 'Lightbulb'],
-    ['radzenie-sobie-ze-zloscia', 'Flame'],
-    ['intensywne-emocje', 'Waves'],
-    ['impulsywnosc', 'Zap'],
-    ['nadmierne-poczucie-winy', 'Scale'],
-    ['wstyd', 'EyeOff'],
+  ['Nastrój i emocje', 'mood', [
+    'depresja',
+    'poczucie-pustki',
+    'brak-satysfakcji-z-zycia',
+    'trudnosci-emocjonalne',
+    'rozpoznawanie-emocji',
+    'radzenie-sobie-ze-zloscia',
+    'intensywne-emocje',
+    'impulsywnosc',
+    'nadmierne-poczucie-winy',
+    'wstyd',
   ]],
-  ['Lęk i stres', 'Wind', 'blue', [
-    ['zaburzenia-lekowe', 'ShieldAlert'],
-    ['lek-spoleczny', 'UsersRound'],
-    ['lek-przed-porazka', 'Flag'],
-    ['stres', 'Activity'],
-    ['wypalenie-zawodowe', 'BatteryLow'],
-    ['trudnosci-ze-snem', 'Moon'],
-    ['odpoczynek-i-przeciazenie', 'Coffee'],
-    ['natlok-mysli', 'Cloud'],
-    ['nadmierne-analizowanie', 'Repeat'],
+  ['Lęk i stres', 'anxiety', [
+    'zaburzenia-lekowe',
+    'lek-spoleczny',
+    'lek-przed-porazka',
+    'stres',
+    'wypalenie-zawodowe',
+    'trudnosci-ze-snem',
+    'odpoczynek-i-przeciazenie',
+    'natlok-mysli',
+    'nadmierne-analizowanie',
   ]],
-  ['Samoocena i rozumienie siebie', 'Fingerprint', 'rose', [
-    ['niska-samoocena', 'Gem'],
-    ['niestabilna-samoocena', 'ScanFace'],
-    ['nadmierny-samokrytycyzm', 'PenLine'],
-    ['perfekcjonizm', 'Target'],
-    ['nadwrazliwosc-na-krytyke', 'MessageCircle'],
-    ['potrzeba-akceptacji', 'ThumbsUp'],
-    ['poczucie-niewystarczalnosci', 'CircleMinus'],
-    ['zrozumienie-siebie', 'Compass'],
-    ['trudnosci-w-podejmowaniu-decyzji', 'Signpost'],
+  ['Samoocena i rozumienie siebie', 'self', [
+    'niska-samoocena',
+    'niestabilna-samoocena',
+    'nadmierny-samokrytycyzm',
+    'perfekcjonizm',
+    'nadwrazliwosc-na-krytyke',
+    'potrzeba-akceptacji',
+    'poczucie-niewystarczalnosci',
+    'zrozumienie-siebie',
+    'trudnosci-w-podejmowaniu-decyzji',
   ]],
-  ['Relacje z innymi', 'UsersRound', 'sage', [
-    ['problemy-w-relacjach', 'Handshake'],
-    ['samotnosc', 'UserRound'],
-    ['lek-przed-odrzuceniem', 'DoorClosed'],
-    ['lek-przed-bliskoscia', 'LockKeyhole'],
-    ['trudnosci-z-zaufaniem', 'KeyRound'],
-    ['asertywnosc-i-granice', 'Fence'],
-    ['trudnosci-komunikacyjne', 'MessageSquare'],
-    ['nawiazywanie-kontaktow-spolecznych', 'UserRoundPlus'],
-    ['powtarzajace-sie-trudnosci-w-relacjach', 'RefreshCw'],
-    ['zaleznosc-emocjonalna', 'Link'],
-    ['stres-mniejszosciowy', 'Umbrella'],
+  ['Relacje z innymi', 'others', [
+    'problemy-w-relacjach',
+    'samotnosc',
+    'lek-przed-odrzuceniem',
+    'lek-przed-bliskoscia',
+    'trudnosci-z-zaufaniem',
+    'asertywnosc-i-granice',
+    'trudnosci-komunikacyjne',
+    'nawiazywanie-kontaktow-spolecznych',
+    'powtarzajace-sie-trudnosci-w-relacjach',
+    'zaleznosc-emocjonalna',
+    'stres-mniejszosciowy',
   ]],
-  ['Związki i bliskość', 'HeartHandshake', 'rose', [
-    ['kryzys-w-zwiazku', 'HeartCrack'],
-    ['doswiadczenie-zdrady', 'Unlink'],
-    ['rozstanie-i-rozwod', 'Scissors'],
-    ['samotnosc-w-zwiazku', 'HeartOff'],
-    ['podobni-partnerzy', 'Repeat2'],
-    ['budowanie-bliskich-relacji', 'HeartHandshake'],
-    ['seksualnosc-i-intymnosc', 'Heart'],
+  ['Związki i bliskość', 'closeness', [
+    'kryzys-w-zwiazku',
+    'doswiadczenie-zdrady',
+    'rozstanie-i-rozwod',
+    'samotnosc-w-zwiazku',
+    'podobni-partnerzy',
+    'budowanie-bliskich-relacji',
+    'seksualnosc-i-intymnosc',
   ]],
-  ['Osobowość i tożsamość', 'Brain', 'blue', [
-    ['zaburzenia-osobowosci', 'Shapes'],
-    ['borderline', 'Split'],
-    ['narcyzm', 'Sparkles'],
-    ['stabilny-obraz-siebie', 'Frame'],
-    ['trudnosci-w-okresleniu-tozsamosci', 'ScanHeart'],
+  ['Osobowość i tożsamość', 'identity', [
+    'zaburzenia-osobowosci',
+    'borderline',
+    'narcyzm',
+    'stabilny-obraz-siebie',
+    'trudnosci-w-okresleniu-tozsamosci',
   ]],
-  ['Kryzysy i trudne doświadczenia', 'Sprout', 'sage', [
-    ['kryzys-zyciowy', 'CloudLightning'],
-    ['zaloba', 'Leaf'],
-    ['utrata-pracy-i-zmiany-zawodowe', 'Briefcase'],
-    ['wazne-zmiany-zyciowe', 'ArrowLeftRight'],
-    ['trudne-doswiadczenia-z-dziecinstwa', 'ToyBrick'],
-    ['dda', 'House'],
-    ['doswiadczenie-przemocy', 'ShieldX'],
-    ['powracajace-wspomnienia', 'History'],
-    ['wczesniejsze-doswiadczenia-a-relacje', 'BookOpen'],
+  ['Kryzysy i trudne doświadczenia', 'crisis', [
+    'kryzys-zyciowy',
+    'zaloba',
+    'utrata-pracy-i-zmiany-zawodowe',
+    'wazne-zmiany-zyciowe',
+    'trudne-doswiadczenia-z-dziecinstwa',
+    'dda',
+    'doswiadczenie-przemocy',
+    'powracajace-wspomnienia',
+    'wczesniejsze-doswiadczenia-a-relacje',
   ]],
-  ['Ciało i zdrowie', 'HeartPulse', 'sand', [
-    ['zaburzenia-psychosomatyczne', 'HeartPulse'],
-    ['trudnosci-zwiazane-z-choroba', 'Stethoscope'],
-    ['zdrowie-fizyczne-i-psychiczne', 'CirclePlus'],
-    ['trudnosci-z-odzywianiem', 'Utensils'],
-    ['obraz-ciala', 'ScanLine'],
+  ['Ciało i zdrowie', 'body', [
+    'zaburzenia-psychosomatyczne',
+    'trudnosci-zwiazane-z-choroba',
+    'zdrowie-fizyczne-i-psychiczne',
+    'trudnosci-z-odzywianiem',
+    'obraz-ciala',
   ]],
-  ['Ciąża i rodzicielstwo', 'Baby', 'rose', [
-    ['trudnosci-okoloporodowe', 'Baby'],
-    ['rodzicielstwo', 'Blocks'],
+  ['Ciąża i rodzicielstwo', 'parenthood', [
+    'trudnosci-okoloporodowe',
+    'rodzicielstwo',
   ]],
-  ['Pomoc psychologiczna dla młodzieży od 15. roku życia', 'GraduationCap', 'sage', [
-    ['stres-szkolny', 'GraduationCap'],
-    ['trudnosci-emocjonalne-mlodziezy', 'CloudDrizzle'],
-    ['relacje-z-rowiesnikami', 'Users'],
-    ['relacje-rodzinne-mlodziezy', 'Lamp'],
-    ['dorastanie-i-tozsamosc', 'Sprout'],
-    ['samoocena-mlodziezy', 'SquareUserRound'],
+  ['Pomoc psychologiczna dla młodzieży od 15. roku życia', 'youth', [
+    'stres-szkolny',
+    'trudnosci-emocjonalne-mlodziezy',
+    'relacje-z-rowiesnikami',
+    'relacje-rodzinne-mlodziezy',
+    'dorastanie-i-tozsamosc',
+    'samoocena-mlodziezy',
   ]],
-  ['Zakres pomocy i współpraca z innymi specjalistami', 'ShieldCheck', 'sand', [
-    ['problemowe-uzywanie-substancji', 'Wine'],
+  ['Zakres pomocy i współpraca z innymi specjalistami', 'scope', [
+    'problemowe-uzywanie-substancji',
   ]],
 ] as const;
 
 const topicsBySlug = new Map(helpTopics.map(topic => [topic.slug, topic]));
 const assigned = new Set<string>();
-const categories: HelpCategory[] = groups.map(([title, icon, tone, entries]) => ({
-  title, icon, tone,
-  topics: entries.map(([slug, icon]) => {
+const categories: HelpCategory[] = groups.map(([title, icon, entries]) => ({
+  title, icon,
+  topics: entries.map(slug => {
     const topic = topicsBySlug.get(slug);
     if (!topic || assigned.has(slug)) throw new Error(`Missing or duplicated catalogue topic: ${slug}`);
     assigned.add(slug);
-    return { href: topicPath(slug), label: topic.label, icon };
+    return { href: topicPath(slug), label: topic.label };
   }),
 }));
 if (assigned.size !== helpTopics.length) throw new Error('Unassigned catalogue topics');
@@ -130,7 +130,7 @@ export default function HelpTopicIndex({ scope }: { scope: ReactNode }) {
       <div className="help-panel-heading"><HelpBadge {...youth}/><h2 id="help-youth-heading">{youth.title}</h2></div>
       <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. · {youth.topics.length} tematów</p>
       <HelpLinks topics={youth.topics}/>
-      <a className="help-youth-cta" href={paths.youth}>Jak wygląda konsultacja dla młodzieży? <HelpTopicIcon name="ArrowUpRight" size={17}/></a>
+      <a className="help-youth-cta" href={paths.youth}>Jak wygląda konsultacja dla młodzieży? <Icon name="arrow-right" size={18}/></a>
     </section>
     <section id={`obszar-${categories.length}`} className="help-scope help-width" aria-labelledby="help-scope-heading">
       <div className="help-panel-heading"><HelpBadge {...services}/><h2 id="help-scope-heading">{services.title}</h2></div>

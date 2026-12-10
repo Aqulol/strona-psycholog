@@ -200,7 +200,7 @@ const clinicalSections = helpPaths.map(path => {
 assert.equal(new Set(clinicalSections).size, helpPaths.length, 'Distinct clinical explanation for every topic');
 
 assert.doesNotMatch(helpIndex, /Wszystkie tematy:/);
-const catalogueNames = [...helpIndex.matchAll(/href="(\/w-czym-pomagam\/[^"]+)"[^>]*><svg[^>]*>.*?<\/svg><span>([^<]+)<\/span>/gs)];
+const catalogueNames = [...helpIndex.matchAll(/href="(\/w-czym-pomagam\/[^"]+)"[^>]*>(?:<svg[^>]*>.*?<\/svg>)?<span>([^<]+)<\/span>/gs)];
 assert.equal(catalogueNames.length, 74);
 assert.deepEqual(catalogueNames.map(([, path]) => path).sort(), [...helpPaths].sort());
 for (const [, path, label] of catalogueNames) {

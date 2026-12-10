@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import './calendar-admin.css';
 import CalendarAdmin from '../../../components/CalendarAdmin';
 
 export const metadata: Metadata = {

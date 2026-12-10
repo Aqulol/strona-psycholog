@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from './icons/Icon';
 import { useEffect, useMemo, useState } from 'react';
 import { isBookableWithLead } from '../lib/calendar/model.mjs';
 import { reserveSlot, watchPublicSlots, type BookingDetails, type CalendarSlot } from '../lib/calendar/client';
@@ -92,7 +93,7 @@ export default function AvailabilityCalendar() {
 
   return <section className="availability-calendar" aria-labelledby="calendar-heading">
     <div className="calendar-heading-block"><p className="calendar-kicker">Umów konsultację</p><h2 id="calendar-heading">Wybierz termin</h2><p>Konsultacja psychologiczna · 50 minut</p></div>
-    <div className="calendar-toolbar"><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, -1)); setSelectedSlot(null); }} aria-label="Poprzedni miesiąc">‹</button><h3>{monthLabel(month)}</h3><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, 1)); setSelectedSlot(null); }} aria-label="Następny miesiąc">›</button></div>
+    <div className="calendar-toolbar"><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, -1)); setSelectedSlot(null); }} aria-label="Poprzedni miesiąc"><Icon name="chevron-left" size={20}/></button><h3>{monthLabel(month)}</h3><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, 1)); setSelectedSlot(null); }} aria-label="Następny miesiąc"><Icon name="chevron-right" size={20}/></button></div>
     <div className="calendar-month-grid" aria-label={`Kalendarz — ${monthLabel(month)}`}>
       {weekdayLabels.map(label => <span className="calendar-weekday" key={label}>{label}</span>)}
       {grid.map((day, index) => { const daySlotsForCell = day ? slotsByDay.get(day) ?? [] : []; const canBook = day ? availableDays.has(day) : false; const dayNumber = day ? Number(day.slice(-2)) : ''; const availableCount = daySlotsForCell.filter(slot => slot.status === 'available' && isBookableWithLead(slot.start)).length; return day ? <button key={day} type="button" disabled={!canBook} aria-label={`${dayNumber}${canBook ? `, ${freeLabel(availableCount)}` : ', brak dostępnych terminów'}`} className={`calendar-date-cell${selectedOrFirstDay === day ? ' is-selected' : ''}${canBook ? ' has-availability' : ''}`} onClick={() => { setSelectedDay(day); setSelectedSlot(null); }}><strong>{dayNumber}</strong><small>{canBook ? freeLabel(availableCount) : '—'}</small></button> : <span className="calendar-date-cell is-empty" aria-hidden="true" key={`empty-${index}`} />; })}

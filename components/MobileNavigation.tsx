@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu, X } from 'lucide-react';
+import { Icon } from './icons/Icon';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
 export default function MobileNavigation({children}: {children:ReactNode}) {
@@ -21,7 +21,7 @@ export default function MobileNavigation({children}: {children:ReactNode}) {
     event.currentTarget.querySelector('summary')?.focus();
   }}>
     <summary aria-label="Menu główne" aria-controls={id} aria-expanded={open}>
-      <Menu className="menu-open-icon" size={23} aria-hidden="true"/><X className="menu-close-icon" size={23} aria-hidden="true"/>
+      <Icon name="menu" className="menu-open-icon" size={24}/><Icon name="close" className="menu-close-icon" size={24}/>
     </summary>
     <nav id={id} className="mobile-menu-panel" aria-label="Menu główne"><div className="shell">{children}</div></nav>
   </details>;

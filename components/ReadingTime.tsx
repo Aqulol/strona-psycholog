@@ -1,8 +1,8 @@
-import { Clock } from 'lucide-react';
+import { Icon } from './icons/Icon';
 
 export default function ReadingTime({ minutes }: { minutes: number }) {
   return <span className="reading-time">
-    <Clock size={15} strokeWidth={1.7} aria-hidden="true" focusable="false"/>
+    <Icon name="clock" size={16}/>
     {minutes} min czytania
   </span>;
 }

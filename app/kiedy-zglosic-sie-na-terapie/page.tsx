@@ -1,5 +1,5 @@
 import HelpTopicIndex from '../../components/HelpTopicIndex';
-import HelpTopicIcon from '../../components/help/HelpTopicIcon';
+import { Icon } from '../../components/icons/Icon';
 import { Crumbs, Json, SeeAlso } from '../../components/Site';
 import { config } from '../../lib/config';
 import { webPage } from '../../lib/entities';
@@ -25,10 +25,10 @@ export default function Page() {
       <h2 id="help-cta-heading">Gdy trudno nazwać powód zgłoszenia</h2>
       <p>Nie trzeba mieć gotowej odpowiedzi. Podczas pierwszej konsultacji można opowiedzieć o obecnej sytuacji i wspólnie zastanowić się nad dalszymi krokami.</p>
       <p className="help-cta-note">Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii.</p>
-      <a className="help-cta-button" href={calendarPath}><HelpTopicIcon name="CalendarDays"/> Umów pierwszą konsultację</a>
+      <a className="help-cta-button" href={calendarPath}><Icon name="calendar" size={20}/> Umów pierwszą konsultację</a>
       <div className="help-contact">
-        <a href={`tel:${config.phoneInternational}`}><HelpTopicIcon name="Phone" size={17}/> {config.phone}</a>
-        <a href={`mailto:${config.email}`}><HelpTopicIcon name="Mail" size={17}/> {config.email}</a>
+        <a href={`tel:${config.phoneInternational}`}><Icon name="phone" size={18}/> {config.phone}</a>
+        <a href={`mailto:${config.email}`}><Icon name="mail" size={18}/> {config.email}</a>
       </div>
     </section>
   </main>;

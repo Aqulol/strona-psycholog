@@ -1,4 +1,4 @@
-import {ArrowRight} from 'lucide-react';
+import {Icon} from './icons/Icon';
 import type {ReactNode} from 'react';
 import ProfileLinks from './ProfileLinks';
 import VisitDetails from './VisitDetails';
@@ -68,7 +68,7 @@ export default function ServicePage({kind}:{kind:Kind}){
    {page.sections.map(([heading,...paragraphs])=>{
      const supervision = kind === 'about' && heading === 'Superwizja';
      return <section key={heading} id={supervision?'superwizja':undefined}>
-       <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<ArrowRight size={17} aria-hidden="true"/></GlossaryLink> : heading}</h2>
+       <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<Icon name="arrow-right" size={18}/></GlossaryLink> : heading}</h2>
        {paragraphs.map(p=><p key={p}>{p}</p>)}
        {extras[heading]}
      </section>;
@@ -84,7 +84,7 @@ export default function ServicePage({kind}:{kind:Kind}){
      <Booking/>
    </div>
    <img className="practice-portrait" src="/images/portret.webp" srcSet={responsiveSrcSet('portret')} sizes="(min-width: 25rem) 352px, calc(100vw - 2rem)" width="1280" height="1280" alt="Portret Grzegorza Plebaniaka"/>
- </header> : <><p className="eyebrow">Gabinet psychologiczny · Wrocław i online</p><h1>{page.h1}</h1>{intro}</>}
+ </header> : <><h1>{page.h1}</h1>{intro}</>}
 
  {/* What the reader needs first: rate, place and the booking button. */}
  {kind==='consult' && <VisitDetails/>}
