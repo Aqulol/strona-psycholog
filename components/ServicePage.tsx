@@ -1,4 +1,5 @@
 import {Icon} from './icons/Icon';
+import type {ReactNode} from 'react';
 import ProfileLinks from './ProfileLinks';
 import VisitDetails from './VisitDetails';
 import IntroCall, {introCallAnswer, introCallQuestion} from './IntroCall';
@@ -11,24 +12,65 @@ import { contextLinks } from '../lib/context-links';
 import { servicePaths } from '../lib/service-paths';
 import YouthConsultationTopics from './YouthConsultationTopics';
 import {webPage} from '../lib/entities';
-import {serviceNotes} from '../lib/service-notes';
 import {Booking, ContactLinks, Crumbs, Json, Questions, SeeAlso} from './Site';
 import ExternalFrame from './ExternalFrame';
 import BookingAndContact from './BookingAndContact';
 import {pages} from '../lib/pages';
-import {calendarPath, details, faq, paths} from '../lib/site';
+import {calendarPath, faq, paths} from '../lib/site';
 import {config} from '../lib/config';
 
-export default function ServicePage({kind}:{kind:Exclude<keyof typeof paths, 'signs'>}){
+type Kind = Exclude<keyof typeof paths, 'signs'>;
+
+/** Closing call to action: one per page, worded for that page's reader. */
+function NextStep({title, children}:{title:string; children:ReactNode}) {
+  return <section><h2>{title}</h2>{children}<p><Booking/></p></section>;
+}
+
+/** Linked paragraphs placed inside the section with the given heading (prose in lib/pages.ts stays plain text). */
+const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
+  method: {
+    'Z czym można się zgłosić?': <p>Więcej przykładów opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>. Osobno piszę o <a href={paths.adults}>psychoterapii dorosłych</a> i <a href={paths.youth}>młodzieży od 15. roku życia</a>.</p>,
+    'Jak zaczynamy i jak długo trwa terapia?': <p>Przebieg konsultacji opisuję dokładniej na stronie <a href={paths.consult}>konsultacji psychologicznych</a>.</p>,
+  },
+  tfp: {
+    'Czym jest TFP?': <p>TFP należy do <a data-context-link href={paths.method}>nurtu psychodynamicznego</a> i wywodzi się z <GlossaryLink slug="relacje-z-obiektem">teorii relacji z obiektem</GlossaryLink>. Klasyczny przebieg terapii opisuje <a href="https://istfp.org/about-tfp/about-transference-focused-psychotherapy-tfp/" rel="noreferrer">International Society for Transference-Focused Psychotherapy</a>.</p>,
+    'Jak korzystam z TFP w swojej pracy?': <p>TFP nie jest osobną usługą do wyboru przy rezerwacji, tylko częścią mojego sposobu pracy w <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a>. Jeśli pytanie dotyczy rozpoznania utrwalonych wzorców, więcej wyjaśniam w opisie <a data-context-link href={services.personality.href}>diagnozy osobowości</a>. Ocena nie oznacza automatycznie wskazania do TFP.</p>,
+  },
+  adults: {
+    'Z czym dorośli zgłaszają się na psychoterapię?': <p>Nie trzeba przechodzić kryzysu, żeby rozważyć terapię. Więcej przykładów opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>, a do tematów relacji i emocji wracam w artykułach o <a href="/blog/samotnosc/">samotności</a> i <a href="/blog/poczucie-wlasnej-wartosci/">poczuciu własnej wartości</a>.</p>,
+    'Jak zaczynamy i jak często się spotykamy?': <p>Szczegółowo opisuję to na stronie <a href={paths.consult}>konsultacji psychologicznych</a>. Jeśli nie wie Pan/Pani, czy wybrać spotkania w gabinecie czy <a href={paths.online}>online</a>, możemy to omówić na początku.</p>,
+  },
+  youth: {
+    'Pierwsze spotkanie z rodzicem lub rodzicami': <p>Rodzic, który chce najpierw sam omówić trudności nastolatka, może przeczytać, jak wygląda <a data-context-link href={services.parents.href}>konsultacja dla rodziców</a>.</p>,
+  },
+  online: {
+    'Co, jeśli coś utrudnia rozmowę?': <p>Jeśli trudno znaleźć w domu warunki do spokojnej rozmowy, można rozważyć spotkania w <a href={paths.office}>gabinecie we Wrocławiu</a>.</p>,
+  },
+  office: {
+    'Jak trafić do gabinetu?': <>
+      <p>Adres: {config.address}. Gabinet znajduje się w oficynie <a href="https://centrumrownowagi.com" rel="noreferrer">Centrum Równowagi</a>.</p>
+      <p>Godziny przyjęć: {config.openingHoursText}.</p>
+      <p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><img src="/images/profiles/google-maps.svg" alt="" width="16" height="16" loading="lazy" decoding="async"/>Wyznacz trasę w Mapach Google</a></p>
+      <p>Jeśli potrzebuje Pan/Pani informacji o wejściu lub dostępności architektonicznej, proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p>
+      <p>Po otwarciu mapy jej dostawca otrzyma informacje o połączeniu.</p>
+      <ExternalFrame src={config.mapsUrl} title={`Mapa - gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/>
+    </>,
+    'Wizyta w gabinecie': <p>Szczegóły zawiera <a href="/cennik/">cennik</a>. Termin można wybrać w <a href={calendarPath}>kalendarzu rezerwacji</a>.</p>,
+  },
+};
+
+export default function ServicePage({kind}:{kind:Kind}){
  const page=pages[kind];
  const service = Object.values(services).find(item => item.href === paths[kind] && item.status === 'provided');
+ const extras = sectionExtras[kind] ?? {};
  const prose = <>
    <p className="hero-copy">{page.intro}</p>
-   {[...page.sections,...(serviceNotes[kind]??[])].map(([heading,...paragraphs])=>{
+   {page.sections.map(([heading,...paragraphs])=>{
      const supervision = kind === 'about' && heading === 'Superwizja';
      return <section key={heading} id={supervision?'superwizja':undefined}>
        <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<Icon name="arrow-right" size={18}/></GlossaryLink> : heading}</h2>
        {paragraphs.map(p=><p key={p}>{p}</p>)}
+       {extras[heading]}
      </section>;
    })}
  </>;
@@ -43,32 +85,44 @@ export default function ServicePage({kind}:{kind:Exclude<keyof typeof paths, 'si
    </div>
    <img className="practice-portrait" src="/images/portret.webp" srcSet={responsiveSrcSet('portret')} sizes="(min-width: 25rem) 352px, calc(100vw - 2rem)" width="1280" height="1280" alt="Portret Grzegorza Plebaniaka"/>
  </header> : <><h1>{page.h1}</h1>{intro}</>}
- {(kind==='consult' || kind==='method') && <VisitDetails therapy={kind==='method'}/>}
- {kind==='youth' && <><YouthConsultationTopics/><p>Informacje o wymaganej zgodzie na spotkania, udziale rodziców lub opiekunów oraz granicach poufności wyjaśniam przed rozpoczęciem regularnej współpracy. Pierwszą <a href={paths.consult}>konsultację psychologiczną</a> można potraktować jako miejsce na pytania o dalsze kroki.</p></>}
+
+ {/* What the reader needs first: rate, place and the booking button. */}
+ {kind==='consult' && <VisitDetails/>}
+ {(kind==='method' || kind==='adults' || kind==='youth' || kind==='online') && <VisitDetails therapy/>}
  {kind==='method' && <p>W <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a> wykorzystuję <a data-context-link href={paths.tfp}>model skoncentrowany na przeniesieniu (TFP)</a> w ramach <GlossaryLink slug="psychoterapia-psychodynamiczna">nurtu psychodynamicznego</GlossaryLink>. To opis mojego sposobu pracy, nie osobna usługa do wyboru.</p>}
- {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w nurcie psychodynamicznym z wykorzystaniem TFP. O tym, czy forma zdalna jest odpowiednia, rozmawiamy podczas konsultacji.</p>}
+ {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w <a href={paths.method}>nurcie psychodynamicznym</a> z wykorzystaniem TFP. Zmienia się forma spotkań, nie sposób pracy.</p>}
+ {kind==='youth' && <YouthConsultationTopics/>}
+ {kind==='contact' && <>
+   <section><h2>Telefon, e-mail i adres</h2><ContactLinks/><p>{config.address}</p><p>Godziny przyjęć: {config.openingHoursText}.</p><p>Jak trafić do gabinetu, opisuję na stronie <a href={paths.office}>adres i dojazd</a>.</p></section>
+   <section><h2>Rezerwacja i wiadomość</h2><BookingAndContact/></section>
+   <IntroCall privacy/>
+ </>}
+
  {kind==='about' ? <div className="about-details">{sections}</div> : sections}
- {kind==='tfp' && <p>TFP należy do <a data-context-link href={paths.method}>nurtu psychodynamicznego</a> i wywodzi się z <GlossaryLink slug="relacje-z-obiektem">teorii relacji z obiektem</GlossaryLink>. Klasyczny przebieg terapii opisuje <a href="https://istfp.org/about-tfp/about-transference-focused-psychotherapy-tfp/" rel="noreferrer">International Society for Transference-Focused Psychotherapy</a>.</p>}
- {kind==='tfp' && <section><h2>Umów pierwszą konsultację</h2><p>Na pierwszym spotkaniu pomagam określić, jakie trudności wymagają wsparcia. Wspólnie zastanawiamy się, czy psychoterapia będzie odpowiednią formą pomocy. Konsultacja nie zobowiązuje do rozpoczęcia terapii.</p><Booking/></section>}
+
  {(kind==='about' || kind==='contact') && <ProfileLinks/>}
  {kind==='about' && <section id="publikacje"><h2>Działalność naukowa i publikacje</h2><p>Grzegorz Plebaniak jest współautorem publikacji naukowej:</p><p><cite lang="en">{empathyStudy.title}</cite>. {empathyStudy.journal}.</p><details><summary>Pełna lista autorów</summary><p>{empathyStudy.authors}.</p></details><p><a href={`https://doi.org/${empathyStudy.doi}`}>Publikacja u wydawcy (DOI: {empathyStudy.doi})</a></p></section>}
-
  {kind==='faq'&&<section><h2>Przed pierwszym spotkaniem</h2><Questions items={[[introCallQuestion,introCallAnswer],...faq]}/><IntroCallForm/></section>}
- {kind==='office'&&<><section><h2>Jak trafić do gabinetu?</h2><p>Godziny przyjęć: {config.openingHoursText}.</p><p>{config.address} · <a href="https://centrumrownowagi.com" rel="noreferrer">Centrum Równowagi</a>. Gabinet znajduje się w oficynie Centrum Równowagi.</p><p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><img src="/images/profiles/google-maps.svg" alt="" width="16" height="16" loading="lazy" decoding="async"/>Gabinet w Mapach Google (trasa i wizytówka)</a></p><p>Jeśli potrzebuje Pan/Pani informacji o wejściu lub dostępności architektonicznej, proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p><p>Po otwarciu mapy jej dostawca otrzyma informacje o połączeniu.</p><ExternalFrame src={config.mapsUrl} title={`Mapa - gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/></section></>}
- {kind==='contact'&&<><section><h2>Telefon, e-mail i adres</h2><ContactLinks/><p>{config.address}</p><p>Godziny przyjęć: {config.openingHoursText}.</p><p>{details}</p></section><IntroCall privacy/><section><h2>Rezerwacja i wiadomość</h2><BookingAndContact/></section></>}
- {kind==='adults' && <section><h2>Przed pierwszym spotkaniem</h2><p>Może Pan/Pani przeczytać, <a href={paths.consult}>jak wyglądają konsultacje psychologiczne</a>, albo <a href={calendarPath}>wybrać termin w kalendarzu</a> (terminy są też w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>). Jeśli brakuje odpowiedniego terminu, zapraszam do <a href={paths.contact}>kontaktu</a>.</p><p>Więcej o sposobie pracy opisuję na stronie <a href={paths.method}>psychoterapii psychodynamicznej</a>. Do tematów relacji i emocji wracam także w artykułach o <a href="/blog/samotnosc/">samotności</a> i <a href="/blog/poczucie-wlasnej-wartosci/">poczuciu własnej wartości</a>.</p></section>}
- {kind==='adults' && <p className="mt-6">Nie trzeba przechodzić kryzysu, żeby rozważyć terapię. Przykłady tematów opisuję na stronie <a href={paths.signs}>„W czym pomagam?”</a>.</p>}
- {kind==='adults' && <section><h2>Konsultacje i diagnostyka</h2><p>Poza psychoterapią prowadzę <a data-context-link href={services.consult.href}>konsultacje psychologiczne</a>. Rodzice mogą przeczytać, co warto omówić w <a data-context-link href={services.parents.href}>rozmowie o trudnościach nastolatka</a>. Informacje o <a data-context-link href={services.general.href}>diagnozie psychologicznej</a> oraz <a data-context-link href={services.edu.href}>psychoedukacji</a> opisuję osobno; dostępność konkretnego zakresu i trybu proszę ustalić przed wizytą.</p></section>}
- {kind==='youth' && <section><h2>Inne formy pomocy</h2><p>Punktem wyjścia może być rozmowa o tym, co dzieje się w szkole, domu lub w relacjach. Można też zapytać o <a data-context-link href={services.onlineConsult.href}>konsultację online</a>. Odpowiedni zakres psychoedukacji lub ewentualnej diagnozy należy ustalić osobno; przyjmowanie od 15. roku życia nie oznacza dostępności wszystkich usług diagnostycznych dla młodzieży.</p></section>}
+
  {kind==='consult' && <>
-   <section><h2>Co może być dalszym krokiem?</h2><p>Konsultacja pomaga omówić aktualne trudności, np. <a href="/w-czym-pomagam/stres/">przewlekły stres</a> lub <a href="/w-czym-pomagam/problemy-w-relacjach/">problemy w relacjach</a>. Jeżeli potrzebna jest <a data-context-link href={services.general.href}>pogłębiona ocena diagnostyczna</a> albo bardziej doraźne <a href={servicePaths.counselling}>wsparcie przy konkretnej decyzji</a>, można ustalić, gdzie szukać pomocy. Więcej przykładów zawiera <a href={paths.signs}>katalog obszarów pomocy</a>.</p></section>
+   <section><h2>Gdy lepsza będzie inna forma pomocy</h2><p>Konsultacja nie musi prowadzić do psychoterapii. Czasem wystarczy kilka rozmów o jednej sprawie, na przykład o <a href="/w-czym-pomagam/stres/">przewlekłym stresie</a> albo <a href="/w-czym-pomagam/problemy-w-relacjach/">problemach w relacjach</a>. Jeżeli potrzebna jest <a data-context-link href={services.general.href}>pogłębiona ocena diagnostyczna</a> albo <a href={servicePaths.counselling}>wsparcie przy konkretnej decyzji</a>, ustalamy, gdzie najlepiej jej szukać.</p></section>
    <section><h2>Najczęściej zadawane pytania</h2><Questions items={[
      ['Czy można zgłosić się z wcześniejszym rozpoznaniem?', 'Tak. Warto powiedzieć o wcześniejszej ocenie i o pomocy, z której się obecnie korzysta. Nie trzeba jednak mieć diagnozy, aby umówić rozmowę.'],
      ['Czy pierwsze spotkanie zobowiązuje do kontynuacji?', 'Nie. Pierwsza rozmowa służy poznaniu sytuacji, a dalsze kroki uzgadniamy wspólnie.'],
+     ['Czy konsultacja dotyczy też osób niepełnoletnich?', 'Tak, od 15. roku życia. Na pierwsze spotkanie z osobą niepełnoletnią zapraszam rodzica lub rodziców, a dalsze zasady ustalamy indywidualnie.'],
    ]}/></section>
+   <NextStep title="Jak się umówić?"><p>Termin można wybrać w kalendarzu rezerwacji na stronie albo w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>. W wiadomości wystarczą sprawy organizacyjne; nie proszę o opis objawów ani o informacje o zdrowiu.</p></NextStep>
  </>}
- {kind==='tfp' && <p>Jeśli pytanie dotyczy rozpoznawania utrwalonych wzorców, więcej wyjaśniam w opisie <a data-context-link href={services.personality.href}>diagnozy osobowości</a>. Ocena nie oznacza automatycznie wskazania do TFP.</p>}
- {kind==='online' && <p>Jeśli celem jest najpierw omówienie bieżącej sytuacji bez zobowiązywania się do regularnych spotkań, osobno opisuję <a data-context-link href={services.onlineConsult.href}>konsultacje psychologiczne online</a>.</p>}
- {kind==='method' && <p>Więcej przykładów trudności, z którymi pomagam, znajduje się w sekcji <a href={paths.signs}>„W czym pomagam?”</a>.</p>}
+ {kind==='method' && <NextStep title="Od czego zacząć?"><p>Pierwszym krokiem jest konsultacja. Można na niej zapytać o wszystko, co dotyczy sposobu pracy, zanim zdecyduje się Pan/Pani na terapię.</p></NextStep>}
+ {kind==='tfp' && <NextStep title="Umów pierwszą konsultację"><p>Na pierwszym spotkaniu pomagam określić, jakie trudności wymagają wsparcia. Wspólnie zastanawiamy się, czy psychoterapia będzie odpowiednią formą pomocy. Konsultacja nie zobowiązuje do rozpoczęcia terapii.</p></NextStep>}
+ {kind==='adults' && <>
+   <section><h2>Inne formy pomocy</h2><p>Jeśli zależy Panu/Pani na omówieniu jednej sprawy bez regularnej terapii, punktem wyjścia jest <a data-context-link href={services.consult.href}>konsultacja psychologiczna</a>. Osobno opisuję <a data-context-link href={services.general.href}>diagnozę psychologiczną</a> i <a data-context-link href={services.edu.href}>psychoedukację</a>. Rodzice mogą przeczytać, co warto omówić w <a data-context-link href={services.parents.href}>rozmowie o trudnościach nastolatka</a>.</p></section>
+   <NextStep title="Umów pierwszą konsultację"><p>Termin można wybrać w <a href={calendarPath}>kalendarzu rezerwacji</a> lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli brakuje odpowiedniego terminu, zapraszam do <a href={paths.contact}>kontaktu</a>.</p></NextStep>
+ </>}
+ {kind==='youth' && <>
+   <section><h2>Diagnoza i inne formy pomocy</h2><p>Punktem wyjścia może być rozmowa o tym, co dzieje się w szkole, w domu lub w relacjach, także w formie <a data-context-link href={services.onlineConsult.href}>konsultacji online</a>. Zakres psychoedukacji lub ewentualnej diagnozy ustalamy osobno: przyjmowanie młodzieży od 15. roku życia nie oznacza, że każda forma diagnostyki jest dla niej dostępna.</p></section>
+   <NextStep title="Jak umówić pierwszą konsultację?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></NextStep>
+ </>}
+ {kind==='online' && <NextStep title="Jak umówić konsultację online?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>, a w razie pytań <a href={paths.contact}>zadzwonić lub napisać</a>. Jeśli chce Pan/Pani najpierw omówić bieżącą sytuację, bez nastawienia na regularne spotkania, warto przeczytać o <a data-context-link href={services.onlineConsult.href}>konsultacjach psychologicznych online</a>.</p></NextStep>}
  <SeeAlso currentPath={paths[kind]} links={page.related}/></main>;
 }
