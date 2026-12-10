@@ -23,8 +23,8 @@
 /* Sama linia nie zanika razem z treścią: sekcja pojawia się, linia się rysuje. */
 
 /* 3. Nacisk przycisku */
-.booking,.button-secondary,.help-cta-button,.calendar-cta { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 120ms var(--ease-out); }
-:is(.booking,.button-secondary,.help-cta-button,.calendar-cta):active:not(:disabled) { transform:scale(.98); }
+.booking,.button-secondary,.help-cta-button { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 120ms var(--ease-out); }
+:is(.booking,.button-secondary,.help-cta-button):active:not(:disabled) { transform:scale(.98); }
 
 /* 4. Menu mobilne i podmenu */
 .site-menu[open] .mobile-menu-panel { animation:editorial-enter var(--motion) both; }
@@ -46,7 +46,7 @@
  .reveal-pending { opacity:1; transform:none; }
  .reveal-in { transition:none; }
  .editorial-home :is(.personal-row,.personal-method,.personal-calendar-home)::before { transform:none!important; transition:none!important; }
- :is(.booking,.button-secondary,.help-cta-button,.calendar-cta):active:not(:disabled) { transform:none; }
+ :is(.booking,.button-secondary,.help-cta-button):active:not(:disabled) { transform:none; }
  main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-links a>svg,.help-youth-cta>svg,.offer-actions .text-link>svg,.help-more summary svg,.questions summary::after { transition:none; }
  .site-menu[open] .mobile-menu-panel { animation:none; }
  @view-transition { navigation:none; }
