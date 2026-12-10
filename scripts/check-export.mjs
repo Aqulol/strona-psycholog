@@ -330,7 +330,7 @@ assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option person
 assert.match(homeMain, /W zagrożeniu życia proszę dzwonić pod <a href="tel:112">112<\/a>/);
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
 assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
-assert.match(homeMain, /<h1[^>]*>Psycholog we Wrocławiu<\/h1>/);
+assert.match(homeMain, /<h1[^>]*>Psycholog <em>we Wrocławiu<\/em><\/h1>/);
 assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
 assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);
 assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|"@type":"FAQPage"/);

@@ -34,7 +34,7 @@ export default function Home() {
       <div className="personal-intro">
         <p className="personal-location">Grzegorz Plebaniak</p>
         <p className="personal-role">Psycholog <span>Psychoterapeuta <small>(w trakcie szkolenia)</small></span></p>
-        <h1 id="home-name">Psycholog we Wrocławiu</h1>
+        <h1 id="home-name">Psycholog <em>we Wrocławiu</em></h1>
         <div className="personal-intro-copy">
           <p>Pomagam osobom, które mierzą się z trudnościami w relacjach, lękiem, obniżonym nastrojem lub silnymi emocjami.</p>
           <p>Dla dorosłych i młodzieży od 15. roku życia. We Wrocławiu i online.</p>
@@ -91,9 +91,9 @@ export default function Home() {
       <LazyAvailabilityCalendar />
     </section>
 
-    <section className="personal-services" aria-labelledby="tematy-konsultacji">
+    <section className="personal-services tone-light" aria-labelledby="tematy-konsultacji">
       <div className="shell personal-section">
-        <h2 id="tematy-konsultacji">W czym mogę pomóc?</h2>
+        <h2 id="tematy-konsultacji">W czym mogę <em>pomóc?</em></h2>
         <div className="personal-prose">
           <p>Pomagam osobom, które mierzą się między innymi z:</p>
           <ul className="personal-concerns">
@@ -121,7 +121,7 @@ export default function Home() {
     </section>
 
     <section className="shell personal-method" aria-labelledby="home-method">
-      <h2 id="home-method">Jak pracuję?</h2>
+      <h2 id="home-method">Jak <em>pracuję?</em></h2>
       <ul className="personal-steps" role="list">
         <li>
           <h3>Psychoterapia psychodynamiczna</h3>
