@@ -1,4 +1,4 @@
-import {ArrowRight} from 'lucide-react';
+import {Icon} from './icons/Icon';
 import ProfileLinks from './ProfileLinks';
 import VisitDetails from './VisitDetails';
 import IntroCall, {introCallAnswer, introCallQuestion} from './IntroCall';
@@ -27,7 +27,7 @@ export default function ServicePage({kind}:{kind:Exclude<keyof typeof paths, 'si
    {[...page.sections,...(serviceNotes[kind]??[])].map(([heading,...paragraphs])=>{
      const supervision = kind === 'about' && heading === 'Superwizja';
      return <section key={heading} id={supervision?'superwizja':undefined}>
-       <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<ArrowRight size={17} aria-hidden="true"/></GlossaryLink> : heading}</h2>
+       <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<Icon name="arrow-right" size={18}/></GlossaryLink> : heading}</h2>
        {paragraphs.map(p=><p key={p}>{p}</p>)}
      </section>;
    })}

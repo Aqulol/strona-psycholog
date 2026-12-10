@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Icon } from './icons/Icon';
 import { findContent, type SearchRow } from '../lib/search-core.mjs';
 const groups=['Usługi','W czym pomagam?','Artykuły','Słownik psychologiczny','Informacje praktyczne'];
 export default function LocalSearch() {
@@ -14,7 +14,7 @@ export default function LocalSearch() {
  };
  useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();}};document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey);});
  const results=findContent(rows??[],query);
- return <><button ref={opener} className="search-trigger" type="button" onClick={open} aria-label="Szukaj w witrynie" aria-haspopup="dialog"><Search size={22} aria-hidden="true"/></button>
+ return <><button ref={opener} className="search-trigger" type="button" onClick={open} aria-label="Szukaj w witrynie" aria-haspopup="dialog"><Icon name="search" size={20}/></button>
  <dialog ref={dialog} className="site-search" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();dialog.current?.close();}}} aria-labelledby="site-search-title" onClose={()=>{setQuery('');opener.current?.focus();}}>
    <div className="search-header"><h2 id="site-search-title">Szukaj w witrynie</h2><button type="button" onClick={()=>dialog.current?.close()}>Zamknij</button></div>
    <label htmlFor="search-query">Temat lub nazwa usługi</label><input ref={input} id="search-query" type="search" autoComplete="off" maxLength={100} value={query} onChange={e=>setQuery(e.target.value)}/>

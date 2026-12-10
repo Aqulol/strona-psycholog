@@ -1,18 +1,18 @@
-import HelpTopicIcon, { type IconName } from './HelpTopicIcon';
+import { Icon, type AreaIconName } from '../icons/Icon';
 
-export type HelpLink = { href: string; label: string; icon: IconName };
-export type HelpCategory = { title: string; icon: IconName; tone: string; topics: HelpLink[] };
+export type HelpLink = { href: string; label: string };
+export type HelpCategory = { title: string; icon: AreaIconName; topics: HelpLink[] };
 
 export function HelpLinks({ topics }: { topics: HelpLink[] }) {
   return <ul className="help-links" role="list">
-    {topics.map(({ href, label, icon }) => <li key={href}>
-      <a href={href}><HelpTopicIcon name={icon}/><span>{label}</span><HelpTopicIcon name="ChevronRight" size={15}/></a>
+    {topics.map(({ href, label }) => <li key={href}>
+      <a href={href}><span>{label}</span><Icon name="arrow-right" size={16}/></a>
     </li>)}
   </ul>;
 }
 
-export function HelpBadge({ icon, tone }: Pick<HelpCategory, 'icon' | 'tone'>) {
-  return <span className="help-badge" data-tone={tone}><HelpTopicIcon name={icon} size={27}/></span>;
+export function HelpBadge({ icon }: Pick<HelpCategory, 'icon'>) {
+  return <span className="help-badge"><Icon name={icon} size={36}/></span>;
 }
 
 const descriptions: Record<string,string> = {
@@ -34,7 +34,7 @@ export default function HelpCategoryCard({ category,id }: { category: HelpCatego
     <p className="help-category-description">{descriptions[title]} <span>· {topics.length} tematów</span></p>
     <HelpLinks topics={topics.slice(0, 4)}/>
     {topics.length > 4 && <details className="help-more">
-      <summary><span className="sr-only">{title}: </span><span className="help-more-open">Zobacz wszystkie tematy ({topics.length})</span><span className="help-more-close">Zwiń tematy</span><HelpTopicIcon name="ChevronDown" size={17}/></summary>
+      <summary><span className="sr-only">{title}: </span><span className="help-more-open">Zobacz wszystkie tematy ({topics.length})</span><span className="help-more-close">Zwiń tematy</span><Icon name="chevron-down" size={16}/></summary>
       <HelpLinks topics={topics.slice(4)}/>
     </details>}
   </div>;
