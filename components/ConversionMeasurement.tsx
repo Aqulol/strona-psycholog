@@ -13,8 +13,8 @@ export default function ConversionMeasurement() {
       const link = event.target.closest<HTMLAnchorElement>('a[href]');
       if (!link) return;
       const href = link.getAttribute('href') ?? '';
-      if (href === config.booksyUrl) countConversion('booking_click');
-      else if (href.startsWith('tel:') && href.slice(4).replace(/[ ()-]/g,'') === config.phone.replace(/\s/g,'')) countConversion('phone_click');
+      if (href === config.twojPsychologUrl) countConversion('booking_click');
+      else if (href.startsWith('tel:') && href.slice(4).replace(/[ ()-]/g,'') === config.phoneInternational) countConversion('phone_click');
       else if (href.toLowerCase() === `mailto:${config.email.toLowerCase()}`) countConversion('email_click');
       else if (link.origin === window.location.origin && link.pathname === '/cennik/' && window.location.pathname !== '/cennik/') countConversion('pricing_click');
     }

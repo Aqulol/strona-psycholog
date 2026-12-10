@@ -1,5 +1,6 @@
 import AssessmentPanel from './AssessmentPanel';
 import RelatedContent from './RelatedContent';
+import VisitDetails from './VisitDetails';
 import { config } from '../lib/config';
 import { personId, webPage } from '../lib/entities';
 import { editorial, type EditorialKey } from '../lib/service-editorial';
@@ -18,7 +19,6 @@ export function editorialMetadata(id:EditorialKey) {
 }
 export default function EditorialServicePage({id}:{id:EditorialKey}) {
   const {href,name,status,category,icon,rate,bookingUrl,audience} = services[id];
-  const initialBooking = id === 'individual' ? services.consult.bookingUrl : bookingUrl;
   const {h1,description,intro,sections} = fields(id);
   const entry = editorial[id];
   return <main id="tresc" className="reading service-editorial" data-service-category={category}>
@@ -27,6 +27,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
     <div className="service-masthead"><p className="eyebrow">{status === 'guide' ? 'Przewodnik po konsultacjach' : categoryNames[category]}</p>
     <ServiceIcon name={icon}/><h1>{h1}</h1><p className="hero-copy">{intro}</p>
     <p className="offer-meta">{category === 'diagnosis' ? 'Gabinet prowadzi: ' : 'Opracowanie: '}<a href={paths.about}>{config.name}</a>, psycholog</p></div>
+    {id === 'individual' && <VisitDetails therapy/>}
     {status === 'guide' && <div className="diagnostic-note"><p>Materiał informacyjny. Nie jest to osobna pozycja do rezerwacji. Na <a data-context-link href={services.consult.href}>standardowej konsultacji psychologicznej</a> można omówić swoją sytuację i możliwy dalszy krok.</p></div>}
     <AssessmentPanel id={id}/>
     {category === 'diagnosis' && <nav className="page-toc diagnostic-toc" aria-label="Spis treści diagnozy"><ol>{sections.map(([title],index)=><li key={title}><a href={`#etap-${index+1}`}>{title}</a></li>)}</ol></nav>}
@@ -40,11 +41,11 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
       {assessmentKeys.filter(key=>key!==id).map(key=><li key={key}><a href={services[key].href}>{services[key].name}</a></li>)}
       <li><a href={services.diagnostic.href}>Czym jest konsultacja diagnostyczna?</a></li>
     </ul></section>}
-    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <p><a href={paths.contact}>Kontakt w sprawie diagnozy ADHD</a></p> :
+    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <p><a href={paths.contact}>Kontakt w sprawie diagnozy ADHD</a></p> : id !== 'individual' &&
     <section><h2>{category === 'diagnosis' ? 'Kontakt i konsultacja' : 'Informacje praktyczne'}</h2>
       {audience && <p>{audience}.</p>}
       {rate && <p>Stawka: {rate.price} zł / {rate.duration}. Więcej w <a href="/cennik/">cenniku</a>.</p>}
-      <p>{initialBooking ? <a className="booking" href={initialBooking} rel="noreferrer">{id === 'individual' ? 'Umów konsultację wstępną' : 'Umów konsultację'}</a> : category === 'diagnosis' ? <><a className="booking" href={config.booksyUrl} rel="noreferrer">Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={paths.contact}>Skontaktuj się z gabinetem</a>}</p>
+      <p>{bookingUrl ? <a className="booking" href={bookingUrl} rel="noreferrer">Umów konsultację</a> : category === 'diagnosis' ? <><a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={paths.contact}>Skontaktuj się z gabinetem</a>}</p>
     </section>}
   </main>;
 }

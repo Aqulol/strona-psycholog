@@ -1,6 +1,6 @@
-import {assertSparkHosting} from './sitemap-lib.mjs';
+import {assertSparkHosting, checkRobots} from './sitemap-lib.mjs';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 const root = 'https://psychologplebaniak.pl';
@@ -10,15 +10,25 @@ const paths = urls.map((url) => new URL(url).pathname);
 assert.equal(paths.length, new Set(paths).size, 'No duplicated routes in sitemap');
 assert.ok(paths.length >= 24, 'All editorial and service routes exported');
 const file = (path) => join('out', path, 'index.html');
+const removedResearchPath = '/blog/tworczosc-i-empatia-u-dzieci/';
+assert.ok(!paths.includes(removedResearchPath), 'Removed research article: absent from sitemap');
+assert.ok(!existsSync(file(removedResearchPath)), 'Removed research article: absent from export');
+assert.ok(!existsSync(join('out', removedResearchPath.slice(0,-1)+'.html')), 'Removed research article: no HTML alias');
+assert.ok(!existsSync('lib/empathy-article.tsx'), 'Removed research article: source deleted');
+assert.ok(!JSON.parse(read('out/indeks-tresci.json')).some(row => row.href === removedResearchPath), 'Removed research article: absent from search');
 const titles = new Set(), descriptions = new Set();
 for (const path of paths) {
   const html = read(file(path));
+  assert.ok(!html.includes(removedResearchPath), `${path}: no links to removed research article`);
+  assert.doesNotMatch(html, /class="[^"]*menu-guide/);
+  assert.doesNotMatch(html, /\/images\/(?:responsive\/)?gabinet(?:[-.])/i, `${path}: no outdated office photos`);
+  assert.doesNotMatch(html, /Dojazd i zdjęcia|Zdjęcia gabinetu|Powiększ zdjęcie: Wnętrze gabinetu/i, `${path}: no obsolete gallery labels`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: H1`);
   assert.ok(html.includes(`rel="canonical" href="${root}${path}"`), `${path}: canonical`);
   assert.ok(html.includes('name="twitter:card"'), `${path}: Twitter card`);
   assert.ok(!/name="ai-/.test(html), `${path}: no AI meta tags`);
   // The site-wide booking CTA must work as an ordinary link, without a widget gate.
-  const bookingHost = 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw';
+  const bookingHost = 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609';
   const header = html.match(/<header\b[^>]*class="[^"]*site-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
   const tags = [...header.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
   assert.ok(tags.some(tag => tag.includes(`href="${bookingHost}"`) && tag.includes('rel="noreferrer"')),
@@ -40,6 +50,7 @@ for (const path of paths) {
   }
 }
 const redirects = JSON.parse(read('firebase.json')).hosting.redirects;
+assert.ok(!redirects.some(({source,destination}) => source.includes('tworczosc-i-empatia-u-dzieci') || destination === removedResearchPath), 'Removed research article: no redirects');
 for (const { destination, type } of redirects) {
   assert.equal(type, 301);
   assert.ok(paths.includes(destination), `Redirect to indexed route: ${destination}`);
@@ -48,7 +59,23 @@ assert.ok(read('out/robots.txt').includes(`${root}/sitemap.xml`));
 console.log(`Checked ${paths.length} exported pages and ${redirects.length} redirects.`);
 
 const homepage = read(file('/'));
-for (const name of ['portret-hero', 'gabinet', 'logo']) {
+const aboutPage = read(file('/o-mnie/'));
+const supervisionPath = '/slownik-psychologiczny/superwizja/';
+assert.ok(paths.includes(supervisionPath));
+assert.match(aboutPage, /<h2><a data-context-link="true" href="\/slownik-psychologiczny\/superwizja\/">Superwizja<svg/);
+assert.ok(read(file(supervisionPath)).includes('href="/o-mnie/#superwizja"'));
+assert.match(aboutPage, /id="publikacje"/);
+assert.match(aboutPage, /jest współautorem publikacji naukowej/);
+assert.doesNotMatch(aboutPage, /Omówienie badania|3612 dzieci/);
+assert.match(aboutPage, /href="https:\/\/doi.org\/10\.1016\/j\.tsc\.2026\.102233"/);
+assert.doesNotMatch(aboutPage, /Po uwzględnieniu otwartości na doświadczenie i płci jedynie tworzenie opowieści/);
+assert.doesNotMatch(JSON.parse(read('firebase.json')).hosting.headers.flatMap(group => group.headers).find(header => header.key === 'Permissions-Policy').value, /interest-cohort/);
+
+for (const folder of ['public/images', 'public/images/responsive', 'out/images', 'out/images/responsive']) {
+  assert.ok(!readdirSync(folder).some(name => /^gabinet(?:[-.]).*\.webp$/i.test(name) || name === 'gabinet.webp'), `${folder}: outdated office images removed`);
+}
+assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
+for (const name of ['portret-hero', 'logo']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
   for (const candidate of match[1].split(', ')) {
@@ -67,9 +94,7 @@ assert.equal(hosting.public, 'out');
 assert.equal(hosting.trailingSlash, true);
 assertSparkHosting(JSON.parse(read('firebase.json')));
 assert.match(read('out/404.html'), /name="robots" content="noindex/);
-for (const bot of ['OAI-SearchBot', 'Bingbot']) {
-  assert.ok(read('out/robots.txt').includes(`User-Agent: ${bot}`));
-}
+checkRobots(read('out/robots.txt'));
 for (const path of paths) {
   const html = read(file(path));
   assert.match(html, /Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław/);
@@ -129,7 +154,7 @@ for (const path of helpPaths) {
   assert.doesNotMatch(html, /<iframe\b/i, `${path}: Booksy must never be embedded`);
   assert.match(html, /Sprawdź dostępne terminy/);
   assert.doesNotMatch(html, /name="robots" content="[^\"]*noindex/);
-  assert.match(html, /href="https:\/\/booksy\.com\/pl-pl\/357056_[^"?]+" rel="noreferrer"/);
+  assert.match(html, /href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609" rel="noreferrer"/);
 }
 
 const youthPath = '/psychoterapia-mlodziezy-od-15-roku-zycia/';
@@ -183,15 +208,12 @@ for (const [, path, label] of catalogueNames) {
 
 assert.ok(!paths.some(path => /psychologiczne-aspekty-przewleklego-bolu|trudnosci-zwiazane-z-obrazem-ciala/.test(path)));
 
-assert.match(helpIndex, /<dialog[^>]+class="site-search"/);
-assert.doesNotMatch(catalogue, /type="search"/, "Catalogue links do not depend on a search form");
+assert.doesNotMatch(helpIndex, /<dialog[^>]+class="site-search"/);
+assert.doesNotMatch(helpIndex, /type="search"|help-category-nav/, 'Help topics appear without a category search or jump list');
 for (const path of paths) {
   const html = read(file(path));
   if (/^\/blog\/.+\/$/.test(path)) {
-    if (path === '/blog/tworczosc-i-empatia-u-dzieci/') {
-      assert.match(html, /<h2[^>]*>Publikacja źródłowa<\/h2>/);
-      assert.match(html, /href="https:\/\/doi.org\/10\.1016\/j\.tsc\.2026\.102233"/);
-    } else assert.equal((html.match(/id="literatura-i-zrodla"/g) || []).length, 1, `${path}: one bibliography`);
+    assert.equal((html.match(/id="literatura-i-zrodla"/g) || []).length, 1, `${path}: one bibliography`);
   } else if (/^\/slownik-psychologiczny\/[^/]+\/$/.test(path)) {
     assert.equal((html.match(/<h2>Bibliografia<\/h2>/g) || []).length, 1, `${path}: one glossary bibliography`);
   } else {
@@ -231,9 +253,9 @@ for (const path of diagnosisRoutes) {
   assert.match(main, /"@type":"Service"/);
   if (path === diagnosisRoutes[2]) assert.match(main, /"@type":"Offer","price":700/);
   else assert.doesNotMatch(main, /"@type":"Offer"/, `${path}: no unconfirmed diagnostic rate`);
-  const bookings = [...main.matchAll(/<a[^>]+href="https:\/\/booksy\.com\/pl-pl\/357056_[^"?]+" rel="noreferrer">([^<]+)<\/a>/g)];
+  const bookings = [...main.matchAll(/<a[^>]+href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609" rel="noreferrer">([^<]+)<\/a>/g)];
   assert.deepEqual(bookings.map(match => match[1]), [path === diagnosisRoutes[2] ? 'Sprawdź terminy pierwszej konsultacji' : 'Umów standardową konsultację'], `${path}: no claim of direct diagnostic booking`);
-  assert.equal((main.match(/href="https:\/\/booksy\.com\//g) ?? []).length, 1);
+  assert.equal((main.match(/href="https:\/\/twojpsycholog\.pl\//g) ?? []).length, 1);
   assert.match(main, /href="\/kontakt\/"/);
   assert.ok(offerMain.includes(`href="${path}"`), `${path}: visible catalogue link`);
   for (const sibling of diagnosisRoutes.filter(candidate => candidate !== path)) assert.ok(main.includes(`href="${sibling}"`));
@@ -260,7 +282,7 @@ assert.match(read(file(therapyService)), /"@type":"Service","@id":"https:\/\/psy
 for (const html of [offerHtml]) {
   const cards = [...html.matchAll(/<article[^>]*data-therapy-card="true"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, 1);
-  assert.equal((cards[0][1].match(/href="https:\/\/booksy\.com\//g) || []).length, 1);
+  assert.equal((cards[0][1].match(/href="https:\/\/twojpsycholog\.pl\//g) || []).length, 1);
   assert.match(cards[0][1], /Umów konsultację wstępną/);
   for (const path of [therapyService,...therapyReferences]) assert.ok(cards[0][1].includes(`href="${path}"`));
 }
@@ -270,31 +292,54 @@ const knowledgeHub = read(file('/baza-wiedzy/'));
 const knowledgeDestinations = ['/blog/', '/slownik-psychologiczny/', '/informacje-dla-pacjentow/'];
 const grid = knowledgeHub.split('class="knowledge-grid">')[1]?.split('</section></div>')[0];
 assert.ok(grid);
-assert.deepEqual([...grid.matchAll(/<h2><a href="([^"]+)"/g)].map(match => match[1]), knowledgeDestinations);
+assert.deepEqual([...grid.matchAll(/<h2><a class="knowledge-category-link" href="([^"]+)"><svg/g)].map(match => match[1]), knowledgeDestinations);
 for (const destination of ['/faq/', '/kiedy-zglosic-sie-na-terapie/']) {
   assert.ok(knowledgeHub.match(/<main\b[\s\S]*?<\/main>/)?.[0].includes(`href="${destination}"`));
 }
 
 // Existing booking placements only; no third-party frames or consent gate.
-for (const path of ['/kontakt/', ...helpPaths]) {
+for (const path of helpPaths) {
   const html = read(file(path));
-  assert.equal((html.match(/class="practice-booking"/g) ?? []).length,1,`${path}: one booking card`);
-  assert.match(html, /rel="noreferrer">Sprawdź dostępne terminy<\/a>/);
+  assert.equal((html.match(/class="practice-booking"/g) ?? []).length, 1, `${path}: one booking card`);
+  assert.match(html, /rel="noreferrer"><img[^>]*src="\/images\/profiles\/twojpsycholog\.ico"[^>]*\/>Sprawdź dostępne terminy<\/a>/);
   assert.doesNotMatch(html, /booksy\.com\/widget|gabinet-booksy-consent/);
+}
+// The contact page intentionally uses the TwojPsycholog widget, with a plain-link fallback.
+{
+  const contactHtml = read(file('/kontakt/'));
+  assert.equal((contactHtml.match(/class="twojpsycholog-widget-shell"/g) ?? []).length, 1, '/kontakt/: one booking widget');
+  assert.match(contactHtml, /twojpsycholog-widget-fallback[\s\S]*href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609"/);
+  assert.doesNotMatch(contactHtml, /booksy\.com\/widget|gabinet-booksy-consent/);
 }
 for (const path of ['/kontakt/', '/o-mnie/']) {
   const main = read(file(path)).replaceAll('<!-- -->','').match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   for (const label of ['Booksy','ZnanyLekarz','TwójPsycholog','Psycheo','Facebook','Instagram']) {
-    assert.ok(main.includes(`rel="noreferrer">${label} <svg`),`${path}: ${label} link with icon`);
+    assert.ok(new RegExp(`<a href="https://[^\"]+" rel="noreferrer"><img[^>]*src="/images/profiles/[^\"]+"[^>]*><span>${label}</span></a>`).test(main), `${path}: ${label} link with icon`);
   }
 }
 
 const homeMain = homepage.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
-assert.equal((homeMain.match(/<section\b/g) ?? []).length, 6);
-assert.match(homeMain, /<h1[^>]*>Grzegorz Plebaniak<\/h1>/);
-assert.match(homeMain, /Nie musisz wiedzieć, jak nazwać swoje trudności, aby umówić się na spotkanie\./);
-assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|practice-booking|<form\b|"@type":"FAQPage"/);
-assert.equal((homeMain.match(/class="booking" href="https:\/\/booksy\.com/g) ?? []).length, 2);
+assert.doesNotMatch(homepage, /<dialog[^>]+class="site-search"/);
+assert.equal((homeMain.match(/<section\b/g) ?? []).length, 8);
+assert.match(homeMain, /class="intro-call"/);
+assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
+assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
+assert.match(homeMain, /<h1[^>]*>Psycholog we Wrocławiu<\/h1>/);
+assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
+assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);
+assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|"@type":"FAQPage"/);
+assert.match(homeMain, /<form class="practice-contact-form"|<h3>Pytania przed wizytą<\/h3>/);
+assert.match(homeMain, /class="personal-option personal-option-paid"/);
+assert.match(homeMain, /class="personal-option-meta">200(?:<!--[\s\S]*?-->)?\s* zł[\s\S]*?50 min/);
+assert.match(homeMain, /class="personal-option personal-option-free"[\s\S]*?Bez zobowiązań[\s\S]*?15 minut[\s\S]*?Umów bezpłatną rozmowę/);
+assert.match(homeMain, /href="#home-konsultacja">Jak wygląda konsultacja\?<\/a>/);
+assert.ok(homeMain.indexOf('id="home-konsultacja"') < homeMain.indexOf('id="tematy-konsultacji"'));
+assert.match(homeMain, /href="\/o-mnie\/">Poznaj mnie<\/a>/);
+assert.match(homeMain, /<section id="o-mnie"/);
+for (const path of ['/konsultacje-psychologiczne-wroclaw/', '/psychoterapia-psychodynamiczna-wroclaw/', '/diagnoza-psychologiczna-wroclaw/']) {
+  assert.ok(homeMain.includes(`href="${path}"`), path);
+}
+assert.equal((homeMain.match(/class="booking" href="https:\/\/twojpsycholog\.pl/g) ?? []).length, 2);
 for(const anchor of ['/oferta/','/psycholog-wroclaw/','/psychoterapeuta-wroclaw/',...diagnosisRoutes,
   '/psychoedukacja/','/psychoterapia-dorosli/','/psychoterapia-mlodziezy-od-15-roku-zycia/','/psychoterapia-online/',...knowledgeDestinations,'/faq/']) {
   assert.ok(homepage.match(/<header\b[\s\S]*?<\/header>/)?.[0].includes(`href="${anchor}"`),anchor);

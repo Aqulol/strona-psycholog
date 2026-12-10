@@ -1,4 +1,5 @@
 import {officeId} from '../../lib/entities';
+import IntroCall from '../../components/IntroCall';
 import {Crumbs} from '../../components/Site';
 import {details,meta} from '../../lib/site';
 import { adhdAssessment, adhdDuration, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
@@ -73,6 +74,7 @@ export default function CennikPage() {
           ))}
         </div>
 
+        <IntroCall/>
         <section className="diagnostic-note"><h2>Diagnoza psychologiczna i diagnoza osobowości</h2>
           <p><a href={services.general.href}>Diagnoza psychologiczna</a> i <a href={services.personality.href}>diagnoza osobowości</a>: pierwsza konsultacja {firstAssessmentConsult}. Dalszy zakres ustalamy indywidualnie.</p>
           <p>{psychoeducationTerms} Nie ma odrębnej stawki.</p>

@@ -1,8 +1,8 @@
 {
   "/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:b874d64710d0c2b286e9c4eb2882952f759e0d91edff5adc0ddc271402006d84",
-    "evidence": "Osobista strona główna: przedstawienie psychologa, konsultacja i kontakt"
+    "date": "2026-11-29",
+    "fingerprint": "v1:606f6bcdc271c1e97cc6f4cb76479e1f87ce43d92cf248cbc607fd935d627f93",
+    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/baza-wiedzy/": {
     "date": "2026-11-26",
@@ -14,15 +14,10 @@
     "fingerprint": "v1:e36a9f150cdd9eaf67c616563fe96b23d559fa6f5ec511a075b0b88854eb51b1",
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
   },
-  "/blog/tworczosc-i-empatia-u-dzieci/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:2f1e20a67ce211125fc91619e8fa79739dd5bbbf8a753654ef2c61e787560c0f",
-    "evidence": "Rozbudowa informacji diagnostycznych i pacjenckich, cennika, prezentacji gabinetu, profilu naukowego oraz redakcyjne materiały i narzędzia."
-  },
   "/cennik/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:53338fb47500386ffe197ef9b2734aad03a9febf6fae2db3f926081c7ef14094",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-11-29",
+    "fingerprint": "v1:cd993ca3ef45187c4c8fe5b3a3110387303e46b2b0d55e36c1964346d842e694",
+    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/diagnoza-adhd-wroclaw/": {
     "date": "2026-11-26",
@@ -40,9 +35,9 @@
     "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
   },
   "/faq/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:b87009642644586b0b069970898ff73c331a4e35b29164fb8dda0079b6981d70",
-    "evidence": "Przeniesiono odpowiedzi o pierwszej konsultacji, skierowaniu i decyzji o terapii"
+    "date": "2026-11-29",
+    "fingerprint": "v1:1b5d9ae96987d029bfef1e45c5b98a8484cc26018949c35a1073ee0e018c0e2d",
+    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/gabinet-wroclaw/": {
     "date": "2026-11-26",
@@ -64,20 +59,30 @@
     "fingerprint": "v1:691c5d8e6efbb6db523da3f591d545a0749fd0c240c27c8566bb0e9c4f9826ca",
     "evidence": "Zmiana redakcyjna tego etapu: porównanie form pomocy, przygotowanie do wizyty, opis zakresu, kontakt i dojazd; potwierdzona różnicą treści względem eksportu 35ce157."
   },
+  "/kiedy-zglosic-sie-na-terapie/": {
+    "date": "2026-11-29",
+    "fingerprint": "v1:772f35cffcf58b7222142583b0da5c88effcd944ccbc9307d6d468aeffc2965f",
+    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
+  },
   "/konsultacja-diagnostyczna-wroclaw/": {
     "date": "2026-11-26",
     "fingerprint": "v1:4b928b79b3d5371f53ea5568dcdc437f3578833ee813849e8fbb8faf2cfd2c17",
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
   },
+  "/konsultacje-psychologiczne-wroclaw/": {
+    "date": "2026-11-28",
+    "fingerprint": "v1:58a098a1f01e277774c5cb3e51762fa4a865bfdc77349b13f839eb52fb8e6d82",
+    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+  },
   "/kontakt/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:4119c88193a03d891a94407b265ae8d7d25e11927cdc3f65841e169bf78104b5",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-11-29",
+    "fingerprint": "v1:1137fa2a49011463d2d860a1c4407f48b2499674b21ad13a82ad49ce9baff59e",
+    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/o-mnie/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:ee276e6202be477d1c09f1de7c1de23bc85ad0e260f8379b896537ffa8108472",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-11-28",
+    "fingerprint": "v1:9f16f08cfaaff90efab1994f20f229b9173c906a9aa659ac4daee83fae2123b3",
+    "evidence": "Zaktualizowano prezentację specjalisty i odnośnik do jego profilu"
   },
   "/oferta/": {
     "date": "2026-11-26",
@@ -105,14 +110,44 @@
     "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
   },
   "/psycholog-wroclaw/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:8fbf7946d2c0d434a2da7d8b4d8ca73b3cc513d9955744ce918e69ec2fddd8c7",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-11-29",
+    "fingerprint": "v1:05efd31e10ecb1603eeee26893d08c6b2b00ede66d356e4fbfdc21b01c6b4ee7",
+    "evidence": "Doprecyzowano nagłówek i tytuł oferty psychologicznej"
+  },
+  "/psychoterapia-indywidualna-wroclaw/": {
+    "date": "2026-11-28",
+    "fingerprint": "v1:adba46574b449fa03393a2c29f052dcaaa3e19c35f7caea4291e283c89bae020",
+    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+  },
+  "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
+    "date": "2026-11-29",
+    "fingerprint": "v1:74f2e8d66d8af10002107285943c62b06eb9a25153a8b77e771c101f16e8ac02",
+    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
+  },
+  "/psychoterapia-psychodynamiczna-wroclaw/": {
+    "date": "2026-11-28",
+    "fingerprint": "v1:f1bbfbe3618e4a71bfbe5f60e12555c74c9d9c38b0d947d238dc66ad8b0a8837",
+    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+  },
+  "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
+    "date": "2026-11-28",
+    "fingerprint": "v1:93e523da211185ed5f4124333cb40c55b4b4febf5bc453f13e52cc7f42cd7827",
+    "evidence": "Doprecyzowano zakres pomocy i cel pierwszej konsultacji"
+  },
+  "/w-czym-pomagam/borderline/": {
+    "date": "2026-11-29",
+    "fingerprint": "v1:aa70500f543585ba7555c2276547b6d34a82b1333f5e7368b764cc6adbb9f93b",
+    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
   },
   "/w-czym-pomagam/wypalenie-zawodowe/": {
     "date": "2026-11-26",
     "fingerprint": "v1:39f907c089574050c6a2e13096216c4060874d315bef6aafa0dbcb488360c872",
     "evidence": "Zmiana redakcyjna tego etapu: porównanie form pomocy, przygotowanie do wizyty, opis zakresu, kontakt i dojazd; potwierdzona różnicą treści względem eksportu 35ce157."
+  },
+  "/w-czym-pomagam/zaburzenia-osobowosci/": {
+    "date": "2026-11-29",
+    "fingerprint": "v1:fd542fb1974238e341ed3ab9280b4ba308e0eeba8af151461ebf53d13ce486a5",
+    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
   },
   "/w-czym-pomagam/zrozumienie-siebie/": {
     "date": "2026-11-26",

@@ -26,7 +26,7 @@ function TherapyCard() {
     <ServiceIcon name={icon}/><h3><a href={href}>{name}</a></h3><p>{description}</p>
     <p className="offer-meta">{audience} · {rate?.price} zł / {rate?.duration} za sesję</p>
     <TherapyReadingLinks/>
-    <div className="offer-actions"><a className="booking" href={config.booksyUrl} rel="noreferrer">Umów konsultację wstępną</a></div>
+    <div className="offer-actions"><a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację wstępną</a></div>
   </article>;
 }
 export function ServiceIcon({ name }: {name:string}) {

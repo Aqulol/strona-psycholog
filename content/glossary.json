@@ -1,5 +1,22 @@
 [
   {
+    "slug": "superwizja",
+    "term": "Superwizja",
+    "category": "Proces terapeutyczny",
+    "status": "published",
+    "definition": "Superwizja to konsultacja zawodowa, podczas której psychoterapeuta omawia swoją pracę z doświadczonym superwizorem.",
+    "explanation": "Psychoterapeuta może przyjrzeć się temu, jak rozumie trudności pacjenta, jak przebiega terapia i gdzie warto zmienić sposób pracy. Superwizja obejmuje również pytania o granice i bezpieczeństwo terapii. Obowiązuje w niej poufność. Omawia się informacje potrzebne do pracy nad danym pytaniem.",
+    "distinction": "Superwizja dotyczy pracy psychoterapeuty. Pacjent nadal spotyka się ze swoim terapeutą i może go zapytać, jak w jego gabinecie wygląda superwizja oraz jak chroniona jest poufność.",
+    "examples": [],
+    "related": ["przeciwprzeniesienie"],
+    "sources": ["ptppd-etyka"],
+    "links": [
+      {"href": "/o-mnie/#superwizja", "label": "Jak korzystam z superwizji"},
+      {"href": "/blog/jak-wybrac-psychoterapeute/", "label": "O co zapytać przed wyborem psychoterapeuty"}
+    ],
+    "synonyms": []
+  },
+  {
     "slug": "mechanizmy-obronne",
     "term": "Mechanizmy obronne",
     "category": "Mechanizmy obronne",

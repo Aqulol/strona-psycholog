@@ -5,7 +5,7 @@ export type HelpCategory = { title: string; icon: IconName; tone: string; topics
 
 export function HelpLinks({ topics }: { topics: HelpLink[] }) {
   return <ul className="help-links" role="list">
-    {topics.map(({ href, label, icon }) => <li key={href} data-filter-row="">
+    {topics.map(({ href, label, icon }) => <li key={href}>
       <a href={href}><HelpTopicIcon name={icon}/><span>{label}</span><HelpTopicIcon name="ChevronRight" size={15}/></a>
     </li>)}
   </ul>;
@@ -29,7 +29,7 @@ const descriptions: Record<string,string> = {
 
 export default function HelpCategoryCard({ category,id }: { category: HelpCategory; id:string }) {
   const { title, topics } = category;
-  return <div id={id} className="help-category" data-filter-group={title}>
+  return <div id={id} className="help-category">
     <div className="help-category-heading"><HelpBadge {...category}/><h3>{title}</h3></div>
     <p className="help-category-description">{descriptions[title]} <span>· {topics.length} tematów</span></p>
     <HelpLinks topics={topics.slice(0, 4)}/>

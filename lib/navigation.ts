@@ -4,11 +4,11 @@ import { paths } from './site';
 import { servicePaths } from './service-paths';
 
 const menuItems = (keys:readonly ServiceKey[]) => keys.map(key => {
-  const {href,name,status} = services[key];
-  return { href, name, guide:status !== 'provided' };
+  const {href,name} = services[key];
+  return { href, name };
 });
-export type MenuItem = {href:string;name:string;guide:boolean};
-const item = (name:string, href:string):MenuItem => ({name,href,guide:false});
+export type MenuItem = {href:string;name:string};
+const item = (name:string, href:string):MenuItem => ({name,href});
 type Column = {label:string;href:string;items:MenuItem[]};
 export type NavigationGroup = {label:string;href:string} & (
   {kind:'link'} | {kind:'list';items:MenuItem[]} | {kind:'mega';columns:Column[]}

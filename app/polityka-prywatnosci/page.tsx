@@ -25,7 +25,7 @@ export default function Page() {
             gpplebaniak@gmail.com
           </a>
         </li>
-        <li className="leading-8">telefon: +48 693087574</li>
+        <li className="leading-8">telefon: {config.phone}</li>
       </ul>
       <p className="mt-3 leading-8">
         To ten sam adres, na który można zgłaszać się w sprawach umówienia wizyty. Jeśli wiadomość dotyczy danych
@@ -79,8 +79,11 @@ export default function Page() {
           <strong>Google LLC</strong> - hosting strony (Firebase), przechowywanie archiwalnych wiadomości z dawnego formularza (Firestore); dane mogą być przekazywane do Stanów Zjednoczonych;
         </li>
         <li className="leading-8">
-          <strong>Booksy</strong> - platforma, za pośrednictwem której można rezerwować wizyty online; dane podane
-          podczas rezerwacji są przetwarzane zgodnie z zasadami i polityką prywatności Booksy;
+          <strong>TwojPsycholog</strong> - platforma, za pośrednictwem której można rezerwować wizyty online; dane podane
+          podczas rezerwacji są przetwarzane zgodnie z zasadami i polityką prywatności TwojPsycholog;
+        </li>
+        <li className="leading-8">
+          <strong>Booksy</strong> - zewnętrzny profil zawodowy; po przejściu do tego profilu dalsze przetwarzanie danych podlega zasadom i polityce prywatności Booksy;
         </li>
         <li className="leading-8">
           <strong>ZnanyLekarz</strong> - odnośnik do zewnętrznego profilu. Po przejściu do serwisu
@@ -102,7 +105,9 @@ export default function Page() {
       </p>
 
       <h2 className="mt-8 text-3xl">Formularz kontaktowy</h2>
-      <p className="mt-3 leading-8">Po uruchomieniu wysyłki dane formularza (imię, e-mail, opcjonalny telefon i temat oraz treść) są przekazywane przez Cloudflare Workers do Resend i dalej do skrzynki gabinetu. Cloudflare przetwarza też dane połączenia, w tym adres IP na potrzeby ochrony przed spamem. Dostawcy mogą przetwarzać dane poza EOG; do transferów stosuje się odpowiednie zabezpieczenia, w tym standardowe klauzule umowne, gdy są wymagane. Witryna nie zapisuje nowych zgłoszeń w Firestore ani nie przekazuje treści do analityki.</p>
+      <p className="mt-3 leading-8">Dane formularza kontaktowego (imię, e-mail, opcjonalny telefon i temat oraz treść) i formularza rozmowy organizacyjnej (telefon i dogodna pora) są przekazywane przez Cloudflare Workers do Resend i dalej do skrzynki gabinetu. Cloudflare przetwarza też dane połączenia, w tym adres IP na potrzeby ochrony przed spamem. Dostawcy mogą przetwarzać dane poza EOG; do transferów stosuje się odpowiednie zabezpieczenia, w tym standardowe klauzule umowne, gdy są wymagane. Witryna nie zapisuje nowych zgłoszeń w Firestore ani nie przekazuje treści do analityki.</p>
+      <h2 className="mt-8 text-3xl">Rezerwacja w kalendarzu</h2>
+      <p className="mt-3 leading-8">Przy rezerwacji terminu przez kalendarz przetwarzamy imię, adres e-mail, numer telefonu i wybrany termin. Dane rezerwacji są przechowywane w Firebase/Firestore i są dostępne wyłącznie administratorowi gabinetu; służą do obsługi i potwierdzenia wizyty oraz mogą zostać przekazane do Resend w celu wysłania powiadomienia na skrzynkę gabinetu. Formularz rezerwacji nie służy do opisywania trudności ani przekazywania danych medycznych.</p>
       <h2 className="mt-8 text-3xl">Okres przechowywania danych</h2>
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
@@ -151,12 +156,12 @@ export default function Page() {
 
       <h2 id="cookies" className="mt-8 text-3xl">Cookies</h2>
       <p className="mt-3 leading-8">{conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) ? 'Strona nie uruchamia narzędzi marketingowych. Pomiar skuteczności jest domyślnie wyłączony.' : 'Strona nie uruchamia analityki ani narzędzi marketingowych.'}</p>
-      <p className="mt-3 leading-8">Witryna nie osadza kalendarza Booksy ani widgetów profili zewnętrznych. Po kliknięciu linku użytkownik przechodzi do serwisu dostawcy bez nagłówka Referer. Dalsze przetwarzanie podlega zasadom tego serwisu, np. <a href="https://booksy.com/pl-pl/p/privacy" rel="noreferrer">polityce prywatności Booksy</a>.</p>
+      <p className="mt-3 leading-8">Witryna nie osadza kalendarza TwojPsycholog ani widgetów profili zewnętrznych. Po kliknięciu linku użytkownik przechodzi do serwisu dostawcy bez nagłówka Referer. Dalsze przetwarzanie podlega zasadom tego serwisu, np. <a href="https://twojpsycholog.pl/polityka-prywatnosci/" rel="noreferrer">polityce prywatności TwojPsycholog</a> lub <a href="https://booksy.com/pl-pl/p/privacy" rel="noreferrer">polityce prywatności Booksy</a> w przypadku otwarcia profilu zawodowego.</p>
       <p className="mt-3 leading-8">Mapa Google ładuje się dopiero po wybraniu opcji jej wyświetlenia. Przy wczytaniu mapy dostawca otrzymuje dane połączenia i może używać własnych plików cookies. Ustawienia cookies można zmienić w przeglądarce.</p>
 
       {conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) && <>
         <h2 id="pomiar-skutecznosci" className="mt-8 text-3xl">Opcjonalny pomiar skuteczności</h2>
-        <p className="mt-3 leading-8">Na podstawie osobnej zgody zliczamy kliknięcia w link do Booksy, telefon, e-mail i cennik oraz potwierdzenia przyjęcia formularza do wysyłki. Nie mierzymy rozpoczęcia ani zakończenia rezerwacji. Do Cloudflare przesyłamy wyłącznie nazwę działania, bez treści formularza, adresu odwiedzanej podstrony ani identyfikatora. Cloudflare otrzymuje techniczne dane połączenia, w tym IP, i może je przetwarzać poza EOG. Aplikacja nie zapisuje tych danych do licznika.</p>
+        <p className="mt-3 leading-8">Na podstawie osobnej zgody zliczamy kliknięcia w link do TwojPsycholog, telefon, e-mail i cennik oraz potwierdzenia przyjęcia formularza do wysyłki. Nie mierzymy rozpoczęcia ani zakończenia rezerwacji. Do Cloudflare przesyłamy wyłącznie nazwę działania, bez treści formularza, adresu odwiedzanej podstrony ani identyfikatora. Cloudflare otrzymuje techniczne dane połączenia, w tym IP, i może je przetwarzać poza EOG. Aplikacja nie zapisuje tych danych do licznika.</p>
         <p className="mt-3 leading-8">W bazie pozostaje licznik dzienny według rodzaju działania, bez historii poszczególnych osób. Liczniki w aktywnej bazie przechowujemy przez 90 dni; kopie techniczne dostawcy mogą wygasać później. Ustawienie zgody jest zapisywane w pamięci lokalnej. Można je zmienić w stopce w „Ustawieniach prywatności”. Wycofanie nie wpływa na wcześniejszy pomiar i nie usuwa sum, których nie można przypisać do osoby. Brak zgody nie ogranicza dostępu do strony, formularza ani rezerwacji.</p>
       </>}
 
@@ -178,7 +183,7 @@ export default function Page() {
         Podanie danych kontaktowych jest dobrowolne, ale niezbędne, aby odpowiedzieć na zapytanie.
         Konsekwencją niepodania danych jest brak możliwości obsługi zapytania.
       </p>
-      <SeeAlso links={[[paths.contact,'Kontakt'],[paths.faq,'Pytania organizacyjne']]}/>
+      <SeeAlso currentPath="/polityka-prywatnosci/" links={[[paths.contact,'Kontakt'],[paths.faq,'Pytania organizacyjne']]}/>
     </main>
   );
 }

@@ -78,7 +78,7 @@ Podczas udostępniania w social media nie było jawnego `og:url`. **Naprawa:** d
 - ✅ **Logo:** `logo.webp` (12,7 kB zamiast 232 kB, -95%) używane w headerze; `logo.png` pozostaje tylko dla schema.org.
 - ✅ **PWA/manifest:** `public/manifest.json`, `theme-color`, favicony z atrybutami `sizes` (32/192/512).
 - ✅ **Bezpieczeństwo:** `Content-Security-Policy` + `Permissions-Policy` w nagłówkach Firebase Hosting.
-- ✅ **Wzmianka o lokalizacji:** sekcja „Gabinet” informuje o miejscu przyjęć: centrumrownowagi.com, Zygmunta Krasińskiego 13, 50-529 Wrocław.
+- ✅ **Wzmianka o lokalizacji:** sekcja „Gabinet” informuje o miejscu przyjęć: centrumrownowagi.com, Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław.
 - ✅ **Porządek w repo:** usunięto z gita `workspace-*.zip` i oryginalne JPG-i (wersje WebP są w `public/images/`); wzorce dodane do `.gitignore`.
 
 ---
@@ -106,7 +106,7 @@ Podczas udostępniania w social media nie było jawnego `og:url`. **Naprawa:** d
 - **Struktura danych:** LocalBusiness ma `url`, `logo`, `image`, `hasMap` i `geo`; do uzupełnienia pozostają potwierdzone godziny przyjęć (`openingHours`).
 
 ### 3.3. SEO lokalne - ⚠️ najważniejsza rekomendacja poza kodem
-Aktualne dane lokalizacyjne na stronie: **Grzegorz Plebaniak**, Zygmunta Krasińskiego 13, 50-529 Wrocław, tel. +48 693 087 574, e-mail gpplebaniak@gmail.com. Miejsce przyjęć wskazane na stronie: [centrumrownowagi.com](http://centrumrownowagi.com).
+Aktualne dane lokalizacyjne na stronie: **Grzegorz Plebaniak**, Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław, tel. +48 693 087 574, e-mail gpplebaniak@gmail.com. Miejsce przyjęć wskazane na stronie: [centrumrownowagi.com](http://centrumrownowagi.com). Część profili zewnętrznych publikuje skrócone lub starsze dane (Krasińskiego 13 / kod 50-529), dlatego wymagają ręcznego potwierdzenia przez właściciela.
 
 **Rekomendacja:** porównać aktualny zestaw NAP (Name/Address/Phone) ze stroną z wizytówką Google, ZnanyLekarz i katalogami (np. locarate.pl), a ewentualne nieaktualne dane poprawić. Spójność nazwy, adresu i telefonu wspiera lokalne SEO.
 
@@ -144,7 +144,7 @@ Aktualne dane lokalizacyjne na stronie: **Grzegorz Plebaniak**, Zygmunta Krasiń
 
 ### P0 - najwyższy priorytet
 1. **Wdróż poprawki** (`npm run build && firebase deploy --only hosting,firestore`) i zrób checklistę 4.2. Bez deploya naprawa kanonikali nie dotrze na produkcję.
-2. **Ujednolić NAP/markę.** Na stronie podano markę osobistą **Grzegorz Plebaniak** oraz aktualne miejsce przyjęć i dane kontaktowe: Zygmunta Krasińskiego 13, 50-529 Wrocław; centrumrownowagi.com; telefon +48 693 087 574; e-mail gpplebaniak@gmail.com. Do sprawdzenia poza stroną: Google Business Profile, ZnanyLekarz i katalogi (locarate) - ich dane NAP powinny być aktualne i zgodne ze stroną.
+2. **Ujednolić NAP/markę.** Na stronie podano markę osobistą **Grzegorz Plebaniak** oraz aktualne miejsce przyjęć i dane kontaktowe: Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław; centrumrownowagi.com; telefon +48 693 087 574; e-mail gpplebaniak@gmail.com. Do sprawdzenia poza stroną: Google Business Profile, ZnanyLekarz i katalogi (locarate) - część profili pokazuje skrócone/starsze dane, więc nie zmieniałem ich bez potwierdzenia adresu.
 3. **Google Business Profile:** utworzyć/zweryfikować wizytówkę „Grzegorz Plebaniak - psycholog”, dane NAP identyczne ze stroną, kategoria „Psychologist”, link do strony, zdjęcia gabinetu.
 
 ### P1 - ważne, nieduży wysiłek
@@ -200,3 +200,29 @@ Po wdrożeniu (konieczne, aby poprawki trafiły na produkcję):
 | RODO/prywatność | 9,5/10 (baner z odmową + Consent Mode v2; do dopięcia: retencja GA4) |
 
 **Najważniejsze teraz:** (1) wdrożyć build na produkcję (pkt 6), (2) w GSC zażądać indeksacji 6 artykułów i /cennik/, (3) ujednolicić NAP w Google Business Profile, ZnanyLekarz i katalogach, (4) uzupełnić godziny przyjęć w `lib/config.ts`, (5) regularnie publikować artykuły (2-4/mies.).
+
+---
+
+## 8. Weryfikacja uzupełniająca — 2026-12-06
+
+Po aktualizacji zależności wykonano ponowny build i wdrożenie na Firebase Hosting (`psychologplebaniak-e4480`).
+
+| Kontrola | Wynik |
+|---|---|
+| Build Next.js / eksport statyczny | ✅ 204 wygenerowane trasy, 199 stron kanonicznych |
+| Sitemap i linkowanie | ✅ 199 stron, 0 osieroconych, maks. głębokość 2 |
+| Testy eksportu, indeksowalności, treści i przekierowań | ✅ wszystkie zakończone kodem 0 |
+| Test kalendarza i diagnostyki bloga | ✅ zakończone kodem 0 |
+| axe-core WCAG 2A/2AA | ✅ 199/199 stron bez naruszeń; 3 strony z ostrzeżeniami `incomplete` do ręcznego przeglądu kontrastu |
+| Geometria responsywna | ✅ 199 stron × 390 px i 1440 px, brak przepełnień/przesunięć |
+| Linki zewnętrzne | ✅ 75 adresów; oczekiwane redirecty DOI, ZnanyLekarz i TwojPsycholog; UODO niedostępne z hosta testowego |
+| NAP | ✅ nazwa/adres na stronie i profilach; telefon/e-mail są ukryte przez serwisy zewnętrzne |
+| Zależności produkcyjne | ✅ Firebase 13.4.0, `npm audit --omit=dev --audit-level=high`: 0 podatności |
+| Lighthouse mobile (publiczna domena) | ✅ performance 0.91, accessibility/best-practices/SEO 1.0; LCP 2.6 s, TBT 150 ms, CLS 0 |
+| Google Rich Results (po wdrożeniu) | ✅ 2 prawidłowe elementy: LocalBusiness i Organization; dodano `image` oraz `priceRange`, aby usunąć pokazane ostrzeżenia opcjonalne |
+
+Pomiar Lighthouse desktop po wdrożeniu był niestabilny (`NO_NAVSTART`) mimo poprawnej odpowiedzi HTTP i udanego pomiaru mobile; poprzedni wiarygodny raport desktopowy pozostaje punktem odniesienia (performance 1.0, LCP 654 ms, TBT 0 ms, CLS 0). Nie oznacza to błędu strony, tylko błąd nagrywania śladu przez Lighthouse w tym środowisku.
+
+### Poza zakresem automatycznej weryfikacji
+
+Google Rich Results jest dostępny w zalogowanej sesji i potwierdził 2 prawidłowe elementy; Google może jeszcze przez pewien czas pokazywać zapisany wynik sprzed wdrożenia. Nie mam dostępu do prywatnych danych Google Business Profile ani do zapytań z raportu skuteczności GSC, a NVDA/JAWS nie są dostępne w tym środowisku. Te czynności wymagają ręcznego wykonania przez właściciela (checklista znajduje się w pkt 4.2).

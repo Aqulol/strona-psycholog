@@ -124,7 +124,7 @@ def intent(route):
         '/psychoterapia-mlodziezy-od-15-roku-zycia/':'Pomoc od 15. roku życia, zgoda, udział opiekunów i poufność',
         '/kiedy-zglosic-sie-na-terapie/':'Wybór obszaru trudności: katalog tematyczny, nie katalog usług',
         '/o-mnie/':'Tożsamość, wykształcenie i szkolenie autora',
-        '/gabinet-wroclaw/':'Lokalizacja, dojazd i zdjęcia placówki',
+        '/gabinet-wroclaw/':'Lokalizacja i dojazd do placówki',
         '/cennik/':'Stawki za sesje i zapytanie o koszt diagnozy',
         '/kontakt/':'Dane i kanały kontaktu z gabinetem',
         '/faq/':'Pytania organizacyjne przed wizytą',

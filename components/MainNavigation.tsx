@@ -5,8 +5,8 @@ import { ChevronDown } from 'lucide-react';
 import type { MenuItem, NavigationGroup } from '../lib/navigation';
 
 function ServiceLinks({ items }: {items: readonly MenuItem[]}) {
-  return <ul role="list">{items.map(({href,name,guide}) =>
-    <li key={href}><a href={href}>{name}{guide && <small className="menu-guide">Informacja</small>}</a></li>
+  return <ul role="list">{items.map(({href,name}) =>
+    <li key={href}><a href={href}>{name}</a></li>
   )}</ul>;
 }
 

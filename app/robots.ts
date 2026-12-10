@@ -5,8 +5,9 @@ export const dynamic = 'force-static';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
+      { userAgent: ['Googlebot', 'Google-InspectionTool', 'GoogleOther'], allow: '/' },
       { userAgent: '*', allow: '/' },
-      { userAgent: ['OAI-SearchBot', 'Bingbot'], allow: '/' },
+      { userAgent: ['GPTBot', 'ClaudeBot'], disallow: '/' },
     ],
     sitemap: `${domain}/sitemap.xml`,
   };

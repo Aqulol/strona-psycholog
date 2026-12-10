@@ -10,7 +10,7 @@ export const entities = {
   '@graph': [
     { '@type': 'WebSite', '@id': websiteId, url: `${domain}/`, name: config.name, inLanguage: 'pl', publisher: { '@id': personId } },
     { '@type': 'Person', '@id': personId, name: config.name, jobTitle: 'Psycholog, psychoterapeuta w trakcie szkolenia', url: domain + paths.about, image: `${domain}/images/portret2.webp`, alumniOf: { '@type': 'CollegeOrUniversity', name: 'Uniwersytet Wrocławski' }, workLocation: { '@id': officeId }, sameAs: [...professionalProfiles,...socialProfiles].map(({href}) => href) },
-    { '@type': 'LocalBusiness', '@id': officeId, name: `Gabinet psychologiczny ${config.name}`, url: domain + paths.office, telephone: config.phone, email: config.email, image: `${domain}/images/gabinet.webp`, hasMap: config.mapsLink, address: { '@type': 'PostalAddress', streetAddress: config.streetAddress, postalCode: config.postal, addressLocality: 'Wrocław', addressCountry: 'PL' } },
+    { '@type': 'LocalBusiness', '@id': officeId, name: `Gabinet psychologiczny ${config.name}`, url: domain + paths.office, image: `${domain}/images/portret2.webp`, priceRange: '200 zł / 50 min', telephone: config.phoneInternational, email: config.email, hasMap: config.mapsLink, address: { '@type': 'PostalAddress', streetAddress: config.streetAddress, postalCode: config.postal, addressLocality: 'Wrocław', addressCountry: 'PL' } },
   ],
 };
 

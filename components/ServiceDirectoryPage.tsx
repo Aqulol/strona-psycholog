@@ -11,7 +11,7 @@ import { OfferGroups, TherapyReadingLinks } from './ServiceCards';
 type Kind = keyof typeof servicePaths;
 const metadataByKind = {
   psychologist: {
-    h1: 'Psycholog we Wrocławiu', title: 'Psycholog we Wrocławiu | Grzegorz Plebaniak',
+    h1: 'Konsultacje i diagnostyka psychologiczna we Wrocławiu', title: 'Konsultacje i diagnostyka psychologiczna Wrocław | Plebaniak',
     description: 'Prywatny gabinet psychologa we Wrocławiu. Poznaj dostępne konsultacje, diagnostykę psychologiczną i indywidualną psychoedukację oraz zasady kontaktu.',
   },
   therapist: {
@@ -42,7 +42,7 @@ function Practical({ orientational = false }: { orientational?: boolean }) {
       <p>Przyjmuję we Wrocławiu przy ul. {config.address} oraz <a href={services.onlineConsult.href}>online</a>. Standardowa konsultacja trwa {services.consult.rate?.duration} i kosztuje {services.consult.rate?.price} zł. Szczegóły zawiera <a href="/cennik/">cennik</a>.</p>
     </Section>
     <Section title="Rezerwacja wizyty">
-      <p>W Booksy można umówić standardową konsultację psychologiczną. W sprawach organizacyjnych można też <a href={paths.contact}>skontaktować się telefonicznie lub mailowo</a>.</p>
+      <p>W TwojPsycholog można umówić standardową konsultację psychologiczną. W sprawach organizacyjnych można też <a href={paths.contact}>skontaktować się telefonicznie lub mailowo</a>.</p>
       <p><Booking/></p>
     </Section>
   </>;

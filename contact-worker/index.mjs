@@ -3,6 +3,19 @@ const LIMIT = 8192;
 const MAILBOX = /^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
 const FIELDS = {name:80, email:160, phone:24, subject:120, message:1000, website:0};
 
+function validPhone(phone) {
+  return /^\+?[0-9 ()-]+$/.test(phone) && /^\d{7,15}$/.test(phone.replace(/\D/g,''));
+}
+
+function validateCallback(value) {
+  if (Object.keys(value).length !== 4 || value.website !== '' ||
+      typeof value.phone !== 'string' || value.phone.length > 24 || !validPhone(value.phone.trim()) ||
+      typeof value.time !== 'string' || value.time.length > 80 || !value.time.trim() ||
+      /[\u0000-\u001f\u007f]/u.test(value.phone + value.time)) return null;
+  return {subject:'Prośba o bezpłatną rozmowę',
+    text:`Numer do oddzwonienia: ${value.phone.trim()}\nDogodna pora: ${value.time.trim()}`};
+}
+
 async function readPayload(request) {
   if (Number(request.headers.get('Content-Length')) > LIMIT) throw new RangeError();
   const reader = request.body?.getReader();
@@ -27,7 +40,9 @@ async function readPayload(request) {
 
 function validate(value) {
   const rules = Object.entries(FIELDS);
-  if (!value || typeof value !== 'object' || Object.keys(value).length !== rules.length) return null;
+  if (!value || typeof value !== 'object') return null;
+  if (value.kind === 'callback') return validateCallback(value);
+  if (Object.keys(value).length !== rules.length) return null;
   if (value.website !== '') return null;
   const clean = {};
   for (const [key,max] of rules) {
@@ -37,8 +52,12 @@ function validate(value) {
     clean[key] = raw.trim();
   }
   if (clean.name.length < 2 || !MAILBOX.test(clean.email) || clean.message.length < 10) return null;
-  if (clean.phone && (!/^\+?[0-9 ()-]+$/.test(clean.phone) || !/^\d{7,15}$/.test(clean.phone.replace(/\D/g,'')))) return null;
-  return clean;
+  if (clean.phone && !validPhone(clean.phone)) return null;
+  const text = [
+    `Imię: ${clean.name}`, `E-mail: ${clean.email}`,
+    clean.phone && `Telefon: ${clean.phone}`, clean.subject && `Temat: ${clean.subject}`,
+  ].filter(Boolean).join('\n') + `\n\n${clean.message}`;
+  return {reply_to:clean.email,subject:'Wiadomość z formularza gabinetu',text};
 }
 
 export default {
@@ -74,14 +93,11 @@ export default {
         headers.set('Retry-After','60');
         return fail(429,'rate');
       }
-      const text = [
-        `Imię: ${data.name}`, `E-mail: ${data.email}`,
-        data.phone && `Telefon: ${data.phone}`, data.subject && `Temat: ${data.subject}`,
-      ].filter(Boolean).join('\n') + `\n\n${data.message}`;
+      // Workers supports manual redirects. Never forward the API key to a redirected URL.
       const response = await fetch('https://api.resend.com/emails',{
-        method:'POST', redirect:'error', signal:AbortSignal.timeout(12_000),
+        method:'POST', redirect:'manual', signal:AbortSignal.timeout(12_000),
         headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`,'Content-Type':'application/json'},
-        body:JSON.stringify({from:env.MAIL_FROM,to:[RECIPIENT],reply_to:data.email,subject:'Wiadomość z formularza gabinetu',text}),
+        body:JSON.stringify({from:env.MAIL_FROM,to:[RECIPIENT],...data}),
       });
       if (response.status === 429) return fail(429,'provider_limit');
       if (!response.ok) return fail(503,'delivery_unconfirmed');

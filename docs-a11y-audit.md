@@ -108,3 +108,9 @@ Strona przechodzi kontrolę WCAG 2.2 AA (axe-core: 0 naruszeń na wszystkich trz
 sprawdzanych stronach) w zakresie objętym audytem. Wprowadzono 4 minimalne poprawki
 (8 plików, 8 linii), wszystkie potwierdzone realnymi pomiarami kontrastu lub
 zgłoszeniem axe (critical). Żadnych zmian treści ani przeprojektowań.
+
+## Uzupełnienie audytu — 2026-12-06
+
+Po ponownym buildzie wykonano automatyczny przebieg axe-core 4.11.0 dla wszystkich 199 stron z sitemap (reguły WCAG 2A/2AA): **0 stron z naruszeniami i 0 naruszeń**. Trzy strony zwróciły jedynie status `incomplete` dla elementów wymagających kontekstowej oceny kontrastu (m.in. nakładanie banera); nie są to naruszenia. Geometria stron została sprawdzona na szerokościach 390 px i 1440 px — brak przepełnień i nieoczekiwanych przesunięć.
+
+Nadal nie wykonano testu z rzeczywistym czytnikiem ekranu (NVDA/JAWS) ani testu Google Rich Results z powodu reCAPTCHA/logowania; te czynności pozostają ręczne.

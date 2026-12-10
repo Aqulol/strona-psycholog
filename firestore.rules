@@ -1,8 +1,82 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The static site and its mail Worker do not use Firestore.
-    // Administratively authorized server access is governed by IAM, not these rules.
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function admin() {
+      return signedIn() && request.auth.token.email == 'gpplebaniak@gmail.com';
+    }
+
+    function anonymous() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    match /calendarSlots/{slotId} {
+      allow read: if admin();
+      allow create, delete: if admin();
+      // A public booking may materialize a virtual daily-availability slot.
+      allow create: if anonymous()
+        && request.resource.data.keys().hasOnly(['id', 'start', 'end', 'status', 'bookedAt'])
+        && request.resource.data.id == slotId
+        && request.resource.data.start is string
+        && request.resource.data.end is string
+        && request.resource.data.status == 'booked'
+        && request.resource.data.bookedAt is timestamp
+        && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
+      // Admin batch blocking cannot overwrite a booking created concurrently.
+      allow update: if admin()
+        && !(resource.data.status == 'booked' && request.resource.data.status != 'booked');
+      // A public booking may only atomically move an available slot to booked.
+      allow update: if anonymous()
+        && resource.data.status == 'available'
+        && request.resource.data.status == 'booked'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'bookedAt'])
+        && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
+    }
+
+    match /calendarPublicSlots/{slotId} {
+      // This collection is intentionally public and contains only free slots. Its write rule
+      // prevents booked or blocked documents from ever being published here.
+      allow read: if true;
+      allow create, update: if admin()
+        && request.resource.data.keys().hasOnly(['id', 'start', 'end', 'status'])
+        && request.resource.data.id == slotId
+        && request.resource.data.status == 'available';
+      allow delete: if admin() || (anonymous()
+        && getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.status == 'booked'
+        && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid);
+    }
+
+    match /calendarBookings/{slotId} {
+      allow read, update, delete: if admin();
+      allow create: if anonymous()
+        && !exists(/databases/$(database)/documents/calendarBookings/$(slotId))
+        && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'createdAt'])
+        && request.resource.data.slotId == slotId
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 160
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 6
+        && request.resource.data.phone.size() <= 24
+        && request.resource.data.createdAt is timestamp
+        && getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.status == 'booked';
+    }
+
+    match /calendarAvailabilityRules/{ruleId} {
+      allow read: if true;
+      allow create, update, delete: if admin();
+    }
+
+    match /calendarPublicSync/{syncId} {
+      allow read, write: if admin();
+    }
+
     match /{document=**} { allow read, write: if false; }
   }
 }

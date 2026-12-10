@@ -55,6 +55,6 @@ export default async function Page({ params }: Props) {
       {linkLabel && <p><a href={a.link}>{linkLabel}</a>.</p>}
     </article>
     <RelatedContent path={path}/>
-    <SeeAlso links={[...(!linkLabel ? [[a.link, editorialByline ? 'Jak wygląda pomoc dla młodzieży od 15. roku życia' : a.slug === 'adhd-u-doroslych' ? 'Diagnoza ADHD we Wrocławiu' : a.sections ? 'Więcej o tym, jak pracuję' : 'Psychoterapia indywidualna dorosłych'] as [string,string]] : []), [paths.faq, 'Pytania przed konsultacją']]}/>
+    <SeeAlso currentPath={path} links={[...(!linkLabel ? [[a.link, editorialByline ? 'Jak wygląda pomoc dla młodzieży od 15. roku życia' : a.slug === 'adhd-u-doroslych' ? 'Diagnoza ADHD we Wrocławiu' : a.sections ? 'Więcej o tym, jak pracuję' : 'Psychoterapia indywidualna dorosłych'] as [string,string]] : []), [paths.faq, 'Pytania przed konsultacją']]}/>
   </main>;
 }

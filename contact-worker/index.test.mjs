@@ -9,6 +9,25 @@ const allow = {limit:async()=>({success:true})};
 const env = {SITE_ORIGIN:origin,RESEND_API_KEY:'intentionally-invalid-test-value', MAIL_FROM:'formularz@example.test',PER_IP:allow,SEND_BUDGET:allow};
 const request = (body=JSON.stringify(payload), headers={}) => new Request(URL,{method:'POST',headers:{Origin:origin,'CF-Connecting-IP':'192.0.2.1','Content-Type':'application/json',...headers},body});
 
+test('callback accepts only phone and availability and sends a distinct email without Reply-To', async (t) => {
+  const callback = {kind:'callback',phone:'202 555 0147',time:'czwartek po 16:00',website:''};
+  const mail = t.mock.method(globalThis,'fetch',async (_url, options) => {
+    assert.deepEqual(JSON.parse(options.body),{
+      from:env.MAIL_FROM,to:['gpplebaniak@gmail.com'],
+      subject:'Prośba o bezpłatną rozmowę',
+      text:'Numer do oddzwonienia: 202 555 0147\nDogodna pora: czwartek po 16:00',
+    });
+    return Response.json({id:'test-callback'});
+  });
+  for (const extra of [{phone:'123'},{time:' '},{time:'a\nb'},{website:'bot'},{email:'test@example.test'}]) {
+    await rejected(request(JSON.stringify({...callback,...extra})),env,400);
+  }
+  const response = await worker.fetch(request(JSON.stringify(callback)),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),{status:'accepted'});
+  assert.equal(mail.mock.callCount(),1);
+});
+
 async function rejected(req, config, status) {
   const res = await worker.fetch(req,config);
   assert.equal(res.status,status);
@@ -48,7 +67,7 @@ test('missing secrets and both rate limits fail closed', async()=>{
 });
 
 test('mail API refusal, quota exhaustion and malformed receipts never report success', async(t)=>{
-  for (const [status,expected] of [[401,503],[429,429],[503,503],[200,503]]) {
+  for (const [status,expected] of [[302,503],[401,503],[429,429],[503,503],[200,503]]) {
     const mock = t.mock.method(globalThis,'fetch',async(url, options)=>{
       assert.equal(url,'https://api.resend.com/emails');
       const body = JSON.parse(options.body);
@@ -68,7 +87,7 @@ test('only a provider acceptance receipt yields success; outbound mail is fixed 
   const unique = {...payload,subject:'Temat testowy',phone:'+48 500 000 000',message:'Syntetyczna wiadomość\nDrugi wiersz.'};
   const mock = t.mock.method(globalThis,'fetch',async(url, options)=>{
     assert.equal(url,'https://api.resend.com/emails');
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     assert.deepEqual(JSON.parse(options.body),{
       from:env.MAIL_FROM,to:['gpplebaniak@gmail.com'],reply_to:unique.email,
       subject:'Wiadomość z formularza gabinetu',

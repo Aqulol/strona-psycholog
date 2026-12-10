@@ -1,4 +1,8 @@
 {
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
   "hosting": {
     "404": "404.html",
     "public": "out",
@@ -13,6 +17,21 @@
       "**/node_modules/**"
     ],
     "redirects": [
+      {
+        "source": "/pomoc",
+        "destination": "/pomoc-w-kryzysie/",
+        "type": 301
+      },
+      {
+        "source": "/gabinet",
+        "destination": "/gabinet-wroclaw/",
+        "type": 301
+      },
+      {
+        "source": "/metoda",
+        "destination": "/psychoterapia-psychodynamiczna-wroclaw/",
+        "type": 301
+      },
       {
         "source": "/blog/artykul-1",
         "destination": "/blog/dlaczego-wybieram-podobnych-partnerow/",
@@ -269,11 +288,6 @@
         "type": 301
       },
       {
-        "source": "/blog/tworczosc-i-empatia-u-dzieci.html",
-        "destination": "/blog/tworczosc-i-empatia-u-dzieci/",
-        "type": 301
-      },
-      {
         "source": "/cennik.html",
         "destination": "/cennik/",
         "type": 301
@@ -426,6 +440,11 @@
       {
         "source": "/psychoterapia-psychodynamiczna-wroclaw.html",
         "destination": "/psychoterapia-psychodynamiczna-wroclaw/",
+        "type": 301
+      },
+      {
+        "source": "/rezerwacja.html",
+        "destination": "/rezerwacja/",
         "type": 301
       },
       {
@@ -721,6 +740,11 @@
       {
         "source": "/slownik-psychologiczny/sublimacja.html",
         "destination": "/slownik-psychologiczny/sublimacja/",
+        "type": 301
+      },
+      {
+        "source": "/slownik-psychologiczny/superwizja.html",
+        "destination": "/slownik-psychologiczny/superwizja/",
         "type": 301
       },
       {
@@ -1176,12 +1200,16 @@
             "value": "SAMEORIGIN"
           },
           {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin-allow-popups"
+          },
+          {
             "key": "Permissions-Policy",
-            "value": "camera=(), microphone=(), geolocation=(), interest-cohort=(), unload=()"
+            "value": "camera=(), microphone=(), geolocation=(), unload=()"
           },
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://twojpsycholog.pl; style-src 'self' 'unsafe-inline' https://twojpsycholog.pl; img-src 'self' data: https://twojpsycholog.pl https://www.zaufany-psycholog.pl; font-src 'self'; connect-src 'self' https://gabinet-kontakt.gabinet-plebaniak.workers.dev https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://twojpsycholog.pl; frame-src https://www.google.com https://accounts.google.com https://psychologplebaniak.pl https://psychologplebaniak-e4480.firebaseapp.com https://twojpsycholog.pl; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
           },
           {
             "key": "Cache-Control",

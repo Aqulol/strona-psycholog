@@ -24,7 +24,7 @@ type ServiceSpec = {
   assessment?: AssessmentDetails; status?: Status; audience?: string; online?: true; rate?: 'konsultacja' | 'psychoterapia'; book?: true;
 };
 function entry({status = 'provided', rate, book, ...input}: ServiceSpec) {
-  return { ...input, status, rate: config.prices.find(row => row.key === rate) ?? null, bookingUrl: book ? config.booksyUrl : null };
+  return { ...input, status, rate: config.prices.find(row => row.key === rate) ?? null, bookingUrl: book ? config.twojPsychologUrl : null };
 }
 export const services = {
   consult: entry({name:'Konsultacja psychologiczna',href:paths.consult,category:'support',icon:'dialogue',description:'Rozmowa o aktualnych trudnościach, oczekiwaniach i możliwych dalszych krokach.',audience:group,online:true,rate:'konsultacja',book:true}),

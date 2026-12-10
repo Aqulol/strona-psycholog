@@ -45,6 +45,7 @@ export function inspectHtml(html) {
     noindex: metas.some(meta => /^(robots|googlebot|bingbot)$/i.test(meta.name) && noindex(meta.content)),
     refresh: metas.filter(meta => meta['http-equiv']?.toLowerCase() === 'refresh').map(meta => meta.content ?? ''),
     titles: elements(visible, 'title').map(plain),
+    descriptions: metas.filter(meta => meta.name?.toLowerCase() === 'description').map(meta => meta.content),
     headings: elements(mains.join(' '), 'h1').map(plain),
     mainCount: mains.length,
     content,
@@ -57,6 +58,7 @@ export function assertIndexable(page, path) {
   assert.deepEqual(page.canonical, [origin + path], `${path}: expected one self-canonical`);
   assert.ok(!page.noindex && !page.refresh.length, `${path}: indexable page is noindex or refresh`);
   assert.ok(page.titles.length === 1 && page.titles[0], `${path}: missing/duplicate title`);
+  assert.ok(page.descriptions.length === 1 && page.descriptions[0]?.trim(), `${path}: missing/duplicate meta description`);
   assert.ok(page.mainCount === 1 && page.headings.length === 1 && page.headings[0], `${path}: missing main or unique H1`);
   assert.doesNotMatch(page.headings[0], /^(404\b|500\b|Tej strony nie ma|Przeniesiono artykuł|This page could not be found)/i, `${path}: error or redirect template`);
   assert.ok(page.content.length - page.headings[0].length >= 80, `${path}: insufficient content beyond H1`);
@@ -87,8 +89,24 @@ export function checkRobots(text) {
   const directives = text.split(/\r?\n/).map(line => line.split('#')[0].trim()).filter(Boolean);
   assert.deepEqual(directives.filter(line => /^sitemap\s*:/i.test(line)).map(line => line.replace(/^sitemap\s*:\s*/i, '')), [origin + '/sitemap.xml']);
   assert.ok(directives.some(line => /^user-agent:\s*\*$/i.test(line)), 'robots.txt: missing wildcard agent');
-  // This site's policy is intentionally allow-all, including rendering assets.
-  assert.ok(directives.every(line => /^(?:user-agent|sitemap)\s*:\s*\S.*$/i.test(line) || /^(?:allow\s*:\s*\/|disallow\s*:\s*)$/i.test(line)), 'robots.txt: unexpected crawling restriction or directive');
+  const groups = new Map();
+  let agents = [];
+  for (const line of directives) {
+    const [key, ...parts] = line.split(':');
+    const value = parts.join(':').trim();
+    if (key.toLowerCase() === 'sitemap') continue;
+    if (key.toLowerCase() === 'user-agent') {
+      const agent = value.toLowerCase();
+      assert.ok(!groups.has(agent), `Duplicate robots agent: ${agent}`);
+      groups.set(agent, []);
+      agents.push(agent);
+    } else {
+      assert.ok(agents.length && /^(allow|disallow)$/i.test(key), `Unexpected robots directive: ${line}`);
+      for (const agent of agents) groups.get(agent).push([key.toLowerCase(), value]);
+      agents = [];
+    }
+  }
+  assert.deepEqual(groups, new Map([['googlebot', [['allow', '/']]], ['google-inspectiontool', [['allow', '/']]], ['googleother', [['allow', '/']]], ['*', [['allow', '/']]], ['gptbot', [['disallow', '/']]], ['claudebot', [['disallow', '/']]]]));
 }
 
 function walk(directory, prefix = '') {
@@ -99,7 +117,8 @@ function walk(directory, prefix = '') {
 }
 
 export function assertSparkHosting(config) {
-  assert.deepEqual(Object.keys(config), ['hosting'], 'Firebase deploy must target only Spark Hosting');
+  assert.deepEqual(Object.keys(config).sort(), ['firestore', 'hosting'], 'Firebase deploy must target only static Hosting and Firestore rules');
+  assert.equal(config.firestore.rules, 'firestore.rules', 'Firestore must use the checked-in rules');
   assert.deepEqual(config.hosting.rewrites ?? [], [], 'No backend or fallback rewrite allowed');
   assert.deepEqual(config.hosting.predeploy, ['npm --prefix "$PROJECT_DIR" run check:sitemap'], 'Hosting predeploy must only verify the static export');
 }
@@ -123,6 +142,7 @@ export function readExport(directory = out, dates = JSON.parse(readFileSync(last
   const pages = new Map();
   const excluded = new Map();
   const content = new Map();
+  const metadata = { titles: new Map(), descriptions: new Map(), headings: new Map() };
   for (const file of walk(directory).sort()) {
     const html = readFileSync(join(directory, file), 'utf8');
     const page = inspectHtml(html);
@@ -145,6 +165,11 @@ export function readExport(directory = out, dates = JSON.parse(readFileSync(last
       excluded.set(file, 'noindex');
     } else {
       assertIndexable(page, path);
+      for (const [key, used] of Object.entries(metadata)) {
+        const value = page[key][0].trim();
+        assert.ok(!used.has(value), `${path}: duplicate ${key} on ${used.get(value)}`);
+        used.set(value, path);
+      }
       assert.ok(!content.has(page.content), `${path}: duplicates main content of ${content.get(page.content)}`);
       content.set(page.content, path);
       const url = origin + path;

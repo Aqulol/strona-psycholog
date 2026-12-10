@@ -4,6 +4,16 @@ import { cloneElement, Fragment, isValidElement, type ReactNode } from 'react';
 
 // Reviewed source/phrase/target pairs. New prose never creates links automatically.
 const reviewed: Record<string, Record<string, string>> = {
+  '/o-mnie/': {
+    'pierwszej konsultacji': '/konsultacje-psychologiczne-wroclaw/'
+  },
+  '/psychoterapia-psychodynamiczna-wroclaw/': {
+    'obawą przed odrzuceniem': '/w-czym-pomagam/lek-przed-odrzuceniem/',
+    'relacja terapeutyczna': '/blog/relacja-terapeutyczna-zrodlo-zmiany/'
+  },
+  '/blog/czy-przeszlosc-ma-znaczenie/': {
+    'relacji terapeutycznej': '/blog/relacja-terapeutyczna-zrodlo-zmiany/'
+  },
   "/blog/dlaczego-sama-swiadomosc-nie-wystarcza/": {
     "perfekcjonizm": "/w-czym-pomagam/perfekcjonizm/",
     "samotnością": "/w-czym-pomagam/samotnosc/"
@@ -38,9 +48,6 @@ const reviewed: Record<string, Record<string, string>> = {
   },
   "/psychoterapia-online/": {
     "psychoterapię psychodynamiczną": "/psychoterapia-psychodynamiczna-wroclaw/"
-  },
-  "/psychoterapia-psychodynamiczna-wroclaw/": {
-    "poczucie pustki": "/w-czym-pomagam/poczucie-pustki/"
   },
   "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
     "psychoterapia psychodynamiczna": "/psychoterapia-psychodynamiczna-wroclaw/",
@@ -116,10 +123,14 @@ const reviewed: Record<string, Record<string, string>> = {
 
 // These phrases were selected in the exported paragraphs, not inferred from labels or navigation.
 const glossaryMatches: Record<string, Record<string,string>> = {
+ '/psychoterapia-psychodynamiczna-wroclaw/':{'kontrakt terapeutyczny':'kontrakt-terapeutyczny'},
+ '/blog/jak-wybrac-psychoterapeute/':{'superwizję':'superwizja','superwizji':'superwizja'},
+ '/slownik-psychologiczny/przeciwprzeniesienie/':{'superwizja':'superwizja'},
+ '/slownik-psychologiczny/kontrakt-terapeutyczny/':{'tfp':'tfp'},
  '/blog/adhd-u-doroslych/':{'funkcje wykonawcze':'funkcje-wykonawcze','ocenie różnicowej':'diagnoza-roznicowa'},
  '/blog/dlaczego-sama-swiadomosc-nie-wystarcza/':{'mechanizmy obronne':'mechanizmy-obronne'},
- '/blog/relacja-terapeutyczna-zrodlo-zmiany/':{'przeniesienie':'przeniesienie','przeciwprzeniesienie':'przeciwprzeniesienie'},
- '/blog/tfp-dla-kogo/':{'organizacją osobowości':'organizacja-osobowosci'},
+ '/blog/relacja-terapeutyczna-zrodlo-zmiany/':{'przeniesienie':'przeniesienie','przeciwprzeniesienie':'przeciwprzeniesienie','superwizji':'superwizja'},
+ '/blog/tfp-dla-kogo/':{'organizacją osobowości':'organizacja-osobowosci','superwizją':'superwizja','kontrakt':'kontrakt-terapeutyczny'},
  '/terapia-skoncentrowana-na-przeniesieniu-tfp/':{'rozszczepienie':'rozszczepienie','przeniesienie':'przeniesienie','organizacją osobowości':'organizacja-osobowosci'},
  '/w-czym-pomagam/radzenie-sobie-ze-zloscia/':{'złość':'zlosc'},
  '/w-czym-pomagam/rozpoznawanie-emocji/':{'złość':'zlosc'},

@@ -21,13 +21,10 @@ const comparison = '/jaka-forme-pomocy-wybrac/';
     await page.goto(site+path); assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,path);
     if(path===comparison && screenshots && [375,1440].includes(width)) await page.screenshot({path:join(screenshots,`porownanie-${width}.png`)});
     if(path===gallery){
-     const link=page.getByRole('link',{name:'Powiększ zdjęcie: Wnętrze gabinetu'});await link.press('Enter');
-     const dialog=page.getByRole('dialog',{name:'Powiększone zdjęcie gabinetu'});await dialog.waitFor();
-     await dialog.locator('img').evaluate(e=>e.decode());
-     assert.equal(await dialog.locator('img').evaluate(el=>el.naturalWidth),1280);
+     assert.equal(await page.locator('main .gallery, main .office-lightbox, main img').count(),0);
+     await page.getByRole('heading',{name:'Jak trafić do gabinetu?'}).waitFor();
+     await page.getByRole('link',{name:'Wyznacz trasę do gabinetu w Mapach Google'}).waitFor();
      if(screenshots && [375,1440].includes(width)) await page.screenshot({path:join(screenshots,`gabinet-${width}.png`)});
-     await page.keyboard.press('Escape'); await dialog.waitFor({state:'hidden'});
-     await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Powiększ zdjęcie: Wnętrze gabinetu');
     }
    }
    assert.equal(await page.locator('main input[type=search]').count(),0);
@@ -50,8 +47,8 @@ const comparison = '/jaka-forme-pomocy-wybrac/';
   }
   const context=await browser.newContext({viewport:{width:375,height:900},javaScriptEnabled:false});const page=await context.newPage();
   await page.goto(site+comparison);assert.equal(await page.locator('.comparison-grid section').count(),9);
-  await page.goto(site+gallery);await page.getByRole('link',{name:'Powiększ zdjęcie: Wnętrze gabinetu'}).press('Enter');assert.ok(page.url().endsWith('/images/gabinet.webp'));
+  await page.goto(site+gallery);assert.equal(await page.locator('main img').count(),0);await page.getByRole('link',{name:'Wyznacz trasę do gabinetu w Mapach Google'}).waitFor();
   await page.goto(site+'/jakiej-pomocy-potrzebuje/');await page.getByText('Potrzebuję pilnej pomocy',{exact:true}).click();await page.getByRole('link',{name:'Numery i miejsca pilnej pomocy'}).click();await page.locator('main a[href="tel:112"]').first().waitFor();
-  console.log('Bez JS: porównanie, fotografia i ścieżka kryzysowa — OK.');
+  console.log('Bez JS: porównanie, dojazd i ścieżka kryzysowa — OK.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

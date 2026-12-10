@@ -10,6 +10,6 @@ export default function BookingSidebar() {
     <p>{config.address}</p>
     <BookingLink/>
     <p><a href={paths.consult}>Jak wygląda pierwsza konsultacja?</a></p>
-    <p>Można też <a href={`tel:${config.phone.replace(/\s/g, '')}`}>zadzwonić</a> lub <a href={`mailto:${config.email}`}>napisać</a>.</p>
+    <p>Można też <a href={`tel:${config.phoneInternational}`}>zadzwonić</a> lub <a href={`mailto:${config.email}`}>napisać</a>.</p>
   </aside>;
 }

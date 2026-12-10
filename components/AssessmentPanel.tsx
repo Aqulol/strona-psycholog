@@ -20,6 +20,6 @@ export default function AssessmentPanel({id}:{id:ServiceKey}) {
         {consultation.rate && <div><dt>Czas i koszt konsultacji</dt><dd>{consultation.rate.duration} · {consultation.rate.price} zł</dd></div>}
       </>}
     </dl>
-    {id === 'adhd' && <><p>W Booksy wybierz standardową konsultację i przed wizytą potwierdź z gabinetem, że ma rozpocząć diagnostykę ADHD. W procesie ADHD pierwsze spotkanie nie jest dodatkowo płatne.</p><a className="booking" href={config.booksyUrl} rel="noreferrer">Sprawdź terminy pierwszej konsultacji</a></>}
+    {id === 'adhd' && <><p>W TwojPsycholog wybierz standardową konsultację i przed wizytą potwierdź z gabinetem, że ma rozpocząć diagnostykę ADHD. W procesie ADHD pierwsze spotkanie nie jest dodatkowo płatne.</p><a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Sprawdź terminy pierwszej konsultacji</a></>}
   </section>;
 }

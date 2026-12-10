@@ -1,4 +1,3 @@
-import CategoryCatalogue from './CategoryCatalogue';
 import type { ReactNode } from 'react';
 import { helpTopics, topicPath } from '../lib/help-topics';
 import { paths } from '../lib/site';
@@ -120,25 +119,24 @@ if (assigned.size !== helpTopics.length) throw new Error('Unassigned catalogue t
 
 export default function HelpTopicIndex({ scope }: { scope: ReactNode }) {
   const [youth, services] = categories.slice(-2);
-  return <CategoryCatalogue categories={categories.map(c=>c.title)} counts={Object.fromEntries(categories.map(c=>[c.title,c.topics.length]))}>
-    <nav className="help-width help-category-nav" aria-label="Przejdź do obszaru pomocy"><ul>{categories.map((category,index)=><li key={category.title}><a data-catalogue-letter href={`#obszar-${index+1}`}>{category.title}</a></li>)}</ul></nav>
-    <section className="help-directory help-width" aria-labelledby="tematy-konsultacji" data-catalogue-section>
-      <h2 id="tematy-konsultacji">Obszary pomocy psychologicznej i psychoterapii</h2>
+  return <>
+    <section className="help-directory help-width" aria-labelledby="tematy-konsultacji">
+      <h2 id="tematy-konsultacji">Obszary pomocy</h2>
       <div className="help-card-grid" id="lista-tematow">
         {categories.slice(0, -2).map((category,index) => <HelpCategoryCard id={`obszar-${index+1}`} key={category.title} category={category}/>)}
       </div>
     </section>
-    <section id={`obszar-${categories.length-1}`} className="help-youth help-width" data-filter-group={youth.title} aria-labelledby="help-youth-heading">
+    <section id={`obszar-${categories.length-1}`} className="help-youth help-width" aria-labelledby="help-youth-heading">
       <div className="help-panel-heading"><HelpBadge {...youth}/><h2 id="help-youth-heading">{youth.title}</h2></div>
       <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. · {youth.topics.length} tematów</p>
       <HelpLinks topics={youth.topics}/>
       <a className="help-youth-cta" href={paths.youth}>Jak wygląda konsultacja dla młodzieży? <HelpTopicIcon name="ArrowUpRight" size={17}/></a>
     </section>
-    <section id={`obszar-${categories.length}`} className="help-scope help-width" data-filter-group={services.title} aria-labelledby="help-scope-heading">
+    <section id={`obszar-${categories.length}`} className="help-scope help-width" aria-labelledby="help-scope-heading">
       <div className="help-panel-heading"><HelpBadge {...services}/><h2 id="help-scope-heading">{services.title}</h2></div>
       <p className="help-category-description">Kiedy może być potrzebna pomoc innego rodzaju. · 1 temat</p>
       <HelpLinks topics={services.topics}/>
       {scope}
     </section>
-  </CategoryCatalogue>;
+  </>;
 }

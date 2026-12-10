@@ -50,7 +50,8 @@ for(const route of ['slownik-psychologiczny','kiedy-zglosic-sie-na-terapie']){
  const main=readFileSync(`out/${route}/index.html`,'utf8').match(/<main\b[\s\S]+?<\/main>/)?.[0];
  assert.ok(main);
  assert.ok(!/type="search"|Szukaj pojęcia|Szukaj tematu|Wyczyść filtry/.test(main),route);
- assert.ok(main.includes('data-filter-group')&&main.includes('data-filter-row'),route);
+ if(route==='slownik-psychologiczny') assert.ok(main.includes('data-filter-group')&&main.includes('data-filter-row'),route);
+ else assert.ok(main.includes('help-card-grid')&&main.includes('help-category'),route);
 }
 const crisis=readFileSync('out/pomoc-w-kryzysie/index.html','utf8').match(/<main\b[\s\S]+?<\/main>/)?.[0];
 assert.ok(crisis?.includes('href="tel:112"'));

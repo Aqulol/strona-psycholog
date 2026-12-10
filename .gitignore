@@ -62,3 +62,7 @@ yarn-error.log*
 .env.*
 !.env.example
 /analytics-worker/wrangler.toml
+
+# Local build and tooling artifacts
+/.next-build-failed/
+/.superpowers/

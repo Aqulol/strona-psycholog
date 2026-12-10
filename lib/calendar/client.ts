@@ -1,0 +1,369 @@
+'use client';
+
+import { getApps, initializeApp, type FirebaseApp } from 'firebase/app';
+import {
+  browserPopupRedirectResolver, getRedirectResult, initializeAuth, inMemoryPersistence,
+  onAuthStateChanged, signInAnonymously, signInWithPopup, signOut,
+  GoogleAuthProvider, type Auth, type User,
+} from 'firebase/auth';
+import {
+  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, orderBy, query,
+  runTransaction, serverTimestamp, setDoc, where, writeBatch, type Firestore,
+} from 'firebase/firestore';
+import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
+import { dailySlotInputs, isBookableWithLead, slotIdFor, weeklySlotInputs } from './model.mjs';
+import { reservationMessage } from './notification.mjs';
+import { adminAuthFlow } from './auth.mjs';
+import { BULK_BLOCK_CHUNK_SIZE, retryWithBackoff, uniqueAvailableSlots } from './bulk.mjs';
+
+export type SlotStatus = 'available' | 'booked' | 'blocked';
+
+export type CalendarSlot = {
+  id: string;
+  start: string;
+  end: string;
+  status: SlotStatus;
+  virtual?: boolean;
+};
+
+export type CalendarAvailabilityRule = {
+  id: string;
+  type: 'daily';
+  startHour: number;
+  endHour: number;
+};
+
+export type BookingDetails = {
+  name: string;
+  email: string;
+  phone: string;
+};
+
+export type CalendarBooking = BookingDetails & {
+  slotId: string;
+  createdAt?: string;
+};
+
+let app: FirebaseApp | undefined;
+let auth: Auth | undefined;
+let db: Firestore | undefined;
+
+function services() {
+  if (!calendarConfigured) throw new Error('Kalendarz nie jest jeszcze skonfigurowany.');
+  app ??= getApps()[0] ?? initializeApp(firebaseConfig);
+  auth ??= initializeAuth(app, {
+    persistence: inMemoryPersistence,
+    popupRedirectResolver: browserPopupRedirectResolver,
+  });
+  db ??= getFirestore(app);
+  return { auth, db };
+}
+
+function asSlot(id: string, value: Record<string, unknown>): CalendarSlot {
+  if (typeof value.start !== 'string' || typeof value.end !== 'string' ||
+      !['available', 'booked', 'blocked'].includes(String(value.status))) {
+    throw new Error('Nieprawidłowy termin w bazie.');
+  }
+  return { id, start: value.start, end: value.end, status: value.status as SlotStatus };
+}
+
+export function watchAdminSlots(onChange: (slots: CalendarSlot[]) => void, onError: (error: Error) => void, shouldEmit: () => boolean = () => true) {
+  const { db } = services();
+  let concrete: CalendarSlot[] = [];
+  let rule: CalendarAvailabilityRule | null = null;
+  let concreteReady = false;
+  let ruleReady = false;
+  let virtualSlots: CalendarSlot[] = [];
+  let virtualKey = '';
+  const emit = () => {
+    if (!concreteReady || !ruleReady || !shouldEmit()) return;
+    try {
+      const nextVirtualKey = rule ? `${rule.startHour}-${rule.endHour}` : 'none';
+      if (nextVirtualKey !== virtualKey) {
+        virtualSlots = rule ? dailySlotInputs(new Date(), 730, rule.startHour, rule.endHour).map(slot => ({ ...slot, virtual: true })) : [];
+        virtualKey = nextVirtualKey;
+      }
+      const merged = new Map<string, CalendarSlot>(virtualSlots.map(slot => [slot.id, slot]));
+      concrete.forEach(slot => merged.set(slot.id, slot));
+      onChange([...merged.values()].sort((left, right) => left.start.localeCompare(right.start)));
+    } catch (error) { onError(error instanceof Error ? error : new Error('Nieprawidłowa reguła dostępności.')); }
+  };
+  const unsubscribeSlots = onSnapshot(query(collection(db, 'calendarSlots'), orderBy('start')), snapshot => {
+    try { concrete = snapshot.docs.map(item => asSlot(item.id, item.data())); concreteReady = true; emit(); }
+    catch (error) { onError(error instanceof Error ? error : new Error('Nieprawidłowe dane kalendarza.')); }
+  }, error => onError(error));
+  const unsubscribeRules = onSnapshot(collection(db, 'calendarAvailabilityRules'), snapshot => {
+    const item = snapshot.docs.find(candidate => candidate.id === 'daily-default');
+    if (!item) rule = null;
+    else {
+      const value = item.data();
+      rule = { id: item.id, type: 'daily', startHour: Number(value.startHour), endHour: Number(value.endHour) };
+    }
+    ruleReady = true;
+    emit();
+  }, error => onError(error));
+  return () => { unsubscribeSlots(); unsubscribeRules(); };
+}
+
+function monthBounds(month: string) {
+  const [year, monthNumber] = month.split('-').map(Number);
+  const start = new Date(Date.UTC(year, monthNumber - 1, 1));
+  const end = new Date(Date.UTC(year, monthNumber, 1));
+  return { start: start.toISOString(), end: end.toISOString() };
+}
+
+export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]) => void, onError: (error: Error) => void) {
+  const { db } = services();
+  const bounds = monthBounds(month);
+  const publicQuery = query(
+    collection(db, 'calendarPublicSlots'),
+    where('status', '==', 'available'),
+    where('start', '>=', bounds.start),
+    where('start', '<', bounds.end),
+    orderBy('start'),
+  );
+  let cancelled = false;
+  void getDocs(publicQuery).then(snapshot => {
+    if (cancelled) return;
+    try { onChange(snapshot.docs.map(item => asSlot(item.id, item.data())).sort((left, right) => left.start.localeCompare(right.start))); }
+    catch (error) { onError(error instanceof Error ? error : new Error('Nieprawidłowe dane dostępności.')); }
+  }).catch(error => {
+    if (!cancelled) onError(error instanceof Error ? error : new Error('Nie udało się pobrać terminów.'));
+  });
+  return () => { cancelled = true; };
+}
+
+export function watchSlots(onChange: (slots: CalendarSlot[]) => void, onError: (error: Error) => void) {
+  return watchAdminSlots(onChange, onError);
+}
+
+export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
+  const { auth, db } = services();
+  if (!isBookableWithLead(slot.start)) throw new Error('Rezerwacji można dokonać najpóźniej 2 godziny przed sesją.');
+  const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+  const slotRef = doc(db, 'calendarSlots', slot.id);
+  const publicRef = doc(db, 'calendarPublicSlots', slot.id);
+  const bookingRef = doc(db, 'calendarBookings', slot.id);
+  const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
+  if (clean.name.length < 2 || clean.email.length < 5 || !clean.email.includes('@') || clean.phone.replace(/\D/g, '').length < 6) throw new Error('Podaj imię, poprawny e-mail i numer telefonu.');
+  await runTransaction(db, async transaction => {
+    const current = await transaction.get(publicRef);
+    if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Wybierz inny termin.');
+    transaction.delete(publicRef);
+    transaction.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status: 'booked', bookedAt: serverTimestamp() }, { merge: true });
+    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, createdAt: serverTimestamp() });
+  });
+  let notified = false;
+  const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+  if (endpoint) {
+    try {
+      const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        name: clean.name, email: clean.email, phone: clean.phone, subject: 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, clean),
+      }) });
+      notified = response.ok;
+    } catch { notified = false; }
+  }
+  return { notified };
+}
+
+export function watchAuth(onChange: (user: User | null) => void, onError?: (error: Error) => void) {
+  const { auth } = services();
+  const notify = (user: User | null) => {
+    if (user && !isAdmin(user)) {
+      void signOut(auth);
+      onError?.(new Error('To konto nie ma uprawnień do panelu.'));
+      onChange(null);
+      return;
+    }
+    onChange(user);
+  };
+  const unsubscribe = onAuthStateChanged(auth, notify);
+  if ((adminAuthFlow as string) === 'redirect') {
+    void getRedirectResult(auth).then(result => {
+      if (result?.user) notify(result.user);
+    }).catch(error => onError?.(error instanceof Error ? error : new Error('Logowanie Google nie powiodło się.')));
+  }
+  return unsubscribe;
+}
+
+export async function signInAdmin() {
+  const { auth } = services();
+  const provider = new GoogleAuthProvider();
+  if (adminAuthFlow === 'popup') {
+    await signInWithPopup(auth, provider);
+    return;
+  }
+  throw new Error('Nieobsługiwany tryb logowania.');
+}
+
+export function isAdmin(user: User | null) {
+  return user?.email === calendarAdminEmail;
+}
+
+export async function logOut() {
+  const { auth } = services();
+  await signOut(auth);
+}
+
+export async function createRecurringSlots(start: string, end: string, status: SlotStatus = 'available', count = 1) {
+  const { db } = services();
+  const slots = weeklySlotInputs(start, end, count, status);
+  const refs = slots.map(slot => doc(db, 'calendarSlots', slot.id));
+  await runTransaction(db, async transaction => {
+    const existing = [];
+    for (const ref of refs) existing.push(await transaction.get(ref));
+    const conflict = existing.find(snapshot => snapshot.exists());
+    if (conflict) throw new Error('Termin już istnieje. Seria nie została zapisana.');
+    slots.forEach((slot, index) => {
+      transaction.set(refs[index], slot);
+      if (slot.status === 'available') transaction.set(doc(db, 'calendarPublicSlots', slot.id), slot);
+    });
+  });
+  return slots;
+}
+
+export async function createSlot(start: string, end: string, status: SlotStatus = 'available') {
+  const [slot] = await createRecurringSlots(start, end, status, 1);
+  return slot;
+}
+
+export async function setDailyAvailability(enabled = true) {
+  const { db } = services();
+  const ruleRef = doc(db, 'calendarAvailabilityRules', 'daily-default');
+  if (!enabled) {
+    await deleteDoc(ruleRef);
+    return;
+  }
+  await setDoc(ruleRef, { type: 'daily', startHour: 10, endHour: 20, sessionMinutes: 50 });
+}
+
+const PUBLIC_SYNC_CHUNK_SIZE = 450;
+export type PublicSyncProgress = { completed: number; total: number; written: number; deleted: number };
+
+export async function syncPublicAvailability(onProgress?: (progress: PublicSyncProgress) => void, force = false) {
+  const { db } = services();
+  const metaRef = doc(db, 'calendarPublicSync', 'daily-default');
+  if (!force && (await getDoc(metaRef)).exists()) return { skipped: true, written: 0, deleted: 0 };
+
+  const [ruleSnapshot, concreteSnapshot, publicSnapshot] = await Promise.all([
+    getDoc(doc(db, 'calendarAvailabilityRules', 'daily-default')),
+    getDocs(query(collection(db, 'calendarSlots'), orderBy('start'))),
+    getDocs(collection(db, 'calendarPublicSlots')),
+  ]);
+  const ruleValue = ruleSnapshot.exists() ? ruleSnapshot.data() : null;
+  const virtual = ruleValue ? dailySlotInputs(new Date(), 730, Number(ruleValue.startHour), Number(ruleValue.endHour)) : [];
+  const merged = new Map(virtual.map(slot => [slot.id, slot]));
+  concreteSnapshot.docs.forEach(item => merged.set(item.id, asSlot(item.id, item.data())));
+  const desired = [...merged.values()].filter(slot => slot.status === 'available');
+  const desiredIds = new Set(desired.map(slot => slot.id));
+  const operations: Array<{ kind: 'set' | 'delete'; slot?: CalendarSlot; ref: ReturnType<typeof doc> }> = [];
+  desired.forEach(slot => operations.push({ kind: 'set', slot, ref: doc(db, 'calendarPublicSlots', slot.id) }));
+  publicSnapshot.docs.forEach(item => { if (!desiredIds.has(item.id)) operations.push({ kind: 'delete', ref: doc(db, 'calendarPublicSlots', item.id) }); });
+
+  let written = 0;
+  let deleted = 0;
+  onProgress?.({ completed: 0, total: operations.length, written, deleted });
+  for (let index = 0; index < operations.length; index += PUBLIC_SYNC_CHUNK_SIZE) {
+    const chunk = operations.slice(index, index + PUBLIC_SYNC_CHUNK_SIZE);
+    await retryWithBackoff(async () => {
+      const batch = writeBatch(db);
+      chunk.forEach(operation => {
+        if (operation.kind === 'set' && operation.slot) batch.set(operation.ref, { id: operation.slot.id, start: operation.slot.start, end: operation.slot.end, status: 'available' });
+        else batch.delete(operation.ref);
+      });
+      await batch.commit();
+    });
+    written += chunk.filter(operation => operation.kind === 'set').length;
+    deleted += chunk.filter(operation => operation.kind === 'delete').length;
+    onProgress?.({ completed: Math.min(index + chunk.length, operations.length), total: operations.length, written, deleted });
+  }
+  await setDoc(metaRef, { version: 1, syncedAt: serverTimestamp(), written, deleted });
+  return { skipped: false, written, deleted };
+}
+
+const BLOCK_CHUNK_SIZE = BULK_BLOCK_CHUNK_SIZE;
+const BLOCK_CONCURRENCY = 2;
+export type BlockProgress = { completed: number; total: number; blocked: number; skipped: number };
+
+async function blockChunk(db: Firestore, chunk: CalendarSlot[]) {
+  try {
+    await retryWithBackoff(async () => {
+      const batch = writeBatch(db);
+      chunk.forEach(slot => {
+        batch.set(doc(db, 'calendarSlots', slot.id), { id: slot.id, start: slot.start, end: slot.end, status: 'blocked' }, { merge: true });
+        batch.delete(doc(db, 'calendarPublicSlots', slot.id));
+      });
+      await batch.commit();
+    });
+    return { blocked: chunk.length, skipped: 0 };
+  } catch (error) {
+    const code = error && typeof error === 'object' && 'code' in error ? String(error.code) : '';
+    if (code !== 'permission-denied') throw error;
+    const result = await retryWithBackoff(() => runTransaction(db, async transaction => {
+      const reads = [];
+      for (const slot of chunk) reads.push({ slot, snapshot: await transaction.get(doc(db, 'calendarSlots', slot.id)) });
+      let chunkBlocked = 0;
+      let chunkSkipped = 0;
+      for (const { slot, snapshot } of reads) {
+        if (snapshot.exists() && snapshot.data().status === 'booked') { chunkSkipped += 1; continue; }
+        transaction.set(doc(db, 'calendarSlots', slot.id), { id: slot.id, start: slot.start, end: slot.end, status: 'blocked' }, { merge: true });
+        transaction.delete(doc(db, 'calendarPublicSlots', slot.id));
+        chunkBlocked += 1;
+      }
+      return { blocked: chunkBlocked, skipped: chunkSkipped };
+    }));
+    return result;
+  }
+}
+
+export async function blockSlots(slots: CalendarSlot[], onProgress?: (progress: BlockProgress) => void) {
+  const { db } = services();
+  const unique = uniqueAvailableSlots(slots);
+  let blocked = 0;
+  let skipped = 0;
+  let completed = 0;
+  onProgress?.({ completed: 0, total: unique.length, blocked, skipped });
+  for (let index = 0; index < unique.length; index += BLOCK_CHUNK_SIZE * BLOCK_CONCURRENCY) {
+    const chunks = Array.from({ length: BLOCK_CONCURRENCY }, (_, worker) => unique.slice(index + worker * BLOCK_CHUNK_SIZE, index + (worker + 1) * BLOCK_CHUNK_SIZE)).filter(chunk => chunk.length);
+    const results = await Promise.all(chunks.map(chunk => blockChunk(db, chunk)));
+    results.forEach(result => { blocked += result.blocked; skipped += result.skipped; });
+    completed += chunks.reduce((total, chunk) => total + chunk.length, 0);
+    onProgress?.({ completed, total: unique.length, blocked, skipped });
+  }
+  return { blocked, skipped };
+}
+
+export async function setSlotStatus(slot: Pick<CalendarSlot, 'id' | 'start' | 'end' | 'virtual'>, status: SlotStatus) {
+  const { db } = services();
+  const slotRef = doc(db, 'calendarSlots', slot.id);
+  const publicRef = doc(db, 'calendarPublicSlots', slot.id);
+  const batch = writeBatch(db);
+  if (slot.virtual && status === 'available') batch.delete(slotRef);
+  else batch.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status }, { merge: true });
+  if (status === 'available') {
+    batch.set(publicRef, { id: slot.id, start: slot.start, end: slot.end, status: 'available' });
+    batch.delete(doc(db, 'calendarBookings', slot.id));
+  } else batch.delete(publicRef);
+  await batch.commit();
+}
+
+export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, onError: (error: Error) => void) {
+  const { db } = services();
+  return onSnapshot(query(collection(db, 'calendarBookings'), orderBy('createdAt', 'desc')), snapshot => {
+    onChange(snapshot.docs.map(item => {
+      const value = item.data();
+      const createdAt = value.createdAt && typeof value.createdAt.toDate === 'function' ? value.createdAt.toDate().toISOString() : undefined;
+      return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), createdAt };
+    }));
+  }, error => onError(error));
+}
+
+export async function removeSlot(slotId: string) {
+  const { db } = services();
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'calendarSlots', slotId));
+  batch.delete(doc(db, 'calendarPublicSlots', slotId));
+  await batch.commit();
+}
+
+export function makeSlotId(start: string) { return slotIdFor(start); }
