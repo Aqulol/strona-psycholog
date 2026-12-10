@@ -5,7 +5,7 @@ import { config } from '../lib/config';
 import { personId, webPage } from '../lib/entities';
 import { editorial, type EditorialKey } from '../lib/service-editorial';
 import { adhdAssessment, assessmentKeys, categoryNames, services } from '../lib/services';
-import { meta, paths } from '../lib/site';
+import { calendarPath, meta, paths } from '../lib/site';
 import { Crumbs, Json, Questions } from './Site';
 import { ServiceIcon } from './ServiceCards';
 
@@ -45,7 +45,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
     <section><h2>{category === 'diagnosis' ? 'Kontakt i konsultacja' : 'Informacje praktyczne'}</h2>
       {audience && <p>{audience}.</p>}
       {rate && <p>Stawka: {rate.price} zł / {rate.duration}. Więcej w <a href="/cennik/">cenniku</a>.</p>}
-      <p>{bookingUrl ? <a className="booking" href={bookingUrl} rel="noreferrer">Umów konsultację</a> : category === 'diagnosis' ? <><a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={paths.contact}>Skontaktuj się z gabinetem</a>}</p>
+      <p>{bookingUrl ? <a className="booking" href={bookingUrl}>Umów konsultację</a> : category === 'diagnosis' ? <><a className="booking" href={calendarPath}>Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={paths.contact}>Skontaktuj się z gabinetem</a>}</p>
     </section>}
   </main>;
 }

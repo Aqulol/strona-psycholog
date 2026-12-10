@@ -1,8 +1,8 @@
 const streetAddress = 'Zygmunta Krasińskiego 13A Oficyna';
 const postal = '50-449';
 const address = `${streetAddress}, ${postal} Wrocław`;
-const mapQuery = encodeURIComponent(address);
 const phone = '693 087 574';
+const googleCid = '16343293861462547648';
 
 export const consultationRate = { key: 'konsultacja', name: 'Konsultacja psychologiczna', price: 200, duration: '50 min' };
 export const therapyRate = { key: 'psychoterapia', name: 'Psychoterapia', price: 200, duration: '50 min' };
@@ -19,8 +19,17 @@ export const config = {
   postal,
   bookingUrl: 'https://www.znanylekarz.pl/grzegorz-plebaniak/psycholog/wroclaw',
   officeUrl: 'https://centrumrownowagi.com/',
-  mapsUrl: `https://www.google.com/maps?q=${mapQuery}&output=embed`,
-  mapsLink: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
+  // Mapa i link prowadzą do wizytówki gabinetu (CID), nie do wyszukiwania adresu, które pokazywało Centrum Równowagi.
+  mapsUrl: `https://www.google.com/maps?cid=${googleCid}&output=embed`,
+  mapsLink: `https://maps.google.com/?cid=${googleCid}`,
+
+  // Wizytówka Google (stały adres po identyfikatorze CID).
+  googleBusinessUrl: `https://maps.google.com/?cid=${googleCid}`,
+  // Godziny przyjęć: wtorek–czwartek.
+  openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
+  // Współrzędne budynku Krasińskiego 13A (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
+  geo: { latitude: 51.1066977, longitude: 17.0429464 },
+  openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00',
 
   booksyUrl: 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw',
   twojPsychologUrl: 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609',

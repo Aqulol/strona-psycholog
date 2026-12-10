@@ -7,7 +7,7 @@ const title = 'Jaką formę pomocy psychologicznej wybrać?';
 const description = 'Porównaj cele i przebieg konsultacji, poradnictwa, trzech obszarów diagnozy, psychoedukacji i psychoterapii. Sprawdź, od czego można zacząć.';
 export const metadata = meta(comparisonPath,title,description);
 const options: [ServiceKey,string,string,string][] = [
- ['consult','Omówienie tego, co dzieje się teraz, i ustalenie dalszego kroku.','Trudno nazwać problem albo nie wiadomo, jakiej pomocy szukać.','Rozmowa wstępna, bez zobowiązania do psychoterapii. Standardową konsultację można zarezerwować w TwojPsycholog.'],
+ ['consult','Omówienie tego, co dzieje się teraz, i ustalenie dalszego kroku.','Trudno nazwać problem albo nie wiadomo, jakiej pomocy szukać.','Rozmowa wstępna, bez zobowiązania do psychoterapii. Standardową konsultację można zarezerwować w kalendarzu na stronie lub w TwojPsycholog.'],
  ['diagnostic','Ustalenie pytania, na które miałaby odpowiedzieć pogłębiona ocena.','Nie wiadomo, jaki zakres diagnozy będzie odpowiedni.','Rozmowa o celu i możliwym zakresie; sama nie jest pełną diagnozą. O organizację najlepiej zapytać gabinet.'],
  ['counselling','Przyjrzenie się konkretnej sytuacji i możliwym decyzjom.','Rozstanie, zmiana pracy, trudny wybór lub napięcie w relacji.','Możliwy cel konsultacji psychologicznej, nie osobna pozycja do rezerwacji. Nie oznacza obietnicy rozwiązania problemu w określonym czasie ani interwencji pilnej.'],
  ['general','Ocena objawów i funkcjonowania oraz porównanie możliwych wyjaśnień.','Nakładają się trudności z nastrojem, lękiem lub radzeniem sobie na co dzień.','Pogłębiony proces, szerszy niż ocena jednego objawu. Zakres i organizację należy ustalić z gabinetem.'],

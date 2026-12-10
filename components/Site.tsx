@@ -6,13 +6,13 @@ import { services } from '../lib/services';
 import MainNavigation from './MainNavigation';
 import MobileNavigation from './MobileNavigation';
 import { servicePaths } from '../lib/service-paths';
-import { responsiveSrcSet } from '../lib/responsive-images';
+import { BrandLockup, Monogram } from './BrandMark';
 import { config } from '../lib/config';
-import { domain, paths } from '../lib/site';
+import { calendarPath, domain, paths } from '../lib/site';
 export function Json({data}:{data:object}) {return <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(data).replace(/</g,'\\u003c')}}/>;}
-export function Booking(){return <a className="booking" href={config.twojPsychologUrl} rel="noreferrer">Umów konsultację <span aria-hidden="true">↗</span></a>;}
+export function Booking(){return <a className="booking" href={calendarPath}>Umów konsultację</a>;}
 export function SiteHeader(){return <header className="site-header"><div className="shell mast">
-  <a href="/" className="header-brand"><picture><source media="(max-width: 30rem)" srcSet="/favicon-192.png" width="192" height="192"/><img src="/logo.webp" srcSet={responsiveSrcSet('logo')} sizes="(min-width: 1020px) 224px, (min-width: 610px) 22vw, 134px" width="1434" height="258" alt="Grzegorz Plebaniak – strona główna"/></picture></a>
+  <a href="/" className="header-brand" aria-label="Grzegorz Plebaniak – strona główna"><BrandLockup/></a>
   <div className="mast-actions"><Booking/><MobileNavigation><MainNavigation {...navigation}/></MobileNavigation></div>
   </div><nav className="shell desktop-menu" aria-label="Menu główne"><MainNavigation {...navigation} desktop/></nav></header>;}
 export function ContactLinks() {
@@ -22,7 +22,7 @@ export function ContactLinks() {
   </div>;
 }
 export function SiteFooter(){return <footer className="site-footer"><div className="shell">
- <div className="footer-grid"><div><p className="footer-name">Grzegorz Plebaniak</p><p>Psycholog, psychoterapeuta (w trakcie szkolenia)</p><p>{config.address}</p><ContactLinks/></div>
+ <div className="footer-grid"><div><Monogram className="footer-monogram"/><p className="footer-name">Grzegorz Plebaniak</p><p>Psycholog, psychoterapeuta (w trakcie szkolenia)</p><p>{config.address}</p><ContactLinks/></div>
  <nav className="footer-menu" aria-label="Informacje dodatkowe"><div><p>Gabinet</p>{' '}<a href={paths.about}>O mnie</a>{' '}<a href={paths.office}>Adres i dojazd</a>{' '}<a href={paths.contact}>Kontakt</a>{' '}<a href="/cennik/">Cennik</a></div>{' '}<div><p>Pomoc</p>{' '}<a href="/oferta/">Oferta</a>{' '}<a href={paths.consult}>Konsultacje</a>{' '}<a href={services.general.href}>Diagnoza psychologiczna</a>{' '}<a href={services.individual.href}>Psychoterapia indywidualna</a>{' '}<a href={paths.online}>Psychoterapia online</a></div>{' '}<div><p>Czytelnia</p>{' '}<a href={knowledgePath}>Baza wiedzy</a>{' '}<a href={paths.signs}>W czym pomagam?</a>{' '}<a href="/blog/">Blog</a>{' '}<a href={patientPath}>Informacje dla pacjentów</a>{' '}<a href={glossaryPath}>Słownik</a>{' '}<a href={paths.faq}>FAQ</a></div></nav></div>
  <div className="footer-bottom"><p>Treści mają charakter informacyjny i nie zastępują konsultacji. W nagłym zagrożeniu proszę dzwonić pod <a href="tel:112">112</a>. Całodobowe wsparcie: dla dorosłych <a href="tel:116123">116 123</a>, dla dzieci i młodzieży <a href="tel:116111">116 111</a>.</p><div className="footer-utility"><a href={crisisPath}>Pilna pomoc</a>{' '}<a href="/polityka-prywatnosci/">Polityka prywatności i cookies</a>{' '}<PrivacyPreferences/></div></div>
  </div></footer>;}

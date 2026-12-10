@@ -1,27 +1,21 @@
-import type { Metadata } from 'next';
-import AvailabilityCalendar from '../../components/AvailabilityCalendar';
+import LazyAvailabilityCalendar from '../../components/LazyAvailabilityCalendar';
+import {Crumbs, Json} from '../../components/Site';
+import {config, consultationRate} from '../../lib/config';
+import {webPage} from '../../lib/entities';
+import {calendarPath, meta, paths} from '../../lib/site';
 
-export const metadata: Metadata = {
-  title: 'Wybierz termin konsultacji | Grzegorz Plebaniak',
-  description: 'Sprawdź dostępne terminy konsultacji psychologicznej we Wrocławiu lub online.',
-  alternates: { canonical: '/rezerwacja/' },
-  openGraph: {
-    title: 'Wybierz termin konsultacji | Grzegorz Plebaniak',
-    description: 'Sprawdź dostępne terminy konsultacji psychologicznej we Wrocławiu lub online.',
-    url: '/rezerwacja/',
-    locale: 'pl_PL',
-    siteName: 'Grzegorz Plebaniak',
-    type: 'website',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Grzegorz Plebaniak – psycholog we Wrocławiu' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Wybierz termin konsultacji | Grzegorz Plebaniak',
-    description: 'Sprawdź dostępne terminy konsultacji psychologicznej we Wrocławiu lub online.',
-    images: [{ url: '/og-image.png', alt: 'Grzegorz Plebaniak – psycholog we Wrocławiu' }],
-  },
-};
+const title = 'Umów konsultację psychologiczną – wolne terminy | Plebaniak';
+const description = `Wybierz wolny termin konsultacji psychologicznej we Wrocławiu lub online i zarezerwuj ją od razu. ${consultationRate.price} zł za ${consultationRate.duration}.`;
+export const metadata = meta(calendarPath, title, description);
 
 export default function ReservationPage() {
-  return <main id="tresc" className="editorial-page reservation-page"><div className="page-shell narrow-shell"><p className="eyebrow">Pierwszy krok</p><h1>Umów termin konsultacji</h1><p className="page-lead">Wybierz dogodny termin.</p><AvailabilityCalendar /></div></main>;
+  return <main id="tresc" className="container section max-w-3xl reservation-page">
+    <Crumbs path={calendarPath} title="Umów konsultację"/>
+    <Json data={webPage(calendarPath, title, description, 'Konsultacja psychologiczna', consultationRate)}/>
+    <h1 className="mt-4">Umów termin konsultacji</h1>
+    <p className="page-lead mt-6 max-w-2xl text-lg leading-8 text-ink/80">Konsultacja wstępna trwa {consultationRate.duration} i kosztuje {consultationRate.price} zł. Spotykamy się w <a href={paths.office}>gabinecie we Wrocławiu</a> lub online. Wybierz dzień i godzinę, a potem podaj imię, e-mail i numer telefonu.</p>
+    <LazyAvailabilityCalendar />
+    <p className="mt-6">Nie widzisz odpowiedniego terminu? Sprawdź <a href={config.twojPsychologUrl} rel="noreferrer">terminy w TwojPsycholog</a>, zadzwoń pod <a href={`tel:${config.phoneInternational}`}>{config.phone}</a> albo napisz przez stronę <a href={paths.contact}>kontakt</a>. Przebieg pierwszego spotkania opisuję na stronie <a href={paths.consult}>konsultacji psychologicznych</a>.</p>
+    <p className="intro-call-note mt-4">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia zadzwoń pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
+  </main>;
 }

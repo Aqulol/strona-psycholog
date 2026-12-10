@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <main id="tresc" className="container section max-w-3xl">
       <Crumbs path="/polityka-prywatnosci/" title="Polityka prywatności"/>
-      <h1 className="mt-8 text-6xl text-green">Polityka prywatności</h1>
+      <h1 className="mt-8 text-6xl text-accent">Polityka prywatności</h1>
 
       <h2 className="mt-8 text-3xl">Administrator</h2>
       <p className="mt-3 leading-8">
@@ -21,7 +21,7 @@ export default function Page() {
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
           e-mail:{' '}
-          <a className="text-green underline" href="mailto:gpplebaniak@gmail.com">
+          <a className="text-accent underline" href="mailto:gpplebaniak@gmail.com">
             gpplebaniak@gmail.com
           </a>
         </li>
@@ -88,7 +88,7 @@ export default function Page() {
         <li className="leading-8">
           <strong>ZnanyLekarz</strong> - odnośnik do zewnętrznego profilu. Po przejściu do serwisu
           ZnanyLekarz obowiązuje jego polityka prywatności (
-          <a className="text-green underline" href="https://www.znanylekarz.pl/prywatnosc" rel="noopener noreferrer">
+          <a className="text-accent underline" href="https://www.znanylekarz.pl/prywatnosc" rel="noopener noreferrer">
             https://www.znanylekarz.pl/prywatnosc
           </a>
           );
@@ -138,7 +138,7 @@ export default function Page() {
       </ul>
       <p className="mt-3 leading-8">
         Aby skorzystać z tych praw, proszę o wiadomość na adres{' '}
-        <a className="text-green underline" href="mailto:gpplebaniak@gmail.com">
+        <a className="text-accent underline" href="mailto:gpplebaniak@gmail.com">
           gpplebaniak@gmail.com
         </a>
         . Odpowiadam w ciągu miesiąca od otrzymania zgłoszenia.
@@ -148,7 +148,7 @@ export default function Page() {
       <p className="mt-3 leading-8">
         Jeśli uważa Pani/Pan, że przetwarzanie danych narusza przepisy RODO, przysługuje prawo wniesienia skargi do
         Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa,{' '}
-        <a className="text-green underline" href="https://uodo.gov.pl" rel="noopener noreferrer">
+        <a className="text-accent underline" href="https://uodo.gov.pl" rel="noopener noreferrer">
           https://uodo.gov.pl
         </a>
         .
@@ -161,7 +161,7 @@ export default function Page() {
 
       {conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) && <>
         <h2 id="pomiar-skutecznosci" className="mt-8 text-3xl">Opcjonalny pomiar skuteczności</h2>
-        <p className="mt-3 leading-8">Na podstawie osobnej zgody zliczamy kliknięcia w link do TwojPsycholog, telefon, e-mail i cennik oraz potwierdzenia przyjęcia formularza do wysyłki. Nie mierzymy rozpoczęcia ani zakończenia rezerwacji. Do Cloudflare przesyłamy wyłącznie nazwę działania, bez treści formularza, adresu odwiedzanej podstrony ani identyfikatora. Cloudflare otrzymuje techniczne dane połączenia, w tym IP, i może je przetwarzać poza EOG. Aplikacja nie zapisuje tych danych do licznika.</p>
+        <p className="mt-3 leading-8">Na podstawie osobnej zgody zliczamy kliknięcia w linki rezerwacji (kalendarz na stronie i TwojPsycholog), telefon, e-mail i cennik oraz potwierdzenia przyjęcia formularza do wysyłki. Nie mierzymy rozpoczęcia ani zakończenia rezerwacji. Do Cloudflare przesyłamy wyłącznie nazwę działania, bez treści formularza, adresu odwiedzanej podstrony ani identyfikatora. Cloudflare otrzymuje techniczne dane połączenia, w tym IP, i może je przetwarzać poza EOG. Aplikacja nie zapisuje tych danych do licznika.</p>
         <p className="mt-3 leading-8">W bazie pozostaje licznik dzienny według rodzaju działania, bez historii poszczególnych osób. Liczniki w aktywnej bazie przechowujemy przez 90 dni; kopie techniczne dostawcy mogą wygasać później. Ustawienie zgody jest zapisywane w pamięci lokalnej. Można je zmienić w stopce w „Ustawieniach prywatności”. Wycofanie nie wpływa na wcześniejszy pomiar i nie usuwa sum, których nie można przypisać do osoby. Brak zgody nie ogranicza dostępu do strony, formularza ani rezerwacji.</p>
       </>}
 

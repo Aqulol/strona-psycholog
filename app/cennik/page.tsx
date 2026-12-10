@@ -42,14 +42,14 @@ export default function CennikPage() {
 
       <main id="tresc" className="container section max-w-3xl price-editorial">
         <Crumbs path="/cennik/" title="Cennik"/>
-        <h1 className="mt-4 text-5xl leading-tight text-green md:text-6xl">
+        <h1 className="mt-4 text-5xl leading-tight text-accent md:text-6xl">
           Cennik konsultacji, psychoterapii i diagnozy
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/80">
           Stawki standardowej konsultacji i sesji psychoterapii dotyczą zarówno wizyt stacjonarnych
           w gabinecie przy ul. {config.address} (szczegóły placówki:{' '}
           <a
-            className="text-green underline"
+            className="text-accent underline"
             href={config.officeUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -62,9 +62,9 @@ export default function CennikPage() {
         <div className="price-ledger">
           {prices.map((p) => (
             <div key={p.key} id={p.key} className="price-row">
-              <h2 className="text-2xl text-green"><a href={p.href}>{p.name}</a></h2>
+              <h2 className="text-2xl text-accent"><a href={p.href}>{p.name}</a></h2>
               <p className="price-number">{p.price} zł</p>
-              <p className="mt-1 text-sm text-ink/60">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
+              <p className="mt-1 text-sm text-ink/70">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
               <p className="mt-4 leading-7 text-ink/80">
                 {p.category === 'diagnosis' ? `Cena całego procesu obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
                   ? 'Spotkanie konsultacyjne, podczas którego omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Zwykle poprzedza ją kilka konsultacji, po których ustalamy dalszą formę pomocy.'
@@ -85,14 +85,14 @@ export default function CennikPage() {
 
         <p className="mt-8"><a className="text-link" href="/kontakt/">Dane kontaktowe</a></p>
 
-        <h2 className="mt-14 text-4xl text-green">Jak często odbywają się spotkania?</h2>
+        <h2 className="mt-14 text-4xl text-accent">Jak często odbywają się spotkania?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Zwykle spotykamy się raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość
           zależy od potrzeb, możliwości i ustaleń kontraktu terapeutycznego. Niektóre osoby
           korzystają z kilku konsultacji, inne decydują się na dłuższą, regularną pracę.
         </p>
 
-        <h2 className="mt-12 text-4xl text-green">Czym różni się konsultacja od psychoterapii?</h2>
+        <h2 className="mt-12 text-4xl text-accent">Czym różni się konsultacja od psychoterapii?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Konsultacja to zwykle kilka spotkań konsultacyjnych, podczas których przyglądamy się temu, co
           skłoniło do kontaktu, i wspólnie decydujemy o dalszych krokach. Po zakończeniu konsultacji
@@ -101,16 +101,16 @@ export default function CennikPage() {
           rozumienie emocji, relacji i powtarzających się wzorców.
         </p>
 
-        <h2 className="mt-12 text-4xl text-green">Zobacz także</h2>
+        <h2 className="mt-12 text-4xl text-accent">Zobacz także</h2>
         <ul className="mt-4 space-y-4">
           <li>
-            <a href="/blog/jak-wybrac-psychoterapeute/" className="text-lg font-medium text-green underline hover:text-green/80">
+            <a href="/blog/jak-wybrac-psychoterapeute/" className="text-lg font-medium text-accent underline hover:text-accent/80">
               Jak wybrać psychoterapeutę? Praktyczny przewodnik
             </a>
             <p className="mt-1 leading-7 text-ink/70">na co zwrócić uwagę przy wyborze i pierwszej konsultacji</p>
           </li>
           <li>
-            <a href="/blog/dlaczego-wybieram-podobnych-partnerow/" className="text-lg font-medium text-green underline hover:text-green/80">
+            <a href="/blog/dlaczego-wybieram-podobnych-partnerow/" className="text-lg font-medium text-accent underline hover:text-accent/80">
               Dlaczego ciągle wybieram podobnych partnerów?
             </a>
             <p className="mt-1 leading-7 text-ink/70">nieświadome schematy relacyjne z perspektywy psychodynamicznej</p>

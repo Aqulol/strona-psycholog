@@ -46,7 +46,7 @@ export default function Page() {
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
       <Crumbs path="/blog/dlaczego-wybieram-podobnych-partnerow/" title={'Dlaczego ciągle wybieram podobnych partnerów?'}/>
-      <h1 className="mt-8 text-5xl leading-tight text-green md:text-6xl">
+      <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">
         Dlaczego ciągle wybieram podobnych partnerów?
       </h1>
         <ArticleByline/>

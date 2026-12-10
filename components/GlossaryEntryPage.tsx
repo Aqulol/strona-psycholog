@@ -7,7 +7,15 @@ import {Json} from './Site';
 import KnowledgePage from './KnowledgePage';
 import ReadingTime from './ReadingTime';
 function published(slug:string){const term=publishedTerms.find(row=>row.slug===slug);if(!term)throw new Error(`Nie można wyeksportować nieopublikowanego hasła: ${slug}`);return term;}
-export function glossaryMetadata(slug:string){const term=published(slug);return meta(`${glossaryPath}${slug}/`,`${term.term} | Słownik psychologiczny`,term.definition);}
+// Tytuł do ~60 znaków; opis 110–160 znaków: krótkie definicje dostają informację o zawartości hasła, długie są skracane na granicy zdania lub słowa.
+function glossaryTitle(term:string){const full=`${term} | Słownik psychologiczny`;return full.length<=60?full:term;}
+function glossaryDescription(definition:string){
+ if(definition.length<110)return `${definition} Wyjaśnienie pojęcia i różnice wobec podobnych terminów.`;
+ if(definition.length<=160)return definition;
+ const sentence=definition.slice(0,160).match(/^.*[.?!](?=\s)/)?.[0];
+ return sentence&&sentence.length>=110?sentence:`${definition.slice(0,157).replace(/\s+\S*$/,'')}…`;
+}
+export function glossaryMetadata(slug:string){const term=published(slug);return meta(`${glossaryPath}${slug}/`,glossaryTitle(term.term),glossaryDescription(term.definition));}
 export default function GlossaryEntryPage({slug}:{slug:string}){
  const term=published(slug),path=`${glossaryPath}${slug}/`,url=domain+path,index=publishedTerms.indexOf(term);
  const body=<><section><h2>Znaczenie pojęcia</h2><p>{term.explanation}</p></section>{term.sections?.map(section=><section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map(p=><p key={p}>{p}</p>)}</section>)}{term.examples.length>0&&<section><h2>{term.examples.length===1?'Przykład fikcyjny':'Przykłady fikcyjne'}</h2>{term.examples.map(p=><p key={p}>{p}</p>)}</section>}<section><h2>Jak odróżnić od podobnych pojęć?</h2><p>{term.distinction}</p></section>{term.clinical&&<section><h2>Znaczenie kliniczne</h2><p>{term.clinical}</p></section>}</>;

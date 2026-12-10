@@ -27,12 +27,12 @@ for (const path of paths) {
   assert.ok(html.includes(`rel="canonical" href="${root}${path}"`), `${path}: canonical`);
   assert.ok(html.includes('name="twitter:card"'), `${path}: Twitter card`);
   assert.ok(!/name="ai-/.test(html), `${path}: no AI meta tags`);
-  // The site-wide booking CTA must work as an ordinary link, without a widget gate.
-  const bookingHost = 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609';
+  // The site-wide booking CTA opens the practice's own calendar (decision 10.12.2026), without a widget gate.
+  const bookingHost = '/rezerwacja/';
   const header = html.match(/<header\b[^>]*class="[^"]*site-header[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0] ?? '';
   const tags = [...header.matchAll(/<a\b[^>]*>/g)].map(([tag]) => tag);
-  assert.ok(tags.some(tag => tag.includes(`href="${bookingHost}"`) && tag.includes('rel="noreferrer"')),
-    `${path}: site-wide header opens Booksy directly`);
+  assert.ok(tags.some(tag => tag.includes(`href="${bookingHost}"`) && tag.includes('class="booking"')),
+    `${path}: site-wide header opens the booking calendar directly`);
   assert.doesNotMatch(html, /<iframe\b[^>]*booksy\.com|booksy\.com\/widget|gabinet-booksy-consent/i,
     `${path}: no embedded Booksy or legacy confirmation`);
   const plain = (text) => text.replace(/&(?:[a-z]+|#\d+);/gi, 'x');
@@ -75,7 +75,9 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
   assert.ok(!readdirSync(folder).some(name => /^gabinet(?:[-.]).*\.webp$/i.test(name) || name === 'gabinet.webp'), `${folder}: outdated office images removed`);
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
-for (const name of ['portret-hero', 'logo']) {
+// The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
   for (const candidate of match[1].split(', ')) {
@@ -253,9 +255,9 @@ for (const path of diagnosisRoutes) {
   assert.match(main, /"@type":"Service"/);
   if (path === diagnosisRoutes[2]) assert.match(main, /"@type":"Offer","price":700/);
   else assert.doesNotMatch(main, /"@type":"Offer"/, `${path}: no unconfirmed diagnostic rate`);
-  const bookings = [...main.matchAll(/<a[^>]+href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609" rel="noreferrer">([^<]+)<\/a>/g)];
+  const bookings = [...main.matchAll(/<a class="booking" href="\/rezerwacja\/">([^<]+)<\/a>/g)];
   assert.deepEqual(bookings.map(match => match[1]), [path === diagnosisRoutes[2] ? 'Sprawdź terminy pierwszej konsultacji' : 'Umów standardową konsultację'], `${path}: no claim of direct diagnostic booking`);
-  assert.equal((main.match(/href="https:\/\/twojpsycholog\.pl\//g) ?? []).length, 1);
+  assert.ok((main.match(/href="https:\/\/twojpsycholog\.pl\//g) ?? []).length <= 1, `${path}: TwojPsycholog only as an alternative`);
   assert.match(main, /href="\/kontakt\/"/);
   assert.ok(offerMain.includes(`href="${path}"`), `${path}: visible catalogue link`);
   for (const sibling of diagnosisRoutes.filter(candidate => candidate !== path)) assert.ok(main.includes(`href="${sibling}"`));
@@ -282,7 +284,7 @@ assert.match(read(file(therapyService)), /"@type":"Service","@id":"https:\/\/psy
 for (const html of [offerHtml]) {
   const cards = [...html.matchAll(/<article[^>]*data-therapy-card="true"[^>]*>([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, 1);
-  assert.equal((cards[0][1].match(/href="https:\/\/twojpsycholog\.pl\//g) || []).length, 1);
+  assert.equal((cards[0][1].match(/href="\/rezerwacja\/"/g) || []).length, 1);
   assert.match(cards[0][1], /Umów konsultację wstępną/);
   for (const path of [therapyService,...therapyReferences]) assert.ok(cards[0][1].includes(`href="${path}"`));
 }
@@ -301,7 +303,8 @@ for (const destination of ['/faq/', '/kiedy-zglosic-sie-na-terapie/']) {
 for (const path of helpPaths) {
   const html = read(file(path));
   assert.equal((html.match(/class="practice-booking"/g) ?? []).length, 1, `${path}: one booking card`);
-  assert.match(html, /rel="noreferrer"><img[^>]*src="\/images\/profiles\/twojpsycholog\.ico"[^>]*\/>Sprawdź dostępne terminy<\/a>/);
+  assert.match(html, /<a class="booking" href="\/rezerwacja\/">Sprawdź dostępne terminy<\/a>/);
+  assert.match(html, /rel="noreferrer"><img[^>]*src="\/images\/profiles\/twojpsycholog\.ico"[^>]*\/>TwojPsycholog<\/a>/);
   assert.doesNotMatch(html, /booksy\.com\/widget|gabinet-booksy-consent/);
 }
 // The contact page intentionally uses the TwojPsycholog widget, with a plain-link fallback.
@@ -320,8 +323,10 @@ for (const path of ['/kontakt/', '/o-mnie/']) {
 
 const homeMain = homepage.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
 assert.doesNotMatch(homepage, /<dialog[^>]+class="site-search"/);
-assert.equal((homeMain.match(/<section\b/g) ?? []).length, 8);
-assert.match(homeMain, /class="intro-call"/);
+// Bezpłatna rozmowa jest w pierwszym ekranie (bez powtórzonej sekcji niżej).
+assert.equal((homeMain.match(/<section\b/g) ?? []).length, 7);
+assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option personal-option-free"/);
+assert.match(homeMain, /W zagrożeniu życia zadzwoń pod <a href="tel:112">112<\/a>/);
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
 assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
 assert.match(homeMain, /<h1[^>]*>Psycholog we Wrocławiu<\/h1>/);
@@ -339,7 +344,8 @@ assert.match(homeMain, /<section id="o-mnie"/);
 for (const path of ['/konsultacje-psychologiczne-wroclaw/', '/psychoterapia-psychodynamiczna-wroclaw/', '/diagnoza-psychologiczna-wroclaw/']) {
   assert.ok(homeMain.includes(`href="${path}"`), path);
 }
-assert.equal((homeMain.match(/class="booking" href="https:\/\/twojpsycholog\.pl/g) ?? []).length, 2);
+assert.equal((homeMain.match(/class="booking" href="\/rezerwacja\/"/g) ?? []).length, 2);
+assert.match(homeMain, /href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609" rel="noreferrer"/);
 for(const anchor of ['/oferta/','/psycholog-wroclaw/','/psychoterapeuta-wroclaw/',...diagnosisRoutes,
   '/psychoedukacja/','/psychoterapia-dorosli/','/psychoterapia-mlodziezy-od-15-roku-zycia/','/psychoterapia-online/',...knowledgeDestinations,'/faq/']) {
   assert.ok(homepage.match(/<header\b[\s\S]*?<\/header>/)?.[0].includes(`href="${anchor}"`),anchor);

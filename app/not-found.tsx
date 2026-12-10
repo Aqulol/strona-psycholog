@@ -15,23 +15,23 @@ export default function NotFound() {
   return (
     <>
 
-      <main id="tresc" className="section bg-cream">
+      <main id="tresc" className="section bg-paper">
         <div className="container max-w-2xl">
           <p className="eyebrow">Błąd 404</p>
-          <h1 className="mt-5 text-5xl leading-tight text-green md:text-6xl">Tej strony nie ma</h1>
+          <h1 className="mt-5 text-5xl leading-tight text-accent md:text-6xl">Tej strony nie ma</h1>
           <p className="my-7 text-lg leading-8 text-ink/80">
             Adres mógł się zmienić, a strona mogła zostać przeniesiona. Może Pan/Pani wrócić na stronę główną albo przejść do bloga.
           </p>
           <div className="flex flex-wrap gap-3 lg:gap-4">
             <a
               href="/"
-              className="rounded bg-green px-6 py-3.5 text-base font-medium text-white transition-colors hover:bg-green/90"
+              className="rounded bg-accent px-6 py-3.5 text-base font-medium text-paper transition-colors hover:bg-accent/80"
             >
               Strona główna
             </a>
             <a
               href="/blog/"
-              className="rounded border border-green px-6 py-3.5 text-base font-medium text-green transition-colors hover:bg-green/5"
+              className="rounded border border-accent px-6 py-3.5 text-base font-medium text-accent transition-colors hover:bg-accent/5"
             >
               Artykuły na blogu
             </a>
