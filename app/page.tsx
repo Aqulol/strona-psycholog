@@ -118,14 +118,23 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="shell personal-row" aria-labelledby="home-method">
+    <section className="shell personal-method" aria-labelledby="home-method">
       <h2 id="home-method">Jak pracuję?</h2>
-      <div className="personal-prose">
-        <p>W psychoterapii psychodynamicznej punktem wyjścia jest to, co obecnie sprawia trudność. Pomagam lepiej rozumieć własne emocje i reakcje oraz dostrzegać, co powtarza się w relacjach z innymi.</p>
-        <p>W <a href={paths.tfp}>podejściu TFP</a> ważne jest to, jak w danej chwili przeżywamy siebie i drugą osobę. Przyglądamy się temu zarówno w codziennych relacjach, jak i w kontakcie ze mną podczas sesji.</p>
-        <p>Podczas <a href={paths.consult}>konsultacji psychologicznej</a> pomagam uporządkować bieżące trudności i wspólnie ustalić, jaka forma pomocy może być odpowiednia. Można się zgłosić także wtedy, gdy trudno nazwać problem lub zdecydować, czy rozpocząć psychoterapię.</p>
-        <More href={paths.method}>Więcej o psychoterapii psychodynamicznej</More>
-      </div>
+      <ul className="personal-steps" role="list">
+        <li>
+          <h3>Psychoterapia psychodynamiczna</h3>
+          <p>W psychoterapii psychodynamicznej punktem wyjścia jest to, co obecnie sprawia trudność. Pomagam lepiej rozumieć własne emocje i reakcje oraz dostrzegać, co powtarza się w relacjach z innymi.</p>
+        </li>
+        <li>
+          <h3>Podejście TFP</h3>
+          <p>W <a href={paths.tfp}>podejściu TFP</a> ważne jest to, jak w danej chwili przeżywamy siebie i drugą osobę. Przyglądamy się temu zarówno w codziennych relacjach, jak i w kontakcie ze mną podczas sesji.</p>
+        </li>
+        <li>
+          <h3>Konsultacja psychologiczna</h3>
+          <p>Podczas <a href={paths.consult}>konsultacji psychologicznej</a> pomagam uporządkować bieżące trudności i wspólnie ustalić, jaka forma pomocy może być odpowiednia. Można się zgłosić także wtedy, gdy trudno nazwać problem lub zdecydować, czy rozpocząć psychoterapię.</p>
+        </li>
+      </ul>
+      <More href={paths.method}>Więcej o psychoterapii psychodynamicznej</More>
     </section>
 
     <section id="o-mnie" className="shell personal-row" aria-labelledby="home-about">
