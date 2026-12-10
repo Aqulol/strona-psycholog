@@ -320,8 +320,10 @@ for (const path of ['/kontakt/', '/o-mnie/']) {
 
 const homeMain = homepage.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
 assert.doesNotMatch(homepage, /<dialog[^>]+class="site-search"/);
-assert.equal((homeMain.match(/<section\b/g) ?? []).length, 8);
-assert.match(homeMain, /class="intro-call"/);
+// Bezpłatna rozmowa jest w pierwszym ekranie (bez powtórzonej sekcji niżej).
+assert.equal((homeMain.match(/<section\b/g) ?? []).length, 7);
+assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option personal-option-free"/);
+assert.match(homeMain, /W zagrożeniu życia zadzwoń pod <a href="tel:112">112<\/a>/);
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
 assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
 assert.match(homeMain, /<h1[^>]*>Psycholog we Wrocławiu<\/h1>/);

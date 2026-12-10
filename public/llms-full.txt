@@ -1,21 +1,48 @@
-# Grzegorz Plebaniak - psycholog Wrocław
-Gabinet psychologiczny we Wrocławiu, Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław. Psycholog, absolwent Uniwersytetu Wrocławskiego (specjalność psychologia kliniczna i zdrowia dorosłych), w trakcie szkolenia psychoterapeutycznego w Międzynarodowej Szkole Psychoterapii Psychodynamicznej (TFP). Prowadzę konsultacje i psychoterapię indywidualną psychodynamiczną z wykorzystaniem TFP pod superwizją dla dorosłych i młodzieży od 15. roku życia, stacjonarnie i online.
-Kontakt: 693 087 574, gpplebaniak@gmail.com
-Adres i dojazd: https://psychologplebaniak.pl/gabinet-wroclaw/
-Blog: https://psychologplebaniak.pl/blog/ - lista artykułów o psychoterapii.
-Cennik: https://psychologplebaniak.pl/cennik/ - konsultacja 200 zł, psychoterapia 200 zł (sesja 50 min).
+# Grzegorz Plebaniak – psycholog we Wrocławiu (opis rozszerzony)
 
-Diagnostyka i psychoedukacja:
-- https://psychologplebaniak.pl/diagnoza-psychologiczna-wroclaw/
-- https://psychologplebaniak.pl/diagnoza-adhd-wroclaw/
-- https://psychologplebaniak.pl/diagnoza-osobowosci-wroclaw/
-- https://psychologplebaniak.pl/psychoedukacja/
-Cennik obejmuje także pełną diagnozę ADHD. TwojPsycholog służy do rezerwacji standardowej konsultacji i otwiera się przez bezpośredni link. Formularz kontaktowy nie służy do przesyłania danych medycznych; korzysta z transportu Cloudflare Workers i Resend po konfiguracji. Strona to statyczny eksport Next.js na Firebase Hosting. Więcej: https://psychologplebaniak.pl/polityka-prywatnosci/
+> Prywatny gabinet psychologiczny we Wrocławiu i spotkania online. Konsultacje psychologiczne, diagnoza psychologiczna (w tym ADHD i osobowości) oraz psychoterapia indywidualna w nurcie psychodynamicznym z wykorzystaniem TFP, pod superwizją. Dorośli i młodzież od 15. roku życia. Informacje na tej stronie mają charakter informacyjny i nie zastępują konsultacji.
 
-Wybrane artykuły (pełny indeks: https://psychologplebaniak.pl/blog/):
+## Osoba prowadząca
+
+Grzegorz Plebaniak – psycholog, psychoterapeuta w trakcie szkolenia. Magister psychologii Uniwersytetu Wrocławskiego (specjalność psychologia kliniczna i zdrowia dorosłych). Doświadczenie zawodowe zdobywał w praktyce prywatnej oraz we współpracy z Poradnią Zdrowia Psychicznego. Uczestniczy w czteroletnim szkoleniu psychoterapeutycznym w Międzynarodowej Szkole Psychoterapii Psychodynamicznej; program obejmuje psychoterapię skoncentrowaną na przeniesieniu (TFP). Swoją pracę regularnie omawia na superwizji. Współautor publikacji naukowej w czasopiśmie Thinking Skills and Creativity (2026, DOI 10.1016/j.tsc.2026.102233).
+Profil: https://psychologplebaniak.pl/o-mnie/
+
+## Lokalizacja i kontakt
+
+- Adres: ul. Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław (oficyna Centrum Równowagi). Dojazd i mapa: https://psychologplebaniak.pl/gabinet-wroclaw/
+- Spotkania stacjonarne we Wrocławiu lub online. Diagnoza ADHD wyłącznie stacjonarnie.
+- Telefon: 693 087 574. E-mail: gpplebaniak@gmail.com. Kontakt: https://psychologplebaniak.pl/kontakt/
+- Rezerwacja: kalendarz wolnych terminów na stronie (https://psychologplebaniak.pl/rezerwacja/) lub profil w TwojPsycholog (https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609). Można też poprosić o bezpłatną, 15-minutową rozmowę telefoniczną przed pierwszą wizytą.
+
+## Usługi i ceny
+
+- Konsultacja psychologiczna: 200 zł / 50 min. Pomaga uporządkować bieżące trudności i ustalić dalsze kroki. Nie zobowiązuje do psychoterapii. Przed rozpoczęciem psychoterapii zwykle odbywają się cztery konsultacje. https://psychologplebaniak.pl/konsultacje-psychologiczne-wroclaw/
+- Psychoterapia indywidualna (psychodynamiczna, z wykorzystaniem TFP): 200 zł / 50 min, raz lub dwa razy w tygodniu, długoterminowo, bez z góry ustalonej liczby sesji. https://psychologplebaniak.pl/psychoterapia-indywidualna-wroclaw/
+- Diagnoza ADHD: 700 zł za cały proces (3 spotkania po 50 min, pierwsza konsultacja w cenie), wyłącznie stacjonarnie. U dorosłych częścią oceny jest wywiad DIVA-5; dokumentacja pisemna płatna dodatkowo. https://psychologplebaniak.pl/diagnoza-adhd-wroclaw/
+- Diagnoza psychologiczna i diagnoza osobowości: pierwsza konsultacja 200 zł / 50 min, dalszy zakres ustalany indywidualnie. https://psychologplebaniak.pl/diagnoza-psychologiczna-wroclaw/ i https://psychologplebaniak.pl/diagnoza-osobowosci-wroclaw/
+- Poradnictwo psychologiczne i konsultacja diagnostyczna: https://psychologplebaniak.pl/poradnictwo-psychologiczne-wroclaw/, https://psychologplebaniak.pl/konsultacja-diagnostyczna-wroclaw/
+- Pełny cennik: https://psychologplebaniak.pl/cennik/
+
+Gabinet nie prowadzi terapii par ani rodzin, specjalistycznego leczenia uzależnień, coachingu ani interwencji w nagłych sytuacjach. W zagrożeniu życia należy dzwonić pod 112; lista miejsc pilnej pomocy: https://psychologplebaniak.pl/pomoc-w-kryzysie/
+
+## Częste pytania
+
+- Czy trzeba wiedzieć, z czym się przychodzi? Nie. Można zacząć od opisania tego, co niepokoi lub zabiera siły.
+- Czy potrzebne jest skierowanie? Nie, na prywatną konsultację można umówić się bez skierowania i wcześniejszej diagnozy.
+- Czy można spotkać się online? Tak, konsultacje i psychoterapia odbywają się także online.
+- Jak wygląda pierwsze spotkanie z osobą niepełnoletnią? Na pierwsze spotkanie z osobą od 15. roku życia zapraszany jest rodzic lub rodzice; dalsze zasady ustala się indywidualnie. https://psychologplebaniak.pl/psychoterapia-mlodziezy-od-15-roku-zycia/
+- Więcej pytań: https://psychologplebaniak.pl/faq/
+
+## Z czym można się zgłosić
+
+Między innymi: trudności w relacjach i z bliskością, lęk i ciągłe zamartwianie się, obniżony nastrój, samotność, silne emocje, niskie poczucie własnej wartości, trudne zmiany życiowe (rozstanie, strata). Katalog tematów: https://psychologplebaniak.pl/kiedy-zglosic-sie-na-terapie/
+
+## Artykuły
+
 - Narcyzm wrażliwy: czym jest i jak może wpływać na relacje?: https://psychologplebaniak.pl/blog/narcyzm-wrazliwy/ - wrażliwość na krytykę, zmienne poczucie własnej wartości, bliskość i relacje.
 - Jak wybrać psychoterapeutę? Praktyczny przewodnik: https://psychologplebaniak.pl/blog/jak-wybrac-psychoterapeute/ - na co zwrócić uwagę przy wyborze terapeuty, pierwsza konsultacja, czerwone flagi.
 - Dlaczego ciągle wybieram podobnych partnerów?: https://psychologplebaniak.pl/blog/dlaczego-wybieram-podobnych-partnerow/ - nieświadome schematy relacyjne i ich wpływ na wybory w związkach.
 - „Wiem, skąd to się bierze, ale nadal tak robię” - dlaczego sama świadomość nie wystarcza?: https://psychologplebaniak.pl/blog/dlaczego-sama-swiadomosc-nie-wystarcza/ - różnica między wiedzą intelektualną a emocjonalnym przepracowaniem.
 - Co dzieje się między pacjentem a terapeutą? Relacja terapeutyczna jako źródło zmiany: https://psychologplebaniak.pl/blog/relacja-terapeutyczna-zrodlo-zmiany/ - przeniesienie, bezpieczne ramy i praca w relacji terapeutycznej.
 - Czy przeszłość naprawdę ma aż takie znaczenie?: https://psychologplebaniak.pl/blog/czy-przeszlosc-ma-znaczenie/ - wpływ wcześniejszych doświadczeń na dorosłe życie i relacje.
+- Pełna lista: https://psychologplebaniak.pl/blog/ · słownik pojęć: https://psychologplebaniak.pl/slownik-psychologiczny/
