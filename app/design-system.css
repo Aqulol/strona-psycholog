@@ -222,3 +222,18 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 /* Czarne znaki Facebook/Instagram były niewidoczne na czerni: odwrócone do jasnej szarości. */
 img:is([src*="profiles/facebook.svg"],[src*="profiles/instagram.svg"]) { filter:invert(1) brightness(.85); opacity:.8; }
+/* Najdłuższy tytuł („psychoterapeutycznego”, 21 liter) musi zmieścić się w całości od 320 px. */
+@media(max-width:430px){ .offer-shell>h1 { font-size:clamp(1.5rem,7.5vw,2rem); } }
+/* Kalendarz: wielka litera tylko na początku („Sobota, 19 grudnia”), godziny bez łamania. */
+.calendar-toolbar :is(h2,h3),.calendar-selected-day strong,.calendar-admin-calendar-toolbar h2,.calendar-admin-day-panel h3 { text-transform:none; }
+.calendar-toolbar :is(h2,h3)::first-letter,.calendar-admin-calendar-toolbar h2::first-letter,.calendar-admin-day-panel h3::first-letter { text-transform:uppercase; }
+.calendar-selected-day strong { display:inline-block; }
+.calendar-selected-day strong::first-letter { text-transform:uppercase; }
+.calendar-slot strong,.calendar-slot time { white-space:nowrap; }
+/* Długie polskie słowa w tytułach mieszczą się w całości od 320 px. */
+@media(max-width:400px){ main h1 { font-size:clamp(1.7rem,8.4vw,2.35rem); } .calendar-kicker,.reservation-page h2 { overflow-wrap:anywhere; } }
+/* Bloki pomocnicze: jeden styl – cienki obrys, mały nagłówek, oddech od krawędzi. */
+:is(.diagnostic-note,.assessment-panel,.diagnostic-toc,.article-contents) :is(h2,h3):first-child { margin-top:0; }
+.reading :is(.assessment-panel,.diagnostic-toc)>h2 { font-size:var(--fs-h3); }
+/* Jeden kontener: wąskie kolumny tekstu zaczynają się na tej samej linii co logo, nie na środku. */
+:is(.reading,main.price-editorial,main.container.max-w-3xl) { margin-left:max(var(--gutter),calc((100% - var(--shell)) / 2)); margin-right:auto; }
