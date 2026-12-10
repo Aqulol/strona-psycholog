@@ -2,16 +2,11 @@ const photoWidths = [320, 480, 640, 800, 960];
 const widthsByPhoto = {
   portret: photoWidths,
   portret2: photoWidths,
-  gabinet: photoWidths,
-  'gabinet-fotel': [320, 480, 640, 840],
-  'gabinet-detal-1': [320, 480, 640],
-  'gabinet-detal-2': [320, 480, 640, 840],
 } as const;
 
-export function responsiveSrcSet(name: keyof typeof widthsByPhoto | 'logo') {
-  const widths = name === 'logo' ? [160, 260, 400, 520, 780] : widthsByPhoto[name];
-  const variants = widths.map(width => `/images/responsive/${name}-${width}.webp ${width}w`);
-  if (name !== 'logo') variants.push(`/images/${name}.webp ${name === 'gabinet-detal-1' ? 720 : 1280}w`);
+export function responsiveSrcSet(name: keyof typeof widthsByPhoto) {
+  const variants = widthsByPhoto[name].map(width => `/images/responsive/${name}-${width}.webp ${width}w`);
+  variants.push(`/images/${name}.webp 1280w`);
   return variants.join(', ');
 }
 

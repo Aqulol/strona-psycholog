@@ -1,0 +1,10 @@
+/* Ilustracje redakcyjne: line-art na przezroczystym tle, pod ciemny motyw. */
+.editorial-figure {
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+  max-width: 34rem;
+}
+.editorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
