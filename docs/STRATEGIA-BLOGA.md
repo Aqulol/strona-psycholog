@@ -7,6 +7,7 @@ Podpisane artykuły eksperckie są w `lib/expert-articles.tsx` (renderuje je `ap
 Po dodaniu artykułu: `npm run redirects:sync-html`, build, `npm run check:redirects`.
 
 ## Zasady
+- Forma: bezosobowo albo Pan/Pani (bez „Ty”).
 - Pierwszy akapit odpowiada na pytanie z tytułu; bez wstępów i podsumowań.
 - Bez diagnozowania czytelnika i obietnic efektów; przykłady jawnie fikcyjne.
 - Tylko sprawdzone źródła. Autor: psycholog, psychoterapeuta w trakcie szkolenia; bez przypisywania doświadczenia.
@@ -18,9 +19,9 @@ Po dodaniu artykułu: `npm run redirects:sync-html`, build, `npm run check:redir
 | 1 | o-czym-mowic-na-terapii | opublikowany w PR |
 | 2 | uczucia-wobec-terapeuty | opublikowany w PR |
 | 3 | myslenie-czarno-biale-w-relacjach | opublikowany w PR |
-| 4 | prokrastynacja | planowany |
-| 5 | zazdrosc-w-zwiazku | planowany |
-| 6 | jak-zakonczyc-psychoterapie | planowany |
+| 4 | prokrastynacja | opublikowany w PR |
+| 5 | zazdrosc-w-zwiazku | opublikowany w PR |
+| 6 | jak-zakonczyc-psychoterapie | opublikowany w PR |
 | 7 | relacja-z-rodzicami-w-doroslosci | planowany |
 | 8 | jak-zachecic-bliska-osobe-do-terapii | planowany |
 | 9 | terapia-psychodynamiczna-a-poznawczo-behawioralna | planowany |
