@@ -34,9 +34,9 @@ export default function MainNavigation({ entries, desktop = false }: {entries: r
         }}>
         <div className="nav-parent"><a href={href}>{label}</a><button type="button" aria-label={`Podmenu: ${label}`} aria-expanded={open === index} aria-controls={submenu} onClick={() => setOpen(open === index ? null : index)}><Icon name="chevron-down" size={16}/></button></div>
         <div className="nav-submenu" id={submenu} hidden={open !== index}>
-          {group.kind === 'mega' ? <div className="nav-mega-grid">{group.columns.map(({label,href,items}) => <details key={label} open={desktop || undefined}>
-            <summary>{label}</summary><a className="menu-category-link" href={href}>Zobacz: {label}</a><ServiceLinks items={items}/>
-          </details>)}</div> : <ServiceLinks items={group.items}/>}
+          {group.kind === 'mega' ? <div className="nav-mega-grid">{group.columns.map(({label,href,items}) => desktop
+            ? <div className="nav-mega-column" key={label}><a className="menu-category-link" href={href}>{label}</a><ServiceLinks items={items}/></div>
+            : <details key={label}><summary>{label}</summary><a className="menu-category-link" href={href}>{label}: przegląd</a><ServiceLinks items={items}/></details>)}</div> : <ServiceLinks items={group.items}/>}
         </div>
       </li>;
   };

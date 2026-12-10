@@ -14,6 +14,23 @@ const targets = [
 ].join(',');
 
 export default function MotionReveal() {
+  // Nagłówek chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę (jak w czasopiśmie online).
+  // Zostaje widoczny, gdy ma fokus albo otwarte menu.
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('.site-header');
+    if (!header) return;
+    let last = scrollY, ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = scrollY, busy = header.matches(':focus-within') || !!header.querySelector('details[open],.nav-submenu:not([hidden])');
+      header.classList.toggle('is-hidden', !busy && y > 160 && y > last);
+      header.classList.toggle('is-scrolled', y > 8);
+      last = y;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fold = window.innerHeight;
