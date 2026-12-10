@@ -77,7 +77,7 @@ export default function Home() {
             <More href={`tel:${config.phoneInternational}`} icon="phone">{config.phone}</More>
             <More href={`mailto:${config.email}`} icon="mail">{config.email}</More>
           </div>
-          <p className="intro-call-note">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia zadzwoń pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
+          <p className="intro-call-note">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia proszę dzwonić pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
         </div>
       </div>
     </section>
@@ -85,8 +85,8 @@ export default function Home() {
     <section className="shell personal-calendar-home" aria-labelledby="home-calendar-heading">
       <div className="personal-calendar-intro">
         <h2 id="home-calendar-heading">Wolne terminy konsultacji</h2>
-        <p>Wybierz dogodną godzinę konsultacji wstępnej ({consultationRate.price} zł, {consultationRate.duration}). Zarezerwujesz ją od razu po podaniu imienia, adresu e-mail i numeru telefonu.</p>
-        <p>Wolisz inny sposób? Termin można też wybrać <a href={config.twojPsychologUrl} rel="noreferrer">w TwojPsycholog</a> lub umówić telefonicznie: <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
+        <p>Termin konsultacji wstępnej można zarezerwować od razu. Wystarczą imię, adres e-mail i numer telefonu.</p>
+        <p>Termin można też wybrać <a href={config.twojPsychologUrl} rel="noreferrer">w TwojPsycholog</a> lub umówić telefonicznie: <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
       </div>
       <LazyAvailabilityCalendar />
     </section>

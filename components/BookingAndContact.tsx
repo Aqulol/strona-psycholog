@@ -7,7 +7,7 @@ export default function BookingAndContact() {
   return <div className="home-pair booking-contact-layout mt-6">
     <section className="editorial-card">
       <h3>Umów konsultację</h3>
-      <p>Wybierz wolny termin w kalendarzu gabinetu. Rezerwacja nie wymaga zakładania konta.</p>
+      <p>Wolny termin można wybrać w kalendarzu gabinetu. Rezerwacja nie wymaga zakładania konta.</p>
       <p><a className="booking" href={calendarPath}>Wybierz termin konsultacji</a></p>
       <p>Terminy są też dostępne w profilu TwojPsycholog:</p>
       <TwojPsychologWidget/>

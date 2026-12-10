@@ -21,7 +21,6 @@ export default function Page() {
     <section className="help-width diagnostic-note"><h2>Uwaga, emocje i bezpieczeństwo</h2><p>Trudności z koncentracją, planowaniem lub odkładaniem zadań nie muszą oznaczać ADHD. O <a data-context-link href="/blog/adhd-u-doroslych/">uwadze i codziennym funkcjonowaniu z ADHD</a> można przeczytać na blogu. <a href="/pomoc-w-kryzysie/">Pilna pomoc w kryzysie</a> ma osobną stronę z numerami wsparcia.</p></section>
     <div className="help-width help-related"><SeeAlso currentPath={paths.signs} links={page.related}/></div>
     <section className="help-cta help-width" aria-labelledby="help-cta-heading">
-      <p className="eyebrow">Pierwsza konsultacja</p>
       <h2 id="help-cta-heading">Gdy trudno nazwać powód zgłoszenia</h2>
       <p>Nie trzeba mieć gotowej odpowiedzi. Podczas pierwszej konsultacji można opowiedzieć o obecnej sytuacji i wspólnie zastanowić się nad dalszymi krokami.</p>
       <p className="help-cta-note">Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii.</p>
