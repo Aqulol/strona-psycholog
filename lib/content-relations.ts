@@ -14,8 +14,16 @@ const traits=article('cechy-borderline-a-zaburzenie-osobowosci','Cechy borderlin
 const compare=article('adhd-a-borderline-u-doroslych','ADHD a borderline u dorosłych');
 const progress=article('jak-rozpoznac-postepy-w-psychoterapii','Jak rozpoznać postępy w psychoterapii?');
 const anger=article('czy-mozna-zloscic-sie-na-psychoterapeute','Czy można złościć się na psychoterapeutę?');
+const talk=article('o-czym-mowic-na-terapii','O czym mówić na terapii?');
+const feelings=article('uczucia-wobec-terapeuty','Uczucia wobec terapeuty');
+const splitting=article('myslenie-czarno-biale-w-relacjach','Myślenie czarno-białe w relacjach');
 const relations:Record<string,Relation[]>={
- '/w-czym-pomagam/borderline/':[article('tfp-dla-kogo','TFP: charakter i granice zastosowania'),term('O','Organizacja osobowości w indeksie pojęć')],
+ '/blog/o-czym-mowic-na-terapii/':[feelings,anger,progress],
+ '/blog/uczucia-wobec-terapeuty/':[anger,splitting,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
+ '/blog/myslenie-czarno-biale-w-relacjach/':[traits,article('tfp-dla-kogo','TFP: dla kogo jest to podejście?'),help('intensywne-emocje','Intensywne emocje'),help('lek-przed-odrzuceniem','Lęk przed odrzuceniem')],
+ '/w-czym-pomagam/intensywne-emocje/':[splitting],
+ '/w-czym-pomagam/stabilny-obraz-siebie/':[splitting],
+ '/w-czym-pomagam/borderline/':[article('tfp-dla-kogo','TFP: charakter i granice zastosowania'),splitting,term('O','Organizacja osobowości w indeksie pojęć')],
  '/w-czym-pomagam/zaburzenia-osobowosci/':[article('tfp-dla-kogo','Kiedy można rozmawiać o TFP?'),term('O','Organizacja osobowości w indeksie pojęć')],
  '/w-czym-pomagam/narcyzm/':[term('O','Organizacja osobowości'),help('niestabilna-samoocena','Niestabilna samoocena')],
  '/w-czym-pomagam/nadmierne-analizowanie/':[term('R','Ruminacje w indeksie pojęć'),help('natlok-mysli','Jak nadmierna analiza różni się od natłoku myśli?')],
@@ -29,13 +37,13 @@ const relations:Record<string,Relation[]>={
  '/blog/adhd-u-doroslych/':[prepare,compare,help('trudnosci-ze-snem','Jak trudności ze snem mogą wpływać na uwagę?'),term('F','Funkcje wykonawcze w indeksie pojęć')],
  '/blog/tfp-dla-kogo/':[help('borderline','Edukacja o borderline'),term('P','Przeniesienie w indeksie pojęć')],
  '/blog/narcyzm-wrazliwy/':[personality,term('O','Organizacja osobowości w indeksie pojęć')],
- [services.individual.href]:[progress,anger],
- '/blog/relacja-terapeutyczna-zrodlo-zmiany/':[progress,anger],
+ [services.individual.href]:[progress,anger,talk],
+ '/blog/relacja-terapeutyczna-zrodlo-zmiany/':[progress,anger,feelings],
  '/blog/jak-przygotowac-sie-do-diagnozy-adhd/':[adhd,compare],
- '/blog/cechy-borderline-a-zaburzenie-osobowosci/':[compare,personality],
+ '/blog/cechy-borderline-a-zaburzenie-osobowosci/':[compare,splitting,personality],
  '/blog/adhd-a-borderline-u-doroslych/':[traits,prepare],
  '/blog/jak-rozpoznac-postepy-w-psychoterapii/':[anger,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
- '/blog/czy-mozna-zloscic-sie-na-psychoterapeute/':[progress,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
+ '/blog/czy-mozna-zloscic-sie-na-psychoterapeute/':[feelings,talk,progress,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
  '/blog/pierwsze-spotkanie-mlodziez-rodzic/':[form(paths.youth,'Pomoc dla młodzieży od 15. roku życia')],
 };
 export function relatedContent(path:string){return (relations[path]??[]).filter(row=>row.href.split('#')[0]!==path);}

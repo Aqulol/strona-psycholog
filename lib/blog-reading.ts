@@ -36,3 +36,11 @@ Object.assign(blogReading,{
   'jak-rozpoznac-postepy-w-psychoterapii':[alliance,{author:'Lambert, M. J., Whipple, J. L. i Kleinstäuber, M.',year:2018,title:'Collecting and Delivering Progress Feedback: A Meta-Analysis of Routine Outcome Monitoring',publisher:'Psychotherapy',href:'https://doi.org/10.1037/pst0000167'}],
   'czy-mozna-zloscic-sie-na-psychoterapeute':[gabbard,{author:'Eubanks, C. F., Muran, J. C. i Safran, J. D.',year:2018,title:'Alliance Rupture Repair: A Meta-Analysis',publisher:'Psychotherapy',href:'https://doi.org/10.1037/pst0000185'}],
 } satisfies Record<string,Reference[]>);
+
+const ptpCode = blogReading['jak-wybrac-psychoterapeute'][0];
+const yeomans = blogReading['tfp-dla-kogo'][0];
+Object.assign(blogReading,{
+  'o-czym-mowic-na-terapii':[gabbard,mcWilliams],
+  'uczucia-wobec-terapeuty':[gabbard,{author:'Gabbard, G. O. i Lester, E. P.',year:2003,title:'Boundaries and Boundary Violations in Psychoanalysis',publisher:'American Psychiatric Publishing'},ptpCode],
+  'myslenie-czarno-biale-w-relacjach':[yeomans,{author:'Kernberg, O. F.',year:1975,title:'Borderline Conditions and Pathological Narcissism',publisher:'Jason Aronson'},blogReading['tfp-dla-kogo'][1]],
+} satisfies Record<string,Reference[]>);

@@ -1,4 +1,5 @@
 import {patientArticles} from './patient-articles';
+import {expertArticles} from './expert-articles';
 import {standalonePublication} from './blog-publication';
 import { adhdArticle } from './adhd-article';
 import type { ReactNode } from 'react';
@@ -20,6 +21,7 @@ const features = {
 };
 
 export const generatedArticles = [
+  ...expertArticles,
   ...patientArticles,
   adhdArticle,
   ...featureArticles.map(article => ({ ...article, sections: undefined, link: paths.adults, body: features[article.slug]() })),

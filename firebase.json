@@ -253,8 +253,18 @@
         "type": 301
       },
       {
+        "source": "/blog/myslenie-czarno-biale-w-relacjach.html",
+        "destination": "/blog/myslenie-czarno-biale-w-relacjach/",
+        "type": 301
+      },
+      {
         "source": "/blog/narcyzm-wrazliwy.html",
         "destination": "/blog/narcyzm-wrazliwy/",
+        "type": 301
+      },
+      {
+        "source": "/blog/o-czym-mowic-na-terapii.html",
+        "destination": "/blog/o-czym-mowic-na-terapii/",
         "type": 301
       },
       {
@@ -285,6 +295,11 @@
       {
         "source": "/blog/tfp-dla-kogo.html",
         "destination": "/blog/tfp-dla-kogo/",
+        "type": 301
+      },
+      {
+        "source": "/blog/uczucia-wobec-terapeuty.html",
+        "destination": "/blog/uczucia-wobec-terapeuty/",
         "type": 301
       },
       {
