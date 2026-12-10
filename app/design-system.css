@@ -218,3 +218,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 @media(min-width:1160px){ .offer-shell .offer-section { grid-template-rows:auto 1fr; } .offer-shell .offer-section>p { margin-top:var(--s4); } }
 .offer-shell .page-toc a { border-radius:var(--edge); border-color:var(--rule-section); transition:border-color var(--motion),color var(--motion); }
 .offer-shell .page-toc a:is(:hover,:focus-visible) { background:transparent; border-color:var(--mist); color:var(--ivory); }
+/* Telefon: bez szarego błysku przy dotknięciu – stan :active przycisków daje własne potwierdzenie. */
+a,button,summary,label { -webkit-tap-highlight-color:transparent; }
+/* Czarne znaki Facebook/Instagram były niewidoczne na czerni: odwrócone do jasnej szarości. */
+img:is([src*="profiles/facebook.svg"],[src*="profiles/instagram.svg"]) { filter:invert(1) brightness(.85); opacity:.8; }
