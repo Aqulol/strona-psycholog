@@ -12,5 +12,5 @@ wszystkie znaleziska HIGH okazały się fałszywymi alarmami (np. teksty obronne
 | unslop | github.com/heydamir/unslop `skills/unslop` | 8091f22 | CC-BY-4.0 (Damir Sokolovsky) | Skrypty zrzutów przez lokalny Chrome. |
 | fix-layout-shift, animation-performance, review-animations, improve-animations, break-ui, mobile-native, emil-design-eng, remove-animations | github.com/emilkowalski/skills `skills/*` | 5eb02f7 | MIT | Sam tekst, bez skryptów. Pominięte: Swift, Expo, gesty, Sonner i inne niepasujące do strony. |
 | ponytail | github.com/dietrichgebert/ponytail `skills/ponytail` | 2f9ecb8 | MIT | Tylko główny skill; hooki, statusline i reszta pluginu pominięte. |
-| i-have-adhd | github.com/ayghri/i-have-adhd `skills/i-have-adhd` | 658a9d0 | MIT | Tylko ręcznie: `/i-have-adhd`; hook "always-on" pominięty. |
+| i-have-adhd | github.com/ayghri/i-have-adhd `skills/i-have-adhd` | 658a9d0 | MIT | Zmienione: zawsze włączony (usunięte `disable-model-invocation`, opis „ALWAYS ON”, reguły w `CLAUDE.md`). Hook "always-on" pominięty. |
 | skill-inspector | github.com/NVIDIA/SkillSpector `skills/skill-inspector` | 5982766 | Apache-2.0 | Do przeglądu nowych skilli przed dodaniem. CLI `skillspector` nie jest zainstalowane w repo. |
