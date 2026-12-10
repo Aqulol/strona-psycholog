@@ -77,7 +77,6 @@ export default function Home() {
             <More href={`tel:${config.phoneInternational}`} icon="phone">{config.phone}</More>
             <More href={`mailto:${config.email}`} icon="mail">{config.email}</More>
           </div>
-          <p className="intro-call-note">Gabinet nie udziela pomocy w nagłych sytuacjach. W zagrożeniu życia proszę dzwonić pod <a href="tel:112">112</a>. <a href="/pomoc-w-kryzysie/">Gdzie szukać pilnej pomocy</a>.</p>
         </div>
       </div>
     </section>
