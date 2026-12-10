@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
   // port deweloperski). Bez tej listy Next.js ostrzega o "cross origin
   // request detected from ...e2b.app" - zablokuj dokładnie ten przypadek.
   allowedDevOrigins: ['*.e2b.app'],
-  experimental: { cpus: 1 },
+  experimental: { cpus: 1, cssChunking: false },
 };
 
 export default function configForPhase(phase: string) {
