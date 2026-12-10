@@ -99,7 +99,7 @@ assert.match(read('out/404.html'), /name="robots" content="noindex/);
 checkRobots(read('out/robots.txt'));
 for (const path of paths) {
   const html = read(file(path));
-  assert.match(html, /Zygmunta Krasińskiego 13A Oficyna, 50-449 Wrocław/);
+  assert.match(html, /Zygmunta Krasińskiego 13, 50-449 Wrocław/);
   if (/^\/blog\/.+\/$/.test(path)) {
     const article = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .flatMap(([, source]) => {const data = JSON.parse(source); return data['@graph'] ?? [data];}).find(node => node['@type'] === 'BlogPosting');
