@@ -1,4 +1,4 @@
-const streetAddress = 'Zygmunta Krasińskiego 13A Oficyna';
+const streetAddress = 'Zygmunta Krasińskiego 13';
 const postal = '50-449';
 const address = `${streetAddress}, ${postal} Wrocław`;
 const phone = '693 087 574';
@@ -27,7 +27,7 @@ export const config = {
   googleBusinessUrl: `https://maps.google.com/?cid=${googleCid}`,
   // Godziny przyjęć: wtorek–czwartek.
   openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
-  // Współrzędne budynku Krasińskiego 13A (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
+  // Współrzędne budynku Krasińskiego 13 (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
   geo: { latitude: 51.1066977, longitude: 17.0429464 },
   openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00',
 
