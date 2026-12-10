@@ -1,13 +1,15 @@
 import ConversionMeasurement from '../components/ConversionMeasurement';
+import MotionReveal from '../components/MotionReveal';
 import {entities} from '../lib/entities';
 import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import './editorial.css';
 import './design-system.css';
+import './motion.css';
 import './twojpsycholog-widget.css';
 import {Json, SiteFooter, SiteHeader} from '../components/Site';
 import {domain} from '../lib/site';
 import {conversionsEnabled} from '../lib/conversions';
 export const metadata:Metadata={ metadataBase:new URL(domain), referrer:'no-referrer', title:'Grzegorz Plebaniak', icons:{icon:[{url:'/favicon.svg',type:'image/svg+xml'},{url:'/favicon-32.png',sizes:'32x32',type:'image/png'},{url:'/favicon-192.png',sizes:'192x192',type:'image/png'}],apple:{url:'/apple-touch-icon.png',sizes:'180x180',type:'image/png'}}, verification:{google:'CzlhzCDS5zGi-A7dtgAl5kU80WTzUisLFFLmqwd5wD4'}, other:{'business-profile-verification':'j8DFt5MSo1GFS_LijrC9yuCNqBgv2RMV8YKqOntP6H8'} };
 export const viewport:Viewport={width:'device-width',initialScale:1,themeColor:'#04050B'};
-export default function Layout({children}:{children:React.ReactNode}){return <html lang="pl"><body><Json data={entities}/><a href="#tresc" className="skip-link">Przejdź do treści</a><SiteHeader/>{children}<SiteFooter/>{conversionsEnabled && <ConversionMeasurement/>}</body></html>;}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="pl"><body><Json data={entities}/><a href="#tresc" className="skip-link">Przejdź do treści</a><SiteHeader/>{children}<SiteFooter/><MotionReveal/>{conversionsEnabled && <ConversionMeasurement/>}</body></html>;}

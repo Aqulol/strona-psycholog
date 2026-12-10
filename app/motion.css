@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Ruch – oszczędny i naturalny. Jeden autorski moment: cienka linia z wizytówki
+   rysuje się nad sekcją, gdy ta wchodzi w kadr. Reszta to sprzężenie zwrotne
+   (przyciski, karty, pola) i ciągłość (menu, rozwijane listy, przejście między stronami).
+   Tylko transform i opacity; przy prefers-reduced-motion ruch przestrzenny znika.
+   ========================================================================== */
+
+/* 1. Wejście sekcji i kart (components/MotionReveal.tsx) */
+.reveal-pending { opacity:0; transform:translateY(14px); }
+.reveal-in { transition:opacity var(--motion-slow),transform var(--motion-slow); transition-delay:var(--reveal-delay,0ms); }
+
+/* 2. Linia nad sekcją strony głównej rysuje się od lewej */
+.editorial-home :is(.personal-row,.personal-method,.personal-calendar-home) { position:relative; border-top-color:transparent; }
+.editorial-home .personal-meeting .personal-row::before { content:none; }
+.editorial-home :is(.personal-row,.personal-method,.personal-calendar-home)::before {
+ content:''; position:absolute; inset:0 auto auto 0; width:100%; height:1px; background:var(--rule-section);
+ transform-origin:left center;
+}
+.editorial-home .reveal-pending :is(.personal-row,.personal-method,.personal-calendar-home)::before,
+.editorial-home .reveal-pending:is(.personal-row,.personal-method,.personal-calendar-home)::before { transform:scaleX(0); }
+.editorial-home .reveal-in :is(.personal-row,.personal-method,.personal-calendar-home)::before,
+.editorial-home .reveal-in:is(.personal-row,.personal-method,.personal-calendar-home)::before { transition:transform 1100ms var(--ease-out); }
+/* Sama linia nie zanika razem z treścią: sekcja pojawia się, linia się rysuje. */
+
+/* 3. Nacisk przycisku */
+.booking,.button-secondary,.help-cta-button,.calendar-cta { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 120ms var(--ease-out); }
+:is(.booking,.button-secondary,.help-cta-button,.calendar-cta):active:not(:disabled) { transform:scale(.98); }
+
+/* 4. Menu mobilne i podmenu */
+.site-menu[open] .mobile-menu-panel { animation:editorial-enter var(--motion) both; }
+
+/* 5. Pola formularza: obrys i tło płynnie */
+.practice-contact-form :is(input,textarea),.intro-call-dialog input { transition:border-color var(--motion),background-color var(--motion); }
+
+/* 6. Przejście między stronami: krótkie przenikanie (przeglądarki z View Transitions) */
+@view-transition { navigation:auto; }
+::view-transition-old(root),::view-transition-new(root) { animation-duration:180ms; animation-timing-function:var(--ease-out); }
+
+/* Hover tylko tam, gdzie jest kursor: na telefonie strzałki nie zostają „przesunięte” po dotknięciu */
+@media (hover:none) {
+ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.booking:hover::after,
+ .help-youth-cta:hover>svg,.offer-actions .text-link:hover>svg,.help-links a:hover>svg { transform:none; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+ .reveal-pending { opacity:1; transform:none; }
+ .reveal-in { transition:none; }
+ .editorial-home :is(.personal-row,.personal-method,.personal-calendar-home)::before { transform:none!important; transition:none!important; }
+ :is(.booking,.button-secondary,.help-cta-button,.calendar-cta):active:not(:disabled) { transform:none; }
+ main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-links a>svg,.help-youth-cta>svg,.offer-actions .text-link>svg,.help-more summary svg,.questions summary::after { transition:none; }
+ .site-menu[open] .mobile-menu-panel { animation:none; }
+ @view-transition { navigation:none; }
+}
