@@ -87,7 +87,7 @@ body { background:#faf8f3;color:#243b34; }
  .nav-parent button { min-width:32px; }
  .nav-submenu { position:absolute; z-index:5; inset-inline-start:0; top:100%; width:17rem; padding:.45rem .9rem; background:#FAF8F3; border:1px solid #dcded4; border-radius:.45rem; box-shadow:0 6px 18px #263d3210; }
 }
-.eyebrow { color:#385b50;text-transform:uppercase;letter-spacing:.16em;font-size:.71rem;font-weight:700; }
+.eyebrow { color:#385b50;font-size:.875rem;font-weight:500; }
 .hero-copy { max-width:34rem;line-height:1.75;margin:.9rem 0 1.4rem; }
 .home-block { padding-block:clamp(2.7rem,6vw,5.3rem); }
 .home-block h2,.reading h2 { font-size:clamp(1.95rem,3.5vw,3rem);line-height:1.1;color:#244e41;margin-bottom:.7rem; }

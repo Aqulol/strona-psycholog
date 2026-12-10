@@ -55,7 +55,10 @@ export default function Home() {
           </article>
         </div>
       </div>
-      <img className="personal-portrait" src="/images/responsive/portret-hero-855.webp" srcSet={heroPortraitSrcSet} sizes={heroPortraitSizes} width="855" height="855" alt="Portret Grzegorza Plebaniaka" fetchPriority="high"/>
+      <figure className="personal-figure">
+        <img className="personal-portrait" src="/images/responsive/portret-hero-855.webp" srcSet={heroPortraitSrcSet} sizes={heroPortraitSizes} width="855" height="855" alt="Portret Grzegorza Plebaniaka" fetchPriority="high"/>
+        <figcaption>Psychologia kliniczna, Uniwersytet Wrocławski. Szkolenie w Międzynarodowej Szkole Psychoterapii Psychodynamicznej, praca pod regularną superwizją.</figcaption>
+      </figure>
       </div>
     </section>
 
