@@ -50,7 +50,7 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
     'Jak trafić do gabinetu?': <>
       <p>Adres: {config.address}. Gabinet znajduje się w oficynie <a href="https://centrumrownowagi.com" rel="noreferrer">Centrum Równowagi</a>.</p>
       <p>Godziny przyjęć: {config.openingHoursText}.</p>
-      <p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><img src="/images/profiles/google-maps.svg" alt="" width="16" height="16" loading="lazy" decoding="async"/>Wyznacz trasę w Mapach Google</a></p>
+      <p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><Icon name="pin" size={18}/>Wyznacz trasę w Mapach Google</a></p>
       <p>Jeśli potrzebuje Pan/Pani informacji o wejściu lub dostępności architektonicznej, proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p>
       <p>Po otwarciu mapy jej dostawca otrzyma informacje o połączeniu.</p>
       <ExternalFrame src={config.mapsUrl} title={`Mapa - gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/>
@@ -68,8 +68,9 @@ export default function ServicePage({kind}:{kind:Kind}){
    {page.sections.map(([heading,...paragraphs])=>{
      const supervision = kind === 'about' && heading === 'Superwizja';
      return <section key={heading} id={supervision?'superwizja':undefined}>
-       <h2>{supervision ? <GlossaryLink slug="superwizja">{heading}<Icon name="arrow-right" size={18}/></GlossaryLink> : heading}</h2>
+       <h2>{heading}</h2>
        {paragraphs.map(p=><p key={p}>{p}</p>)}
+       {supervision && <p><GlossaryLink slug="superwizja">Czym jest superwizja</GlossaryLink></p>}
        {extras[heading]}
      </section>;
    })}

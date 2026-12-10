@@ -13,8 +13,9 @@ export function Json({data}:{data:object}) {return <script type="application/ld+
 export function Booking(){return <a className="booking" href={calendarPath}>Umów konsultację</a>;}
 export function SiteHeader(){return <header className="site-header"><div className="shell mast">
   <a href="/" className="header-brand" aria-label="Grzegorz Plebaniak Psycholog – strona główna"><BrandLockup/></a>
+  <nav className="desktop-menu" aria-label="Menu główne"><MainNavigation {...navigation} desktop/></nav>
   <div className="mast-actions"><Booking/><MobileNavigation><MainNavigation {...navigation}/></MobileNavigation></div>
-  </div><nav className="shell desktop-menu" aria-label="Menu główne"><MainNavigation {...navigation} desktop/></nav></header>;}
+  </div></header>;}
 export function ContactLinks() {
   return <div className="contact-links">
     <a href={`tel:${config.phoneInternational}`}><Icon name="phone" size={18}/>{config.phone}</a>
