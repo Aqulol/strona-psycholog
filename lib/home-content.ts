@@ -20,10 +20,10 @@ export const homeTopics = [
 
 export const homeFaq = [
   faq[0], faq[1],
-  ['Jak wygląda pierwsza konsultacja?', 'Rozmawiamy o tym, co skłoniło Cię do szukania pomocy. Jest też czas na pytania o zasady spotkań i możliwe dalsze kroki.'],
-  ['Czy konsultacja zobowiązuje do rozpoczęcia psychoterapii?', 'Nie. Po konsultacji wspólnie omawiamy możliwości, a decyzja o dalszych spotkaniach należy do Ciebie.'],
+  ['Jak wygląda pierwsza konsultacja?', 'Rozmawiamy o tym, co skłoniło do szukania pomocy. Jest też czas na pytania o zasady spotkań i możliwe dalsze kroki.'],
+  ['Czy konsultacja zobowiązuje do rozpoczęcia psychoterapii?', 'Nie. Po konsultacji wspólnie omawiamy możliwości, a decyzja o dalszych spotkaniach należy do Pana/Pani.'],
   ['Jak często odbywają się sesje psychoterapii?', 'Zazwyczaj raz lub dwa razy w tygodniu. Częstotliwość ustalamy indywidualnie przed rozpoczęciem psychoterapii.'],
   ['Czy mogę skorzystać z pomocy online?', faq[2][1]],
   ['Jak wygląda pierwsza konsultacja osoby niepełnoletniej?', faq[3][1]],
-  ['Czy potrzebuję skierowania lub wcześniejszej diagnozy?', 'Na prywatną konsultację możesz umówić się bez skierowania i wcześniejszej diagnozy.'],
+  ['Czy potrzebuję skierowania lub wcześniejszej diagnozy?', 'Na prywatną konsultację można umówić się bez skierowania i wcześniejszej diagnozy.'],
 ];
