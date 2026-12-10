@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
-import { Icon, type ServiceIconName } from './icons/Icon';
+import { Icon } from './icons/Icon';
 import { calendarPath, paths } from '../lib/site';
 import { config } from '../lib/config';
 import { guidePath } from '../lib/knowledge';
 import { Booking } from './Site';
 import { adhdAssessment, adhdDuration, psychoeducationTerms, categoryNames, categoryServices, offerPath, services, type Category, type ServiceKey } from '../lib/services';
 
-const groupIcons: Record<Category, ServiceIconName> = {support:'dialogue', diagnosis:'fileSearch', education:'book', therapy:'brain', online:'monitor'};
 export function TherapyReadingLinks() {
   return <ul>
     <li><a href={services.method.href}>Czym jest psychoterapia psychodynamiczna?</a></li>
@@ -15,22 +14,19 @@ export function TherapyReadingLinks() {
   </ul>;
 }
 function TherapyCard() {
-  const {href,name,description,icon,rate,audience} = services.individual;
+  const {href,name,description,rate,audience} = services.individual;
   return <article className="editorial-card service-directory-card" data-therapy-card>
-    <ServiceIcon name={icon}/><h3><a href={href}>{name}</a></h3><p>{description}</p>
+    <h3><a href={href}>{name}</a></h3><p>{description}</p>
     <p className="offer-meta">{audience} · {rate?.price} zł / {rate?.duration} za sesję</p>
     <TherapyReadingLinks/>
     <div className="offer-actions"><a className="booking" href={calendarPath}>Umów konsultację wstępną</a></div>
   </article>;
 }
-export function ServiceIcon({ name }: {name:string}) {
-  return <span className="service-icon"><Icon name={name as ServiceIconName} size={32}/></span>;
-}
 export function ServiceCards({ cards }: { cards: readonly ServiceKey[] }) {
   return <div className="offer-cards">{cards.map(key => {
-    const {href,name,icon,description,audience,rate,bookingUrl} = services[key];
+    const {href,name,description,audience,rate,bookingUrl} = services[key];
     return <article key={href} className="editorial-card service-directory-card">
-      <ServiceIcon name={icon}/><h3><a href={href}>{name}</a></h3><p>{description}</p>
+      <h3><a href={href}>{name}</a></h3><p>{description}</p>
       {audience && <p className="offer-meta">{audience}</p>}
       {rate && <p className="offer-meta">{rate.price} zł / {rate.duration}</p>}
       {key === 'adhd' && <p className="offer-meta">{adhdAssessment.price} zł · {adhdDuration}</p>}
@@ -102,9 +98,8 @@ const homeGroups = [
 export function HomeServiceCards() {
   return <>
     <div className="offer-overview">{homeGroups.map(({category, title, description, items, rate, rateLabel, details: [href, label]}) => {
-      const icon = groupIcons[category];
       return <article className="home-offer-card" data-service-area={category} key={category}>
-        <div className="home-offer-heading"><span className="service-icon"><Icon name={icon} size={32}/></span><h3>{title}</h3></div>
+        <div className="home-offer-heading"><h3>{title}</h3></div>
         <p>{description}</p>
         <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
         {rate && <p className="offer-meta">{rateLabel}: {rate.price} zł / {rate.duration}</p>}

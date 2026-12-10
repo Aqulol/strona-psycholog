@@ -77,7 +77,7 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
 // The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
-assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak, psycholog – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak, psycholog, psychoterapeuta – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
 for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
@@ -330,7 +330,7 @@ assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option person
 assert.match(homeMain, /W zagrożeniu życia proszę dzwonić pod <a href="tel:112">112<\/a>/);
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
 assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
-assert.match(homeMain, /<h1[^>]*>Psycholog we Wrocławiu<\/h1>/);
+assert.match(homeMain, /<h1[^>]*>Psycholog <em>we Wrocławiu<\/em><\/h1>/);
 assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
 assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);
 assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|"@type":"FAQPage"/);

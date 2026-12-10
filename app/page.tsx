@@ -34,7 +34,7 @@ export default function Home() {
       <div className="personal-intro">
         <p className="personal-location">Grzegorz Plebaniak</p>
         <p className="personal-role">Psycholog <span>Psychoterapeuta <small>(w trakcie szkolenia)</small></span></p>
-        <h1 id="home-name">Psycholog we Wrocławiu</h1>
+        <h1 id="home-name">Psycholog <em>we Wrocławiu</em></h1>
         <div className="personal-intro-copy">
           <p>Pomagam osobom, które mierzą się z trudnościami w relacjach, lękiem, obniżonym nastrojem lub silnymi emocjami.</p>
           <p>Dla dorosłych i młodzieży od 15. roku życia. We Wrocławiu i online.</p>
@@ -91,9 +91,9 @@ export default function Home() {
       <LazyAvailabilityCalendar />
     </section>
 
-    <section className="personal-services" aria-labelledby="tematy-konsultacji">
+    <section className="personal-services tone-light" aria-labelledby="tematy-konsultacji">
       <div className="shell personal-section">
-        <h2 id="tematy-konsultacji">W czym mogę pomóc?</h2>
+        <h2 id="tematy-konsultacji">W czym mogę <em>pomóc?</em></h2>
         <div className="personal-prose">
           <p>Pomagam osobom, które mierzą się między innymi z:</p>
           <ul className="personal-concerns">
@@ -103,23 +103,25 @@ export default function Home() {
             <li>samotnością lub poczuciem pustki,</li>
             <li>silnymi emocjami i reakcjami, które trudno zrozumieć,</li>
             <li>niskim poczuciem własnej wartości i surową oceną siebie,</li>
+            <li>stresem, przeciążeniem lub wypaleniem zawodowym,</li>
             <li>trudnymi zmianami, takimi jak rozstanie lub strata bliskiej osoby.</li>
           </ul>
           <More href={paths.signs}>Kiedy warto rozważyć konsultację</More>
           <h3>Formy pomocy</h3>
           <div className="personal-actions">
-            <More href={paths.consult} icon="dialogue">Konsultacje psychologiczne</More>
-            <More href="/psychoterapia-indywidualna-wroclaw/" icon="brain">Psychoterapia indywidualna</More>
-            <More href={paths.youth} icon="growth">Psychoterapia młodzieży od 15 lat</More>
-            <More href="/diagnoza-psychologiczna-wroclaw/" icon="fileSearch">Diagnoza psychologiczna</More>
-            <More href="/diagnoza-adhd-wroclaw/" icon="brainSearch">Diagnoza ADHD</More>
+            <More href={paths.consult}>Konsultacje psychologiczne</More>
+            <More href="/psychoterapia-indywidualna-wroclaw/">Psychoterapia indywidualna</More>
+            <More href={paths.youth}>Psychoterapia młodzieży od 15 lat</More>
+            <More href="/diagnoza-psychologiczna-wroclaw/">Diagnoza psychologiczna</More>
+            <More href="/diagnoza-adhd-wroclaw/">Diagnoza ADHD</More>
+            <More href={paths.online}>Psychoterapia online</More>
           </div>
         </div>
       </div>
     </section>
 
     <section className="shell personal-method" aria-labelledby="home-method">
-      <h2 id="home-method">Jak pracuję?</h2>
+      <h2 id="home-method">Jak <em>pracuję?</em></h2>
       <ul className="personal-steps" role="list">
         <li>
           <h3>Psychoterapia psychodynamiczna</h3>

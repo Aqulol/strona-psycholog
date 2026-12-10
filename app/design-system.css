@@ -8,7 +8,7 @@
  /* Krawędzie: druk, nie aplikacja. */
  --edge:2px; --edge-card:2px;
  /* Linie: trzy stopnie (dekoracyjna, podział sekcji, kontrolka ≥3:1). */
- --rule:#1D2028; --rule-section:#2C303A; --strong-rule:var(--control-rule);
+ --rule:#2A2F3A; --rule-section:#363B47; --strong-rule:var(--control-rule);
  --card-hover:#3E4554;
  /* Skala typografii: pięć stopni nagłówków + treść + metadane. */
  --fs-display:clamp(2.75rem,6.2vw,5.5rem);
@@ -16,9 +16,9 @@
  --fs-h2:clamp(1.8rem,3.2vw,2.75rem);
  --fs-h3:clamp(1.2rem,1.6vw,1.45rem);
  --fs-lead:clamp(1.12rem,1.45vw,1.3rem);
- --fs-body:1.0625rem;
- --fs-small:.9375rem;
- --fs-meta:.8125rem;
+ --fs-body:1.125rem;
+ --fs-small:1rem;
+ --fs-meta:.875rem;
  --display:var(--fs-display); --heading:var(--fs-h2);
  /* Odstępy na siatce 4 px. */
  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
@@ -28,6 +28,8 @@
  --motion:200ms var(--ease-out); --motion-slow:640ms var(--ease-out);
  /* Ikony w CSS (strzałka, chevron) rysowane tym samym piórem co components/icons. */
  --icon-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+ --arrow-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFAF4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+ --arrow-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1D38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --icon-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5'/%3E%3C/svg%3E");
 }
 
@@ -69,24 +71,25 @@ main h3,.editorial-home h3 { font-weight:500; }
 
 /* ---------- Przyciski ---------- */
 .booking,.button-secondary,.help-cta-button {
- min-height:48px; padding:.75rem 1.35rem; border-radius:var(--edge);
- font-size:var(--fs-small); font-weight:600; letter-spacing:.01em; line-height:1.2;
+ min-height:48px; padding:.75rem 1.5rem; border-radius:999px;
+ font-size:var(--fs-small); font-weight:700; letter-spacing:.01em; line-height:1.2;
  transition:background-color var(--motion),border-color var(--motion),color var(--motion);
 }
-.booking { background:var(--ivory); color:var(--night); border:1px solid var(--ivory); }
-.booking:hover { background:var(--mist-light); border-color:var(--mist-light); }
-.booking:active { background:var(--mist); border-color:var(--mist); }
-.button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 55%,transparent); }
-.button-secondary:hover:hover { background:transparent; border-color:var(--ivory); color:var(--ivory); }
+/* Pigułka: kość słoniowa na granacie, granat na jasnym tle (.tone-light). */
+.booking,.help-cta-button { --chip:var(--night-page); background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
+.booking:hover,.help-cta-button:hover { background:#E4DED3; border-color:#E4DED3; color:var(--night-page); }
+.tone-light :is(.booking,.help-cta-button) { --chip:var(--ivory); background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
+.tone-light :is(.booking,.help-cta-button):hover { background:#1F3560; border-color:#1F3560; color:var(--ivory); }
+.button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 60%,transparent); }
+.button-secondary:hover:hover { background:color-mix(in srgb,var(--ivory) 8%,transparent); border-color:var(--ivory); color:var(--ivory); }
+.tone-light .button-secondary { color:var(--night-page); border-color:var(--night-page); }
 .booking:disabled,.button-secondary:disabled { opacity:.55; cursor:not-allowed; }
-/* Strzałka przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. */
-main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-youth-cta>svg,.personal-link>.icon:last-child {
- transition:transform var(--motion);
-}
-main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after {
- content:''; flex:none; width:1.05em; height:1.05em; background:currentColor;
- -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat;
-}
+/* Strzałka w kółku przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. */
+main a.booking,.site-footer a.booking { padding-right:.45rem; gap:.9rem; }
+main a.booking::after,.site-footer a.booking::after { content:''; flex:none; width:2.25rem; height:2.25rem; border-radius:50%; background:var(--chip) var(--arrow-ivory) center/1rem no-repeat; transition:transform var(--motion); }
+.tone-light a.booking::after { background-image:var(--arrow-navy); }
+main a.button-secondary::after { content:''; flex:none; width:1.05em; height:1.05em; background:currentColor; -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform var(--motion); }
+.help-youth-cta>svg,.personal-link>.icon:last-child { transition:transform var(--motion); }
 main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.booking:hover::after,
 .help-youth-cta:hover>svg,.offer-actions .text-link:hover>svg { transform:translateX(3px); }
 
@@ -160,8 +163,6 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .help-youth { background:var(--navy-panel); border-color:transparent; }
 .help-cta { background:var(--navy-panel); color:var(--ink); border-top:0; border-radius:var(--edge-card); text-align:start; --link-color:var(--ivory); --link-hover:var(--white); }
 .help-catalogue-page .help-cta h2 { color:var(--ivory); }
-.help-cta-button { background:var(--ivory); color:var(--night); }
-.help-cta-button:hover { background:var(--mist-light); }
 .help-contact { justify-content:flex-start; }
 
 /* ---------- Podstrony tematów i usług ---------- */
@@ -206,7 +207,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .footer-menu p { font-size:var(--fs-meta); letter-spacing:.01em; }
 .footer-grid nav a { font-weight:400; transition:color var(--motion); }
 .footer-bottom { border-top-color:var(--rule-section); }
-.site-footer a.booking,.site-footer a.booking:hover { color:var(--night); }
+.site-footer a.booking,.site-footer a.booking:hover { color:var(--night-page); }
 .editorial-home .personal-hero { padding-bottom:clamp(2rem,4vw,3.5rem); }
 .personal-calendar-intro h2 { margin-bottom:var(--s4); }
 @media(min-width:760px){
@@ -251,3 +252,31 @@ main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
  .site-header .mast { flex-wrap:wrap; row-gap:0; }
  .site-header .mast>.desktop-menu { order:3; flex:1 0 100%; border-top:1px solid var(--rule); }
 }
+
+/* ---------- Kierunek B: granat, kość słoniowa, łuk (10.12) ---------- */
+em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
+.tone-light { --ink:#14203A; --deep:#14203A; --muted:#4A5468; --pine:#1F416F; --rule:#D7D0C4; --rule-section:#CFC7B9; --mist:#5B6B85; --link-color:#1F416F; background:#F4EFE8; color:var(--ink); }
+.tone-light :is(h2,h3,.footer-closing-title,.personal-concerns li) { color:var(--deep); }
+.tone-light :is(.personal-link,.footer-closing-actions>a:not(.booking)) { color:var(--pine); }
+.tone-light .personal-link:hover { color:var(--deep); }
+.tone-light .footer-closing-copy { color:var(--muted); }
+.footer-closing.tone-light { box-shadow:0 0 0 100vmax #F4EFE8; clip-path:inset(0 -100vmax); border-bottom:0; }
+/* Strona główna */
+.editorial-home .personal-location { display:inline-flex; align-items:center; gap:.6rem; color:var(--ivory); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+.editorial-home .personal-location::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.editorial-home .personal-hero h1 { font-size:var(--fs-display); line-height:1.02; max-width:none; }
+.editorial-home .personal-figure { max-width:460px; }
+.editorial-home .personal-portrait { aspect-ratio:4/5; object-fit:cover; object-position:50% 30%; border-radius:999px 999px 0 0; }
+.editorial-home .personal-option,.editorial-home .personal-option-paid { background:transparent; border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:var(--s5) 0 0; }
+.editorial-home .personal-options { gap:var(--s6); }
+.editorial-home .personal-concerns { counter-reset:c; }
+.editorial-home .personal-concerns li { counter-increment:c; display:flex; gap:var(--s4); }
+.editorial-home .personal-concerns li::before { content:counter(c,decimal-leading-zero); flex:none; min-width:2rem; padding-top:.2em; font-style:italic; font-size:.9rem; color:var(--muted); }
+.editorial-home .personal-steps { counter-reset:s; }
+.editorial-home .personal-steps li { counter-increment:s; }
+.editorial-home .personal-steps li::before { content:counter(s,decimal-leading-zero); display:block; margin-bottom:var(--s3); font-family:var(--font-heading); font-style:italic; color:var(--muted); }
+.editorial-home .tone-light,.tone-light { background:#F4EFE8; }
+:is(.editorial-card,.service-directory-card,.home-offer-card,.personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call,.visit-details,.service-masthead,.help-cta) { border-radius:16px; }
+.site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
+.tone-light .footer-closing-copy { font-size:var(--fs-body); }
+.site-menu>summary { border-radius:999px; }
