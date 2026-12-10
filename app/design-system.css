@@ -291,7 +291,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 /* ---------- v5: bliżej Miry (10.12, 22:51) ---------- */
 a[href^="tel:"] { white-space:nowrap; }
 /* Przyciski: wyraźny, spokojny hover – kółko ze strzałką rośnie, tło się rozjaśnia. */
-.booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 260ms var(--ease-out); }
+.booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 140ms var(--ease-out); }
 main a.booking::after,.site-footer a.booking::after { transition:transform 320ms var(--ease-out); }
 main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px) scale(1.12); }
 .button-secondary:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
@@ -332,3 +332,7 @@ main.reservation-page { width:min(100% - 2 * var(--gutter),76rem); max-width:non
 .reservation-page .reservation-intro h1 { font-size:var(--fs-h1); margin-bottom:var(--s4); }
 @media(max-width:959px){ .reservation-intro { display:contents; } .reservation-alt { order:2; } }
 body:has(.reservation-page) .site-footer { padding-top:var(--s7); }
+/* Telefon: bez szarego błysku, bez opóźnienia stuknięcia, bez zaznaczania etykiet przycisków, hover nie zostaje po stuknięciu. */
+html { -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+a,button,summary,label { touch-action:manipulation; }
+button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-select:none; }
