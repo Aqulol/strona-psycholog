@@ -22,7 +22,7 @@ Po dodaniu artykułu: `npm run redirects:sync-html`, build, `npm run check:redir
 | 4 | prokrastynacja | opublikowany w PR |
 | 5 | zazdrosc-w-zwiazku | opublikowany w PR |
 | 6 | jak-zakonczyc-psychoterapie | opublikowany w PR |
-| 7 | relacja-z-rodzicami-w-doroslosci | planowany |
-| 8 | jak-zachecic-bliska-osobe-do-terapii | planowany |
-| 9 | terapia-psychodynamiczna-a-poznawczo-behawioralna | planowany |
-| 10 | przerwy-w-terapii | planowany |
+| 7 | relacja-z-rodzicami-w-doroslosci | wstrzymany (autor nie ma jeszcze ujęcia) |
+| 8 | jak-zachecic-bliska-osobe-do-terapii | opublikowany w PR |
+| 9 | terapia-psychodynamiczna-a-poznawczo-behawioralna | odrzucony (autor: o CBT tylko bardzo ogólnie) |
+| 10 | przerwy-w-terapii | opublikowany w PR |

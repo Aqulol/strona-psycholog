@@ -45,5 +45,6 @@ Object.assign(blogReading,{
   'myslenie-czarno-biale-w-relacjach':[yeomans,{author:'Kernberg, O. F.',year:1975,title:'Borderline Conditions and Pathological Narcissism',publisher:'Jason Aronson'},blogReading['tfp-dla-kogo'][1]],
   'prokrastynacja':[{author:'Steel, P.',year:2007,title:'The nature of procrastination: A meta-analytic and theoretical review of quintessential self-regulatory failure',publisher:'Psychological Bulletin',href:'https://doi.org/10.1037/0033-2909.133.1.65'},{author:'Sirois, F. i Pychyl, T.',year:2013,title:'Procrastination and the Priority of Short-Term Mood Regulation: Consequences for Future Self',publisher:'Social and Personality Psychology Compass',href:'https://doi.org/10.1111/spc3.12011'}],
   'jak-zakonczyc-psychoterapie':[gabbard,{author:'Swift, J. K. i Greenberg, R. P.',year:2012,title:'Premature discontinuation in adult psychotherapy: A meta-analysis',publisher:'Journal of Consulting and Clinical Psychology',href:'https://doi.org/10.1037/a0028226'}],
+  'przerwy-w-terapii':[gabbard],
   'zazdrosc-w-zwiazku':[{author:'Klein, M.',year:1957,title:'Envy and Gratitude: A Study of Unconscious Sources',publisher:'Tavistock Publications'},gabbard],
 } satisfies Record<string,Reference[]>);

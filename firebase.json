@@ -253,6 +253,11 @@
         "type": 301
       },
       {
+        "source": "/blog/jak-zachecic-bliska-osobe-do-terapii.html",
+        "destination": "/blog/jak-zachecic-bliska-osobe-do-terapii/",
+        "type": 301
+      },
+      {
         "source": "/blog/jak-zakonczyc-psychoterapie.html",
         "destination": "/blog/jak-zakonczyc-psychoterapie/",
         "type": 301
@@ -285,6 +290,11 @@
       {
         "source": "/blog/prokrastynacja.html",
         "destination": "/blog/prokrastynacja/",
+        "type": 301
+      },
+      {
+        "source": "/blog/przerwy-w-terapii.html",
+        "destination": "/blog/przerwy-w-terapii/",
         "type": 301
       },
       {

@@ -20,8 +20,14 @@ const splitting=article('myslenie-czarno-biale-w-relacjach','Myślenie czarno-bi
 const procrastination=article('prokrastynacja','Prokrastynacja: dlaczego odkładam ważne sprawy?');
 const jealousy=article('zazdrosc-w-zwiazku','Zazdrość w związku');
 const ending=article('jak-zakonczyc-psychoterapie','Jak zakończyć psychoterapię?');
+const breaks=article('przerwy-w-terapii','Przerwy w terapii');
+const encourage=article('jak-zachecic-bliska-osobe-do-terapii','Jak zachęcić bliską osobę do terapii?');
 const relations:Record<string,Relation[]>={
- '/blog/jak-zakonczyc-psychoterapie/':[progress,feelings,talk],
+ '/blog/przerwy-w-terapii/':[feelings,ending,help('lek-przed-odrzuceniem','Lęk przed odrzuceniem')],
+ '/blog/jak-zachecic-bliska-osobe-do-terapii/':[talk,form(crisisPath,'Pilna pomoc w kryzysie'),help('kryzys-w-zwiazku','Kryzys w związku')],
+ [services.parents.href]:[encourage],
+ '/w-czym-pomagam/problemowe-uzywanie-substancji/':[encourage],
+ '/blog/jak-zakonczyc-psychoterapie/':[progress,feelings,breaks],
  '/blog/prokrastynacja/':[adhd,help('odpoczynek-i-przeciazenie','Trudności z odpoczynkiem'),help('poczucie-niewystarczalnosci','Poczucie bycia niewystarczającym')],
  '/blog/zazdrosc-w-zwiazku/':[help('samotnosc-w-zwiazku','Samotność w związku'),help('zaleznosc-emocjonalna','Zależność emocjonalna'),splitting],
  '/w-czym-pomagam/perfekcjonizm/':[procrastination],
@@ -30,7 +36,7 @@ const relations:Record<string,Relation[]>={
  '/w-czym-pomagam/kryzys-w-zwiazku/':[jealousy],
  '/w-czym-pomagam/doswiadczenie-zdrady/':[jealousy],
  '/blog/o-czym-mowic-na-terapii/':[feelings,anger,progress],
- '/blog/uczucia-wobec-terapeuty/':[anger,splitting,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
+ '/blog/uczucia-wobec-terapeuty/':[anger,splitting,breaks,article('relacja-terapeutyczna-zrodlo-zmiany','Relacja terapeutyczna jako źródło zmiany')],
  '/blog/myslenie-czarno-biale-w-relacjach/':[traits,article('tfp-dla-kogo','TFP: dla kogo jest to podejście?'),help('intensywne-emocje','Intensywne emocje'),help('lek-przed-odrzuceniem','Lęk przed odrzuceniem')],
  '/w-czym-pomagam/intensywne-emocje/':[splitting],
  '/w-czym-pomagam/stabilny-obraz-siebie/':[splitting],
