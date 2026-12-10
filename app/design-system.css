@@ -8,7 +8,7 @@
  /* Krawędzie: druk, nie aplikacja. */
  --edge:2px; --edge-card:2px;
  /* Linie: trzy stopnie (dekoracyjna, podział sekcji, kontrolka ≥3:1). */
- --rule:#1D2028; --rule-section:#2C303A; --strong-rule:var(--control-rule);
+ --rule:#2A2F3A; --rule-section:#363B47; --strong-rule:var(--control-rule);
  --card-hover:#3E4554;
  /* Skala typografii: pięć stopni nagłówków + treść + metadane. */
  --fs-display:clamp(2.75rem,6.2vw,5.5rem);
@@ -16,9 +16,9 @@
  --fs-h2:clamp(1.8rem,3.2vw,2.75rem);
  --fs-h3:clamp(1.2rem,1.6vw,1.45rem);
  --fs-lead:clamp(1.12rem,1.45vw,1.3rem);
- --fs-body:1.0625rem;
- --fs-small:.9375rem;
- --fs-meta:.8125rem;
+ --fs-body:1.125rem;
+ --fs-small:1rem;
+ --fs-meta:.875rem;
  --display:var(--fs-display); --heading:var(--fs-h2);
  /* Odstępy na siatce 4 px. */
  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4rem;
@@ -73,10 +73,12 @@ main h3,.editorial-home h3 { font-weight:500; }
  font-size:var(--fs-small); font-weight:600; letter-spacing:.01em; line-height:1.2;
  transition:background-color var(--motion),border-color var(--motion),color var(--motion);
 }
-.booking { background:var(--ivory); color:var(--night); border:1px solid var(--ivory); }
-.booking:hover { background:var(--mist-light); border-color:var(--mist-light); }
-.booking:active { background:var(--mist); border-color:var(--mist); }
-.button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 55%,transparent); }
+/* Główny: granat z wizytówki rozjaśniony do czytelności na czerni. Na granatowym panelu: kość słoniowa. */
+.booking,.help-cta-button { background:#1F416F; color:var(--ivory); border:1px solid #5878A6; }
+.booking:hover,.help-cta-button:hover { background:#29538A; border-color:#8FA8CB; }
+:is(.help-cta,.visit-details,.service-masthead) :is(.booking,.help-cta-button) { background:var(--ivory); color:var(--night); border-color:var(--ivory); }
+:is(.help-cta,.visit-details,.service-masthead) :is(.booking,.help-cta-button):hover { background:var(--mist-light); border-color:var(--mist-light); }
+.button-secondary { background:transparent; color:var(--ivory); border:1px solid var(--mist); }
 .button-secondary:hover:hover { background:transparent; border-color:var(--ivory); color:var(--ivory); }
 .booking:disabled,.button-secondary:disabled { opacity:.55; cursor:not-allowed; }
 /* Strzałka przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. */
@@ -160,8 +162,6 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .help-youth { background:var(--navy-panel); border-color:transparent; }
 .help-cta { background:var(--navy-panel); color:var(--ink); border-top:0; border-radius:var(--edge-card); text-align:start; --link-color:var(--ivory); --link-hover:var(--white); }
 .help-catalogue-page .help-cta h2 { color:var(--ivory); }
-.help-cta-button { background:var(--ivory); color:var(--night); }
-.help-cta-button:hover { background:var(--mist-light); }
 .help-contact { justify-content:flex-start; }
 
 /* ---------- Podstrony tematów i usług ---------- */
@@ -205,7 +205,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .footer-menu p { font-size:var(--fs-meta); letter-spacing:.01em; }
 .footer-grid nav a { font-weight:400; transition:color var(--motion); }
 .footer-bottom { border-top-color:var(--rule-section); }
-.site-footer a.booking,.site-footer a.booking:hover { color:var(--night); }
+.site-footer a.booking,.site-footer a.booking:hover { color:var(--ivory); }
 .editorial-home .personal-hero { padding-bottom:clamp(2rem,4vw,3.5rem); }
 .personal-calendar-intro h2 { margin-bottom:var(--s4); }
 @media(min-width:760px){

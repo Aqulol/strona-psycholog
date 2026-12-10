@@ -77,7 +77,7 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
 // The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
-assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak, psycholog – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak, psycholog, psychoterapeuta – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
 for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);

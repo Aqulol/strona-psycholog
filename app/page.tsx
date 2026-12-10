@@ -103,6 +103,7 @@ export default function Home() {
             <li>samotnością lub poczuciem pustki,</li>
             <li>silnymi emocjami i reakcjami, które trudno zrozumieć,</li>
             <li>niskim poczuciem własnej wartości i surową oceną siebie,</li>
+            <li>stresem, przeciążeniem lub wypaleniem zawodowym,</li>
             <li>trudnymi zmianami, takimi jak rozstanie lub strata bliskiej osoby.</li>
           </ul>
           <More href={paths.signs}>Kiedy warto rozważyć konsultację</More>
@@ -113,6 +114,7 @@ export default function Home() {
             <More href={paths.youth} icon="growth">Psychoterapia młodzieży od 15 lat</More>
             <More href="/diagnoza-psychologiczna-wroclaw/" icon="fileSearch">Diagnoza psychologiczna</More>
             <More href="/diagnoza-adhd-wroclaw/" icon="brainSearch">Diagnoza ADHD</More>
+            <More href={paths.online} icon="screen">Psychoterapia online</More>
           </div>
         </div>
       </div>
