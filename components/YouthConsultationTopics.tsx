@@ -9,7 +9,7 @@ export default function YouthConsultationTopics() {
     <h2 id="tematy-mlodziezy">Z czym młoda osoba może przyjść na konsultację?</h2>
     <div className="space-y-5">
       {youthConsultationTopics.map(({ id, title, text }) => <div key={id} id={id}>
-        <h3 className="mb-1 text-xl font-semibold text-green">{title}</h3>
+        <h3 className="mb-1 text-xl font-semibold text-navy">{title}</h3>
         <p>{text}</p>
       </div>)}
     </div>

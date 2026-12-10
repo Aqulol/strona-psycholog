@@ -11,7 +11,7 @@ export const body = <>
         reakcje.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Znajome nie zawsze oznacza dobre</h2>
+      <h2 className="mt-12 text-4xl text-navy">Znajome nie zawsze oznacza dobre</h2>
       <p className="mt-4 leading-8 text-ink/80">
         W relacjach człowiek nie kieruje się wyłącznie świadomą listą cech pożądanego partnera. Znaczenie ma
         również to, co emocjonalnie znajome. Jeśli bliskość w ważnych wczesnych relacjach łączyła się z
@@ -25,7 +25,7 @@ export const body = <>
         uczucia nie przesądza więc o jakości relacji.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Wewnętrzna mapa relacji</h2>
+      <h2 className="mt-12 text-4xl text-navy">Wewnętrzna mapa relacji</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Podejście psychodynamiczne zakłada, że doświadczenia z ważnymi osobami zostają uwewnętrznione. Powstaje
         swoista mapa: czego można oczekiwać od innych, kim trzeba być, aby zasłużyć na uwagę, oraz co stanie się
@@ -38,7 +38,7 @@ export const body = <>
         emocjonalnych znaczeń, które sytuacja nieświadomie przywołała.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Dlaczego wzorzec się powtarza?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Dlaczego wzorzec się powtarza?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Powtarzanie nie jest świadomą decyzją. Bywa próbą opanowania dawnego doświadczenia i doprowadzenia go do
         innego zakończenia. Osoba, która długo zabiegała o niedostępnego opiekuna, może ponownie angażować się w
@@ -53,7 +53,7 @@ export const body = <>
         stronie osoby, która się ich dopuszcza.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Co może pomóc zauważyć schemat?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Co może pomóc zauważyć schemat?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Warto przyglądać się nie tylko temu, jacy byli kolejni partnerzy, lecz także własnej pozycji w relacji.
         Znaczące bywają momenty najsilniejszego przyciągania, sytuacje uruchamiające lęk oraz powtarzalny sposób
@@ -67,7 +67,7 @@ export const body = <>
         jest projekcją, a nie każda trudna relacja wynika wyłącznie z osobistej historii.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Jak psychoterapia pomaga zobaczyć niewidoczne?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Jak psychoterapia pomaga zobaczyć niewidoczne?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         W psychoterapii psychodynamicznej analizuje się nie tylko historię związków, lecz także emocje, fantazje,
         uniki i oczekiwania pojawiające się w bieżących relacjach. Szczególne znaczenie ma relacja terapeutyczna.
@@ -80,7 +80,7 @@ export const body = <>
         rozpoznać przed działaniem, a nie dopiero po kolejnym rozczarowaniu.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Zmiana nie polega na znalezieniu „idealnej” osoby</h2>
+      <h2 className="mt-12 text-4xl text-navy">Zmiana nie polega na znalezieniu „idealnej” osoby</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Celem terapii nie jest stworzenie bezbłędnego algorytmu wyboru partnera. Chodzi o większą swobodę:
         zdolność zauważania własnych potrzeb, tolerowania bliskości bez utraty siebie, przyjmowania granic
@@ -93,34 +93,34 @@ export const body = <>
         pojawia się wtedy, gdy nowe rozumienie zostaje również emocjonalnie przeżyte i wypróbowane w relacji.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Najczęściej zadawane pytania</h2>
-      <h3 className="mt-6 text-2xl text-green">Czy podobne wybory w relacjach zawsze są powodem do niepokoju?</h3>
+      <h2 className="mt-12 text-4xl text-navy">Najczęściej zadawane pytania</h2>
+      <h3 className="mt-6 text-2xl text-navy">Czy podobne wybory w relacjach zawsze są powodem do niepokoju?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Nie. Powtarzalne wzorce występują u wielu osób. O problemie warto myśleć wtedy, gdy regularnie prowadzą
         do cierpienia, ograniczają wybór lub utrudniają tworzenie bezpiecznej bliskości.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Czy za każdy schemat odpowiada dzieciństwo?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Czy za każdy schemat odpowiada dzieciństwo?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Nie. Znaczenie mają także późniejsze związki, temperament, aktualne warunki życia i doświadczenia
         społeczne. Terapia bada indywidualną historię zamiast zakładać jedną przyczynę.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Czy samo rozpoznanie wzorca wystarczy, aby go zmienić?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Czy samo rozpoznanie wzorca wystarczy, aby go zmienić?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Zwykle jest konieczne, ale nie zawsze wystarczające. Schemat obejmuje emocje i automatyczne sposoby
         reagowania, dlatego zmiana wymaga czasu oraz wielokrotnego przepracowania.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Co wiemy z badań?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Co wiemy z badań?</h2>
       <p className="mt-4 leading-8 text-ink/80">Badanie porównujące opisy osobowości byłych i obecnych partnerów wykazało pewne podobieństwo w tej grupie. Nie wyjaśnia jednak, dlaczego konkretna osoba wchodzi w podobne relacje, ani nie potwierdza, że przyczyną zawsze są doświadczenia z dzieciństwa.</p>
       <p data-reading-ignore className="mt-8 leading-8 text-ink/80">Jeśli chce Pan/Pani przyjrzeć się powracającym trudnościom w relacjach, można sprawdzić <a className="text-link" href={paths.consult}>jak wygląda konsultacja psychologiczna</a>. Konsultacja nie zobowiązuje do rozpoczęcia terapii.</p>
 
       <p className="mt-6 leading-8">Powracający dystans w relacjach można rozważyć także od strony <a href="/blog/samotnosc/" className="text-link">samotności w związku</a>. Jeśli ważnym tematem jest zabieganie o akceptację, może zainteresować Pana/Panią artykuł o <a href="/blog/poczucie-wlasnej-wartosci/" className="text-link">poczuciu własnej wartości w relacjach</a>.</p>
-      <h2 data-reading-ignore className="mt-12 text-4xl text-green">Zobacz także</h2>
+      <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
       <ul data-reading-ignore className="mt-4 space-y-4">
         <li>
           <a
             href="/blog/narcyzm-wrazliwy/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Narcyzm wrażliwy: czym jest i jak może wpływać na relacje?
           </a>
@@ -129,7 +129,7 @@ export const body = <>
         <li>
           <a
             href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             „Wiem, skąd to się bierze, ale nadal tak robię” - dlaczego sama świadomość nie wystarcza?
           </a>
@@ -138,14 +138,14 @@ export const body = <>
         <li>
           <a
             href="/blog/relacja-terapeutyczna-zrodlo-zmiany/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Co dzieje się między pacjentem a terapeutą?
           </a>
           <p className="mt-1 leading-7 text-ink/70">relacja terapeutyczna</p>
         </li>
         <li>
-          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-green underline hover:text-green/80">
+          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-navy underline hover:text-navy/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
           <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>

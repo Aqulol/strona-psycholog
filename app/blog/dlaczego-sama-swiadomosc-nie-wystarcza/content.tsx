@@ -11,7 +11,7 @@ export const body = <>
         Wgląd jest ważny, lecz musi dotrzeć do tych warstw doświadczenia, które uruchamiają się automatycznie.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Rozumieć coś głową, a przeżywać to emocjonalnie</h2>
+      <h2 className="mt-12 text-4xl text-navy">Rozumieć coś głową, a przeżywać to emocjonalnie</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Człowiek może wiedzieć, że krytyczna uwaga nie oznacza odrzucenia, a mimo to poczuć nagły lęk, złość lub
         upokorzenie. Dzieje się tak, ponieważ część wiedzy o relacjach ma charakter nie tylko deklaratywny, ale
@@ -24,7 +24,7 @@ export const body = <>
         wycofać”, „nie wolno mi potrzebować”, „jeśli odmówię, stracę relację”.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Objaw lub schemat ma swoją funkcję</h2>
+      <h2 className="mt-12 text-4xl text-navy">Objaw lub schemat ma swoją funkcję</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Zachowanie, które dziś przeszkadza, mogło kiedyś pomagać chronić więź albo zmniejszać przeciążenie.
         Nadmierne dopasowanie pozwalało unikać konfliktu, perfekcjonizm dawał poczucie kontroli, a emocjonalny
@@ -37,7 +37,7 @@ export const body = <>
         zależność, wstyd lub poczucie bezradności.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Mechanizmy obronne nie są wrogiem</h2>
+      <h2 className="mt-12 text-4xl text-navy">Mechanizmy obronne nie są wrogiem</h2>
       <p className="mt-4 leading-8 text-ink/80">
         W podejściu psychodynamicznym ważne miejsce zajmują mechanizmy obronne: nieświadome sposoby ograniczania
         lęku i chronienia obrazu siebie. Mogą przyjmować formę zaprzeczania uczuciom, intelektualizowania,
@@ -51,7 +51,7 @@ export const body = <>
         chroni, a następnie rozwijać bezpieczniejsze możliwości reagowania.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Dlaczego zmiana może budzić opór?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Dlaczego zmiana może budzić opór?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Nawet pożądana zmiana bywa odczuwana jako zagrożenie. Rezygnacja z perfekcjonizmu może uruchomić lęk
         przed utratą wartości, postawienie granicy - obawę przed samotnością, a przyjęcie pomocy - poczucie
@@ -65,7 +65,7 @@ export const body = <>
         sposoby radzenia sobie.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Na czym polega emocjonalne przepracowanie?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Na czym polega emocjonalne przepracowanie?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Przepracowanie nie jest jednym olśnieniem. To wielokrotne rozpoznawanie tego samego wzorca w różnych
         sytuacjach, zwłaszcza wtedy, gdy towarzyszą mu realne emocje. W relacji terapeutycznej pacjent może na
@@ -78,7 +78,7 @@ export const body = <>
         W ten sposób wiedza staje się bardziej osobista i użyteczna.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Jak wygląda zmiana w terapii?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Jak wygląda zmiana w terapii?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Zmiana rzadko przebiega liniowo. Najpierw pojawia się zdolność zauważenia reakcji już po fakcie, później
         w jej trakcie, a dopiero z czasem - przed automatycznym działaniem. Zwiększa się tolerancja niepewności,
@@ -92,18 +92,18 @@ export const body = <>
         czasu, bezpieczeństwa i emocjonalnego doświadczenia.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Najczęściej zadawane pytania</h2>
-      <h3 className="mt-6 text-2xl text-green">Czy wgląd jest w takim razie niepotrzebny?</h3>
+      <h2 className="mt-12 text-4xl text-navy">Najczęściej zadawane pytania</h2>
+      <h3 className="mt-6 text-2xl text-navy">Czy wgląd jest w takim razie niepotrzebny?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Jest potrzebny, ponieważ pomaga rozpoznać wzorzec i nadać mu znaczenie. Największą moc zyskuje jednak
         wtedy, gdy łączy się z emocjami i doświadczeniem relacyjnym.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Dlaczego po ważnej sesji problem czasem wraca?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Dlaczego po ważnej sesji problem czasem wraca?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Jedna rozmowa może przynieść ulgę, ale utrwalone sposoby reagowania uruchamiają się automatycznie.
         Powrót schematu nie musi oznaczać porażki; przepracowanie wymaga powtórzeń.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Czy terapia psychodynamiczna daje konkretne narzędzia?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Czy terapia psychodynamiczna daje konkretne narzędzia?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Jej głównym „narzędziem” jest pogłębione rozumienie i praca w relacji. Efektem mogą być bardzo konkretne
         zdolności: wcześniejsze rozpoznawanie emocji, stawianie granic i bardziej świadome decyzje.
@@ -111,12 +111,12 @@ export const body = <>
 
       <ArticleBookingCta />
 
-      <h2 data-reading-ignore className="mt-12 text-4xl text-green">Zobacz także</h2>
+      <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
       <ul data-reading-ignore className="mt-4 space-y-4">
         <li>
           <a
             href="/blog/dlaczego-wybieram-podobnych-partnerow/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Dlaczego ciągle wybieram podobnych partnerów?
           </a>
@@ -125,14 +125,14 @@ export const body = <>
         <li>
           <a
             href="/blog/relacja-terapeutyczna-zrodlo-zmiany/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Co dzieje się między pacjentem a terapeutą?
           </a>
           <p className="mt-1 leading-7 text-ink/70">emocjonalne przepracowanie w relacji terapeutycznej</p>
         </li>
         <li>
-          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-green underline hover:text-green/80">
+          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-navy underline hover:text-navy/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
           <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>

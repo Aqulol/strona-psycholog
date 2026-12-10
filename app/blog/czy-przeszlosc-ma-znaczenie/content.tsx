@@ -11,7 +11,7 @@ export const body = <>
         obecnym sytuacjom i ograniczają swobodę wyboru.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Pierwsze relacje uczą, czego oczekiwać</h2>
+      <h2 className="mt-12 text-4xl text-navy">Pierwsze relacje uczą, czego oczekiwać</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Dziecko rozwija się w zależności od innych. W codziennym kontakcie uczy się, czy sygnały zmęczenia, lęku
         lub złości spotykają się z odpowiedzią, czy bliskość jest przewidywalna oraz czy można pozostać sobą bez
@@ -25,7 +25,7 @@ export const body = <>
         prowadzi automatycznie do jednego problemu.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Pamięć działa także bez opowieści</h2>
+      <h2 className="mt-12 text-4xl text-navy">Pamięć działa także bez opowieści</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Nie wszystkie ważne doświadczenia są dostępne jako wyraźne wspomnienia. Część utrwala się jako pamięć
         utajona: napięcie ciała, automatyczne oczekiwanie zagrożenia, trudność z przyjmowaniem pomocy albo
@@ -38,7 +38,7 @@ export const body = <>
         fantazje, uniki oraz sposób przeżywania relacji terapeutycznej.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Jak przeszłość pojawia się w teraźniejszości?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Jak przeszłość pojawia się w teraźniejszości?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Wpływ historii często staje się widoczny w drobnych, powtarzalnych momentach. Osoba może długo
         przygotowywać się do prośby, ponieważ spodziewa się odmowy; nadmiernie wyjaśniać swoje decyzje, aby
@@ -51,7 +51,7 @@ export const body = <>
         ale jego siła i znaczenie mogą należeć także do wcześniejszego doświadczenia”.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Przeszłość nie jest jedynym wyjaśnieniem</h2>
+      <h2 className="mt-12 text-4xl text-navy">Przeszłość nie jest jedynym wyjaśnieniem</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Na zdrowie psychiczne wpływają również predyspozycje biologiczne, aktualne relacje, praca, sytuacja
         ekonomiczna, choroby, doświadczenia dyskryminacji czy nagłe kryzysy. Koncentracja wyłącznie na
@@ -64,7 +64,7 @@ export const body = <>
         psychologizowanie wszystkiego, lecz wspólne różnicowanie źródeł cierpienia.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Rozumienie historii nie służy oskarżaniu</h2>
+      <h2 className="mt-12 text-4xl text-navy">Rozumienie historii nie służy oskarżaniu</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Badanie dzieciństwa może uruchamiać obawę, że terapia będzie polegała na obwinianiu rodziców. Tymczasem
         uznanie wpływu wcześniejszych relacji nie wymaga wydawania prostych wyroków. Opiekunowie sami działali w
@@ -77,7 +77,7 @@ export const body = <>
         dzisiejsze życie nie oznacza zaprzeczania temu, co wcześniej je ukształtowało.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Po co wracać do tego, czego nie można zmienić?</h2>
+      <h2 className="mt-12 text-4xl text-navy">Po co wracać do tego, czego nie można zmienić?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Przeszłych wydarzeń nie da się cofnąć, można jednak zmienić ich miejsce w psychice. To, co dotąd wracało
         jako bezimienny lęk, wstyd albo przymus powtarzania, może zostać nazwane, przeżyte i połączone z
@@ -91,18 +91,18 @@ export const body = <>
         decydować o przyszłości.
       </p>
 
-      <h2 className="mt-12 text-4xl text-green">Najczęściej zadawane pytania</h2>
-      <h3 className="mt-6 text-2xl text-green">Czy psychoterapia psychodynamiczna zawsze skupia się na dzieciństwie?</h3>
+      <h2 className="mt-12 text-4xl text-navy">Najczęściej zadawane pytania</h2>
+      <h3 className="mt-6 text-2xl text-navy">Czy psychoterapia psychodynamiczna zawsze skupia się na dzieciństwie?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Nie. Historia jest badana w związku z aktualnymi trudnościami. Dużo uwagi poświęca się bieżącym emocjom,
         relacjom i temu, co dzieje się podczas sesji.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Co, jeśli prawie nie ma wspomnień z wczesnych lat?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Co, jeśli prawie nie ma wspomnień z wczesnych lat?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Dokładne wspomnienia nie są warunkiem terapii. Materiałem do pracy pozostają obecne reakcje, wzorce
         relacyjne, uczucia, fantazje i sposób przeżywania kontaktu.
       </p>
-      <h3 className="mt-6 text-2xl text-green">Czy zrozumienie przeszłości zmienia teraźniejszość?</h3>
+      <h3 className="mt-6 text-2xl text-navy">Czy zrozumienie przeszłości zmienia teraźniejszość?</h3>
       <p className="mt-2 leading-8 text-ink/80">
         Może ją zmieniać, jeśli nie pozostaje wyłącznie wyjaśnieniem intelektualnym. Znaczenie ma emocjonalne
         przepracowanie oraz rozwijanie nowych sposobów bycia w relacji.
@@ -111,12 +111,12 @@ export const body = <>
       <ArticleBookingCta />
 
       <p className="mt-6 leading-8">Przykład tego, jak można uwzględniać zarówno historię relacji, jak i aktualne okoliczności, omawiam w artykule o <a href="/blog/samotnosc/" className="text-link">poczuciu samotności</a>.</p>
-      <h2 data-reading-ignore className="mt-12 text-4xl text-green">Zobacz także</h2>
+      <h2 data-reading-ignore className="mt-12 text-4xl text-navy">Zobacz także</h2>
       <ul data-reading-ignore className="mt-4 space-y-4">
         <li>
           <a
             href="/blog/jak-wybrac-psychoterapeute/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Jak wybrać psychoterapeutę? Praktyczny przewodnik
           </a>
@@ -125,7 +125,7 @@ export const body = <>
         <li>
           <a
             href="/blog/dlaczego-wybieram-podobnych-partnerow/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Dlaczego ciągle wybieram podobnych partnerów?
           </a>
@@ -134,14 +134,14 @@ export const body = <>
         <li>
           <a
             href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/"
-            className="text-lg font-medium text-green underline hover:text-green/80"
+            className="text-lg font-medium text-navy underline hover:text-navy/80"
           >
             Dlaczego sama świadomość problemu nie wystarcza?
           </a>
           <p className="mt-1 leading-7 text-ink/70">różnica między rozumieniem a przepracowaniem</p>
         </li>
         <li>
-          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-green underline hover:text-green/80">
+          <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-navy underline hover:text-navy/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
           <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>

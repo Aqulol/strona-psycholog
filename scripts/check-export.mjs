@@ -75,7 +75,9 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
   assert.ok(!readdirSync(folder).some(name => /^gabinet(?:[-.]).*\.webp$/i.test(name) || name === 'gabinet.webp'), `${folder}: outdated office images removed`);
 }
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
-for (const name of ['portret-hero', 'logo']) {
+// The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
+assert.match(homepage, /class="header-brand"[^>]*aria-label="Grzegorz Plebaniak – strona główna"[^>]*>.*?<svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
+for (const name of ['portret-hero']) {
   const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
   assert.ok(match, `Homepage: responsive ${name}`);
   for (const candidate of match[1].split(', ')) {
