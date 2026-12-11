@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ComponentType } from 'react';
 import { bookingServices, type BookingService } from '../lib/calendar/services';
+import { Icon } from './icons/Icon';
 
 type CalendarProps = { service: BookingService };
 let calendarModule: Promise<{ default: ComponentType<CalendarProps> }> | undefined;
@@ -32,10 +33,10 @@ export default function BookingPicker() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div className="booking-picker">
+  return <div className={service ? 'booking-picker is-compact' : 'booking-picker'}>
     <div className="booking-choices" role="group" aria-label="Rodzaj spotkania">
       {order.map(key => { const item = bookingServices[key]; return <button key={key} id={key === 'rozmowa' ? 'bezplatna-rozmowa' : 'konsultacja'} type="button" className="booking-choice" aria-pressed={service === key} onPointerEnter={() => void loadCalendar().catch(() => undefined)} onClick={() => choose(key)}>
-        <strong>{item.label}</strong>
+        <strong><Icon name={key === 'rozmowa' ? 'phone' : 'calendar'} size={18} className="booking-choice-icon"/>{item.label}</strong>
         <span className="booking-choice-meta">{item.duration} · {item.price}</span>
         <span>{item.place}</span>
         <span className="booking-choice-action">{service === key ? 'Wybrane' : 'Pokaż wolne terminy'}</span>
