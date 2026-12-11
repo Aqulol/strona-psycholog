@@ -54,7 +54,7 @@ export function meta(path:string, title:string, description:string, article = fa
  const image = {url:'/og-image.png',width:1200,height:630,alt:'Grzegorz Plebaniak – psycholog we Wrocławiu, psychoterapia psychodynamiczna'};
  return {
   title:pageTitle, description:pageDescription, alternates:{canonical:path},
-  openGraph:{title:pageTitle,description:pageDescription,url:path,locale:'pl_PL',siteName:config.name,type:article?'article':'website',images:[image]},
+  openGraph:{title:pageTitle,description:pageDescription,url:path,locale:'pl_PL',siteName:config.siteName,type:article?'article':'website',images:[image]},
   twitter:{card:'summary_large_image',title:pageTitle,description:pageDescription,images:[{url:image.url,alt:image.alt}]},
  };
 }

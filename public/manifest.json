@@ -4,8 +4,8 @@
   "description": "Psycholog i psychoterapeuta we Wrocławiu. Konsultacje i psychoterapia psychodynamiczna dla dorosłych, stacjonarnie i online.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#04050B",
-  "theme_color": "#04050B",
+  "background_color": "#1C2034",
+  "theme_color": "#1C2034",
   "lang": "pl",
   "icons": [
     {
