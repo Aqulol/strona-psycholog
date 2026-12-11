@@ -12,3 +12,15 @@ Czytelnik ma ADHD. Stosuj skill `i-have-adhd` (`.claude/skills/i-have-adhd/SKILL
 6. Konkretne szacunki czasu („ok. 15 minut”), nie „trochę pracy”.
 7. Pokaż wprost, co teraz działa.
 8. Błędy rzeczowo: przyczyna i poprawka, bez „ups”.
+
+## Szukanie w kodzie (zawsze)
+
+Repo jest zindeksowane w Graphify (connector MCP `Graphify`, repo `Aqulol/strona-psycholog`). Przy każdym pytaniu o kod najpierw użyj Graphify, potem dopiero grep/czytanie plików:
+
+- gdzie jest zdefiniowany komponent/funkcja → `graphify_find`
+- jak coś działa / gdzie jest obsługiwane → `query_graph` (podaj ścieżki plików, jeśli znasz)
+- które pliki dotyczą tematu → `graphify_rank_files`
+- kto wywołuje X → `graphify_callers`; co się zepsuje po zmianie → `graphify_impact`
+- zależności pliku → `graphify_file_neighbors`; testy/skrypty kontrolne → `graphify_tests_for`
+
+Wynik zawiera `commitSha`. Jeśli równa się `git rev-parse HEAD`, ufaj mu bez sprawdzania grepem. Pliki zmienione po tym commicie czytaj bezpośrednio. Grep tylko do dosłownych tekstów (treści, klucze konfiguracji) i plików spoza indeksu.
