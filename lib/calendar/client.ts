@@ -156,7 +156,7 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
-  if (clean.name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
+  if (clean.name.length < 2 || /[\u0000-\u001f\u007f]/.test(clean.name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
@@ -165,6 +165,10 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
     // Pole service zapisujemy tylko dla bezpłatnej rozmowy; konsultacja ma taki sam zapis jak dotąd.
     transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : {}), createdAt: serverTimestamp(), expireAt });
     transaction.set(bookerRef, { slotId: slot.id, createdAt: serverTimestamp(), expireAt });
+  }).catch(error => {
+    // Odrzucenie przez reguły (np. termin za mniej niż 2 h według zegara serwera) zamiast surowego błędu Firebase.
+    if ((error as { code?: string })?.code === 'permission-denied') throw new Error('Nie udało się zapisać tego terminu. Proszę wybrać termin co najmniej 2 godziny od teraz albo skontaktować się z gabinetem.');
+    throw error;
   });
   bookedThisSession = true;
   let notified = false;

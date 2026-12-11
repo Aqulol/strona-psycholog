@@ -51,6 +51,8 @@ Pobierz kopię starego katalogu publicznego przez menedżer plików lub SFTP, a 
 - W Search Console zgłoś `https://psychologplebaniak.pl/sitemap.xml` i zbadaj nowe adresy. Upewnij się, że canonical wskazuje właściwy adres z końcowym ukośnikiem. Sprawdź podgląd udostępniania `og-image.png`.
 - Porównaj nazwę, adres, numer telefonu, opisy usług, grupy wiekowe, czas i ceny w Profilu Firmy w Google, Booksy i ZnanyLekarz. Sprawdź też kwalifikator statusu szkolenia.
 
+- Jednorazowo w konsoli Firebase: Firestore → TTL → dodaj politykę dla `calendarBookings` (pole `expireAt`) i dla `calendarBookers` (pole `expireAt`). Bez tego rezerwacje nie usuwają się po 12 miesiącach, choć obiecuje to polityka prywatności. Testy reguł: `npm run test:rules` (potrzebna Java).
+
 ## Gdzie zmieniać treści
 
 - Strona główna: `app/page.tsx`; podstrony informacyjne: `lib/pages.ts` i `lib/service-notes.ts`; pytania: `lib/site.ts`.

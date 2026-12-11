@@ -42,6 +42,8 @@ service cloud.firestore {
     }
 
     // Jedna sesja anonimowa (jedno wejście na stronę) może zarezerwować tylko jeden termin.
+    // To tylko próg dla przypadkowych powtórzeń: nowa sesja (odświeżenie strony) dostaje nowy uid.
+    // Pełna ochrona przed masowym blokowaniem wymagałaby App Check albo rezerwacji przez worker z Turnstile.
     function firstBookingOfSession(slotId) {
       let bookerPath = /databases/$(database)/documents/calendarBookers/$(request.auth.uid);
       return !exists(bookerPath) && getAfter(bookerPath).data.slotId == slotId;
