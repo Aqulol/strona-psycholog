@@ -329,7 +329,7 @@ assert.equal((homeMain.match(/<section\b/g) ?? []).length, 7);
 assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option personal-option-free"/);
 assert.doesNotMatch(homeMain, /nie udziela pomocy w nagłych/, "Homepage: emergency note removed by owner decision");
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
-assert.match(homeMain, /Bez zobowiązań\. 15 minut rozmowy wstępnej\./);
+assert.match(homeMain, /id="bezplatna-rozmowa"/);
 assert.match(homeMain, /<h1[^>]*>Psycholog <em>we Wrocławiu<\/em><\/h1>/);
 assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
 assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);
@@ -337,7 +337,7 @@ assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-li
 assert.match(homeMain, /<form class="practice-contact-form"|<h3>Pytania przed wizytą<\/h3>/);
 assert.match(homeMain, /class="personal-option personal-option-paid"/);
 assert.match(homeMain, /class="personal-option-meta">200(?:<!--[\s\S]*?-->)?\s* zł[\s\S]*?50 min/);
-assert.match(homeMain, /class="personal-option personal-option-free"[\s\S]*?Bez zobowiązań[\s\S]*?15 minut[\s\S]*?Umów bezpłatną rozmowę/);
+assert.match(homeMain, /class="personal-option personal-option-free"[\s\S]*?Bez zobowiązań[\s\S]*?15 minut[\s\S]*?Wybierz termin rozmowy/);
 assert.match(homeMain, /href="#home-konsultacja">Jak wygląda konsultacja\?<\/a>/);
 assert.ok(homeMain.indexOf('id="home-konsultacja"') < homeMain.indexOf('id="tematy-konsultacji"'));
 assert.match(homeMain, /href="\/o-mnie\/">Poznaj mnie<\/a>/);

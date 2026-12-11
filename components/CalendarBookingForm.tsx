@@ -13,12 +13,13 @@ const emptyDetails: BookingDetails = { name: '', email: '', phone: '' };
 
 type Props = {
   slot: CalendarSlot;
+  title?: string;
   sending: boolean;
   onSubmit: (details: BookingDetails) => void | Promise<void>;
   onCancel: () => void;
 };
 
-export default function CalendarBookingForm({ slot, sending, onSubmit, onCancel }: Props) {
+export default function CalendarBookingForm({ slot, title = 'Rezerwacja', sending, onSubmit, onCancel }: Props) {
   const [details, setDetails] = useState<BookingDetails>(emptyDetails);
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -27,7 +28,7 @@ export default function CalendarBookingForm({ slot, sending, onSubmit, onCancel 
   }
 
   return <form className="calendar-booking-form" onSubmit={submit}>
-    <h3>Rezerwacja: {timeFormatter.format(new Date(slot.start))}</h3>
+    <h3>{title}: {timeFormatter.format(new Date(slot.start))}</h3>
     <p>Do rezerwacji potrzebne są dane kontaktowe.</p>
     <label>Imię<input required autoComplete="given-name" maxLength={80} value={details.name} onChange={event => setDetails(current => ({ ...current, name: event.target.value }))} /></label>
     <label>E-mail<input required type="email" autoComplete="email" maxLength={160} value={details.email} onChange={event => setDetails(current => ({ ...current, email: event.target.value }))} /></label>

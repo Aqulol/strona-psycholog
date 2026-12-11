@@ -324,6 +324,7 @@ body:has(.editorial-home) .site-header.is-scrolled { background:var(--paper); bo
 .reservation-facts { display:flex; flex-wrap:wrap; gap:var(--s4) var(--s7); margin:var(--s6) 0; padding-block:var(--s5); border-block:1px solid var(--rule-section); }
 .reservation-facts dt { font-size:var(--fs-meta); color:var(--muted); }
 .reservation-facts dd { margin:0; font-family:var(--font-heading); font-size:1.35rem; color:var(--ivory); }
+.reservation-alt { margin-top:var(--s6); }
 .reservation-alt h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
 .reservation-alt ul { list-style:none; padding:0; margin:0 0 var(--s4); display:grid; gap:var(--s2); }
 body:has(.reservation-page) .footer-closing { display:none; }
@@ -377,3 +378,19 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 /* Oferta: karta psychoterapii tak szeroka jak pozostałe grupy, panele z zaokrągleniem jak reszta kart. */
 .offer-shell .offer-section>[data-therapy-card] { max-width:none; padding:clamp(1.25rem,2.5vw,2rem); }
 .offer-shell .offer-cards { border-radius:16px; overflow:hidden; }
+
+/* Rezerwacja: najpierw wybór rodzaju spotkania, kalendarz (Firebase) ładuje się dopiero po kliknięciu. */
+.booking-picker { display:grid; gap:var(--s4); align-content:start; }
+.booking-choices { display:grid; gap:var(--s3); }
+@media(min-width:40rem){ .booking-choices { grid-template-columns:1fr 1fr; } }
+.booking-choice { display:grid; gap:var(--s2); align-content:start; text-align:left; padding:var(--s5); border:1px solid var(--rule); border-radius:var(--edge-card); background:transparent; color:var(--ink); font:inherit; cursor:pointer; transition:border-color var(--motion),background var(--motion); }
+.booking-choice strong { font-family:var(--font-heading); font-weight:400; font-size:var(--fs-h3); color:var(--deep); }
+.booking-choice-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
+.booking-choice>span:not([class]) { color:var(--muted); font-size:.95rem; }
+.booking-choice-action { margin-top:var(--s2); font-weight:600; color:var(--deep); }
+.booking-choice-action::after { content:" →"; }
+.booking-choice:is(:hover,:focus-visible) { border-color:var(--card-hover); }
+.booking-choice[aria-pressed="true"] { border-color:var(--ivory); background:var(--surface); }
+.booking-choice[aria-pressed="true"] .booking-choice-action::after { content:" ✓"; }
+.booking-picker-note { margin:0; color:var(--muted); }
+.booking-picker .availability-calendar { margin-top:0; }

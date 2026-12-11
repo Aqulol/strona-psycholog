@@ -1,11 +1,11 @@
-import LazyAvailabilityCalendar from '../../components/LazyAvailabilityCalendar';
+import BookingPicker from '../../components/BookingPicker';
 import {Crumbs, Json} from '../../components/Site';
 import {config, consultationRate} from '../../lib/config';
 import {webPage} from '../../lib/entities';
 import {calendarPath, meta, paths} from '../../lib/site';
 
 const title = 'Umów konsultację psychologiczną – wolne terminy | Plebaniak';
-const description = `Wolne terminy konsultacji psychologicznej we Wrocławiu lub online z rezerwacją od razu. ${consultationRate.price} zł za ${consultationRate.duration}.`;
+const description = `Wolne terminy konsultacji psychologicznej we Wrocławiu lub online (${consultationRate.price} zł, ${consultationRate.duration}) i bezpłatnej 15-minutowej rozmowy telefonicznej. Rezerwacja od razu.`;
 export const metadata = meta(calendarPath, title, description);
 
 export default function ReservationPage() {
@@ -14,13 +14,8 @@ export default function ReservationPage() {
     <Json data={webPage(calendarPath, title, description, 'Konsultacja psychologiczna', consultationRate)}/>
     <div className="reservation-layout">
       <div className="reservation-intro">
-        <h1>Umów termin konsultacji</h1>
-        <p className="page-lead">Konsultacja wstępna trwa {consultationRate.duration} i kosztuje {consultationRate.price} zł. Spotykamy się w <a href={paths.office}>gabinecie we Wrocławiu</a> lub online. Po wyborze dnia i godziny wystarczy podać imię, e-mail i numer telefonu.</p>
-        <dl className="reservation-facts">
-          <div><dt>Czas</dt><dd>{consultationRate.duration}</dd></div>
-          <div><dt>Koszt</dt><dd>{consultationRate.price} zł</dd></div>
-          <div><dt>Miejsce</dt><dd>Wrocław lub online</dd></div>
-        </dl>
+        <h1>Umów termin</h1>
+        <p className="page-lead">Można od razu zarezerwować konsultację wstępną w <a href={paths.office}>gabinecie we Wrocławiu</a> lub online albo bezpłatną 15-minutową rozmowę telefoniczną. Po wyborze rodzaju spotkania otworzy się kalendarz z wolnymi terminami. Do rezerwacji wystarczą imię, e-mail i numer telefonu.</p>
         <div className="reservation-alt">
           <h2>Inny sposób</h2>
           <ul>
@@ -31,7 +26,7 @@ export default function ReservationPage() {
           <p><a href={paths.consult}>Jak wygląda pierwsze spotkanie</a></p>
         </div>
       </div>
-      <LazyAvailabilityCalendar />
+      <BookingPicker />
     </div>
   </main>;
 }
