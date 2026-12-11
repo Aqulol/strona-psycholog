@@ -89,7 +89,7 @@ service cloud.firestore {
     }
 
     match /calendarBookers/{uid} {
-      // Znacznik "ta sesja już rezerwowała". Bez danych osobowych; znika razem z rezerwacją (TTL expireAt).
+      // Znacznik "ta sesja już rezerwowała". Bez danych osobowych; usuwany razem z rezerwacją po expireAt (czyszczenie w panelu admina).
       allow read, delete: if admin();
       allow create: if anonymous()
         && uid == request.auth.uid
@@ -123,7 +123,7 @@ service cloud.firestore {
         && request.resource.data.phone.size() <= 24
         && request.resource.data.phone.matches('[+]?[0-9 ()-]+')
         && request.resource.data.createdAt == request.time
-        // Automatyczne usunięcie (polityka TTL w konsoli Firebase) ok. 12 miesięcy po terminie spotkania.
+        // Usunięcie ok. 12 miesięcy po terminie spotkania: purgeExpiredBookings() w panelu admina.
         && request.resource.data.expireAt is timestamp
         && request.resource.data.expireAt > startsAt(getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.start) + duration.value(360, 'd')
         && request.resource.data.expireAt < startsAt(getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.start) + duration.value(370, 'd')
