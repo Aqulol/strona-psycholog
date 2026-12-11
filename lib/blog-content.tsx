@@ -12,6 +12,7 @@ import { LonelinessArticle, SelfWorthArticle } from '../components/FeatureArticl
 import { editorial } from './editorial';
 import { featureArticles } from './feature-articles';
 import { readingMinutes } from './reading-time';
+import { firstPublication } from './blog-publication';
 import { articles, paths } from './site';
 
 const features = {
@@ -19,7 +20,7 @@ const features = {
   'poczucie-wlasnej-wartosci': SelfWorthArticle,
 };
 
-export const generatedArticles = [
+const articleList = [
   ...expertArticles,
   ...patientArticles,
   adhdArticle,
@@ -29,6 +30,9 @@ export const generatedArticles = [
     body: article.sections.map(([heading, text]) => <section key={heading}><h2>{heading}</h2><p>{text}</p></section>),
   }] : []),
 ];
+
+// Articles without their own date get the date they were first added to the site (git history).
+export const generatedArticles = articleList.map(article => ({ ...article, published: article.published ?? firstPublication[article.slug as keyof typeof firstPublication] }));
 
 const standaloneBodies = {
   'narcyzm-wrazliwy': narcissism,

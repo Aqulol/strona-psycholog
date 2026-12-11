@@ -7,3 +7,16 @@ export const standalonePublication = {
   'narcyzm-wrazliwy': {published: '2026-10-14', description: 'Jak rozpoznać narcyzm wrażliwy, zwany też ukrytym? Nadwrażliwość na krytykę, wstyd, porównywanie się i lęk przed bliskością. To opis, nie diagnoza.'},
   'relacja-terapeutyczna-zrodlo-zmiany': {published: '2026-08-11', description: 'Co dzieje się w relacji z psychoterapeutą? O tym, jak podczas spotkań można dostrzec powracające wzorce, emocje i oczekiwania wobec innych osób.'},
 } as const;
+
+// First appearance in the repository, for articles that never had a date.
+export const firstPublication = {
+  'psychoterapia-psychodynamiczna-pierwsze-spotkanie': '2026-11-26',
+  'tfp-dla-kogo': '2026-11-26',
+  'pierwsze-spotkanie-mlodziez-rodzic': '2026-11-26',
+  'jak-przygotowac-sie-do-diagnozy-adhd': '2026-11-27',
+  'cechy-borderline-a-zaburzenie-osobowosci': '2026-11-27',
+  'adhd-a-borderline-u-doroslych': '2026-11-27',
+  'jak-rozpoznac-postepy-w-psychoterapii': '2026-11-27',
+  'czy-mozna-zloscic-sie-na-psychoterapeute': '2026-11-27',
+  'adhd-u-doroslych': '2026-11-27',
+} as const;
