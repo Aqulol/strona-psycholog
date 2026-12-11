@@ -141,7 +141,7 @@ export function watchSlots(onChange: (slots: CalendarSlot[]) => void, onError: (
 
 // Reguły pozwalają na jedną rezerwację w jednej sesji (jedno wejście na stronę).
 const SESSION_LIMIT_MESSAGE = 'W jednej wizycie na stronie można zarezerwować jeden termin. Kolejny termin proszę umówić telefonicznie lub e-mailem.';
-// Dane rezerwacji usuwa automatycznie polityka TTL Firestore ok. 12 miesięcy po spotkaniu (patrz polityka prywatności).
+// Dane rezerwacji usuwa purgeExpiredBookings() ok. 12 miesięcy po spotkaniu (patrz polityka prywatności).
 const BOOKING_RETENTION_DAYS = 365;
 let bookedThisSession = false;
 
@@ -371,4 +371,31 @@ export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, o
       return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), service: value.service === 'rozmowa' ? 'rozmowa' : 'konsultacja', createdAt };
     }));
   }, error => onError(error));
+}
+
+const LEGACY_RETENTION_MS = 400 * 24 * 60 * 60 * 1000;
+
+// Usuwa rezerwacje po okresie przechowywania (expireAt, ok. 12 miesięcy po terminie).
+// Zastępuje politykę TTL, która wymaga planu Blaze. Uruchamiane przy każdym wejściu do panelu.
+export async function purgeExpiredBookings() {
+  const { db } = services();
+  const now = Timestamp.now();
+  const legacyCutoff = Timestamp.fromMillis(now.toMillis() - LEGACY_RETENTION_MS);
+  const [bookings, bookers, legacy] = await Promise.all([
+    getDocs(query(collection(db, 'calendarBookings'), where('expireAt', '<', now))),
+    getDocs(query(collection(db, 'calendarBookers'), where('expireAt', '<', now))),
+    // Rezerwacje sprzed wprowadzenia expireAt: usuwane ok. 13 miesięcy po utworzeniu.
+    getDocs(query(collection(db, 'calendarBookings'), where('createdAt', '<', legacyCutoff))),
+  ]);
+  const refs = new Map<string, ReturnType<typeof doc>>();
+  bookings.docs.forEach(item => refs.set(item.ref.path, item.ref));
+  bookers.docs.forEach(item => refs.set(item.ref.path, item.ref));
+  legacy.docs.filter(item => item.data().expireAt === undefined).forEach(item => refs.set(item.ref.path, item.ref));
+  const all = [...refs.values()];
+  for (let index = 0; index < all.length; index += 400) {
+    const batch = writeBatch(db);
+    all.slice(index, index + 400).forEach(ref => batch.delete(ref));
+    await batch.commit();
+  }
+  return all.length;
 }
