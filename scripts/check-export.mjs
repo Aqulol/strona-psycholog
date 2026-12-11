@@ -329,7 +329,7 @@ assert.equal((homeMain.match(/<section\b/g) ?? []).length, 7);
 assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option personal-option-free"/);
 assert.doesNotMatch(homeMain, /nie udziela pomocy w nagłych/, "Homepage: emergency note removed by owner decision");
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
-assert.match(homeMain, /id="bezplatna-rozmowa"|Wybierz termin rozmowy/);
+assert.match(homeMain, /id="bezplatna-rozmowa"/);
 assert.match(homeMain, /<h1[^>]*>Psycholog <em>we Wrocławiu<\/em><\/h1>/);
 assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
 assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);

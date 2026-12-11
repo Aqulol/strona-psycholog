@@ -1,7 +1,6 @@
-import {domain} from '../lib/site';
+import {calendarPath, domain} from '../lib/site';
 import {officeId} from '../lib/entities';
 import IntroCallForm from './IntroCallForm';
-import {calendarPath} from '../lib/site';
 
 export const introCallName = 'Bezpłatna rozmowa';
 export const introCallDescription = 'Bez zobowiązań. 15 minut rozmowy wstępnej.';

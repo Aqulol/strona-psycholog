@@ -6,7 +6,7 @@ import { bookingServices, type BookingService } from '../lib/calendar/services';
 type CalendarProps = { service: BookingService };
 let calendarModule: Promise<{ default: ComponentType<CalendarProps> }> | undefined;
 // Kalendarz (Firebase) pobiera się dopiero po wyborze rodzaju spotkania; najechanie tylko go uprzedza.
-const loadCalendar = () => (calendarModule ??= import('./AvailabilityCalendar'));
+const loadCalendar = () => (calendarModule ??= import('./AvailabilityCalendar').catch(error => { calendarModule = undefined; throw error; }));
 const order: BookingService[] = ['konsultacja', 'rozmowa'];
 
 export default function BookingPicker() {
@@ -16,8 +16,8 @@ export default function BookingPicker() {
 
   function choose(next: BookingService) {
     setService(next);
-    if (Calendar) return;
-    loadCalendar().then(module => setCalendar(() => module.default)).catch(() => { calendarModule = undefined; setFailed(true); });
+    setFailed(false);
+    loadCalendar().then(module => setCalendar(() => module.default)).catch(() => setFailed(true));
   }
 
   useEffect(() => {
