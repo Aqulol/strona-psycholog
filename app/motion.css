@@ -97,3 +97,17 @@
  .personal-link { transition:color var(--motion); }
  @view-transition { navigation:none; }
 }
+
+/* Rezerwacja: drzwi otwierają się na boki (zawiasy na zewnętrznych krawędziach), potem wjeżdża przełącznik. */
+@media (prefers-reduced-motion:no-preference) {
+ .booking-picker[data-phase="opening"] .booking-door-left { transform-origin:left center; animation:booking-door-left 720ms cubic-bezier(.65,0,.35,1) forwards; }
+ .booking-picker[data-phase="opening"] .booking-door-right { transform-origin:right center; animation:booking-door-right 720ms cubic-bezier(.65,0,.35,1) forwards; }
+ .booking-picker[data-phase="opening"] .booking-choices { visibility:hidden; }
+ .booking-picker[data-phase="open"] .booking-choice { animation:booking-switch-in 420ms var(--ease-out) both; }
+ .booking-picker[data-phase="open"] .booking-choice + .booking-choice { animation-delay:70ms; }
+ .booking-picker[data-phase="opening"] .booking-stage { animation:booking-stage-in 720ms var(--ease-out) both; }
+}
+@keyframes booking-door-left { 70% { opacity:1; } to { transform:rotateY(-100deg); opacity:0; } }
+@keyframes booking-door-right { 70% { opacity:1; } to { transform:rotateY(100deg); opacity:0; } }
+@keyframes booking-switch-in { from { opacity:0; transform:translateY(-10px); } }
+@keyframes booking-stage-in { from { opacity:.2; transform:scale(.985); } }
