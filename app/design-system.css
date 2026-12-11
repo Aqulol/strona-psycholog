@@ -228,6 +228,11 @@ a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 .calendar-selected-day strong { display:inline-block; }
 .calendar-selected-day strong::first-letter { text-transform:uppercase; }
 .calendar-slot strong,.calendar-slot time { white-space:nowrap; }
+/* Godziny jako zwarte „pigułki”: ikona zegara + godzina w jednej linii, bez podpisu „Wolny termin”. */
+.calendar-slots.calendar-slots { grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr)); gap:.5rem; }
+.calendar-slots .calendar-slot { justify-content:center; gap:.45rem; min-height:44px; padding:.55rem .75rem; border-color:var(--rule); border-radius:999px; font-variant-numeric:lining-nums tabular-nums; font-weight:600; transition:border-color var(--motion),background var(--motion); }
+.calendar-slots .calendar-slot:is(:hover,:focus-visible) { border-color:var(--pine); background:var(--surface); }
+.calendar-slot-icon { flex:none; color:var(--pine); }
 /* Długie polskie słowa w tytułach mieszczą się w całości od 320 px. */
 @media(max-width:400px){ :root { --fs-h1:clamp(1.55rem,7.8vw,2.35rem); --display:var(--fs-h1); } .blog-library h1,main h1.text-5xl { font-size:var(--fs-h1); } }
 /* Bloki pomocnicze: jeden styl – cienki obrys, mały nagłówek, oddech od krawędzi. */
@@ -391,16 +396,17 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice strong { font-family:var(--font-heading); font-weight:400; font-size:var(--fs-h3); color:var(--deep); }
 .booking-choice-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
 .booking-choice>span:not([class]) { color:var(--muted); font-size:.95rem; }
-.booking-choice-action { margin-top:var(--s2); font-weight:600; color:var(--deep); }
-.booking-choice-action::after { content:" →"; }
+/* Zamiast napisu „Pokaż wolne terminy”: ikona kalendarza ze strzałką w dół. */
+.booking-choice-action { display:inline-flex; align-items:center; gap:2px; justify-self:end; margin-top:var(--s1,.25rem); padding:.4rem .6rem; border:1px solid var(--rule); border-radius:999px; color:var(--deep); transition:border-color var(--motion),transform var(--motion); }
 .booking-choice:is(:hover,:focus-visible) { border-color:var(--card-hover); }
+.booking-choice:is(:hover,:focus-visible) .booking-choice-action { border-color:var(--card-hover); transform:translateY(2px); }
 .booking-choice[aria-pressed="true"] { border-color:var(--ivory); background:var(--surface); }
-.booking-choice[aria-pressed="true"] .booking-choice-action::after { content:" ✓"; }
 .booking-picker-note { margin:0; color:var(--muted); }
 .booking-picker .availability-calendar { margin-top:0; }
 /* Po wyborze karty zwijają się do przełącznika (ikona + nazwa), żeby kalendarz miał miejsce. */
 .booking-choice strong { display:flex; align-items:center; gap:var(--s2); }
-.booking-choice-icon { display:none; flex:none; }
+.booking-choice-icon { flex:none; color:var(--pine); }
+.is-compact .booking-choice-icon { color:inherit; }
 .is-compact .booking-choices { grid-template-columns:1fr 1fr; gap:var(--s2); }
 .is-compact .booking-choice { padding:var(--s2) var(--s3); min-height:44px; align-content:center; border-radius:var(--edge); }
 .is-compact .booking-choice>span { display:none; }

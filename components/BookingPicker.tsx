@@ -39,7 +39,7 @@ export default function BookingPicker() {
         <strong><Icon name={key === 'rozmowa' ? 'phone' : 'calendar'} size={18} className="booking-choice-icon"/>{item.label}</strong>
         <span className="booking-choice-meta">{item.duration} · {item.price}</span>
         <span>{item.place}</span>
-        <span className="booking-choice-action">{service === key ? 'Wybrane' : 'Pokaż wolne terminy'}</span>
+        <span className="booking-choice-action" aria-hidden="true"><Icon name="calendar" size={18}/><Icon name="chevron-down" size={18}/></span>
       </button>; })}
     </div>
     {!service && <p className="booking-picker-note">Kalendarz z wolnymi terminami otworzy się po wybraniu rodzaju spotkania.</p>}

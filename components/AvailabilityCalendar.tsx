@@ -114,7 +114,7 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
     {!loading && !error && !!selectedOrFirstDay && <>
       <div className="calendar-selected-day"><span>Wybrany dzień</span><strong>{formatDay(selectedOrFirstDay)}</strong></div>
       <div className="calendar-slots" role="group" aria-label="Godziny">
-        {daySlots.map(slot => <button key={slot.id} type="button" className="calendar-slot calendar-slot-available" onClick={() => { setSelectedSlot(slot); setMessage(''); setBookingError(''); }}><span>{isCall ? timeFormatter.format(new Date(slot.start)) : `${timeFormatter.format(new Date(slot.start))}–${timeFormatter.format(new Date(slot.end))}`}</span><small>{isCall ? 'Rozmowa 15 min' : 'Wolny termin'}</small></button>)}
+        {daySlots.map(slot => <button key={slot.id} type="button" className="calendar-slot calendar-slot-available" aria-label={`${timeFormatter.format(new Date(slot.start))}–${timeFormatter.format(new Date(slot.end))}, wolny termin`} onClick={() => { setSelectedSlot(slot); setMessage(''); setBookingError(''); }}><Icon name="clock" size={16} className="calendar-slot-icon"/><time dateTime={slot.start}>{isCall ? timeFormatter.format(new Date(slot.start)) : `${timeFormatter.format(new Date(slot.start))}–${timeFormatter.format(new Date(slot.end))}`}</time></button>)}
       </div>
     </>}
     {message && <p className="calendar-success" role="status">{message}</p>}
