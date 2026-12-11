@@ -1,3 +1,5 @@
+import LiquidMonogram from './LiquidMonogram';
+
 /** Monogram GP z wizytówki jako wektor dopasowany do siatki 48 px: pion, belka i podstawa leżą na pełnych pikselach,
  *  więc przy 48 px (i jego wielokrotnościach) krawędzie są ostre, bez rozmycia. Kolor dziedziczy z currentColor. */
 export function Monogram({className, size = 48}: {className?: string; size?: number}) {
@@ -10,7 +12,7 @@ export function Monogram({className, size = 48}: {className?: string; size?: num
 /** Sygnet z nazwiskiem jak na wizytówce: monogram, nazwisko wersalikami, rola pod spodem. */
 export function BrandLockup({role = 'Psycholog · Psychoterapeuta'}: {role?: string}) {
   return <span className="brand-lockup">
-    <Monogram className="brand-monogram"/>
+    <LiquidMonogram className="brand-monogram"/>
     <span className="brand-text"><span className="brand-name">Grzegorz Plebaniak</span><span className="brand-role">{role}</span></span>
   </span>;
 }
