@@ -28,7 +28,7 @@
  --motion:200ms var(--ease-out); --motion-slow:640ms var(--ease-out);
  /* Ikony w CSS (strzałka, chevron) rysowane tym samym piórem co components/icons. */
  --icon-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
- --arrow-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFAF4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+ --arrow-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3ECE0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --arrow-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2034' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --icon-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5'/%3E%3C/svg%3E");
 }
@@ -77,7 +77,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 }
 /* Pigułka: kość słoniowa na granacie, granat na jasnym tle (.tone-light). */
 .booking,.help-cta-button { --chip:var(--night-page); background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
-.booking:hover,.help-cta-button:hover { background:#E4DED3; border-color:#E4DED3; color:var(--night-page); }
+.booking:hover,.help-cta-button:hover { background:#E2D6C3; border-color:#E2D6C3; color:var(--night-page); }
 .tone-light :is(.booking,.help-cta-button) { --chip:var(--ivory); background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
 .tone-light :is(.booking,.help-cta-button):hover { background:#353C66; border-color:#353C66; color:var(--ivory); }
 .button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 60%,transparent); }
@@ -255,12 +255,12 @@ main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 
 /* ---------- Kierunek B: granat, kość słoniowa, łuk (10.12) ---------- */
 em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
-.tone-light { --ink:#1C2034; --deep:#1C2034; --muted:#4C5068; --pine:#353C66; --rule:#CFCBD6; --rule-section:#C4C0CC; --mist:#5E6380; --link-color:#353C66; background:#E9E6EC; color:var(--ink); }
+.tone-light { --ink:#1C2034; --deep:#1C2034; --muted:#4C5068; --pine:#353C66; --rule:#D6CCBC; --rule-section:#CBBFAD; --mist:#5E6380; --link-color:#353C66; background:#EDE5D8; color:var(--ink); }
 .tone-light :is(h2,h3,.footer-closing-title,.personal-concerns li) { color:var(--deep); }
 .tone-light :is(.personal-link,.footer-closing-actions>a:not(.booking)) { color:var(--pine); }
 .tone-light .personal-link:hover { color:var(--deep); }
 .tone-light .footer-closing-copy { color:var(--muted); }
-.footer-closing.tone-light { box-shadow:0 0 0 100vmax #E9E6EC; clip-path:inset(0 -100vmax); border-bottom:0; }
+.footer-closing.tone-light { box-shadow:0 0 0 100vmax #EDE5D8; clip-path:inset(0 -100vmax); border-bottom:0; }
 /* Strona główna */
 .editorial-home .personal-location { display:inline-flex; align-items:center; gap:.6rem; color:var(--ivory); font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
 .editorial-home .personal-location::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
@@ -272,7 +272,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .editorial-home .personal-steps { counter-reset:s; }
 .editorial-home .personal-steps li { counter-increment:s; }
 .editorial-home .personal-steps li::before { content:counter(s,decimal-leading-zero); display:block; margin-bottom:var(--s3); font-family:var(--font-heading); font-style:italic; color:var(--muted); }
-.editorial-home .tone-light,.tone-light { background:#E9E6EC; }
+.editorial-home .tone-light,.tone-light { background:#EDE5D8; }
 :is(.editorial-card,.service-directory-card,.home-offer-card,.personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call,.visit-details,.service-masthead,.help-cta) { border-radius:16px; }
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
