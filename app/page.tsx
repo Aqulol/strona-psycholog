@@ -8,12 +8,12 @@ import LazyAvailabilityCalendar from '../components/LazyAvailabilityCalendar';
 import {Json} from '../components/Site';
 import {config, consultationRate} from '../lib/config';
 import {contactEndpoint} from '../lib/contact-endpoint.mjs';
-import {officeId, webPage, websiteId} from '../lib/entities';
+import {officeId, webPage} from '../lib/entities';
 import {heroPortraitSizes, heroPortraitSrcSet} from '../lib/responsive-images';
 import {calendarPath, domain, meta, paths} from '../lib/site';
 
-const homeTitle = 'Psycholog Wrocław – konsultacje | Grzegorz Plebaniak';
-const homeDescription = 'Konsultacje, psychoterapia psychodynamiczna i diagnoza psychologiczna. Dorośli i młodzież od 15. roku życia, we Wrocławiu i online. Rezerwacja terminu online.';
+const homeTitle = 'Psycholog Wrocław i online | Grzegorz Plebaniak';
+const homeDescription = 'Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15 lat. Gabinet we Wrocławiu lub online, bez skierowania.';
 export const metadata = meta('/', homeTitle, homeDescription);
 
 function More({href, children, icon}: {href: string; children: React.ReactNode; icon?: IconName}) {
@@ -25,7 +25,6 @@ export default function Home() {
   return <main id="tresc" className="editorial-home">
     <Json data={webPage('/', homeTitle, homeDescription)}/>
     <Json data={{'@context':'https://schema.org','@graph':[
-      {'@type':'WebSite','@id':websiteId,url:domain+'/',name:config.name,alternateName:'Psycholog Plebaniak'},
       {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja w gabinecie we Wrocławiu lub online.', url:domain + paths.consult, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:domain + calendarPath}},
       introCallSchema,
     ]}}/>
