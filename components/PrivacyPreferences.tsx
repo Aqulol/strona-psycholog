@@ -18,11 +18,12 @@ export default function PrivacyPreferences() {
     const element = panel.current;
     if (!visible || !element) return;
     const body = document.body;
+    const previous = body.style.paddingBottom;
     const reserve = () => { body.style.paddingBottom = `${element.offsetHeight + 32}px`; };
     reserve();
-    const observer = new ResizeObserver(reserve);
-    observer.observe(element);
-    return () => { observer.disconnect(); body.style.paddingBottom = ''; };
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(reserve);
+    observer?.observe(element);
+    return () => { observer?.disconnect(); body.style.paddingBottom = previous; };
   }, [visible]);
   if (!measurementEnabled) return null;
   return <>

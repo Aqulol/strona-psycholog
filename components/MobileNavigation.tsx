@@ -14,8 +14,9 @@ export default function MobileNavigation({children}: {children:ReactNode}) {
     // Escape zamyka menu także wtedy, gdy fokus jest już poza panelem.
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !disclosure.current?.open) return;
+      const focusInside = disclosure.current.contains(document.activeElement);
       disclosure.current.open = false;
-      disclosure.current.querySelector('summary')?.focus();
+      if (focusInside) disclosure.current.querySelector('summary')?.focus();
     };
     document.addEventListener('pointerdown', dismiss);
     document.addEventListener('keydown', escape);
