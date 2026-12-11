@@ -1,6 +1,6 @@
 'use client';
 
-import {useState, useSyncExternalStore} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 
 import {readConversionChoice, subscribeConversionChoice, saveConversionChoice} from '../lib/conversions';
 import {measurementEnabled} from '../lib/analytics';
@@ -10,11 +10,24 @@ import {measurementEnabled} from '../lib/analytics';
 export default function PrivacyPreferences() {
   const choice = useSyncExternalStore(subscribeConversionChoice, readConversionChoice, () => 'pending' as const);
   const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const visible = measurementEnabled && (choice === null || open);
+  // Panel jest przyklejony do dołu ekranu: rezerwujemy pod stroną miejsce, żeby dało się przewinąć stopkę nad panel.
+  // Dosuwanie elementu z fokusem robi KeepFocusVisible.
+  useEffect(() => {
+    const element = panel.current;
+    if (!visible || !element) return;
+    const body = document.body;
+    const reserve = () => { body.style.paddingBottom = `${element.offsetHeight + 32}px`; };
+    reserve();
+    const observer = new ResizeObserver(reserve);
+    observer.observe(element);
+    return () => { observer.disconnect(); body.style.paddingBottom = ''; };
+  }, [visible]);
   if (!measurementEnabled) return null;
-  const visible = choice === null || open;
   return <>
     <button type="button" className="privacy-preferences-trigger" aria-expanded={visible} onClick={() => setOpen(!open)}>Ustawienia prywatności</button>
-    {visible && <section className="privacy-preferences" aria-labelledby="privacy-preferences-title">
+    {visible && <section ref={panel} className="privacy-preferences" aria-labelledby="privacy-preferences-title">
       <h2 id="privacy-preferences-title">Statystyki odwiedzin</h2>
       <p>Za zgodą strona korzysta z Google Analytics, żeby sprawdzić, które podstrony i przyciski są przydatne. Bez reklam i bez danych z formularzy. Decyzję można zmienić w stopce. <a href="/polityka-prywatnosci/#statystyki">Szczegóły</a></p>
       <div className="privacy-preferences-actions">

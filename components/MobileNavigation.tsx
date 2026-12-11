@@ -11,14 +11,20 @@ export default function MobileNavigation({children}: {children:ReactNode}) {
     const dismiss = (event: PointerEvent) => {
       if (disclosure.current?.open && !disclosure.current.contains(event.target as Node)) disclosure.current.open = false;
     };
+    // Escape zamyka menu także wtedy, gdy fokus jest już poza panelem.
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !disclosure.current?.open) return;
+      disclosure.current.open = false;
+      disclosure.current.querySelector('summary')?.focus();
+    };
     document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', dismiss); document.removeEventListener('keydown', escape); };
   }, []);
-  return <details ref={disclosure} className="site-menu" onToggle={event => setOpen(event.currentTarget.open)} onKeyDown={event => {
-    if (event.key !== 'Escape' || !event.currentTarget.open) return;
-    event.preventDefault();
-    event.currentTarget.open = false;
-    event.currentTarget.querySelector('summary')?.focus();
+  return <details ref={disclosure} className="site-menu" onToggle={event => setOpen(event.currentTarget.open)} onBlur={event => {
+    // Panel zasłania stronę: gdy Tab wyprowadzi fokus poza menu, zamknij je (WCAG 2.4.11).
+    const next = event.relatedTarget as Node | null;
+    if (next && !event.currentTarget.contains(next)) event.currentTarget.open = false;
   }}>
     <summary aria-label="Menu główne" aria-controls={id} aria-expanded={open}>
       <Icon name="menu" className="menu-open-icon" size={24}/><Icon name="close" className="menu-close-icon" size={24}/>
