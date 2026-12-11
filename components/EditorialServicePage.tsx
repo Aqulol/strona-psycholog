@@ -17,7 +17,7 @@ export function editorialMetadata(id:EditorialKey) {
   return meta(services[id].href,title,description);
 }
 export default function EditorialServicePage({id}:{id:EditorialKey}) {
-  const {href,name,status,category,icon,rate,bookingUrl,audience} = services[id];
+  const {href,name,status,category,rate,bookingUrl,audience} = services[id];
   const {h1,description,intro,sections} = fields(id);
   const entry = editorial[id];
   return <main id="tresc" className="reading service-editorial" data-service-category={category}>

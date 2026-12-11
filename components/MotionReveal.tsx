@@ -19,17 +19,17 @@ export default function MotionReveal() {
   useEffect(() => {
     const header = document.querySelector<HTMLElement>('.site-header');
     if (!header) return;
-    let last = scrollY, ticking = false;
+    let last = scrollY, frame = 0;
     const update = () => {
-      ticking = false;
+      frame = 0;
       const y = scrollY, busy = header.matches(':focus-within') || !!header.querySelector('details[open],.nav-submenu:not([hidden])');
       header.classList.toggle('is-hidden', !busy && y > 160 && y > last);
       header.classList.toggle('is-scrolled', y > 8);
       last = y;
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
     addEventListener('scroll', onScroll, { passive: true });
-    return () => removeEventListener('scroll', onScroll);
+    return () => { removeEventListener('scroll', onScroll); cancelAnimationFrame(frame); };
   }, []);
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

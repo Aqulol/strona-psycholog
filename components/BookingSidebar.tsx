@@ -1,5 +1,5 @@
 import { config } from '../lib/config';
-import { calendarPath, paths } from '../lib/site';
+import { paths } from '../lib/site';
 import BookingLink from './BookingLink';
 
 

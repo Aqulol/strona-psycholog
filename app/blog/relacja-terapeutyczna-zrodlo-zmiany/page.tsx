@@ -6,7 +6,7 @@ import { body } from './content';
 import ReadingTime from '../../../components/ReadingTime';
 import { readingMinutes } from '../../../lib/reading-time';
 import ArticleByline from '../../../components/ArticleByline';
-import {Crumbs} from '../../../components/Site';
+import {Crumbs, Json} from '../../../components/Site';
 import {meta} from '../../../lib/site';
 import type { Metadata } from 'next';
 import { articleJsonLd } from '../../../lib/articleJsonLd';
@@ -54,7 +54,7 @@ export default function Page() {
         {layout.contents}{layout.body}
         <RelatedContent path="/blog/relacja-terapeutyczna-zrodlo-zmiany/"/>
     </main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Json data={ld} />
     </>
   );
 }

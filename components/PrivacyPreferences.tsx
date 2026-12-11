@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useState, useSyncExternalStore} from 'react';
+import {useState, useSyncExternalStore} from 'react';
 
 import {readConversionChoice, subscribeConversionChoice, saveConversionChoice} from '../lib/conversions';
 import {measurementEnabled} from '../lib/analytics';
@@ -10,7 +10,6 @@ import {measurementEnabled} from '../lib/analytics';
 export default function PrivacyPreferences() {
   const choice = useSyncExternalStore(subscribeConversionChoice, readConversionChoice, () => 'pending' as const);
   const [open, setOpen] = useState(false);
-  useEffect(() => { if (choice !== null && choice !== 'pending') setOpen(false); }, [choice]);
   if (!measurementEnabled) return null;
   const visible = choice === null || open;
   return <>
@@ -19,8 +18,8 @@ export default function PrivacyPreferences() {
       <h2 id="privacy-preferences-title">Statystyki odwiedzin</h2>
       <p>Za zgodą strona korzysta z Google Analytics, żeby sprawdzić, które podstrony i przyciski są przydatne. Bez reklam i bez danych z formularzy. Decyzję można zmienić w stopce. <a href="/polityka-prywatnosci/#statystyki">Szczegóły</a></p>
       <div className="privacy-preferences-actions">
-        <button type="button" className="button-secondary" aria-pressed={choice === 'granted'} onClick={() => saveConversionChoice('granted')}>Akceptuję</button>
-        <button type="button" className="button-secondary" aria-pressed={choice === 'denied'} onClick={() => saveConversionChoice('denied')}>Odrzucam</button>
+        <button type="button" className="button-secondary" aria-pressed={choice === 'granted'} onClick={() => { saveConversionChoice('granted'); setOpen(false); }}>Akceptuję</button>
+        <button type="button" className="button-secondary" aria-pressed={choice === 'denied'} onClick={() => { saveConversionChoice('denied'); setOpen(false); }}>Odrzucam</button>
       </div>
     </section>}
   </>;

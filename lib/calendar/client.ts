@@ -11,9 +11,10 @@ import {
   runTransaction, serverTimestamp, setDoc, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
-import { dailySlotInputs, isBookableWithLead, slotIdFor, weeklySlotInputs } from './model.mjs';
+import { dailySlotInputs, isBookableWithLead, weeklySlotInputs } from './model.mjs';
 import { reservationMessage } from './notification.mjs';
 import { adminAuthFlow } from './auth.mjs';
+import { contactEndpoint } from '../contact-endpoint.mjs';
 import { BULK_BLOCK_CHUNK_SIZE, retryWithBackoff, uniqueAvailableSlots } from './bulk.mjs';
 
 export type SlotStatus = 'available' | 'booked' | 'blocked';
@@ -51,10 +52,9 @@ let db: Firestore | undefined;
 function services() {
   if (!calendarConfigured) throw new Error('Kalendarz nie jest jeszcze skonfigurowany.');
   app ??= getApps()[0] ?? initializeApp(firebaseConfig);
-  auth ??= initializeAuth(app, {
-    persistence: inMemoryPersistence,
-    popupRedirectResolver: browserPopupRedirectResolver,
-  });
+  // Bez popupRedirectResolver: inaczej każdy pacjent oglądający terminy pobiera skrypty logowania Google.
+  // Resolver jest podawany tylko w funkcjach logowania admina.
+  auth ??= initializeAuth(app, { persistence: inMemoryPersistence });
   db ??= getFirestore(app);
   return { auth, db };
 }
@@ -145,7 +145,7 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
-  if (clean.name.length < 2 || clean.email.length < 5 || !clean.email.includes('@') || clean.phone.replace(/\D/g, '').length < 6) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
+  if (clean.name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
@@ -154,12 +154,13 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
     transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, createdAt: serverTimestamp() });
   });
   let notified = false;
-  const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+  const endpoint = contactEndpoint(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT);
   if (endpoint) {
     try {
+      // Rezerwacja jest już zapisana; powiadomienie nie może zawiesić przycisku, więc ma limit czasu.
       const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         name: clean.name, email: clean.email, phone: clean.phone, subject: 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, clean),
-      }) });
+      }), signal: AbortSignal.timeout(18_000), credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store' });
       notified = response.ok;
     } catch { notified = false; }
   }
@@ -179,7 +180,7 @@ export function watchAuth(onChange: (user: User | null) => void, onError?: (erro
   };
   const unsubscribe = onAuthStateChanged(auth, notify);
   if ((adminAuthFlow as string) === 'redirect') {
-    void getRedirectResult(auth).then(result => {
+    void getRedirectResult(auth, browserPopupRedirectResolver).then(result => {
       if (result?.user) notify(result.user);
     }).catch(error => onError?.(error instanceof Error ? error : new Error('Logowanie Google nie powiodło się.')));
   }
@@ -190,7 +191,7 @@ export async function signInAdmin() {
   const { auth } = services();
   const provider = new GoogleAuthProvider();
   if (adminAuthFlow === 'popup') {
-    await signInWithPopup(auth, provider);
+    await signInWithPopup(auth, provider, browserPopupRedirectResolver);
     return;
   }
   throw new Error('Nieobsługiwany tryb logowania.');
@@ -222,10 +223,6 @@ export async function createRecurringSlots(start: string, end: string, status: S
   return slots;
 }
 
-export async function createSlot(start: string, end: string, status: SlotStatus = 'available') {
-  const [slot] = await createRecurringSlots(start, end, status, 1);
-  return slot;
-}
 
 export async function setDailyAvailability(enabled = true) {
   const { db } = services();
@@ -357,13 +354,3 @@ export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, o
     }));
   }, error => onError(error));
 }
-
-export async function removeSlot(slotId: string) {
-  const { db } = services();
-  const batch = writeBatch(db);
-  batch.delete(doc(db, 'calendarSlots', slotId));
-  batch.delete(doc(db, 'calendarPublicSlots', slotId));
-  await batch.commit();
-}
-
-export function makeSlotId(start: string) { return slotIdFor(start); }

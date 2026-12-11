@@ -6,7 +6,6 @@ import { contextLinks } from '../../../lib/context-links';
 import ReadingTime from '../../../components/ReadingTime';
 import { readingMinutes } from '../../../lib/reading-time';
 import { topicDepth } from '../../../lib/help-topic-depth';
-import { config } from '../../../lib/config';
 import { notFound } from 'next/navigation';
 import BookingSidebar from '../../../components/BookingSidebar';
 import { Crumbs, Json, SeeAlso } from '../../../components/Site';

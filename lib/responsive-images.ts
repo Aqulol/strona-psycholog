@@ -1,7 +1,6 @@
 const photoWidths = [320, 480, 640, 800, 960];
 const widthsByPhoto = {
   portret: photoWidths,
-  portret2: photoWidths,
 } as const;
 
 export function responsiveSrcSet(name: keyof typeof widthsByPhoto) {
