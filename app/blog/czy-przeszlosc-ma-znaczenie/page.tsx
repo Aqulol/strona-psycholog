@@ -12,7 +12,7 @@ import { articleJsonLd } from '../../../lib/articleJsonLd';
 
 const {description, published: publication} = standalonePublication['czy-przeszlosc-ma-znaczenie'];
 
-const seo=meta('/blog/czy-przeszlosc-ma-znaczenie/','Czy przeszłość wpływa na relacje?',description,true);
+const seo=meta('/blog/czy-przeszlosc-ma-znaczenie/','Powracanie do przeszłości: czy dzieciństwo wpływa na dziś?',description,true);
 export const metadata: Metadata={...seo,openGraph:{...seo.openGraph,type:'article',publishedTime:publication}};
 
 const faq: [string, string][] = [

@@ -17,7 +17,7 @@ const {description, published: publication} = standalonePublication['narcyzm-wra
 const slug = 'narcyzm-wrazliwy';
 const datePublished = publication;
 
-const seo=meta('/blog/narcyzm-wrazliwy/','Narcyzm wrażliwy a relacje',description,true);
+const seo=meta('/blog/narcyzm-wrazliwy/','Narcyzm wrażliwy (ukryty): cechy i wpływ na związek',description,true);
 export const metadata: Metadata={...seo,openGraph:{...seo.openGraph,type:'article',publishedTime:datePublished}};
 
 const ld = articleJsonLd({
