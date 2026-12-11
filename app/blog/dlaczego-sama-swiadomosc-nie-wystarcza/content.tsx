@@ -54,8 +54,8 @@ export const body = <>
       <h2 className="mt-12 text-4xl text-accent">Dlaczego zmiana może budzić opór?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Nawet pożądana zmiana bywa odczuwana jako zagrożenie. Rezygnacja z perfekcjonizmu może uruchomić lęk
-        przed utratą wartości, postawienie granicy obawę przed samotnością, a przyjęcie pomocy poczucie
-        zależności. Stary sposób funkcjonowania jest kosztowny, lecz znany. Nowy oznacza wejście w obszar,
+        przed utratą wartości. Postawienie granicy może budzić obawę przed samotnością, a przyjęcie pomocy
+        poczucie zależności. Stary sposób funkcjonowania jest kosztowny, lecz znany. Nowy oznacza wejście w obszar,
         którego skutków nie można jeszcze przewidzieć.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
