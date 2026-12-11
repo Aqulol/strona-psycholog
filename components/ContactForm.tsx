@@ -2,7 +2,7 @@
 
 import {useEffect, useId, useRef, useState, type FormEvent} from 'react';
 
-import {countConversion} from '../lib/conversions';
+import {measure} from '../lib/analytics';
 import {config} from '../lib/config';
 import {contactEndpoint} from '../lib/contact-endpoint.mjs';
 
@@ -49,7 +49,7 @@ export default function ContactForm({compact = false}: {compact?: boolean}) {
         }
         throw new Error('Delivery unconfirmed');
       }
-      countConversion('contact_submit_success');
+      measure('contact_submit_success');
       form.reset();
       setFeedback({kind:'success',text:'Dziękuję za wiadomość. Została przyjęta do wysyłki.'});
     } catch {

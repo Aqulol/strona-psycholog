@@ -1,5 +1,6 @@
 import {conversionEndpoint} from '../../lib/contact-endpoint.mjs';
 import {config} from '../../lib/config';
+import {gaEnabled} from '../../lib/analytics';
 import {Crumbs,SeeAlso} from '../../components/Site';
 import {meta,paths} from '../../lib/site';
 export const metadata=meta('/polityka-prywatnosci/','Polityka prywatności i cookies | Plebaniak','Zasady przetwarzania danych w gabinecie Grzegorza Plebaniaka: kontakt, odbiorcy danych, pliki cookies, prawa osób i kontakt w sprawach prywatności.');
@@ -78,6 +79,9 @@ export default function Page() {
         <li className="leading-8">
           <strong>Google LLC</strong> - hosting strony (Firebase), przechowywanie archiwalnych wiadomości z dawnego formularza (Firestore); dane mogą być przekazywane do Stanów Zjednoczonych;
         </li>
+        {gaEnabled && <li className="leading-8">
+          <strong>Google Ireland Limited</strong> - statystyki odwiedzin (Google Analytics), wyłącznie po wyrażeniu zgody;
+        </li>}
         <li className="leading-8">
           <strong>TwojPsycholog</strong> - platforma, za pośrednictwem której można rezerwować wizyty online; dane podane
           podczas rezerwacji są przetwarzane zgodnie z zasadami i polityką prywatności TwojPsycholog;
@@ -155,9 +159,15 @@ export default function Page() {
       </p>
 
       <h2 id="cookies" className="mt-8 text-3xl">Cookies</h2>
-      <p className="mt-3 leading-8">{conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) ? 'Strona nie uruchamia narzędzi marketingowych. Pomiar skuteczności jest domyślnie wyłączony.' : 'Strona nie uruchamia analityki ani narzędzi marketingowych.'}</p>
+      <p className="mt-3 leading-8">{gaEnabled ? 'Strona nie uruchamia narzędzi marketingowych ani reklamowych. Statystyki odwiedzin (Google Analytics) działają tylko po wyrażeniu zgody.' : conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) ? 'Strona nie uruchamia narzędzi marketingowych. Pomiar skuteczności jest domyślnie wyłączony.' : 'Strona nie uruchamia analityki ani narzędzi marketingowych.'}</p>
       <p className="mt-3 leading-8">Na stronie kontaktu osadzony jest widget rezerwacji TwojPsycholog (dodatkowa, opcjonalna droga umówienia wizyty obok kalendarza na stronie). Przy wyświetleniu tej strony przeglądarka pobiera skrypt i style z serwera twojpsycholog.pl, więc dostawca otrzymuje dane połączenia, np. adres IP i informacje o przeglądarce. Na stronach kontaktu i „O mnie” logo profilu Zaufany Psycholog wczytuje się z serwera zaufany-psycholog.pl, który otrzymuje te same dane połączenia. Pozostałe profile zawodowe są zwykłymi linkami: po kliknięciu użytkownik przechodzi do serwisu dostawcy bez nagłówka Referer. Dalsze przetwarzanie podlega zasadom tego serwisu, np. <a href="https://twojpsycholog.pl/polityka-prywatnosci/" rel="noreferrer">polityce prywatności TwojPsycholog</a> lub <a href="https://booksy.com/pl-pl/p/privacy" rel="noreferrer">polityce prywatności Booksy</a> w przypadku otwarcia profilu zawodowego.</p>
       <p className="mt-3 leading-8">Mapa Google ładuje się dopiero po wybraniu opcji jej wyświetlenia. Przy wczytaniu mapy dostawca otrzymuje dane połączenia i może używać własnych plików cookies. Ustawienia cookies można zmienić w przeglądarce.</p>
+
+      {gaEnabled && <>
+        <h2 id="statystyki" className="mt-8 text-3xl">Statystyki odwiedzin (Google Analytics)</h2>
+        <p className="mt-3 leading-8">Za zgodą korzystamy z Google Analytics 4, dostarczanego przez Google Ireland Limited. Narzędzie pokazuje, które podstrony są odwiedzane, skąd przychodzą odwiedzający (np. z wyszukiwarki) oraz które przyciski są klikane: rezerwacja terminu, telefon, e-mail, cennik i główne przyciski na stronie. Służy to wyłącznie ulepszaniu strony. Google otrzymuje adres odwiedzanej podstrony, informacje o urządzeniu i przeglądarce, przybliżoną lokalizację wyznaczoną z adresu IP oraz losowy identyfikator zapisany w plikach cookies <code>_ga</code> i <code>_ga_*</code> (do 14 miesięcy). Nie przesyłamy treści formularzy, imienia, telefonu ani adresu e-mail. Sygnały Google, personalizacja reklam i łączenie z kontami reklamowymi są wyłączone.</p>
+        <p className="mt-3 leading-8">Podstawą jest zgoda (art. 6 ust. 1 lit. a RODO, art. 399 Prawa komunikacji elektronicznej). Bez zgody skrypt Google Analytics się nie ładuje, a brak zgody nie ogranicza dostępu do strony, formularza ani rezerwacji. Zgodę można w każdej chwili zmienić w stopce w „Ustawieniach prywatności”; wycofanie zatrzymuje pomiar i usuwa pliki <code>_ga</code>. Dane mogą być przekazywane do Stanów Zjednoczonych na podstawie Data Privacy Framework i standardowych klauzul umownych. Więcej: <a href="https://policies.google.com/privacy?hl=pl" rel="noreferrer">polityka prywatności Google</a>.</p>
+      </>}
 
       {conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) && <>
         <h2 id="pomiar-skutecznosci" className="mt-8 text-3xl">Opcjonalny pomiar skuteczności</h2>
@@ -167,7 +177,7 @@ export default function Page() {
 
       <h2 className="mt-8 text-3xl">Przekazywanie danych poza EOG</h2>
       <p className="mt-3 leading-8">
-        Dane mogą być przekazywane do Stanów Zjednoczonych (Google LLC - hosting, Firestore).
+        Dane mogą być przekazywane do Stanów Zjednoczonych (Google LLC - hosting, Firestore; Google Analytics po wyrażeniu zgody).
         Przekazywanie odbywa się na podstawie decyzji o adekwatności (Data Privacy Framework) lub standardowych klauzul
         umownych. Zapewnione są odpowiednie zabezpieczenia danych.
       </p>
