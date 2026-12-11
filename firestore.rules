@@ -72,7 +72,8 @@ service cloud.firestore {
         && !exists(/databases/$(database)/documents/calendarBookings/$(slotId))
         && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'service', 'createdAt'])
         // Opcjonalny rodzaj spotkania: brak pola = konsultacja, 'rozmowa' = bezpłatna rozmowa.
-        && (!('service' in request.resource.data) || request.resource.data.service == 'rozmowa')
+        // `service` to słowo zarezerwowane w regułach: tylko zapis data['service'] się kompiluje.
+        && (!request.resource.data.keys().hasAny(['service']) || request.resource.data['service'] == 'rozmowa')
         && request.resource.data.slotId == slotId
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.name is string
