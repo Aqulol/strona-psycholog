@@ -1,5 +1,4 @@
 import {standalonePublication} from '../../../lib/blog-publication';
-import {withArticleContents} from '../../../components/ArticleContents';
 import RelatedContent from '../../../components/RelatedContent';
 import { services } from '../../../lib/services';
 import { contextLinks } from '../../../lib/context-links';
@@ -29,7 +28,7 @@ const ld = articleJsonLd({
 });
 
 export default function Page() {
-  const layout = withArticleContents(contextLinks('/blog/narcyzm-wrazliwy/', body));
+  const articleBody = contextLinks('/blog/narcyzm-wrazliwy/', body);
   return (
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
@@ -37,7 +36,7 @@ export default function Page() {
         <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">{headline}</h1>
         <ArticleByline/>
         <p className="mt-4 text-sm text-ink/70"><time dateTime={datePublished}>{new Intl.DateTimeFormat("pl-PL", { dateStyle: "long", timeZone: "UTC" }).format(new Date(datePublished))}</time> <ReadingTime minutes={readingMinutes(body)}/></p>
-        {layout.contents}{layout.body}
+        {articleBody}
         <p>To, co teoria opisuje jako narcyzm wrażliwy, nie jest wynikiem testu ani odrębnym rozpoznaniem. Jeśli pytanie dotyczy oceny klinicznej, osobno opisuję, jak wygląda <a data-context-link href={services.personality.href}>diagnoza osobowości</a>.</p>
       <RelatedContent path="/blog/narcyzm-wrazliwy/"/>
     </main>

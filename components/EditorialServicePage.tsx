@@ -29,7 +29,6 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
     {id === 'individual' && <VisitDetails therapy/>}
     {status === 'guide' && <div className="diagnostic-note"><p>Materiał informacyjny. Nie jest to osobna pozycja do rezerwacji. Na <a data-context-link href={services.consult.href}>standardowej konsultacji psychologicznej</a> można omówić swoją sytuację i możliwy dalszy krok.</p></div>}
     <AssessmentPanel id={id}/>
-    {category === 'diagnosis' && <nav className="page-toc diagnostic-toc" aria-label="Spis treści diagnozy"><ol>{sections.map(([title],index)=><li key={title}><a href={`#etap-${index+1}`}>{title}</a></li>)}</ol></nav>}
     {sections.map(([title,content],index) => <section key={title} id={category==='diagnosis'?`etap-${index+1}`:undefined}><h2>{title}</h2>{content}</section>)}
     {(id === 'general' || id === 'personality') && <section><h2>Jak się przygotować do diagnozy?</h2>
       <p>{id === 'general' ? 'Warto zapisać jedno pytanie, na które chce Pan/Pani uzyskać odpowiedź, oraz przykłady trudności: kiedy się zaczęły, gdzie występują i co się wtedy zmieniło.' : 'Warto przypomnieć sobie konkretne sytuacje, które powtarzają się w relacjach lub wpływają na obraz siebie. Pomaga przykład aktualny i taki z wcześniejszego okresu. Nie trzeba samodzielnie dobierać testów ani rozpoznania.'}</p>

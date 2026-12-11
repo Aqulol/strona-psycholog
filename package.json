@@ -13,7 +13,7 @@
     "check:sitemap": "node scripts/check-sitemap.mjs",
     "lastmod:record": "node scripts/update-lastmod.mjs",
     "check:lastmod": "node scripts/check-lastmod.mjs",
-    "postbuild": "node scripts/check-sitemap.mjs --write && node scripts/build-search.mjs && npm run check:sitemap",
+    "postbuild": "node scripts/check-sitemap.mjs --write && npm run check:sitemap",
     "check:sitemap:failures": "node scripts/check-sitemap-failures.mjs",
     "prebuild": "node scripts/glossary-registry.mjs --check",
     "predev": "node scripts/glossary-registry.mjs --check",

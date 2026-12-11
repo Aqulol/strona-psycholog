@@ -15,7 +15,6 @@ assert.ok(!paths.includes(removedResearchPath), 'Removed research article: absen
 assert.ok(!existsSync(file(removedResearchPath)), 'Removed research article: absent from export');
 assert.ok(!existsSync(join('out', removedResearchPath.slice(0,-1)+'.html')), 'Removed research article: no HTML alias');
 assert.ok(!existsSync('lib/empathy-article.tsx'), 'Removed research article: source deleted');
-assert.ok(!JSON.parse(read('out/indeks-tresci.json')).some(row => row.href === removedResearchPath), 'Removed research article: absent from search');
 const titles = new Set(), descriptions = new Set();
 for (const path of paths) {
   const html = read(file(path));

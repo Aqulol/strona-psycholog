@@ -1,5 +1,4 @@
 import {standalonePublication} from '../../../lib/blog-publication';
-import {withArticleContents} from '../../../components/ArticleContents';
 import { contextLinks } from '../../../lib/context-links';
 import { body, faq } from './content';
 import ReadingTime from '../../../components/ReadingTime';
@@ -25,7 +24,7 @@ const ld = articleJsonLd({
 });
 
 export default function Page() {
-  const layout = withArticleContents(contextLinks('/blog/jak-wybrac-psychoterapeute/', body));
+  const articleBody = contextLinks('/blog/jak-wybrac-psychoterapeute/', body);
   return (
     <>
       <main id="tresc" className="container section max-w-3xl article-editorial">
@@ -35,7 +34,7 @@ export default function Page() {
         </h1>
         <ArticleByline/>
         <p className="mt-4 text-sm text-ink/70">20 sierpnia 2026 <ReadingTime minutes={readingMinutes(body)}/></p>
-        {layout.contents}{layout.body}
+        {articleBody}
     </main>
       <Json data={ld} />
     </>

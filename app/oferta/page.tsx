@@ -1,7 +1,7 @@
 import { OfferGroups } from '../../components/ServiceCards';
 import { Crumbs, Json } from '../../components/Site';
 import { webPage } from '../../lib/entities';
-import { assessmentTerms, categoryNames, offerPath, services } from '../../lib/services';
+import { assessmentTerms, offerPath, services } from '../../lib/services';
 import { meta, paths } from '../../lib/site';
 
 const title = 'Oferta gabinetu psychologicznego i psychoterapeutycznego';
@@ -16,7 +16,6 @@ export default function OfferPage() {
     <p>Gabinet prowadzi <a href={paths.about}>Grzegorz Plebaniak</a>, psycholog i psychoterapeuta (w trakcie szkolenia).</p>
     <p><a className="text-link" href="/jakiej-pomocy-potrzebuje/">Nie wiem, jakiej pomocy potrzebuję</a></p>
  <p><a data-context-link href={comparisonPath}>Porównaj cele i przebieg form pomocy</a>.</p>
-    <nav aria-label="Kategorie oferty" className="page-toc"><ul>{Object.entries(categoryNames).map(([key,name])=><li key={key}><a href={`#oferta-${key}`}>{name}</a></li>)}</ul></nav>
     <OfferGroups categories={['support','diagnosis','education','therapy','online']}/>
     <section className="diagnostic-note"><h2>Tematy rozmowy i oceny</h2>
       <p>O emocjach, relacjach i kryzysie życiowym można rozmawiać podczas standardowej konsultacji. Omówienie sytuacji nastolatka z rodzicem czy pytania o wybór psychoterapii także nie są osobnymi wizytami z inną stawką. Więcej wyjaśniam w <a href="/psycholog-wroclaw/">przewodniku po konsultacjach</a>.</p>

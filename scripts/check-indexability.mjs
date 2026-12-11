@@ -10,8 +10,6 @@ const {pages,redirects}=readExport();
 const local=parseSitemap(readFileSync('out/sitemap.xml','utf8'));
 assert.deepEqual(new Set(local.keys()),new Set(pages.keys()),'Sitemap/export mismatch');
 for(const [path,date] of local)assert.equal(pages.get(path).lastmod,date,path);
-const search=JSON.parse(readFileSync('out/indeks-tresci.json','utf8'));
-assert.deepEqual(new Set(search.map(x=>x.href)),new Set(local.keys()));
 const links=auditLinks(pages,redirects);
 for(const name of ['broken','legacy','orphaned','unreachable'])assert.deepEqual(links[name],[],name);
 console.log(`Export: ${pages.size} indexable canonical SSR pages, depth ${links.maxDepth}.`);
