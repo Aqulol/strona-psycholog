@@ -368,8 +368,12 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
  main.practice-editorial[data-practice-page=contact]>section:has(.booking-contact-layout) { grid-column:2; grid-row:2 / span 60; margin-top:var(--s5); }
  main.practice-editorial[data-practice-page=contact] .booking-contact-layout { grid-template-columns:1fr; margin-top:0; }
 }
-/* O mnie: zdjęcie wyrównane do prawej krawędzi treści poniżej. */
+/* O mnie: kadr, panel i kolumny na tej samej szerokości co oferta (76rem). */
 @media(min-width:64rem){
- .practice-editorial[data-practice-page=about] .about-hero { grid-template-columns:minmax(0,36rem) minmax(0,20rem); justify-content:space-between; max-inline-size:61rem; }
+ .practice-editorial[data-practice-page=about] .about-hero { grid-template-columns:minmax(0,40rem) minmax(0,24rem); justify-content:space-between; max-inline-size:76rem; }
+ .practice-editorial[data-practice-page=about] .about-details,.practice-editorial[data-practice-page=about]>.home-professional { max-inline-size:76rem; }
  .practice-editorial[data-practice-page=about] .about-hero .practice-portrait { width:100%; }
 }
+/* Oferta: karta psychoterapii tak szeroka jak pozostałe grupy, panele z zaokrągleniem jak reszta kart. */
+.offer-shell .offer-section>[data-therapy-card] { max-width:none; padding:clamp(1.25rem,2.5vw,2rem); }
+.offer-shell .offer-cards { border-radius:16px; overflow:hidden; }
