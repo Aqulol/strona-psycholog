@@ -398,3 +398,13 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice[aria-pressed="true"] .booking-choice-action::after { content:" ✓"; }
 .booking-picker-note { margin:0; color:var(--muted); }
 .booking-picker .availability-calendar { margin-top:0; }
+/* Po wyborze karty zwijają się do przełącznika (ikona + nazwa), żeby kalendarz miał miejsce. */
+.booking-choice strong { display:flex; align-items:center; gap:var(--s2); }
+.booking-choice-icon { display:none; flex:none; }
+.is-compact .booking-choices { grid-template-columns:1fr 1fr; gap:var(--s2); }
+.is-compact .booking-choice { padding:var(--s2) var(--s3); min-height:44px; align-content:center; border-radius:var(--edge); }
+.is-compact .booking-choice>span { display:none; }
+.is-compact .booking-choice strong { font-family:inherit; font-size:clamp(.85rem,3.4vw,.95rem); line-height:1.25; font-weight:600; color:var(--ink); }
+.is-compact .booking-choice-icon { display:block; }
+.is-compact .booking-choice[aria-pressed="true"] { background:var(--ivory); border-color:var(--ivory); }
+.is-compact .booking-choice[aria-pressed="true"] strong { color:#1C2034; }
