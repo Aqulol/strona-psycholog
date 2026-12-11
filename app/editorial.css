@@ -6,12 +6,12 @@
  --navy:#01285A;      /* monogram GP, wersja jasna */
  --graphite:#2E2B2C;  /* tekst wizytówki jasnej */
  --cream:#FDF9F3;     /* tło wizytówki jasnej */
- --ivory:#FFFAF4;     /* monogram na wizytówce czarnej */
+ --ivory:#F3ECE0;     /* monogram na wizytówce czarnej */
  --night:#04050B;     /* tło wizytówki czarnej */
  --mist:#9CAAB6;      /* linia pod specjalizacją */
  /* Pochodne dla ciemnego motywu (baza: czarna wizytówka) */
  --night-page:#1C2034; --night-raised:#252A41; --night-band:#191C2E; --navy-panel:#252A41;
- --ivory-soft:#E4E1E8; --steel-light:#C9CDE0; --mist-light:#C9D1DB; --mist-muted:#B3B7C8;
+ --ivory-soft:#E6DFD3; --steel-light:#C9CDE0; --mist-light:#C9D1DB; --mist-muted:#B3B7C8;
  --hairline:#363B55; --control-rule:#8C91AB;
  /* Role (używane w komponentach) */
  --paper:var(--night-page);--surface:var(--night-raised);--deep:var(--ivory);--pine:var(--steel-light);
