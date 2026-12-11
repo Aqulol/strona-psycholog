@@ -10,7 +10,7 @@ function published(slug:string){const term=publishedTerms.find(row=>row.slug===s
 // Tytuł do ~60 znaków; opis 110–160 znaków: krótkie definicje dostają informację o zawartości hasła, długie są skracane na granicy zdania lub słowa.
 function glossaryTitle(term:string){const full=`${term} | Słownik psychologiczny`;return full.length<=60?full:term;}
 function glossaryDescription(definition:string){
- if(definition.length<110)return `${definition} Wyjaśnienie pojęcia i różnice wobec podobnych terminów.`;
+ if(definition.length<110){const full=`${definition} Wyjaśnienie pojęcia i różnice wobec podobnych terminów.`;return full.length<=160?full:`${definition} Wyjaśnienie pojęcia i podobne terminy.`;}
  if(definition.length<=160)return definition;
  const sentence=definition.slice(0,160).match(/^.*[.?!](?=\s)/)?.[0];
  return sentence&&sentence.length>=110?sentence:`${definition.slice(0,157).replace(/\s+\S*$/,'')}…`;

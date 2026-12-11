@@ -39,7 +39,7 @@ export const expertArticles:ExpertArticle[] = [
   {slug:'uczucia-wobec-terapeuty',published:'2026-12-10',sections:undefined,
     title:'Przywiązanie i zakochanie w terapeucie: czy to normalne?',
     h1:'Przywiązanie, zakochanie, tęsknota: uczucia wobec terapeuty',
-    description:'Skąd biorą się silne uczucia wobec terapeuty, jak o nich powiedzieć na sesji i gdzie przebiega granica, której terapeuta nie przekracza. O przywiązaniu, zależności i zakochaniu.',
+    description:'Skąd biorą się silne uczucia wobec terapeuty, jak o nich powiedzieć na sesji i gdzie jest granica, której terapeuta nie przekracza. Także o zakochaniu.',
     tags:['therapy','dynamics','relations'],link:paths.method,linkLabel:'Zobacz, na czym opiera się psychoterapia psychodynamiczna',body:<>
     <p>Silne uczucia wobec terapeuty, w tym przywiązanie, tęsknota między sesjami czy zakochanie, nie są rzadkie ani wstydliwe. Pojawiają się w relacji, w której ktoś regularnie, uważnie słucha i nie ocenia. Można o nich mówić na sesji. Za to, żeby relacja pozostała terapeutyczna, odpowiada terapeuta, nie pacjent.</p>
     <section><h2>Skąd biorą się takie uczucia?</h2><p>Relacja terapeutyczna jest nietypowa. Jedna osoba mówi o sprawach najbardziej osobistych, a druga poświęca jej uwagę i niewiele mówi o sobie. Dla wielu osób to pierwsza taka relacja w życiu. Może budzić wdzięczność, przywiązanie, a także pragnienie bycia dla terapeuty kimś wyjątkowym.</p><p>W podejściu psychodynamicznym część tych uczuć rozumie się jako {term('przeniesienie','przeniesienie')}: do obecnej relacji trafiają oczekiwania, tęsknoty i obawy ukształtowane wcześniej. Nie znaczy to, że uczucia są nieprawdziwe albo że chodzi wyłącznie o przeszłość. Są realne, a jednocześnie mogą mówić coś o tym, czego ktoś szuka w bliskości i czego się w niej boi.</p></section>
@@ -55,9 +55,9 @@ export const expertArticles:ExpertArticle[] = [
   </>},
 
   {slug:'myslenie-czarno-biale-w-relacjach',published:'2026-12-10',sections:undefined,
-    title:'Myślenie czarno-białe w relacjach: od zachwytu do rozczarowania',
+    title:'Myślenie czarno-białe w relacjach: od zachwytu do zawodu',
     h1:'Myślenie czarno-białe w relacjach: od zachwytu do rozczarowania',
-    description:'Dlaczego ktoś raz wydaje się idealny, a po jednym zawodzie zupełnie zły? O myśleniu czarno-białym w bliskich relacjach, idealizacji, dewaluacji i rozszczepieniu.',
+    description:'Dlaczego ktoś raz wydaje się idealny, a po jednym zawodzie zupełnie zły? O myśleniu czarno-białym w relacjach, idealizacji, dewaluacji i rozszczepieniu.',
     tags:['relations','dynamics','personality'],link:services.personality.href,linkLabel:'Zobacz, na czym polega diagnoza osobowości',body:<>
     <p>Myślenie czarno-białe w relacjach to skłonność do widzenia drugiej osoby (albo siebie) jako całkowicie dobrej albo całkowicie złej, z niewielkim miejscem na mieszane uczucia. Każdemu zdarza się tak reagować, zwłaszcza w silnym stresie albo tuż po zranieniu. Trudność zaczyna się wtedy, gdy taki sposób przeżywania powtarza się, jest gwałtowny i niszczy ważne relacje.</p>
     <section><h2>Jak to wygląda na co dzień?</h2><p>Fikcyjny przykład: Kasia poznaje nową przyjaciółkę i po kilku tygodniach czuje, że wreszcie trafiła na kogoś, kto naprawdę ją rozumie. Gdy przyjaciółka odwołuje spotkanie, Kasia przez kilka dni jest pewna, że tamta nigdy jej nie lubiła i wszystko było udawane. Po miłej wiadomości obraz znów się odwraca. Za każdym razem Kasia ma poczucie, że teraz widzi prawdę.</p><p>Charakterystyczna jest nagłość zmiany, poczucie pewności i trudność w przypomnieniu sobie innego obrazu tej samej osoby, gdy dominuje aktualna emocja. Podobnie może zmieniać się obraz siebie: od poczucia wyjątkowości do przekonania o własnej bezwartościowości. Więcej o tym w opisie {topic('niestabilna-samoocena','niestabilnej samooceny')}.</p></section>
@@ -79,7 +79,7 @@ export const expertArticles:ExpertArticle[] = [
   {slug:'prokrastynacja',published:'2026-12-10',sections:undefined,
     title:'Prokrastynacja: dlaczego odkładam ważne sprawy?',
     h1:'Prokrastynacja: dlaczego odkładam ważne sprawy, choć wiem, że to szkodzi?',
-    description:'Prokrastynacja rzadko wynika z lenistwa. Jak odkładanie zadań wiąże się z emocjami, lękiem przed oceną i perfekcjonizmem, kiedy warto pomyśleć o ADHD i co można zrobić.',
+    description:'Prokrastynacja rzadko wynika z lenistwa. Jak odkładanie zadań wiąże się z emocjami, lękiem przed oceną i perfekcjonizmem i kiedy warto pomyśleć o ADHD.',
     tags:['emotion','dynamics'],link:paths.consult,linkLabel:'Zobacz, jak wygląda konsultacja psychologiczna',body:<>
     <p>Prokrastynacja to odkładanie zadania mimo świadomości, że zwłoka przyniesie kłopoty. Rzadko wynika z lenistwa. W części badań opisuje się ją jako sposób na szybką ulgę: odsunięcie zadania na chwilę zmniejsza napięcie, nudę albo lęk, a koszt przenosi się na „przyszłe ja”.</p>
     <section><h2>Odkładanie jako ucieczka od trudnego uczucia</h2><p>Zadanie bywa nieprzyjemne nie dlatego, że jest trudne technicznie, ale z powodu tego, co budzi. Mail do przełożonego może kojarzyć się z oceną, deklaracja podatkowa z chaosem, praca dyplomowa z pytaniem, czy jest się wystarczająco dobrym. Przełączenie się na coś innego natychmiast przynosi ulgę, więc łatwo powtarzać ten ruch.</p><p>Sirois i Pychyl opisują prokrastynację jako przedkładanie krótkotrwałej poprawy nastroju nad cele długoterminowe. W metaanalizie Steela najsilniej i najbardziej konsekwentnie wiązały się z nią między innymi niechęć do zadania, odległy termin, niska wiara we własne możliwości i impulsywność. To wyniki dotyczące grup, a nie opis przyczyn u konkretnej osoby.</p></section>
@@ -101,7 +101,7 @@ export const expertArticles:ExpertArticle[] = [
   {slug:'zazdrosc-w-zwiazku',published:'2026-12-10',sections:undefined,
     title:'Zazdrość w związku: kiedy staje się problemem?',
     h1:'Zazdrość w związku: kiedy chroni relację, a kiedy ją niszczy?',
-    description:'Zazdrość jest zwykłą emocją, ale może zamienić się w ciągłe podejrzenia i kontrolę. Skąd się bierze, czym różni się od zawiści, kiedy staje się problemem i co z nią zrobić.',
+    description:'Zazdrość jest zwykłą emocją, ale może zamienić się w podejrzenia i kontrolę. Skąd się bierze, czym różni się od zawiści i kiedy staje się problemem.',
     tags:['relations','emotion','dynamics'],link:services.relationships.href,linkLabel:'Zobacz, jak wygląda konsultacja dotycząca trudności w relacjach',body:<>
     <p>Zazdrość w związku jest zwykłą emocją, która pojawia się, gdy relacja wydaje się zagrożona przez kogoś trzeciego. Może być sygnałem, że coś jest dla nas ważne. Problemem staje się wtedy, gdy jest stała, nieproporcjonalna do sytuacji, prowadzi do sprawdzania i kontroli albo odbiera spokój obu osobom.</p>
     <section><h2>Zazdrość a zawiść</h2><p>Te słowa bywają używane zamiennie, ale opisują różne doświadczenia. Zazdrość dotyczy trzech osób: obawy, że ktoś odbierze nam bliską osobę lub jej uwagę. {term('zawisc','Zawiść')} dotyczy dwóch: bolesnego przekonania, że ktoś ma coś, czego my nie mamy, czasem z pragnieniem, by to stracił. W relacji obie mogą się przeplatać, na przykład gdy partner osiąga sukces, który oddala go od nas.</p></section>
@@ -118,9 +118,9 @@ export const expertArticles:ExpertArticle[] = [
     <section><h2>Co może pomóc?</h2><p>Osobie zazdrosnej pomaga oddzielenie faktów od wniosków: co konkretnie się wydarzyło, a co jest przewidywaniem. Pomaga też zauważenie, że kolejne sprawdzanie daje ulgę tylko na chwilę. Rozmowa z partnerem bywa łatwiejsza, gdy zaczyna się od własnego uczucia („boję się, że jestem dla ciebie mniej ważny”), a nie od oskarżenia.</p><p>Jeśli zazdrość powtarza się w kolejnych związkach, warto przyjrzeć się jej w psychoterapii indywidualnej, a nie tylko w rozmowach z partnerem. Wzorce powracające w różnych relacjach opisuję w tekście {blog('dlaczego-wybieram-podobnych-partnerow','Dlaczego ciągle wybieram podobnych partnerów?')}. Jeśli problem dotyczy obojga, rozważyć można także terapię par u specjalisty, który ją prowadzi.</p></section>
   </>},
   {slug:'jak-zakonczyc-psychoterapie',published:'2026-12-10',sections:undefined,
-    title:'Jak zakończyć psychoterapię i jak powiedzieć o tym terapeucie?',
+    title:'Jak zakończyć psychoterapię i powiedzieć o tym terapeucie?',
     h1:'Jak zakończyć psychoterapię?',
-    description:'Skąd wiadomo, że to dobry moment na zakończenie terapii, jak powiedzieć o tym terapeucie i dlaczego warto pożegnać się na sesji, a nie wiadomością. Także o nagłej chęci przerwania.',
+    description:'Skąd wiadomo, że to dobry moment na zakończenie terapii, jak powiedzieć o tym terapeucie i dlaczego warto pożegnać się na sesji, a nie wiadomością.',
     tags:['therapy','dynamics'],link:'/informacje-dla-pacjentow/',linkLabel:'Zobacz zasady rozpoczęcia i zakończenia psychoterapii',body:<>
     <p>Zakończenie psychoterapii najlepiej omówić na sesji, z wyprzedzeniem kilku spotkań. Decyzja należy do pacjenta. Rozmowa o niej nie służy przekonywaniu do zostania, tylko temu, by zakończenie było przemyślane, a ostatnie spotkania pomogły domknąć to, co wydarzyło się w terapii.</p>
     <section><h2>Skąd wiadomo, że to dobry moment?</h2><p>Nie ma jednego kryterium. Często pomaga powrót do celów z początku terapii: co zmieniło się w sytuacjach, z którymi ktoś przyszedł, jak wygląda radzenie sobie z trudnościami między sesjami, czy pojawiły się nowe cele. Więcej o tym w tekście {blog('jak-rozpoznac-postepy-w-psychoterapii','Jak rozpoznać postępy w psychoterapii?')}.</p><p>Powody bywają też zewnętrzne: przeprowadzka, finanse, zmiana pracy. One również są ważne i warto je omówić, bo czasem da się znaleźć inne rozwiązanie, na przykład spotkania <a href={paths.online}>online</a>. Zakończenie nie oznacza, że wszystkie trudności zostały rozwiązane. Chodzi raczej o to, by można było dalej samodzielnie korzystać z tego, co udało się zrozumieć.</p></section>
@@ -139,7 +139,7 @@ export const expertArticles:ExpertArticle[] = [
   {slug:'przerwy-w-terapii',published:'2026-12-10',sections:undefined,
     title:'Przerwy w terapii: dlaczego urlop terapeuty może poruszać?',
     h1:'Przerwy w terapii: dlaczego urlop terapeuty może poruszać?',
-    description:'Przerwa urlopowa terapeuty może budzić ulgę, złość, smutek albo obojętność. Skąd biorą się te reakcje, dlaczego warto o nich mówić i jak przygotować się do przerwy.',
+    description:'Przerwa urlopowa terapeuty może budzić ulgę, złość, smutek albo obojętność. Skąd biorą się te reakcje i dlaczego warto o nich mówić na sesji.',
     tags:['therapy','dynamics','relations'],link:services.individual.href,linkLabel:'Przeczytaj, jak wygląda psychoterapia indywidualna',body:<>
     <p>Przerwa w spotkaniach, na przykład urlop terapeuty, może budzić bardzo różne reakcje: ulgę, radość, złość, smutek, niepokój albo pozorną obojętność. Każda z nich jest zrozumiała. W terapii psychodynamicznej warto o nich mówić, bo sposób przeżywania rozstań często przypomina to, jak ktoś reaguje na rozłąkę w innych bliskich relacjach.</p>
     <section><h2>Jakie reakcje się pojawiają?</h2><p>Reakcje na przerwę są różne i zwykle pasują do tego, jak dana osoba przeżywa relacje w ogóle:</p><ul>
@@ -158,7 +158,7 @@ export const expertArticles:ExpertArticle[] = [
   {slug:'jak-zachecic-bliska-osobe-do-terapii',published:'2026-12-10',sections:undefined,
     title:'Jak zachęcić bliską osobę do terapii i kiedy nie naciskać?',
     h1:'Jak zachęcić bliską osobę do terapii i kiedy nie naciskać?',
-    description:'Jak rozmawiać z partnerem, rodzicem lub przyjacielem o psychoterapii, czego unikać i co robić, gdy ktoś odmawia. Kiedy nie czekać na zgodę i szukać pilnej pomocy.',
+    description:'Jak rozmawiać z partnerem, rodzicem lub przyjacielem o psychoterapii, czego unikać i co robić, gdy ktoś odmawia. Kiedy szukać pilnej pomocy bez czekania.',
     tags:['therapy','relations'],link:paths.consult,linkLabel:'Zobacz, jak wygląda konsultacja psychologiczna',body:<>
     <p>Najczęściej pomaga rozmowa w spokojnym momencie, oparta na tym, co się widzi i czuje, a nie na ocenie czy diagnozie. Decyzja o terapii należy do dorosłej osoby. Można ją zachęcić i ułatwić pierwszy krok, ale nie da się nikogo skutecznie wysłać na terapię wbrew jego woli. Wyjątkiem są sytuacje zagrożenia życia lub zdrowia, w których <a href={crisisPath}>szuka się pilnej pomocy</a> bez czekania na zgodę.</p>
     <section><h2>Zanim padnie propozycja</h2><p>Warto najpierw przyjrzeć się sytuacji z boku, trochę jak osoba trzecia. Co dokładnie niepokoi? Czego chcę dla tej osoby, a czego dla siebie? Jak zwykle zachowuję się, gdy się o nią martwię? Zdanie „idź na terapię” bywa wyrazem troski, ale czasem znaczy też „nie umiem już z tobą rozmawiać” albo „chcę, żebyś się zmienił”. Druga osoba zwykle wyczuwa, gdy propozycja jest w istocie zarzutem.</p><p>Takie spojrzenie na siebie nie jest szukaniem winy. Pomaga oddzielić własne zmęczenie i bezradność od tego, co rzeczywiście dzieje się z bliską osobą.</p></section>

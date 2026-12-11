@@ -41,7 +41,7 @@ export default async function Page({ params }: Props) {
     <Crumbs path={path} title={a.title}/>
     <article>
       <h1>{a.h1}</h1>
-      {editorialByline ? <p>Materiał redakcyjny witryny · <ReadingTime minutes={blogReadingMinutes(a.slug)}/></p> : <ArticleByline minutes={date ? undefined : blogReadingMinutes(a.slug)}/>}
+      {editorialByline ? <p>Materiał redakcyjny witryny{!date && <> · <ReadingTime minutes={blogReadingMinutes(a.slug)}/></>}</p> : <ArticleByline minutes={date ? undefined : blogReadingMinutes(a.slug)}/>}
       {date && <p>Opublikowano: <time dateTime={a.published}>{date}</time> <ReadingTime minutes={blogReadingMinutes(a.slug)}/></p>}
       <Json data={articleJsonLd({ slug: a.slug, headline: a.h1, description: a.description, image: domain + '/og-image.png', datePublished: a.published, editorialByline })}/>
       {contents}{body}
