@@ -102,7 +102,7 @@ export default function AvailabilityCalendar() {
     </div>
     {!loading && error && <div className="calendar-message" role="alert"><strong>Kalendarz nie jest jeszcze aktywny.</strong><p>{error} Konsultację można umówić przez <a href="https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609" rel="noreferrer">TwojPsycholog</a> lub skontaktować się z gabinetem.</p></div>}
     {loading && <p role="status">Ładowanie terminów…</p>}
-    {!loading && !error && !availableDays.size && <div className="calendar-message"><strong>Brak wolnych terminów w tym miesiącu.</strong><p>Wybierz następny miesiąc albo skontaktuj się z gabinetem, żeby ustalić termin.</p></div>}
+    {!loading && !error && !availableDays.size && <div className="calendar-message"><strong>Brak wolnych terminów w tym miesiącu.</strong><p>Terminy mogą być w następnym miesiącu. Można też skontaktować się z gabinetem, żeby ustalić termin.</p></div>}
     {!loading && !error && !!selectedOrFirstDay && <>
       <div className="calendar-selected-day"><span>Wybrany dzień</span><strong>{formatDay(selectedOrFirstDay)}</strong></div>
       <div className="calendar-slots" aria-label="Godziny">

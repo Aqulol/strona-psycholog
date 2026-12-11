@@ -28,7 +28,7 @@ export default function CalendarBookingForm({ slot, sending, onSubmit, onCancel 
 
   return <form className="calendar-booking-form" onSubmit={submit}>
     <h3>Rezerwacja: {timeFormatter.format(new Date(slot.start))}</h3>
-    <p>Podaj dane kontaktowe.</p>
+    <p>Do rezerwacji potrzebne są dane kontaktowe.</p>
     <label>Imię<input required autoComplete="given-name" maxLength={80} value={details.name} onChange={event => setDetails(current => ({ ...current, name: event.target.value }))} /></label>
     <label>E-mail<input required type="email" autoComplete="email" maxLength={160} value={details.email} onChange={event => setDetails(current => ({ ...current, email: event.target.value }))} /></label>
     <label htmlFor="phone">Telefon<input id="phone" name="phone" required type="tel" autoComplete="tel" maxLength={24} value={details.phone} onChange={event => setDetails(current => ({ ...current, phone: event.target.value }))} /></label>

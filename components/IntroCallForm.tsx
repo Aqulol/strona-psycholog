@@ -22,7 +22,7 @@ export default function IntroCallForm() {
     const phone = String(data.get('phone') ?? '').trim();
     const time = String(data.get('time') ?? '').trim();
     if (!/^\+?[0-9 ()-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g,'')) || !time) {
-      setFeedback({error:true,text:'Podaj poprawny numer telefonu i dogodną porę.'});
+      setFeedback({error:true,text:'Proszę podać poprawny numer telefonu i dogodną porę.'});
       return;
     }
     if (!endpoint) return;
@@ -46,7 +46,7 @@ export default function IntroCallForm() {
       form.reset();
       setFeedback({text:'Prośba została przyjęta do wysyłki. Skontaktuję się, żeby potwierdzić termin.'});
     } catch {
-      setFeedback({error:true,text:'Nie udało się potwierdzić wysłania prośby. Sprawdź połączenie i spróbuj ponownie.'});
+      setFeedback({error:true,text:'Nie udało się potwierdzić wysłania prośby. Proszę sprawdzić połączenie i spróbować ponownie.'});
     } finally {
       inFlight.current = false;
       setSending(false);
