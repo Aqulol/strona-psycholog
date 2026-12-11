@@ -9,18 +9,18 @@ export const faq: [string, string][] = [
   ],
   [
     'Czy droższy terapeuta znaczy lepszy?',
-    'Nie. Cena zależy głównie od doświadczenia, rodzaju praktyki i lokalizacji. Najważniejszy jest dobry kontakt i poczucie bezpieczeństwa. Warto wybrać osobę, u której można regularnie pracować w ramach własnego budżetu - terapia bywa długim procesem.',
+    'Nie. Cena zależy głównie od doświadczenia, rodzaju praktyki i lokalizacji. Najważniejszy jest dobry kontakt i poczucie bezpieczeństwa. Warto wybrać osobę, u której można regularnie pracować w ramach własnego budżetu, bo terapia bywa długim procesem.',
   ],
   [
-    'Po ilu spotkaniach powinienem/powinnam wiedzieć, że to dobry wybór?',
-    'Pierwsza konsultacja powinna dać wstępne poczucie bezpieczeństwa i jasność co do zasad współpracy. Pełną ocenę relacji warto zrobić po kilku spotkaniach. Jeśli po kilku sesjach trudno Panu/Pani rozmawiać swobodnie, warto o tym powiedzieć terapeucie - to też część pracy.',
+    'Po ilu spotkaniach można ocenić, czy to dobry wybór?',
+    'Pierwsza konsultacja powinna dać wstępne poczucie bezpieczeństwa i jasność co do zasad współpracy. Pełną ocenę relacji warto zrobić po kilku spotkaniach. Jeśli po kilku sesjach trudno Panu/Pani rozmawiać swobodnie, warto o tym powiedzieć terapeucie. To też część pracy.',
   ],
 ];
 
 export const body = <>
         <p className="mt-6 leading-8 text-ink/80">
           Wybór terapeuty to jedna z najbardziej osobistych decyzji, jakie można podjąć.
-          Odpowiedź na pytanie „do kogo pójść” rzadko jest jednoznaczna - nie ma jednego
+          Odpowiedź na pytanie „do kogo pójść” rzadko jest jednoznaczna: nie ma jednego
           „najlepszego” specjalisty dla wszystkich. Liczą się kompetencje, nurt pracy,
           logistyka i przede wszystkim to, czy w kontakcie z daną osobą może Pan/Pani czuć się
           wystarczająco bezpiecznie, aby mówić o trudnych sprawach. Poniżej praktyczny
@@ -35,7 +35,7 @@ export const body = <>
         </p>
         <p className="mt-4 leading-8 text-ink/80">
           Te role często się uzupełniają: część osób korzysta równolegle z psychoterapii
-          i opieki psychiatrycznej. Nie ma „lepszych” i „gorszych” zawodów - chodzi o to,
+          i opieki psychiatrycznej. Nie ma „lepszych” i „gorszych” zawodów. Chodzi o to,
           co jest potrzebne w Pana/Pani sytuacji.
         </p>
 
@@ -45,17 +45,16 @@ export const body = <>
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-ink/80">
           <li>
-            <strong>Psychoterapia psychodynamiczna</strong> - koncentruje się na emocjach,
+            <strong>Psychoterapia psychodynamiczna</strong> koncentruje się na emocjach,
             nieświadomych wzorcach, relacjach i wpływie przeszłości na teraźniejszość.
             Ważne jest także to, co dzieje się w relacji podczas sesji.
           </li>
           <li>
-            <strong>Terapia poznawczo-behawioralna (CBT)</strong> - pracuje głównie z
-            myślami i zachowaniami w teraźniejszości; częściej polecana przy konkretnych
-            objawach (np. lęk napadowy, fobie) i krótszych, celowanych formach pracy.
+            <strong>Terapia poznawczo-behawioralna (CBT)</strong> to odrębny nurt, który pracuje głównie z
+            myślami i zachowaniami w teraźniejszości, często w bardziej ustrukturyzowanej formie.
           </li>
           <li>
-            <strong>Inne nurty</strong> (humanistyczny, Gestalt, systemowy) - różnią się akcentami; warto zapytać terapeutę, jak pracuje, zamiast
+            <strong>Inne nurty</strong> (humanistyczny, Gestalt, systemowy) różnią się akcentami; warto zapytać terapeutę, jak pracuje, zamiast
             wybierać wyłącznie po nazwie nurtu.
           </li>
         </ul>
@@ -66,7 +65,7 @@ export const body = <>
 
         <h2 className="mt-12 text-4xl text-accent">Na co zwrócić uwagę przy wyborze</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Przed umówieniem pierwszej wizyty, warto sprawdzić kilka rzeczy - to standard,
+          Przed umówieniem pierwszej wizyty warto sprawdzić kilka rzeczy. To standard,
           a nie przejaw braku zaufania:
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-ink/80">
@@ -82,20 +81,20 @@ export const body = <>
           </li>
           <li>
             <strong>Doświadczenie z podobnymi trudnościami.</strong> Jeśli zgłasza się Pan/Pani z lękiem,
-            kryzysem, trudnościami w relacjach czy wypaleniem - można zapytać, czy dana osoba pracowała
+            kryzysem, trudnościami w relacjach czy wypaleniem, można zapytać, czy dana osoba pracowała
             z podobnymi sprawami.
           </li>
           <li>
             <strong>Zasady współpracy.</strong> Cena, czas sesji, częstotliwość, zasady
-            odwołań i kontrakt - powinny być jasne od początku.
+            odwołań i kontrakt powinny być jasne od początku.
           </li>
         </ul>
 
-        <h2 className="mt-12 text-4xl text-accent">Pierwsza konsultacja - jak ją wykorzystać</h2>
+        <h2 className="mt-12 text-4xl text-accent">Jak wykorzystać pierwszą konsultację?</h2>
         <p className="mt-4 leading-8 text-ink/80">
           Pierwsze spotkanie to nie egzamin, tylko wzajemne poznanie. Konsultacja trwa 50 minut
-          i nie zobowiązuje do rozpoczęcia psychoterapii. Może Pan/Pani przygotować sobie kilka pytań
-          - to sygnał zaangażowania, a nie przeszkoda:
+          i nie zobowiązuje do rozpoczęcia psychoterapii. Może Pan/Pani przygotować sobie kilka pytań.
+          To sygnał zaangażowania, a nie przeszkoda:
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-ink/80">
           <li>Jak wygląda Pana/Pani sposób pracy? Jak często i jak długo zwykle trwa terapia?</li>
@@ -112,9 +111,9 @@ export const body = <>
           częstotliwość spotkań, płatności i odwoływanie wizyt.
         </p>
         <p className="mt-4 leading-8 text-ink/80">
-          Po spotkaniu warto zapytać siebie: czy czułem/czułam się wysłuchany? Czy nie
+          Po spotkaniu warto zadać sobie kilka pytań: czy było poczucie bycia wysłuchanym? Czy nie
           było oceniania i pośpiechu? Czy zasady były jasne? Intensywność pierwszych emocji
-          jest naturalna - ale poczucie bezpieczeństwa i szacunku to fundament, na którym
+          jest naturalna, ale poczucie bezpieczeństwa i szacunku to fundament, na którym
           można budować dalszą pracę.
         </p>
 
@@ -137,7 +136,7 @@ export const body = <>
 
         <h2 className="mt-12 text-4xl text-accent">Logistyka: online czy stacjonarnie?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Terapia online sprawdza się dobrze w wielu przypadkach - eliminuje dojazdy i
+          Terapia online sprawdza się dobrze w wielu przypadkach: eliminuje dojazdy i
           ułatwia regularność. Terapia stacjonarna daje pełny kontakt, własną przestrzeń
           i rytuał wyjścia z codzienności. Nie ma jednej słusznej opcji; warto uwzględnić
           to, co ułatwi regularne spotkania. Często można też łączyć
@@ -175,13 +174,13 @@ export const body = <>
           </li>
           <li>
             <a href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/" className="text-lg font-medium text-accent underline hover:text-accent/80">
-              „Wiem, skąd to się bierze, ale nadal tak robię” - dlaczego sama świadomość nie wystarcza?
+              „Wiem, skąd to się bierze, ale nadal tak robię”. Dlaczego sama świadomość nie wystarcza?
             </a>
             <p className="mt-1 leading-7 text-ink/70">czym różni się rozumienie od przepracowania</p>
           </li>
           <li>
             <a href="/cennik/" className="text-lg font-medium text-accent underline hover:text-accent/80">
-              Cennik wizyt - Wrocław
+              Cennik wizyt
             </a>
             <p className="mt-1 leading-7 text-ink/70">konsultacja i psychoterapia, stacjonarnie i online</p>
           </li>

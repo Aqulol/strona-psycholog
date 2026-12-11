@@ -6,8 +6,8 @@ export const body = <>
         Co dzieje się między pacjentem a terapeutą? Rozmowa w gabinecie może z zewnątrz przypominać każdą inną
         rozmowę, ale relacja terapeutyczna ma szczególną strukturę i cel. Nie jest przyjaźnią, poradnictwem ani jednostronną analizą pacjenta. W
         psychoterapii psychodynamicznej stanowi jednocześnie bezpieczne środowisko pracy i źródło informacji o
-        sposobie przeżywania relacji. To, co pojawia się między osobą w terapii a terapeutą - zaufanie,
-        ostrożność, złość, wstyd, idealizacja czy obawa przed oceną - może pomóc zrozumieć wzorce trudne do
+        sposobie przeżywania relacji. To, co pojawia się między osobą w terapii a terapeutą (zaufanie,
+        ostrożność, złość, wstyd, idealizacja czy obawa przed oceną) może pomóc zrozumieć wzorce trudne do
         uchwycenia wyłącznie poprzez opowiadanie o nich.
       </p>
 
@@ -28,7 +28,7 @@ export const body = <>
       <p className="mt-4 leading-8 text-ink/80">
         Przeniesienie to tendencja do przeżywania aktualnej relacji przez pryzmat wcześniejszych doświadczeń,
         oczekiwań i fantazji. W terapii może pojawić się przekonanie, że terapeuta jest rozczarowany, znudzony,
-        kontrolujący albo wyjątkowo idealny - nawet gdy dostępne fakty nie dają jednoznacznych podstaw do takiej
+        kontrolujący albo wyjątkowo idealny, nawet gdy dostępne fakty nie dają jednoznacznych podstaw do takiej
         oceny. Nie jest to świadome udawanie ani błąd, który należy szybko skorygować.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
@@ -86,13 +86,14 @@ export const body = <>
         fakty oraz doświadczać bliskości bez automatycznego wycofania lub podporządkowania.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
-        Psychoterapia psychodynamiczna we Wrocławiu lub online zachowuje te same podstawowe zasady:
+        Psychoterapia psychodynamiczna w gabinecie i online zachowuje te same podstawowe zasady:
         poufność, stabilne ramy i refleksję nad relacją. Jej jakość nie wynika z obietnicy idealnego kontaktu,
         lecz ze zdolności do rozumienia także tego, co niewygodne. Relacja terapeutyczna staje się źródłem zmiany
         wtedy, gdy można w niej nie tylko mówić o własnych wzorcach, ale również bezpiecznie je zauważać i
         przekształcać.
       </p>
 
+      <p className="mt-4 leading-8 text-ink/80">W metaanalizie badań nad psychoterapią dorosłych jakość przymierza terapeutycznego wiązała się z wynikami terapii. Związek ten nie dowodzi, że sama relacja powoduje poprawę. Psychodynamiczne rozumienie tego, co ujawnia się w relacji, jest odrębną perspektywą kliniczną.</p>
       <h2 className="mt-12 text-4xl text-accent">Najczęściej zadawane pytania</h2>
       <h3 className="mt-6 text-2xl text-accent">Czy przywiązanie do terapeuty jest czymś niewłaściwym?</h3>
       <p className="mt-2 leading-8 text-ink/80">
@@ -145,9 +146,8 @@ export const body = <>
           <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-accent underline hover:text-accent/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
-          <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>
+          <p className="mt-1 leading-7 text-ink/70">jak wygląda praca w gabinecie i online</p>
         </li>
       </ul>
-      <p className="mt-6 leading-8">W metaanalizie badań nad psychoterapią dorosłych jakość przymierza terapeutycznego wiązała się z wynikami terapii. Związek ten nie dowodzi, że sama relacja powoduje poprawę. Psychodynamiczne rozumienie tego, co ujawnia się w relacji, jest odrębną perspektywą kliniczną.</p>
       <BlogReading slug="relacja-terapeutyczna-zrodlo-zmiany"/>
 </>;

@@ -3,7 +3,7 @@ import ArticleBookingCta from '../../../components/ArticleBookingCta';
 
 export const body = <>
       <p className="mt-6 leading-8 text-ink/80">
-        „Wiem, skąd to się bierze, ale nadal tak robię” - tak może brzmieć to doświadczenie. Można trafnie
+        „Wiem, skąd to się bierze, ale nadal tak robię”. Tak może brzmieć to doświadczenie. Można trafnie
         rozumieć własny problem i znać jego historię, a mimo to reagować tak samo. Ktoś może nadal wybierać
         niedostępne osoby, wycofywać się w chwili bliskości, pracować ponad siły albo zamierać pod wpływem
         krytyki. Taki rozdźwięk bywa źródłem wstydu: skoro przyczyna jest znana, dlaczego nie następuje zmiana?
@@ -54,8 +54,8 @@ export const body = <>
       <h2 className="mt-12 text-4xl text-accent">Dlaczego zmiana może budzić opór?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Nawet pożądana zmiana bywa odczuwana jako zagrożenie. Rezygnacja z perfekcjonizmu może uruchomić lęk
-        przed utratą wartości, postawienie granicy - obawę przed samotnością, a przyjęcie pomocy - poczucie
-        zależności. Stary sposób funkcjonowania jest kosztowny, lecz znany. Nowy oznacza wejście w obszar,
+        przed utratą wartości. Postawienie granicy może budzić obawę przed samotnością, a przyjęcie pomocy
+        poczucie zależności. Stary sposób funkcjonowania jest kosztowny, lecz znany. Nowy oznacza wejście w obszar,
         którego skutków nie można jeszcze przewidzieć.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
@@ -81,12 +81,12 @@ export const body = <>
       <h2 className="mt-12 text-4xl text-accent">Jak wygląda zmiana w terapii?</h2>
       <p className="mt-4 leading-8 text-ink/80">
         Zmiana rzadko przebiega liniowo. Najpierw pojawia się zdolność zauważenia reakcji już po fakcie, później
-        w jej trakcie, a dopiero z czasem - przed automatycznym działaniem. Zwiększa się tolerancja niepewności,
+        w jej trakcie, a dopiero z czasem przed automatycznym działaniem. Zwiększa się tolerancja niepewności,
         możliwość nazywania sprzecznych uczuć i wybór między kilkoma sposobami odpowiedzi. Nawrót starego
         schematu w stresie nie przekreśla procesu; może dostarczyć ważnego materiału do dalszej pracy.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
-        Psychoterapia psychodynamiczna we Wrocławiu, podobnie jak terapia online, opiera się na
+        Psychoterapia psychodynamiczna, zarówno w gabinecie, jak i online, opiera się na
         regularności i relacji, a nie na obietnicy natychmiastowej korekty zachowania. Jej celem jest głębsza
         zmiana sposobu przeżywania siebie i innych. Świadomość otwiera drzwi, lecz przejście przez nie wymaga
         czasu, bezpieczeństwa i emocjonalnego doświadczenia.
@@ -135,7 +135,7 @@ export const body = <>
           <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-accent underline hover:text-accent/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
-          <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>
+          <p className="mt-1 leading-7 text-ink/70">jak wygląda praca w gabinecie i online</p>
         </li>
       </ul>
       <BlogReading slug="dlaczego-sama-swiadomosc-nie-wystarcza"/>
