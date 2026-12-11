@@ -31,7 +31,8 @@ export function articleJsonLd(opts: {
         ...(!opts.editorialByline ? {author: { '@id': personId }} : {}),
         publisher: { '@id': officeId },
         ...(opts.datePublished ? {datePublished: opts.datePublished} : {}),
-        ...(opts.dateModified ? {dateModified: opts.dateModified} : {}),
+        // Bez osobnej daty aktualizacji podajemy datę publikacji (Google zaleca oba pola).
+        ...((opts.dateModified ?? opts.datePublished) ? {dateModified: opts.dateModified ?? opts.datePublished} : {}),
         image: opts.image,
         mainEntityOfPage: url,
       },
