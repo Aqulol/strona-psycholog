@@ -58,7 +58,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 .price-number,.personal-option-meta,.offer-meta,time { font-variant-numeric:lining-nums tabular-nums; }
 
 /* ---------- Linki ---------- */
-:where(main p, main li, main dd, main address, .see-also) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.help-links a,.crumbs a,.page-toc a,.glossary-letters a)) {
+:where(main p, main li, main dd, main address, .see-also) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.help-links a,.crumbs a,.glossary-letters a)) {
  text-decoration-line:underline; text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);
  text-decoration-thickness:1px; text-underline-offset:.25em;
  transition:color var(--motion),text-decoration-color var(--motion);
@@ -168,7 +168,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .reading.topic-page { width:min(100% - 2 * var(--gutter),var(--shell)); }
 @media(min-width:68rem){ .topic-layout { grid-template-columns:minmax(0,1fr) minmax(22rem,25rem); column-gap:clamp(2.5rem,5vw,5rem); } }
 .topic-booking { padding:clamp(1.25rem,2.5vw,1.75rem); }
-.topic-safety,.diagnostic-note,.article-contents,.diagnostic-toc,.lexicon-definition,.glossary-intro { border-radius:var(--edge-card); }
+.topic-safety,.diagnostic-note,.lexicon-definition,.glossary-intro { border-radius:var(--edge-card); }
 .diagnostic-note { background:transparent; border-color:var(--rule-section); padding:clamp(1.25rem,2.5vw,1.75rem); }
 .diagnostic-note h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
 .help-cta p:not(.eyebrow) { margin-inline:0; }
@@ -178,7 +178,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .see-also { border-top-color:var(--rule-section); margin-top:var(--s7); padding-top:var(--s4); }
 
 /* ---------- Formularze ---------- */
-:is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form,.catalogue-tools) :is(input,textarea,select) {
+:is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form) :is(input,textarea,select) {
  border-radius:var(--edge); transition:border-color var(--motion),background-color var(--motion);
 }
 :is(.practice-contact-form,.intro-call-dialog,.calendar-booking-form) :is(input,textarea):hover { border-color:var(--mist); }
@@ -217,8 +217,6 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .help-width,.help-hero,.help-catalogue-page .category-toolbar { width:min(100% - 2 * var(--gutter),var(--shell)); }
 .help-catalogue-page h2,.help-directory>h2 { color:var(--ivory); }
 @media(min-width:1160px){ .offer-shell .offer-section { grid-template-rows:auto 1fr; } .offer-shell .offer-section>p { margin-top:var(--s4); } }
-.offer-shell .page-toc a { border-radius:var(--edge); border-color:var(--rule-section); transition:border-color var(--motion),color var(--motion); }
-.offer-shell .page-toc a:is(:hover,:focus-visible) { background:transparent; border-color:var(--mist); color:var(--ivory); }
 /* Telefon: bez szarego błysku przy dotknięciu – stan :active przycisków daje własne potwierdzenie. */
 a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 /* Czarne znaki Facebook/Instagram były niewidoczne na czerni: odwrócone do jasnej szarości. */
@@ -233,19 +231,16 @@ a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 /* Długie polskie słowa w tytułach mieszczą się w całości od 320 px. */
 @media(max-width:400px){ :root { --fs-h1:clamp(1.55rem,7.8vw,2.35rem); --display:var(--fs-h1); } .blog-library h1,main h1.text-5xl { font-size:var(--fs-h1); } }
 /* Bloki pomocnicze: jeden styl – cienki obrys, mały nagłówek, oddech od krawędzi. */
-:is(.diagnostic-note,.assessment-panel,.diagnostic-toc,.article-contents) :is(h2,h3):first-child { margin-top:0; }
-.reading :is(.assessment-panel,.diagnostic-toc)>h2 { font-size:var(--fs-h3); }
+:is(.diagnostic-note,.assessment-panel) :is(h2,h3):first-child { margin-top:0; }
+.reading .assessment-panel>h2 { font-size:var(--fs-h3); }
 /* Jeden kontener: wąskie kolumny tekstu zaczynają się na tej samej linii co logo, nie na środku. */
 :is(.reading,main.price-editorial,main.container.max-w-3xl) { margin-left:max(var(--gutter),calc((100% - var(--shell)) / 2)); margin-right:auto; }
 main.container.max-w-3xl { max-width:min(48rem,calc(100% - 2 * var(--gutter))); padding-inline:0; }
 main.container.max-w-3xl:not(.price-editorial) > h2 { font-size:var(--fs-h2); }
 main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 /* Spis treści i inne rozwijane bloki: ten sam chevron co w FAQ. */
-:is(.article-contents,.help-more,.nav-mega-grid details) > summary { list-style:none; }
-:is(.article-contents,.nav-mega-grid details) > summary::-webkit-details-marker { display:none; }
-.article-contents > summary { display:flex; justify-content:space-between; align-items:center; gap:var(--s4); }
-.article-contents > summary::after { content:''; flex:none; width:1rem; height:1rem; background:currentColor; opacity:.7; -webkit-mask:var(--icon-chevron) center/contain no-repeat; mask:var(--icon-chevron) center/contain no-repeat; transition:transform var(--motion); }
-.article-contents[open] > summary::after { transform:rotate(180deg); }
+:is(.help-more,.nav-mega-grid details) > summary { list-style:none; }
+.nav-mega-grid details > summary::-webkit-details-marker { display:none; }
 /* Menu stoi w kodzie między logo a przyciskiem: kolejność fokusu = kolejność wizualna. */
 @media(min-width:72rem) and (max-width:79.99rem){
  .site-header .mast { flex-wrap:wrap; row-gap:0; }

@@ -76,8 +76,6 @@ body{background:var(--paper);color:var(--ink)}
 .nav-parent svg{transition:transform var(--motion)}
 .nav-submenu:not([hidden]){animation:editorial-enter var(--motion) both}
 @keyframes editorial-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-.site-search input,.catalogue-tools input[type=search],.catalogue-tools select{border-color:var(--strong-rule)}
-.catalogue-tools button:hover{background:var(--sage)}
 @media(max-width:374px){.site-header .mast img{width:7.5rem}.site-header .mast-actions .booking{padding-inline:.45rem}}
 @media(min-width:72rem){.site-header>.mast{padding-block:12px}.site-header>nav{border-top:1px solid var(--rule)}.site-header .nav-items>li>a,.site-header .nav-parent>a{font-size:1rem}.site-header .mast-actions .booking span{display:inline}.nav-parent button{min-width:36px}}
 .home-block{padding-block:var(--section-space)}
@@ -153,11 +151,7 @@ body{background:var(--paper);color:var(--ink)}
 .visit-details-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.15rem}
 .visit-details-actions>a:not(.booking){font-weight:650;color:var(--pine)}
 @media(min-width:36rem){.visit-details dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.diagnostic-toc{background:var(--surface);border:1px solid var(--rule);border-radius:var(--edge-card);padding:1.1rem 1.4rem;margin:1.2rem 0 1.65rem}
-.diagnostic-toc ol{list-style:decimal;margin-left:1.25rem}.diagnostic-toc li{padding:.2rem 0}
 .diagnostic-note{background:var(--sand);border-color:var(--gold)}
-.offer-shell .page-toc{border-block:1px solid var(--rule);margin:1.5rem 0;padding:.5rem 0}
-.offer-shell .page-toc a{min-height:44px;display:flex;align-items:center}
 .offer-section{padding-top:1.5rem;border-top:1px solid var(--strong-rule)}
 .offer-shell .offer-cards{grid-template-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--rule)}
 .offer-shell .offer-cards .service-directory-card{border:0;border-radius:0;border-bottom:1px solid var(--rule);min-width:0}
@@ -205,8 +199,6 @@ body{background:var(--paper);color:var(--ink)}
 .help-category{border-radius:var(--edge);box-shadow:none;border-top:2px solid var(--strong-rule)}
 .help-category:hover,.help-category:focus-within{box-shadow:none;border-color:var(--pine)}
 .help-more[open]>.help-links{animation:editorial-enter var(--motion) both}
-.catalogue-tools{background:var(--surface);border:1px solid var(--rule);border-radius:var(--edge)}
-.catalogue-tools :is(input,select):focus-visible{background:var(--surface);border-color:var(--pine)}
 
 .topic-page article>h1+.topic-reading-time{border-bottom:1px solid var(--rule);padding-bottom:.8rem}
 .topic-booking{background:var(--sage)}
@@ -220,9 +212,6 @@ body{background:var(--paper);color:var(--ink)}
 .article-editorial h1{border-top:1px solid var(--strong-rule);padding-top:1rem}
 .article-editorial :is(article,section)>p{max-width:var(--measure)}
 .article-editorial blockquote{margin:1.5rem 0;padding:1rem 1.25rem;border-left:2px solid var(--gold);background:var(--sand);font-family:var(--font-heading);color:var(--deep)}
-.article-contents{margin-block:1.6rem;background:var(--sand);border:1px solid var(--rule);border-radius:var(--edge-card);padding:.65rem 1.05rem;color:var(--deep)}
-.article-contents summary{min-height:44px;padding:.6rem 0;cursor:pointer;font-weight:600}
-.article-contents ol{margin:0 0 .75rem 1.35rem;list-style:decimal}.article-contents li{padding:.2rem 0}
 .lexicon-group{border-top:1px solid var(--strong-rule);padding-top:1rem}
 .lexicon-entries>div{padding:.8rem 0;border-top:1px solid var(--rule)}
 .lexicon-entries dt{font-family:var(--font-heading);color:var(--deep);font-size:1.25rem;margin-bottom:.25rem}
@@ -237,9 +226,6 @@ main.price-editorial{width:min(100% - 2 * var(--gutter),53rem);max-width:53rem;p
 .price-number{font-family:var(--font-heading);font-size:clamp(1.8rem,3.5vw,2.75rem);color:var(--deep);white-space:nowrap;font-variant-numeric:lining-nums}
 @media(min-width:620px){.price-row{grid-template-columns:minmax(0,1fr) auto;align-items:start;padding:1.4rem 1.6rem}.price-row h2{grid-column:1;grid-row:1}.price-row .price-number{grid-column:2;grid-row:1}.price-row .price-number+p{grid-column:2;grid-row:2;text-align:right}.price-row>p:last-child{grid-column:1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.nav-submenu:not([hidden]),.questions details[open]>p,.help-more[open]>.help-links{animation:none}.nav-parent svg,.booking,.button-secondary,.questions summary{transition:none}}
-.offer-shell .page-toc ul{list-style:none;padding:0;margin:.25rem 0;gap:.35rem .6rem}
-.offer-shell .page-toc a{padding-inline:.65rem;border:1px solid var(--rule);border-radius:var(--edge);text-decoration:none}
-.offer-shell .page-toc a:is(:hover,:focus-visible){background:var(--sage);border-color:var(--strong-rule)}
 
 
 
@@ -328,7 +314,7 @@ main.container.article-editorial {padding-inline:var(--gutter);}
  text-decoration-thickness:1px;
  text-underline-offset:.18em;
 }
-:where(main p, main li, main dd, .see-also, [role=dialog], .site-search) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.help-links a,.crumbs a,.page-toc a,.glossary-letters a)) {
+:where(main p, main li, main dd, .see-also, [role=dialog]) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.help-links a,.crumbs a,.glossary-letters a)) {
  color:var(--link-color,var(--pine));
  font-weight:600;
 }
@@ -346,10 +332,10 @@ main.container.article-editorial {padding-inline:var(--gutter);}
 }
 /* Navigation and breadcrumbs use their own hierarchy; the focus ring stays independent. */
 :where(.crumbs) a[href] {color:var(--pine);font-weight:500;}
-:where(.page-toc,.lexicon-entries dt,.editorial-card h2,.editorial-card h3) a[href] {
+:where(.lexicon-entries dt,.editorial-card h2,.editorial-card h3) a[href] {
  color:var(--link-color,var(--deep));
 }
-:where(main,.site-footer,.site-search) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.gallery a,.help-links a)):is(:hover,:focus-visible) {
+:where(main,.site-footer) a[href]:not(:where(.booking,.button-secondary,.help-cta-button,.gallery a,.help-links a)):is(:hover,:focus-visible) {
  color:var(--link-hover,var(--deep));
 }
 /* Help rows and letter buttons have a background treatment rather than an underline. */
@@ -523,7 +509,6 @@ a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent}
 .booking:active,.button-secondary:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){.booking:active,.button-secondary:active{transform:none}}
 /* Filtr katalogu: miejsce zarezerwowane przed hydratacją, bez przeskoku treści */
-.catalogue-tools[data-ready=false]{visibility:hidden}
 
 /* ── Identyfikacja z wizytówki: Luxury Editorial ─────────────────────────────
    Ciemny motyw: czerń z ivory jak na wizytówce ciemnej, granat jako tło paneli.

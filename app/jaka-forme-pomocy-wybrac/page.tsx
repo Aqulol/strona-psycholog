@@ -20,7 +20,6 @@ const options: [ServiceKey,string,string,string][] = [
 export default function Page(){return <KnowledgePage path={comparisonPath} title={title} description={description}>
  <p className="hero-copy">Formy pomocy różnią się pytaniem, na które mają odpowiedzieć. Nie trzeba samodzielnie nazywać problemu ani wybierać rodzaju diagnozy przed pierwszą rozmową.</p>
  <p>Jeśli woli Pan/Pani zacząć od swojego celu, można skorzystać z <a data-context-link href={guidePath}>krótkiego przewodnika wyboru</a>. W bezpośrednim zagrożeniu należy korzystać z <a data-context-link href={crisisPath}>pilnej pomocy</a>, a nie czekać na wizytę.</p>
- <nav className="page-toc" aria-label="Porównywane formy pomocy"><ul>{options.map(([key])=><li key={key}><a href={`#forma-${key}`}>{services[key].name}</a></li>)}</ul></nav>
  <div className="comparison-grid">{options.map(([key,goal,example,format])=><section className="editorial-card" key={key} id={`forma-${key}`}><h2>{services[key].name}</h2><dl><dt>Cel</dt><dd>{goal}</dd><dt>Przykładowy powód zgłoszenia</dt><dd>{example}</dd><dt>Jak wygląda i czym się różni?</dt><dd>{format}</dd></dl><p><a href={services[key].href}>Więcej: {services[key].name}</a></p></section>)}</div>
  <p><a href={patientPath}>Informacje przed pierwszą wizytą</a> · <a href={paths.contact}>Kontakt w sprawach organizacyjnych</a></p>
  </KnowledgePage>;}
