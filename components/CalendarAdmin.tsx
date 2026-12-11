@@ -2,7 +2,7 @@
 
 import { Icon } from './icons/Icon';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { blockSlots, isAdmin, logOut, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../lib/calendar/client';
+import { blockSlots, isAdmin, logOut, purgeExpiredBookings, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../lib/calendar/client';
 import { matchesWeekInterval } from '../lib/calendar/model.mjs';
 import { isPlannedBlockedDate } from '../lib/calendar/planned-blocks.mjs';
 
@@ -93,6 +93,11 @@ export default function CalendarAdmin() {
     if (!isAdmin(user)) return undefined;
     try { return watchBookings(setBookings, problem => setError(problem.message)); }
     catch (problem) { setError(problem instanceof Error ? problem.message : 'Nie udało się pobrać rezerwacji.'); return undefined; }
+  }, [user]);
+
+  useEffect(() => {
+    if (!isAdmin(user)) return;
+    void purgeExpiredBookings().catch(problem => setError(problem instanceof Error ? `Nie udało się usunąć starych rezerwacji: ${problem.message}` : 'Nie udało się usunąć starych rezerwacji.'));
   }, [user]);
 
   useEffect(() => {

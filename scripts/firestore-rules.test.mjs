@@ -3,7 +3,7 @@
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, Timestamp, writeBatch } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, where, writeBatch } from 'firebase/firestore';
 
 const ADMIN_EMAIL = 'gpplebaniak@gmail.com';
 const DAY = 24 * 60 * 60 * 1000;
@@ -94,6 +94,17 @@ describe('dostęp do danych', () => {
   test('admin czyta rezerwacje i publikuje terminy', async () => {
     await assertSucceeds(getDoc(doc(admin(), 'calendarBookings', 'x')));
     await assertSucceeds(setDoc(doc(admin(), 'calendarPublicSlots', 'p1'), { id: 'p1', start: 'a', end: 'b', status: 'available' }));
+  });
+  test('admin wyszukuje i usuwa przeterminowane rezerwacje i znaczniki', async () => {
+    const db = admin();
+    const now = Timestamp.now();
+    await assertSucceeds(getDocs(query(collection(db, 'calendarBookings'), where('expireAt', '<', now))));
+    await assertSucceeds(getDocs(query(collection(db, 'calendarBookers'), where('expireAt', '<', now))));
+    await assertSucceeds(deleteDoc(doc(db, 'calendarBookings', 'x')));
+    await assertSucceeds(deleteDoc(doc(db, 'calendarBookers', 'x')));
+  });
+  test('anonim nie wyszukuje znaczników sesji', async () => {
+    await assertFails(getDocs(query(collection(anonymous('u1'), 'calendarBookers'), where('expireAt', '<', Timestamp.now()))));
   });
   test('ten sam e-mail bez weryfikacji lub przez hasło nie jest adminem', async () => {
     const fake = env.authenticatedContext('x', { email: ADMIN_EMAIL, email_verified: false, firebase: { sign_in_provider: 'password' } }).firestore();
