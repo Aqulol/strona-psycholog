@@ -2,7 +2,7 @@ import {officeId} from '../../lib/entities';
 import IntroCall from '../../components/IntroCall';
 import {Booking, Crumbs, Json} from '../../components/Site';
 import {meta} from '../../lib/site';
-import { adhdAssessment, adhdDuration, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
+import { adhdAssessment, adhdDuration, adhdPriceSplit, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
 import { config } from '../../lib/config';
 
 export const metadata=meta('/cennik/','Psycholog Wrocław - cennik konsultacji i terapii','Sprawdź cenę konsultacji psychologicznej i sesji psychoterapii we Wrocławiu lub online. Sprawdź też cenę pełnej diagnozy ADHD i zasady pierwszej konsultacji diagnostycznej.');
@@ -29,7 +29,7 @@ export default function CennikPage() {
           price: String(p.price),
           priceCurrency: 'PLN',
           category: p.category === 'diagnosis' ? 'Diagnostyka' : p.category === 'therapy' ? 'Psychoterapia' : 'Konsultacja psychologiczna',
-          description: p.category === 'diagnosis' ? `${adhdDuration}. Tylko stacjonarnie we Wrocławiu. Pierwsza konsultacja w cenie. ${adhdDocumentation}` : `Sesja ${p.duration}. Stacjonarnie we Wrocławiu i online.`,
+          description: p.category === 'diagnosis' ? `${adhdDuration}, ${adhdPriceSplit}. Tylko stacjonarnie we Wrocławiu. Pierwsza konsultacja w cenie. ${adhdDocumentation}` : `Sesja ${p.duration}. Stacjonarnie we Wrocławiu i online.`,
           areaServed: 'Wrocław',
           url: `https://psychologplebaniak.pl/cennik/#${p.key}`,
         })),
@@ -67,7 +67,7 @@ export default function CennikPage() {
               <p className="price-number">{p.price} zł</p>
               <p className="mt-1 text-sm text-ink/70">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
               <p className="mt-4 leading-7 text-ink/80">
-                {p.category === 'diagnosis' ? `Cena całego procesu obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
+                {p.category === 'diagnosis' ? `Cena całego procesu (${adhdPriceSplit}) obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
                   ? 'Spotkanie, na którym omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Psychoterapię poprzedzają zwykle cztery konsultacje, po których wspólnie ustalamy dalszą formę pomocy.'
                   : 'Regularne sesje psychoterapii indywidualnej w nurcie psychodynamicznym z wykorzystaniem TFP, raz lub dwa razy w tygodniu. Ta sama stawka obowiązuje w gabinecie i online.'}
               </p>
