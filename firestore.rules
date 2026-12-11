@@ -70,7 +70,9 @@ service cloud.firestore {
       allow read, update, delete: if admin();
       allow create: if anonymous()
         && !exists(/databases/$(database)/documents/calendarBookings/$(slotId))
-        && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'service', 'createdAt'])
+        // Opcjonalny rodzaj spotkania: brak pola = konsultacja, 'rozmowa' = bezpłatna rozmowa.
+        && (!('service' in request.resource.data) || request.resource.data.service == 'rozmowa')
         && request.resource.data.slotId == slotId
         && request.resource.data.ownerUid == request.auth.uid
         && request.resource.data.name is string
