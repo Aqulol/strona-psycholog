@@ -33,13 +33,11 @@ export default function BookingPicker() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div className={service ? 'booking-picker is-compact' : 'booking-picker'}>
+  return <div className="booking-picker">
     <div className="booking-choices" role="group" aria-label="Rodzaj spotkania">
       {order.map(key => { const item = bookingServices[key]; return <button key={key} id={key === 'rozmowa' ? 'bezplatna-rozmowa' : 'konsultacja'} type="button" className="booking-choice" aria-pressed={service === key} onPointerEnter={() => void loadCalendar().catch(() => undefined)} onClick={() => choose(key)}>
-        <strong><Icon name={key === 'rozmowa' ? 'phone' : 'calendar'} size={18} className="booking-choice-icon"/>{item.label}</strong>
-        <span className="booking-choice-meta">{item.duration} · {item.price}</span>
-        <span>{item.place}</span>
-        <span className="booking-choice-action">{service === key ? 'Wybrane' : 'Pokaż wolne terminy'}</span>
+        <Icon name={key === 'rozmowa' ? 'phone' : 'calendar'} size={26} className="booking-choice-icon"/>
+        <span className="booking-choice-text"><strong>{item.label}</strong><small>{item.duration} · {item.price}</small></span>
       </button>; })}
     </div>
     {!service && <p className="booking-picker-note">Kalendarz z wolnymi terminami otworzy się po wybraniu rodzaju spotkania.</p>}
