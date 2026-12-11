@@ -1,5 +1,7 @@
 # Audyt GA4 — psychologplebaniak.pl
 
+> **Aktualizacja 2026-12-11:** na prośbę właściciela GA4 (`G-5YF0L6DJ1X`) włączono za zgodą w banerze (`lib/analytics.ts`, `components/PrivacyPreferences.tsx`). Skrypt `check-no-analytics-browser.mjs` usunięto, bo sprawdzał brak GA. Poniższy tekst jest archiwalny.
+
 **Decyzja: nie włączać GA4 ani nie dodawać drugiego tagu.** Badany strumień `strona-psycholog`, ID strumienia `15390942661`, ID pomiaru `G-5YF0L6DJ1X`; nie tworzono ani nie zmieniano usługi lub strumienia. Nie zmieniano CSP, polityki prywatności, formularza, Resend, Firebase Spark, wyglądu ani adresów. Bez wdrożenia.
 
 ## Skąd mogły przyjść dane z ostatnich 48 godzin?

@@ -2,6 +2,7 @@
 
 import {useId, useRef, useState, type FormEvent} from 'react';
 import {contactEndpoint} from '../lib/contact-endpoint.mjs';
+import {measure} from '../lib/analytics';
 
 const endpoint = contactEndpoint(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT);
 
@@ -41,6 +42,7 @@ export default function IntroCallForm() {
         return;
       }
       if (!response.ok || result?.status !== 'accepted') throw new Error('Delivery unconfirmed');
+      measure('intro_call_submit');
       form.reset();
       setFeedback({text:'Prośba została przyjęta do wysyłki. Skontaktuję się, żeby potwierdzić termin.'});
     } catch {

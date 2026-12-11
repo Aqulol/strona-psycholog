@@ -4,6 +4,7 @@ import { Icon } from './icons/Icon';
 import { useEffect, useMemo, useState } from 'react';
 import { isBookableWithLead } from '../lib/calendar/model.mjs';
 import { reserveSlot, watchPublicSlots, type BookingDetails, type CalendarSlot } from '../lib/calendar/client';
+import { measure } from '../lib/analytics';
 import CalendarBookingForm from './CalendarBookingForm';
 
 const dayFormatter = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Warsaw' });
@@ -81,6 +82,7 @@ export default function AvailabilityCalendar() {
     setSending(true); setError(''); setMessage('');
     try {
       const result = await reserveSlot(selectedSlot, details);
+      measure('booking_submit',{method:'kalendarz'});
       setMessage(result.notified ? 'Termin został zapisany. Gabinet otrzymał zgłoszenie i potwierdzi szczegóły kontaktu.' : 'Termin został zapisany w kalendarzu. Skontaktuj się z gabinetem, jeśli nie otrzymasz potwierdzenia.');
       setSelectedSlot(null);
     } catch (problem) {

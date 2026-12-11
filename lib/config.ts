@@ -34,6 +34,9 @@ export const config = {
   booksyUrl: 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw',
   twojPsychologUrl: 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609',
 
+  // Google Analytics 4 (strumień „strona-psycholog”). Ładuje się dopiero po zgodzie w banerze. Pusty tekst = wyłączone.
+  ga4Id: 'G-5YF0L6DJ1X',
+
   // ===== Cennik - edytuj TU ręcznie (zgodnie z aktualną ofertą gabinetu) =====
   prices: [consultationRate, therapyRate],
 
