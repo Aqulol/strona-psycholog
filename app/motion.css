@@ -34,7 +34,49 @@
 
 /* 6. Przejście między stronami: krótkie przenikanie (przeglądarki z View Transitions) */
 @view-transition { navigation:auto; }
-::view-transition-old(root),::view-transition-new(root) { animation-duration:180ms; animation-timing-function:var(--ease-out); }
+/* Nagłówek zostaje na miejscu, zmienia się tylko treść: stara gaśnie, nowa wchodzi 8px z dołu. */
+.site-header { view-transition-name:site-header; }
+::view-transition-group(site-header) { animation-duration:0s; }
+::view-transition-old(root) { animation:vt-out 140ms var(--ease-out) both; }
+::view-transition-new(root) { animation:vt-in 320ms var(--ease-out) both; }
+@keyframes vt-out { to { opacity:0; } }
+@keyframes vt-in { from { opacity:0; transform:translateY(8px); } }
+
+/* 7. Zdjęcia: wejście kadru (media showcase) i lekka paralaksa przy przewijaniu.
+   Zdjęcie jest widoczne od pierwszej klatki (LCP bez zmian): kadr tylko się domyka, obraz osiada. */
+.portrait-frame { overflow:hidden; border-radius:var(--edge-card,12px); }
+.portrait-frame>img { display:block; }
+@media (prefers-reduced-motion:no-preference) {
+ .portrait-frame { animation:frame-open 1100ms var(--ease-out) both; }
+ .portrait-frame>img { scale:1.06; animation:photo-settle 1600ms var(--ease-out) both; }
+ .about-hero .practice-portrait { animation:frame-open 1100ms var(--ease-out) both; }
+ @supports (animation-timeline:view()) {
+  .portrait-frame>img { animation:photo-settle 1600ms var(--ease-out) both,photo-drift linear both; animation-timeline:auto,view(); animation-range:normal,cover; }
+ }
+}
+@keyframes frame-open { from { clip-path:inset(4% 4% 4% 4% round 12px); } to { clip-path:inset(0 0 0 0 round 12px); } }
+@keyframes photo-settle { from { scale:1.14; } }
+@keyframes photo-drift { from { translate:0 -3%; } to { translate:0 3%; } }
+
+/* 8. Przejście do jasnej sekcji: kremowy panel rozkłada się do pełnej szerokości, gdy wchodzi w kadr. */
+@media (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) {
+  .editorial-home > .tone-light { animation:section-open linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; }
+ }
+}
+@keyframes section-open { from { clip-path:inset(0 clamp(.75rem,3vw,2.5rem) round 24px); } to { clip-path:inset(0 0 round 0); } }
+
+/* 9. Kursor: podkreślenie linku wjeżdża od lewej i wyjeżdża w prawo; główne przyciski lekko przyciągają się do kursora (MotionReveal). */
+@media (hover:hover) and (pointer:fine) {
+ .personal-link:not(.map-route-link) { background:linear-gradient(currentColor,currentColor) no-repeat 100% calc(50% + .8em) / 0 1px; transition:color var(--motion),background-size 320ms var(--ease-out); }
+ .personal-link:not(.map-route-link):hover { background-position-x:0; background-size:100% 1px; }
+ main a.booking { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 120ms var(--ease-out),translate 260ms var(--ease-out); }
+}
+
+/* 10. Mikroreakcje: wciśnięcie dnia w kalendarzu, rozwijanych pytań i linków z ikoną. */
+.calendar-date-cell.has-availability,.questions summary,.help-more summary { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 120ms var(--ease-out); }
+:is(.calendar-date-cell.has-availability,.calendar-slot,.questions summary,.help-more summary):active { transform:scale(.97); }
+.personal-link:active { transform:translateY(1px); }
 
 /* Hover tylko tam, gdzie jest kursor: na telefonie strzałki nie zostają „przesunięte” po dotknięciu */
 @media (hover:none) {
@@ -51,5 +93,7 @@
  :is(.booking,.button-secondary,.help-cta-button):active:not(:disabled) { transform:none; }
  main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-links a>svg,.help-youth-cta>svg,.offer-actions .text-link>svg,.help-more summary svg,.questions summary::after { transition:none; }
  .site-menu[open] .mobile-menu-panel { animation:none; }
+ :is(.calendar-date-cell,.calendar-slot,.questions summary,.help-more summary,.personal-link):active { transform:none; }
+ .personal-link { transition:color var(--motion); }
  @view-transition { navigation:none; }
 }

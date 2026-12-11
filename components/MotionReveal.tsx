@@ -11,6 +11,9 @@ const targets = [
   '.offer-cards > .service-directory-card',
   '.knowledge-grid > .editorial-card',
   '.site-footer .footer-closing',
+  '.editorial-home .personal-steps > li',
+  '.editorial-home .personal-concerns > li',
+  'main.reading > section',
 ].join(',');
 
 export default function MotionReveal() {
@@ -46,12 +49,28 @@ export default function MotionReveal() {
       }
     }, { rootMargin: '0px 0px -8% 0px' });
     for (const el of pending) {
-      const index = el.parentElement ? [...el.parentElement.children].indexOf(el) % 3 : 0;
-      el.style.setProperty('--reveal-delay', `${index * 70}ms`);
+      const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      // Lista tematów schodzi krótszym krokiem (8 pozycji), karty i kroki po trzy.
+      const delay = el.parentElement?.matches('.personal-concerns') ? Math.min(index, 7) * 45 : (index % 3) * 70;
+      el.style.setProperty('--reveal-delay', `${delay}ms`);
       el.classList.add('reveal-pending');
       observer.observe(el);
     }
     return () => observer.disconnect();
+  }, []);
+  // Główne przyciski lekko podążają za kursorem (maks. 4 px). Tylko mysz, bez ograniczenia ruchu.
+  useEffect(() => {
+    if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const max = 4;
+    const move = (event: PointerEvent) => {
+      const el = event.currentTarget as HTMLElement, box = el.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - .5, y = (event.clientY - box.top) / box.height - .5;
+      el.style.translate = `${(x * 2 * max).toFixed(1)}px ${(y * max).toFixed(1)}px`;
+    };
+    const leave = (event: PointerEvent) => { (event.currentTarget as HTMLElement).style.translate = ''; };
+    const buttons = [...document.querySelectorAll<HTMLElement>('main a.booking')];
+    for (const el of buttons) { el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave); }
+    return () => { for (const el of buttons) { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); } };
   }, []);
   return null;
 }
