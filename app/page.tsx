@@ -55,7 +55,7 @@ export default function Home() {
         </div>
       </div>
       <figure className="personal-figure">
-        <img className="personal-portrait" src="/images/responsive/portret-hero-855.webp" srcSet={heroPortraitSrcSet} sizes={heroPortraitSizes} width="855" height="855" alt="Portret Grzegorza Plebaniaka" fetchPriority="high"/>
+        <div className="portrait-frame"><img className="personal-portrait" src="/images/responsive/portret-hero-855.webp" srcSet={heroPortraitSrcSet} sizes={heroPortraitSizes} width="855" height="855" alt="Portret Grzegorza Plebaniaka" fetchPriority="high"/></div>
         <figcaption>Grzegorz Plebaniak, psycholog</figcaption>
       </figure>
       </div>
