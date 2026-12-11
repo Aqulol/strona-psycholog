@@ -14,7 +14,7 @@ export default function KeepFocusVisible() {
       const panel = document.querySelector('.privacy-preferences')?.getBoundingClientRect();
       const gap = 16;
       if (header && box.top < header.bottom + gap) window.scrollBy({top: box.top - header.bottom - gap, behavior: 'instant'});
-      else if (panel && box.bottom > panel.top - gap) window.scrollBy({top: box.bottom - panel.top + gap, behavior: 'instant'});
+      else if (panel && panel.height > 0 && box.bottom > panel.top - gap) window.scrollBy({top: box.bottom - panel.top + gap, behavior: 'instant'});
     };
     document.addEventListener('focusin', reveal);
     return () => document.removeEventListener('focusin', reveal);
