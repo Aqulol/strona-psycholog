@@ -13,9 +13,6 @@ const dayFormatter = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'n
 const monthFormatter = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
 const timeFormatter = new Intl.DateTimeFormat('pl-PL', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Warsaw' });
 const weekdayLabels = ['PN', 'WT', 'ŚR', 'CZ', 'PT', 'SO', 'ND'];
-const pluralRules = new Intl.PluralRules('pl-PL');
-/** 1 wolny, 2–4 wolne, 5+ wolnych (polska odmiana). */
-function freeLabel(count: number) { const form = pluralRules.select(count); return `${count} ${form === 'one' ? 'wolny' : form === 'few' ? 'wolne' : 'wolnych'}`; }
 const dateKeyFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Europe/Warsaw' });
 const monthKeyFormatter = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', timeZone: 'Europe/Warsaw' });
 const dateKey = (value: string) => dateKeyFormatter.format(new Date(value));
@@ -109,7 +106,7 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
     <div className="calendar-toolbar"><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, -1)); setSelectedSlot(null); }} aria-label="Poprzedni miesiąc"><Icon name="chevron-left" size={20}/></button><h3>{monthLabel(month)}</h3><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, 1)); setSelectedSlot(null); }} aria-label="Następny miesiąc"><Icon name="chevron-right" size={20}/></button></div>
     <div className="calendar-month-grid" role="group" aria-label={`Kalendarz — ${monthLabel(month)}`}>
       {weekdayLabels.map(label => <span className="calendar-weekday" key={label}>{label}</span>)}
-      {grid.map((day, index) => { const daySlotsForCell = day ? slotsByDay.get(day) ?? [] : []; const canBook = day ? availableDays.has(day) : false; const dayNumber = day ? Number(day.slice(-2)) : ''; const availableCount = daySlotsForCell.filter(slot => slot.status === 'available' && isBookableWithLead(slot.start)).length; return day ? <button key={day} type="button" disabled={!canBook} aria-label={`${dayNumber}${canBook ? `, ${freeLabel(availableCount)}` : ', brak dostępnych terminów'}`} className={`calendar-date-cell${selectedOrFirstDay === day ? ' is-selected' : ''}${canBook ? ' has-availability' : ''}`} onClick={() => { setSelectedDay(day); setSelectedSlot(null); }}><strong>{dayNumber}</strong><small aria-hidden="true">{canBook ? <>{availableCount}<span className="calendar-free-word"> {freeLabel(availableCount).split(' ')[1]}</span></> : '—'}</small></button> : <span className="calendar-date-cell is-empty" aria-hidden="true" key={`empty-${index}`} />; })}
+      {grid.map((day, index) => { const canBook = day ? availableDays.has(day) : false; const dayNumber = day ? Number(day.slice(-2)) : ''; return day ? <button key={day} type="button" disabled={!canBook} aria-label={`${dayNumber}${canBook ? ', wolne terminy' : ', brak wolnych terminów'}`} className={`calendar-date-cell${selectedOrFirstDay === day ? ' is-selected' : ''}${canBook ? ' has-availability' : ''}`} onClick={() => { setSelectedDay(day); setSelectedSlot(null); }}><strong>{dayNumber}</strong></button> : <span className="calendar-date-cell is-empty" aria-hidden="true" key={`empty-${index}`} />; })}
     </div>
     {!loading && error && <div className="calendar-message" role="alert"><strong>Kalendarz jest chwilowo niedostępny.</strong><p>Termin można umówić przez <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a> lub skontaktować się z gabinetem.</p></div>}
     {loading && <p role="status">Ładowanie terminów…</p>}

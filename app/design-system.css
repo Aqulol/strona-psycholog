@@ -408,6 +408,3 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .is-compact .booking-choice-icon { display:block; }
 .is-compact .booking-choice[aria-pressed="true"] { background:var(--ivory); border-color:var(--ivory); }
 .is-compact .booking-choice[aria-pressed="true"] strong { color:#1C2034; }
-/* Telefon: w kafelku dnia tylko liczba wolnych terminów (pełny opis zostaje w aria-label). */
-.calendar-date-cell { min-width:0; overflow:hidden; }
-@media(max-width:40rem){ .calendar-free-word { display:none; } }
