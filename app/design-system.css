@@ -377,21 +377,6 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 /* Oferta: karta psychoterapii tak szeroka jak pozostałe grupy, panele z zaokrągleniem jak reszta kart. */
 .offer-shell .offer-section>[data-therapy-card] { max-width:none; padding:clamp(1.25rem,2.5vw,2rem); }
 .offer-shell .offer-cards { border-radius:16px; overflow:hidden; }
-/* Artykuły: na szerokim ekranie spis treści stoi w prawej kolumnie i jedzie z tekstem (rozwinięty). */
-@media(min-width:75rem){
- main.article-editorial:has(.article-contents) { width:min(100% - 2 * var(--gutter),var(--shell)); max-width:none; }
- main.article-editorial:has(.article-contents)>:not(article) { max-width:52rem; }
- main.article-editorial article:has(>.article-contents) { display:grid; grid-template-columns:minmax(0,52rem) minmax(16rem,20rem); column-gap:clamp(3rem,6vw,7rem); align-items:start; }
- main.article-editorial article:has(>.article-contents)>* { grid-column:1; }
- main.article-editorial article>.article-contents+* { margin-top:var(--s5); }
- main.article-editorial article>.article-contents { grid-column:2; grid-row:1 / span 60; position:sticky; top:6.5rem; margin:0; max-height:calc(100vh - 8rem); overflow:auto; }
- @supports selector(::details-content) {
-  main.article-editorial .article-contents>details::details-content { content-visibility:visible; display:block; }
-  main.article-editorial .article-contents>details>summary { pointer-events:none; list-style:none; }
-  main.article-editorial .article-contents>details>summary::-webkit-details-marker { display:none; }
-  main.article-editorial .article-contents>details>summary::after { content:none; }
- }
-}
 /* Cennik: trzy stawki obok siebie na szerokim ekranie, reszta tekstu w wygodnej szerokości. */
 @media(min-width:64rem){
  main.container.max-w-3xl.price-editorial { width:min(100% - 2 * var(--gutter),var(--shell)); max-width:none; }
