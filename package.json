@@ -21,7 +21,8 @@
     "check:indexability": "node scripts/check-indexability.mjs",
     "check:structured-data": "node --test scripts/structured-data.test.mjs",
     "redirects:sync-html": "node scripts/sync-html-redirects.mjs",
-    "check:conversions": "node --test analytics-worker/*.test.mjs contact-worker/hosting.test.mjs"
+    "check:conversions": "node --test analytics-worker/*.test.mjs contact-worker/hosting.test.mjs",
+    "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-strona-psycholog \"node --test scripts/firestore-rules.test.mjs\""
   },
   "dependencies": {
     "firebase": "13.4.0",
@@ -30,6 +31,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@tailwindcss/postcss": "^4.0.0",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.4",

@@ -17,15 +17,36 @@ service cloud.firestore {
       return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
     }
 
+    // Początek terminu zapisany jako ISO z przeglądarki (np. 2026-12-14T09:00:00.000Z), z dokładnością do minuty.
+    function startsAt(iso) {
+      return timestamp.date(int(iso[0:4]), int(iso[5:7]), int(iso[8:10]))
+        + duration.value(int(iso[11:13]), 'h') + duration.value(int(iso[14:16]), 'm');
+    }
+
+    function isoTime(value) {
+      return value is string && value.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z');
+    }
+
     // Publiczna rezerwacja musi zużyć istniejący wolny termin z calendarPublicSlots
-    // (ta sama transakcja go usuwa) i nie może zmienić jego godzin.
+    // (ta sama transakcja go usuwa) i nie może zmienić jego godzin. Termin musi zaczynać się
+    // co najmniej 2 godziny później (to samo, co MIN_BOOKING_LEAD_MINUTES w lib/calendar/model.mjs).
     function consumesPublicSlot(slotId) {
       let publicPath = /databases/$(database)/documents/calendarPublicSlots/$(slotId);
       return exists(publicPath)
         && !existsAfter(publicPath)
         && get(publicPath).data.status == 'available'
         && request.resource.data.start == get(publicPath).data.start
-        && request.resource.data.end == get(publicPath).data.end;
+        && request.resource.data.end == get(publicPath).data.end
+        && isoTime(request.resource.data.start)
+        && startsAt(request.resource.data.start) >= request.time + duration.value(2, 'h');
+    }
+
+    // Jedna sesja anonimowa (jedno wejście na stronę) może zarezerwować tylko jeden termin.
+    // To tylko próg dla przypadkowych powtórzeń: nowa sesja (odświeżenie strony) dostaje nowy uid.
+    // Pełna ochrona przed masowym blokowaniem wymagałaby App Check albo rezerwacji przez worker z Turnstile.
+    function firstBookingOfSession(slotId) {
+      let bookerPath = /databases/$(database)/documents/calendarBookers/$(request.auth.uid);
+      return !exists(bookerPath) && getAfter(bookerPath).data.slotId == slotId;
     }
 
     match /calendarSlots/{slotId} {
@@ -38,7 +59,7 @@ service cloud.firestore {
         && request.resource.data.start is string
         && request.resource.data.end is string
         && request.resource.data.status == 'booked'
-        && request.resource.data.bookedAt is timestamp
+        && request.resource.data.bookedAt == request.time
         && consumesPublicSlot(slotId)
         && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
       // Admin batch blocking cannot overwrite a booking created concurrently.
@@ -49,6 +70,7 @@ service cloud.firestore {
         && resource.data.status == 'available'
         && request.resource.data.status == 'booked'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'bookedAt'])
+        && request.resource.data.bookedAt == request.time
         && consumesPublicSlot(slotId)
         && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
     }
@@ -66,11 +88,23 @@ service cloud.firestore {
         && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid);
     }
 
+    match /calendarBookers/{uid} {
+      // Znacznik "ta sesja już rezerwowała". Bez danych osobowych; znika razem z rezerwacją (TTL expireAt).
+      allow read, delete: if admin();
+      allow create: if anonymous()
+        && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['slotId', 'createdAt', 'expireAt'])
+        && request.resource.data.slotId is string
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expireAt == getAfter(/databases/$(database)/documents/calendarBookings/$(request.resource.data.slotId)).data.expireAt
+        && getAfter(/databases/$(database)/documents/calendarBookings/$(request.resource.data.slotId)).data.ownerUid == request.auth.uid;
+    }
+
     match /calendarBookings/{slotId} {
       allow read, update, delete: if admin();
       allow create: if anonymous()
         && !exists(/databases/$(database)/documents/calendarBookings/$(slotId))
-        && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'service', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['slotId', 'ownerUid', 'name', 'email', 'phone', 'service', 'createdAt', 'expireAt'])
         // Opcjonalny rodzaj spotkania: brak pola = konsultacja, 'rozmowa' = bezpłatna rozmowa.
         // `service` to słowo zarezerwowane w regułach: tylko zapis data['service'] się kompiluje.
         && (!request.resource.data.keys().hasAny(['service']) || request.resource.data['service'] == 'rozmowa')
@@ -79,6 +113,8 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 2
         && request.resource.data.name.size() <= 80
+        // Bez znaków sterujących i nowych linii: inaczej powiadomienie e-mail zostałoby odrzucone.
+        && request.resource.data.name.matches('[^\\x00-\\x1F\\x7F]+')
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 160
         && request.resource.data.email.matches('[^@\\s]+@[^@\\s]+[.][^@\\s]+')
@@ -86,7 +122,12 @@ service cloud.firestore {
         && request.resource.data.phone.size() >= 6
         && request.resource.data.phone.size() <= 24
         && request.resource.data.phone.matches('[+]?[0-9 ()-]+')
-        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt == request.time
+        // Automatyczne usunięcie (polityka TTL w konsoli Firebase) ok. 12 miesięcy po terminie spotkania.
+        && request.resource.data.expireAt is timestamp
+        && request.resource.data.expireAt > startsAt(getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.start) + duration.value(360, 'd')
+        && request.resource.data.expireAt < startsAt(getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.start) + duration.value(370, 'd')
+        && firstBookingOfSession(slotId)
         && getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.status == 'booked';
     }
 

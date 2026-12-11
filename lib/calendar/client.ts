@@ -8,7 +8,7 @@ import {
 } from 'firebase/auth';
 import {
   collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, orderBy, query,
-  runTransaction, serverTimestamp, setDoc, where, writeBatch, type Firestore,
+  runTransaction, serverTimestamp, setDoc, Timestamp, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
 import { dailySlotInputs, isBookableWithLead, weeklySlotInputs } from './model.mjs';
@@ -139,23 +139,38 @@ export function watchSlots(onChange: (slots: CalendarSlot[]) => void, onError: (
   return watchAdminSlots(onChange, onError);
 }
 
+// Reguły pozwalają na jedną rezerwację w jednej sesji (jedno wejście na stronę).
+const SESSION_LIMIT_MESSAGE = 'W jednej wizycie na stronie można zarezerwować jeden termin. Kolejny termin proszę umówić telefonicznie lub e-mailem.';
+// Dane rezerwacji usuwa automatycznie polityka TTL Firestore ok. 12 miesięcy po spotkaniu (patrz polityka prywatności).
+const BOOKING_RETENTION_DAYS = 365;
+let bookedThisSession = false;
+
 export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, service: BookingService = 'konsultacja') {
   const { auth, db } = services();
   if (!isBookableWithLead(slot.start)) throw new Error('Rezerwacji można dokonać najpóźniej 2 godziny przed sesją.');
+  if (bookedThisSession) throw new Error(SESSION_LIMIT_MESSAGE);
   const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+  const bookerRef = doc(db, 'calendarBookers', user.uid);
+  const expireAt = Timestamp.fromMillis(new Date(slot.start).getTime() + BOOKING_RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const slotRef = doc(db, 'calendarSlots', slot.id);
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
-  if (clean.name.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
+  if (clean.name.length < 2 || /[\u0000-\u001f\u007f]/.test(clean.name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
     transaction.delete(publicRef);
     transaction.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status: 'booked', bookedAt: serverTimestamp() }, { merge: true });
     // Pole service zapisujemy tylko dla bezpłatnej rozmowy; konsultacja ma taki sam zapis jak dotąd.
-    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : {}), createdAt: serverTimestamp() });
+    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : {}), createdAt: serverTimestamp(), expireAt });
+    transaction.set(bookerRef, { slotId: slot.id, createdAt: serverTimestamp(), expireAt });
+  }).catch(error => {
+    // Odrzucenie przez reguły (np. termin za mniej niż 2 h według zegara serwera) zamiast surowego błędu Firebase.
+    if ((error as { code?: string })?.code === 'permission-denied') throw new Error('Nie udało się zapisać tego terminu. Proszę wybrać termin co najmniej 2 godziny od teraz albo skontaktować się z gabinetem.');
+    throw error;
   });
+  bookedThisSession = true;
   let notified = false;
   const endpoint = contactEndpoint(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT);
   if (endpoint) {
