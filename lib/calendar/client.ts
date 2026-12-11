@@ -145,10 +145,10 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
-  if (clean.name.length < 2 || clean.email.length < 5 || !clean.email.includes('@') || clean.phone.replace(/\D/g, '').length < 6) throw new Error('Podaj imię, poprawny e-mail i numer telefonu.');
+  if (clean.name.length < 2 || clean.email.length < 5 || !clean.email.includes('@') || clean.phone.replace(/\D/g, '').length < 6) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
-    if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Wybierz inny termin.');
+    if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
     transaction.delete(publicRef);
     transaction.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status: 'booked', bookedAt: serverTimestamp() }, { merge: true });
     transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, createdAt: serverTimestamp() });
