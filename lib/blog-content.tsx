@@ -1,6 +1,5 @@
 import {patientArticles} from './patient-articles';
 import {expertArticles} from './expert-articles';
-import {standalonePublication} from './blog-publication';
 import { adhdArticle } from './adhd-article';
 import type { ReactNode } from 'react';
 import { body as past } from '../app/blog/czy-przeszlosc-ma-znaczenie/content';
@@ -50,9 +49,3 @@ export function blogReadingMinutes(slug: string) {
   return readingMinutes(bodies.get(slug));
 }
 
-/** Undated pieces remain published, but are not represented as recent. */
-export const latestDatedArticles = [
-  ...generatedArticles.map(({slug, h1: title, description, published})=>({slug,title,description,published})),
-  ...articles.map(([slug,title])=>({slug,title,...standalonePublication[slug]})),
-].filter((article):article is typeof article & {published:string}=>Boolean(article.published))
-  .sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug,'pl'));

@@ -1,6 +1,6 @@
 import {officeId} from '../../lib/entities';
 import IntroCall from '../../components/IntroCall';
-import {Booking, Crumbs} from '../../components/Site';
+import {Booking, Crumbs, Json} from '../../components/Site';
 import {meta} from '../../lib/site';
 import { adhdAssessment, adhdDuration, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
 import { config } from '../../lib/config';
@@ -120,7 +120,7 @@ export default function CennikPage() {
         </ul>
       </main>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Json data={ld} />
     </>
   );
 }

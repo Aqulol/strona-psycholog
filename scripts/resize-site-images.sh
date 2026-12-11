@@ -2,7 +2,7 @@
 # Run from repo root after replacing the original photos. Requires ImageMagick.
 set -eu
 mkdir -p public/images/responsive
-for name in portret portret2; do
+for name in portret; do
   for width in 320 480 640 800 960; do
     convert "public/images/$name.webp" -resize "${width}x" -strip -quality 77 "public/images/responsive/$name-$width.webp"
   done

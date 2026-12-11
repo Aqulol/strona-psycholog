@@ -57,11 +57,3 @@ export const topicDepth: Record<string, [string, string]> = {
   'samoocena-mlodziezy': ['Oceny szkolne i reakcje grupy a poczucie wartości', 'Gdy uznanie zależy przede wszystkim od wyniku lub aprobaty grupy, krytyka bywa przeżywana jako utrata miejsca w relacji, nie tylko informacja o zadaniu. Trudność w podejmowaniu nowych prób może wtedy podtrzymywać przekonanie o braku kompetencji. Praca może pomagać oddzielać ocenę wyniku od wartości osoby i rozpoznawać, które wymagania pochodzą od innych, a które młoda osoba uznaje za własne.'],
 };
 
-const adolescentHealth: [string, string] = ['https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health', 'WHO: zdrowie psychiczne młodzieży i czynniki środowiskowe'];
-export const depthSources: Record<string, [string, string][]> = {
-  'stres-szkolny': [adolescentHealth],
-  'trudnosci-emocjonalne-mlodziezy': [adolescentHealth],
-  'relacje-z-rowiesnikami': [adolescentHealth],
-  'doswiadczenie-przemocy': [['https://www.nice.org.uk/guidance/ng116', 'NICE: rozpoznawanie i leczenie PTSD']],
-  samotnosc: [['https://pmc.ncbi.nlm.nih.gov/articles/PMC3874845/', 'Hawkley i Cacioppo: samotność jako subiektywne doświadczenie']],
-};

@@ -84,7 +84,7 @@ export default function ServicePage({kind}:{kind:Kind}){
      {intro}
      <Booking/>
    </div>
-   <img className="practice-portrait" src="/images/portret.webp" srcSet={responsiveSrcSet('portret')} sizes="(min-width: 25rem) 352px, calc(100vw - 2rem)" width="1280" height="1280" alt="Portret Grzegorza Plebaniaka"/>
+   <img className="practice-portrait" fetchPriority="high" decoding="async" src="/images/portret.webp" srcSet={responsiveSrcSet('portret')} sizes="(min-width: 25rem) 352px, calc(100vw - 2rem)" width="1280" height="1280" alt="Portret Grzegorza Plebaniaka"/>
  </header> : <><h1>{page.h1}</h1>{intro}</>}
 
  {/* What the reader needs first: rate, place and the booking button. */}

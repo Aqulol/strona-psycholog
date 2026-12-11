@@ -54,7 +54,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 .reading .hero-copy,.editorial-home .personal-intro-copy p:first-child { font-size:var(--fs-lead); line-height:1.6; }
 .reading :is(section,article)>p,.reading>p { line-height:1.75; }
 /* Etykiety nad tytułem pełnią rolę metadanych (kategoria, miejsce), nie ozdobnika. */
-.eyebrow,.editorial-label,.editorial-home .personal-location { color:var(--muted); font-size:var(--fs-meta); font-weight:400; letter-spacing:.01em; text-transform:none; }
+.eyebrow,.editorial-home .personal-location { color:var(--muted); font-size:var(--fs-meta); font-weight:400; letter-spacing:.01em; text-transform:none; }
 .price-number,.personal-option-meta,.offer-meta,time { font-variant-numeric:lining-nums tabular-nums; }
 
 /* ---------- Linki ---------- */
@@ -95,20 +95,19 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 
 /* ---------- Ikony ---------- */
 .icon { flex:none; display:inline-block; vertical-align:middle; }
-.service-icon,.help-badge { display:inline-grid; place-items:center; width:auto; height:auto; padding:0; border:0; border-radius:0; background:none; color:var(--mist); }
+.help-badge { display:inline-grid; place-items:center; width:auto; height:auto; padding:0; border:0; border-radius:0; background:none; color:var(--mist); }
 .help-badge[data-tone] { background:none; }
-.service-directory-card>.service-icon,.service-masthead>.service-icon { margin-bottom:var(--s4); }
 .contact-links .icon,.personal-link .icon,.see-also .icon,.help-contact .icon,.reading-time .icon,.practice-booking .icon { color:var(--mist); }
 /* Logotypy zewnętrznych serwisów w jednym, wyciszonym tonie. */
 .booking-brand,.map-route-link img,.home-professional li img { filter:grayscale(1) contrast(.9) brightness(1.25); opacity:.8; }
 
 /* ---------- Karty: tylko dla elementów, które się wybiera ---------- */
-.editorial-card,.service-directory-card,.home-offer-card,.editorial-home .personal-option,.editorial-home .personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call {
+.editorial-card,.service-directory-card,.editorial-home .personal-option,.editorial-home .personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call {
  border:1px solid var(--rule); border-radius:var(--edge-card); box-shadow:none;
  transition:border-color var(--motion);
 }
 .help-category { border-top-width:1px; }
-:is(.service-directory-card,.help-category,.home-offer-card,.knowledge-grid .editorial-card,.editorial-home .personal-option):is(:hover,:focus-within) { border-color:var(--card-hover); box-shadow:none; }
+:is(.service-directory-card,.help-category,.knowledge-grid .editorial-card,.editorial-home .personal-option):is(:hover,:focus-within) { border-color:var(--card-hover); box-shadow:none; }
 .service-directory-card h3 a,.knowledge-category-link { text-decoration:none; }
 .offer-actions { gap:var(--s2) var(--s5); }
 .offer-actions .text-link { gap:.4rem; }
@@ -273,7 +272,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .editorial-home .personal-steps li { counter-increment:s; }
 .editorial-home .personal-steps li::before { content:counter(s,decimal-leading-zero); display:block; margin-bottom:var(--s3); font-family:var(--font-heading); font-style:italic; color:var(--muted); }
 .editorial-home .tone-light,.tone-light { background:#EDE5D8; }
-:is(.editorial-card,.service-directory-card,.home-offer-card,.personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call,.visit-details,.service-masthead,.help-cta) { border-radius:16px; }
+:is(.editorial-card,.service-directory-card,.personal-panel,.help-category,.topic-booking,.availability-calendar,.intro-call,.visit-details,.service-masthead,.help-cta) { border-radius:16px; }
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
 .site-menu>summary { border-radius:999px; }

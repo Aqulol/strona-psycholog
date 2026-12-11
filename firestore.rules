@@ -6,11 +6,26 @@ service cloud.firestore {
     }
 
     function admin() {
-      return signedIn() && request.auth.token.email == 'gpplebaniak@gmail.com';
+      // Tylko konto Google z potwierdzonym adresem; inny dostawca logowania nie da praw admina.
+      return signedIn()
+        && request.auth.token.email == 'gpplebaniak@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
     function anonymous() {
       return signedIn() && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    // Publiczna rezerwacja musi zużyć istniejący wolny termin z calendarPublicSlots
+    // (ta sama transakcja go usuwa) i nie może zmienić jego godzin.
+    function consumesPublicSlot(slotId) {
+      let publicPath = /databases/$(database)/documents/calendarPublicSlots/$(slotId);
+      return exists(publicPath)
+        && !existsAfter(publicPath)
+        && get(publicPath).data.status == 'available'
+        && request.resource.data.start == get(publicPath).data.start
+        && request.resource.data.end == get(publicPath).data.end;
     }
 
     match /calendarSlots/{slotId} {
@@ -24,6 +39,7 @@ service cloud.firestore {
         && request.resource.data.end is string
         && request.resource.data.status == 'booked'
         && request.resource.data.bookedAt is timestamp
+        && consumesPublicSlot(slotId)
         && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
       // Admin batch blocking cannot overwrite a booking created concurrently.
       allow update: if admin()
@@ -33,6 +49,7 @@ service cloud.firestore {
         && resource.data.status == 'available'
         && request.resource.data.status == 'booked'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'bookedAt'])
+        && consumesPublicSlot(slotId)
         && getAfter(/databases/$(database)/documents/calendarBookings/$(slotId)).data.ownerUid == request.auth.uid;
     }
 
@@ -61,9 +78,11 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 80
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 160
+        && request.resource.data.email.matches('[^@\\s]+@[^@\\s]+[.][^@\\s]+')
         && request.resource.data.phone is string
         && request.resource.data.phone.size() >= 6
         && request.resource.data.phone.size() <= 24
+        && request.resource.data.phone.matches('[+]?[0-9 ()-]+')
         && request.resource.data.createdAt is timestamp
         && getAfter(/databases/$(database)/documents/calendarSlots/$(slotId)).data.status == 'booked';
     }

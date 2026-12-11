@@ -5,7 +5,7 @@ import { body } from './content';
 import ReadingTime from '../../../components/ReadingTime';
 import { readingMinutes } from '../../../lib/reading-time';
 import ArticleByline from '../../../components/ArticleByline';
-import {Crumbs} from '../../../components/Site';
+import {Crumbs, Json} from '../../../components/Site';
 import {meta} from '../../../lib/site';
 import type { Metadata } from 'next';
 import { articleJsonLd } from '../../../lib/articleJsonLd';
@@ -53,7 +53,7 @@ export default function Page() {
       <p className="mt-4 text-sm text-ink/70">Opublikowano <time dateTime="2026-08-11">11 sierpnia 2026</time> · Zaktualizowano <time dateTime={updated}>26 listopada 2026</time> <ReadingTime minutes={readingMinutes(body)}/></p>
         {layout.contents}{layout.body}
     </main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <Json data={ld} />
     </>
   );
 }

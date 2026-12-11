@@ -1,10 +1,6 @@
-import type { ReactNode } from 'react';
 import { Icon } from './icons/Icon';
 import { calendarPath, paths } from '../lib/site';
-import { config } from '../lib/config';
-import { guidePath } from '../lib/knowledge';
-import { Booking } from './Site';
-import { adhdAssessment, adhdDuration, psychoeducationTerms, categoryNames, categoryServices, offerPath, services, type Category, type ServiceKey } from '../lib/services';
+import { adhdAssessment, adhdDuration, psychoeducationTerms, categoryNames, categoryServices, services, type Category, type ServiceKey } from '../lib/services';
 
 export function TherapyReadingLinks() {
   return <ul>
@@ -48,68 +44,4 @@ export function OfferGroups({categories, compact = false}: {categories:readonly 
     </section>;
   })}</>;
 }
-function ServiceLink({ service, children }: {service:ServiceKey; children?:ReactNode}) {
-  return <a href={services[service].href}>{children ?? services[service].name}</a>;
-}
 
-const homeGroups = [
-  {
-    category: 'support',
-    title: categoryNames.support,
-    description: 'Rozmowa o emocjach, relacjach, kryzysie lub sprawie, w której trudno znaleźć następny krok.',
-    items: [<ServiceLink service="consult">Konsultacje psychologiczne</ServiceLink>, <ServiceLink service="counselling"/>, <ServiceLink service="crisis"/>],
-    rate: services.consult.rate,
-    rateLabel: 'Konsultacja',
-    details: [`${offerPath}#oferta-support`, 'Więcej o pomocy psychologicznej'],
-  },
-  {
-    category: 'diagnosis',
-    title: categoryNames.diagnosis,
-    description: 'Ocena psychologiczna pomaga lepiej zrozumieć zgłaszane trudności oraz ich możliwe przyczyny.',
-    items: [<ServiceLink service="general"/>, <ServiceLink service="personality"/>, <><ServiceLink service="adhd"/> – {adhdAssessment.price} zł za {adhdAssessment.meetings} spotkania</>],
-    details: [`${offerPath}#oferta-diagnosis`, 'Więcej o diagnostyce'],
-  },
-  {
-    category: 'education',
-    title: categoryNames.education,
-    description: psychoeducationTerms,
-    items: [<ServiceLink service="eduAdhd"/>, 'Rozumienie emocji i własnych reakcji', 'Rozumienie własnych relacji'],
-    details: [services.edu.href, 'Więcej o psychoedukacji'],
-  },
-  {
-    category: 'therapy',
-    title: services.individual.name,
-    description: <>Psychoterapia indywidualna w <ServiceLink service="method">nurcie psychodynamicznym</ServiceLink> z wykorzystaniem <ServiceLink service="tfp">podejścia skoncentrowanego na przeniesieniu (TFP)</ServiceLink>. Praca nad emocjami, relacjami, obrazem siebie i powtarzającymi się trudnościami.</>,
-    items: [<a href={paths.adults}>Psychoterapia dorosłych</a>, <a href={paths.youth}>Psychoterapia młodzieży od 15. roku życia</a>, <ServiceLink service="onlineTherapy"/>],
-    rate: services.individual.rate,
-    rateLabel: 'Sesja',
-    details: [services.individual.href, 'Więcej o psychoterapii indywidualnej'],
-  },
-] satisfies readonly {
-  category: Exclude<Category, 'online'>;
-  title: string;
-  description: ReactNode;
-  items: readonly [ReactNode, ReactNode, ReactNode];
-  rate?: (typeof services.consult)['rate'];
-  rateLabel?: string;
-  details: readonly [string, string];
-}[];
-
-export function HomeServiceCards() {
-  return <>
-    <div className="offer-overview">{homeGroups.map(({category, title, description, items, rate, rateLabel, details: [href, label]}) => {
-      return <article className="home-offer-card" data-service-area={category} key={category}>
-        <div className="home-offer-heading"><h3>{title}</h3></div>
-        <p>{description}</p>
-        <ul>{items.map((item, index) => <li key={index}>{item}</li>)}</ul>
-        {rate && <p className="offer-meta">{rateLabel}: {rate.price} zł / {rate.duration}</p>}
-        <p className="home-offer-details"><a href={href}>{label}</a></p>
-      </article>;
-    })}</div>
-    <div className="offer-home-cta">
-      <Booking/>{' '}
-      <a className="button-secondary" href={offerPath}>Zobacz pełną ofertę</a>{' '}
-      <a className="text-link" href={guidePath}>Nie wiem, jakiej pomocy potrzebuję</a>
-    </div>
-  </>;
-}

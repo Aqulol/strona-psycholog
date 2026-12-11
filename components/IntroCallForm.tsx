@@ -38,7 +38,7 @@ export default function IntroCallForm() {
       });
       const result = await response.json().catch(() => null);
       if (response.status === 429) {
-        setFeedback({error:true,text:'Limit wysyłki został osiągnięty. Spróbuj ponownie za kilka minut.'});
+        setFeedback({error:true,text:'Limit wysyłki został osiągnięty. Proszę spróbować ponownie za kilka minut.'});
         return;
       }
       if (!response.ok || result?.status !== 'accepted') throw new Error('Delivery unconfirmed');

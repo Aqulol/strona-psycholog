@@ -260,7 +260,6 @@ p > .reading-time:not(:first-child) { margin-inline-start:.7rem; }
 .service-directory-card .text-link { margin-top:auto; }
 .service-directory-card ul { padding-inline-start:1.2rem;list-style:disc;margin:.6rem 0 0; }
 .service-directory-card li + li { margin-top:.35rem; }
-.service-icon { display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:.55rem;background:#101721;color:var(--pine);border:1px solid var(--rule); }
 
 /* Service catalogue and split-control menu */
 .nav-submenu ul { list-style:none; margin:0; padding:0; }
@@ -269,9 +268,8 @@ p > .reading-time:not(:first-child) { margin-inline-start:.7rem; }
 .nav-mega-grid details { min-width:0; border:1px solid #18212B; border-radius:.4rem; padding:.25rem .65rem; }
 .nav-mega-grid summary { cursor:pointer; font-weight:650; color:var(--pine); padding:.6rem 0; }
 .nav-submenu a { gap:.25rem .45rem; flex-wrap:wrap; }
-.service-icon { position:relative; }
 
-.offer-cards,.offer-overview { display:grid; gap:1rem; }
+.offer-cards { display:grid; gap:1rem; }
 .offer-section { margin-block:2rem 3rem; }
 .offer-section-title { display:flex; align-items:center; gap:.8rem; margin-bottom:.5rem; }
 .offer-section-title h2 { margin:0; }
@@ -281,7 +279,7 @@ p > .reading-time:not(:first-child) { margin-inline-start:.7rem; }
 .offer-shell { max-width:76rem; }
 .diagnostic-note { border:1px solid var(--rule);border-radius:var(--edge-card); background:var(--sand); padding:1rem 1.25rem; margin-block:1.5rem; }
 .diagnostic-note p:last-child { margin-bottom:0; }
-@media(min-width:42rem) { .offer-cards,.offer-overview { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(min-width:42rem) { .offer-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(min-width:68rem) { .offer-cards { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(min-width:72rem) {
  .site-header nav[aria-label="Menu główne"] { position:relative; }
@@ -301,12 +299,12 @@ p > .reading-time:not(:first-child) { margin-inline-start:.7rem; }
 /* Knowledge hub, local filters and modal search */
 .mast-actions {display:flex;align-items:center;gap:.5rem;}
 
-.search-trigger:hover,.catalogue-tools button:hover {background:#101721;}
+.catalogue-tools button:hover {background:#101721;}
 
 
 
 
-.search-header button,.catalogue-tools button {cursor:pointer;padding:.45rem .7rem;border:1px solid #303A47;border-radius:.3rem;min-height:44px;}
+.catalogue-tools button {cursor:pointer;padding:.45rem .7rem;border:1px solid #303A47;border-radius:.3rem;min-height:44px;}
 .site-search input,.catalogue-tools input[type=search],.catalogue-tools select {display:block;min-height:44px;width:100%;padding:.4rem .65rem;border:1px solid #303A47;border-radius:.3rem;background:var(--field);}
 .site-search :is(h3,p) {margin-block:.6rem;}
 
