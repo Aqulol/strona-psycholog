@@ -6,13 +6,13 @@ import {calendarPath} from '../lib/site';
 import {measure,startAnalytics,stopAnalytics} from '../lib/analytics';
 import {readConversionChoice,subscribeConversionChoice} from '../lib/conversions';
 
-// Gdzie na stronie kliknięto: nagłówek, menu, stopka albo nagłówek sekcji treści.
+// Gdzie na stronie kliknięto: tylko stałe strefy, bez nagłówka sekcji (np. „Depresja”). Adres podstrony GA i tak
+// zna (page_location, za zgodą); tu nie dokładamy osobnego pola z tematem.
 function area(element:Element) {
   if (element.closest('.site-header')) return 'naglowek';
   if (element.closest('.site-footer')) return 'stopka';
   if (element.closest('nav')) return 'menu';
-  const heading = element.closest('section,article,aside')?.querySelector('h1,h2');
-  return heading?.textContent?.trim().slice(0,60) || 'tresc';
+  return 'tresc';
 }
 
 function bookingMethod(link:HTMLAnchorElement, href:string) {
