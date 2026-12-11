@@ -254,7 +254,7 @@ for (const path of diagnosisRoutes) {
   const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
   assert.ok(main);
   assert.match(main, /"@type":"Service"/);
-  if (path === diagnosisRoutes[2]) assert.match(main, /"@type":"Offer","price":700/);
+  if (path === diagnosisRoutes[2]) assert.match(main, /"@type":"Offer","price":750/);
   else assert.doesNotMatch(main, /"@type":"Offer"/, `${path}: no unconfirmed diagnostic rate`);
   const bookings = [...main.matchAll(/<a class="booking" href="\/rezerwacja\/">([^<]+)<\/a>/g)];
   assert.deepEqual(bookings.map(match => match[1]), [path === diagnosisRoutes[2] ? 'Sprawdź terminy pierwszej konsultacji' : 'Umów standardową konsultację'], `${path}: no claim of direct diagnostic booking`);

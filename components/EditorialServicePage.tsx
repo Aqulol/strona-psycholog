@@ -4,7 +4,7 @@ import VisitDetails from './VisitDetails';
 import { config } from '../lib/config';
 import { personId, webPage } from '../lib/entities';
 import { editorial, type EditorialKey } from '../lib/service-editorial';
-import { adhdAssessment, assessmentKeys, categoryNames, services } from '../lib/services';
+import { adhdAssessment, adhdPriceSplit, assessmentKeys, categoryNames, services } from '../lib/services';
 import { calendarPath, meta, paths } from '../lib/site';
 import { Crumbs, Json, Questions } from './Site';
 
@@ -22,7 +22,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
   const entry = editorial[id];
   return <main id="tresc" className="reading service-editorial" data-service-category={category}>
     <Crumbs path={href} title={h1}/>
-    <Json data={{...webPage(href,h1,description,status === 'provided' ? name : undefined,id === 'adhd' ? {price:adhdAssessment.price, duration:adhdAssessment.duration, description:'Cały proces diagnostyczny, stacjonarnie we Wrocławiu. Pierwsza konsultacja w cenie; dokumentacja pisemna dodatkowo płatna.'} : rate ?? undefined),...(category !== 'diagnosis' ? {author:{'@id':personId}} : {})}}/>
+    <Json data={{...webPage(href,h1,description,status === 'provided' ? name : undefined,id === 'adhd' ? {price:adhdAssessment.price, duration:adhdAssessment.duration, description:`Cały proces diagnostyczny (${adhdPriceSplit}), stacjonarnie we Wrocławiu. Pierwsza konsultacja w cenie; dokumentacja pisemna dodatkowo płatna.`} : rate ?? undefined),...(category !== 'diagnosis' ? {author:{'@id':personId}} : {})}}/>
     <div className="service-masthead"><p className="eyebrow">{status === 'guide' ? 'Przewodnik po konsultacjach' : categoryNames[category]}</p>
     <h1>{h1}</h1><p className="hero-copy">{intro}</p>
     <p className="offer-meta">{category === 'diagnosis' ? 'Gabinet prowadzi: ' : 'Opracowanie: '}<a href={paths.about}>{config.name}</a>, psycholog</p></div>
