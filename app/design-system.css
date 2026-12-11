@@ -373,6 +373,15 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 /* Oferta: karta psychoterapii tak szeroka jak pozostałe grupy, panele z zaokrągleniem jak reszta kart. */
 .offer-shell .offer-section>[data-therapy-card] { max-width:none; padding:clamp(1.25rem,2.5vw,2rem); }
 .offer-shell .offer-cards { border-radius:16px; overflow:hidden; }
+/* Cennik: trzy stawki obok siebie na szerokim ekranie, reszta tekstu w wygodnej szerokości. */
+@media(min-width:64rem){
+ main.container.max-w-3xl.price-editorial { width:min(100% - 2 * var(--gutter),var(--shell)); max-width:none; }
+ main.price-editorial>* { max-width:52rem; }
+ main.price-editorial>.price-ledger { max-width:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s4); border-top:0; }
+ main.price-editorial .price-ledger .price-row { grid-template-columns:1fr; align-content:start; border:1px solid var(--rule); border-radius:16px; padding:clamp(1.5rem,2.5vw,2rem); }
+ main.price-editorial .price-ledger .price-row>* { grid-column:1; grid-row:auto; text-align:start; margin-top:0; }
+ main.price-editorial .price-ledger .price-row>p:last-child { margin-top:var(--s3); }
+}
 
 /* Rezerwacja: najpierw wybór rodzaju spotkania, kalendarz (Firebase) ładuje się dopiero po kliknięciu. */
 .booking-picker { display:grid; gap:var(--s4); align-content:start; }
