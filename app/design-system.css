@@ -343,3 +343,33 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .editorial-home .personal-portrait { aspect-ratio:4/5; height:auto; border-radius:var(--edge-card,12px); }
 .editorial-home .personal-figure figcaption { position:static; margin-top:var(--s3); color:var(--muted); }
 @media(max-width:759px){ .editorial-home .personal-hero { padding-top:calc(81px + var(--s5)); } .editorial-home .personal-figure { order:0; margin:0; max-width:18rem; justify-self:start; height:auto; } }
+/* Pytania FAQ: sama strzałka z maski (stary obrys z editorial.css dawał kształt „L”). */
+.questions summary::after { border:0; transform:none; margin-inline-end:0; }
+.questions details[open] summary::after { transform:rotate(180deg); }
+/* Strona główna: tekst i zdjęcie bliżej siebie, zdjęcie na wysokości nagłówka. */
+@media(min-width:760px){
+ .editorial-home .personal-hero { grid-template-columns:minmax(0,40rem) minmax(0,1fr); align-items:start; }
+ .editorial-home .personal-figure { justify-self:center; margin-top:clamp(2rem,5vw,4.25rem); }
+}
+/* Podstrony usług: na szerokim ekranie „Informacje przed wizytą” stoją w prawej kolumnie i jadą z tekstem. */
+@media(min-width:75rem){
+ main.reading:has(>.visit-details) { width:min(100% - 2 * var(--gutter),var(--shell)); display:grid; grid-template-columns:minmax(0,52rem) minmax(20rem,24rem); column-gap:clamp(3rem,6vw,7rem); align-items:start; }
+ main.reading:has(>.visit-details)>* { grid-column:1; }
+ main.reading:has(>.visit-details)>.visit-details { grid-column:2; grid-row:1 / span 60; position:sticky; top:6.5rem; margin:0; }
+ main.reading:has(>.visit-details) .visit-details-actions { flex-direction:column; align-items:flex-start; }
+ main.reading:has(>.visit-details) .visit-details dl { grid-template-columns:1fr; gap:var(--s3); }
+}
+/* Kontakt: na szerokim ekranie dane i rozmowa po lewej, rezerwacja i formularz po prawej. */
+.practice-editorial[data-practice-page=contact] .home-professional { display:grid; gap:var(--s5); }
+.practice-editorial[data-practice-page=contact] .home-professional h2 { margin-bottom:var(--s3); }
+@media(min-width:64rem){
+ main.practice-editorial[data-practice-page=contact] { width:min(100% - 2 * var(--gutter),var(--shell)); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(3rem,6vw,7rem); align-items:start; }
+ main.practice-editorial[data-practice-page=contact]>* { grid-column:1; }
+ main.practice-editorial[data-practice-page=contact]>section:has(.booking-contact-layout) { grid-column:2; grid-row:2 / span 60; margin-top:var(--s5); }
+ main.practice-editorial[data-practice-page=contact] .booking-contact-layout { grid-template-columns:1fr; margin-top:0; }
+}
+/* O mnie: zdjęcie wyrównane do prawej krawędzi treści poniżej. */
+@media(min-width:64rem){
+ .practice-editorial[data-practice-page=about] .about-hero { grid-template-columns:minmax(0,36rem) minmax(0,20rem); justify-content:space-between; max-inline-size:61rem; }
+ .practice-editorial[data-practice-page=about] .about-hero .practice-portrait { width:100%; }
+}
