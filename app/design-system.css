@@ -336,3 +336,11 @@ body:has(.reservation-page) .site-footer { padding-top:var(--s7); }
 html { -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 a,button,summary,label { touch-action:manipulation; }
 button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-select:none; }
+/* Hero: mniejsze zdjęcie w kolumnie (do czasu zdjęcia w lepszej jakości). */
+.editorial-home .personal-opening { min-height:0; }
+.editorial-home .personal-hero { align-items:center; }
+.editorial-home .personal-figure { position:static; width:100%; max-width:24rem; justify-self:end; height:auto; margin:0; }
+.editorial-home .personal-figure::after { content:none; }
+.editorial-home .personal-portrait { aspect-ratio:4/5; height:auto; border-radius:var(--edge-card,12px); }
+.editorial-home .personal-figure figcaption { position:static; margin-top:var(--s3); color:var(--muted); }
+@media(max-width:759px){ .editorial-home .personal-hero { padding-top:calc(81px + var(--s5)); } .editorial-home .personal-figure { order:0; margin:0; max-width:18rem; justify-self:start; height:auto; } }
