@@ -397,6 +397,42 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice[aria-pressed="true"] small { color:#4C5068; }
 .booking-picker-note { margin:0; color:var(--muted); font-size:.9rem; }
 .booking-picker .availability-calendar { margin-top:0; }
+
+/* Drzwi: dwa duże skrzydła wielkości kalendarza. Po kliknięciu otwierają się na boki (jak drzwi),
+   odsłaniając kalendarz, a potem z góry wjeżdżają dwa małe przełączniki. */
+.booking-picker { position:relative; perspective:1800px; }
+.booking-picker:not([data-phase="open"]) { min-height:clamp(26rem,64vh,33rem); }
+.booking-doors { display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); min-height:inherit; }
+.booking-picker[data-phase="opening"] .booking-doors { position:absolute; inset:0; z-index:3; pointer-events:none; }
+.booking-door { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s2); padding:var(--s5) var(--s3); text-align:center; border:1px solid var(--rule); border-radius:var(--edge-card); background:linear-gradient(170deg,var(--surface) 30%,var(--paper)); color:var(--ink); font:inherit; cursor:pointer; transform-origin:left center; transform-style:preserve-3d; backface-visibility:hidden; will-change:transform; transition:border-color var(--motion),transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s; }
+.booking-door-rozmowa { transform-origin:right center; }
+.booking-door-badge { display:grid; place-items:center; width:4.5rem; height:4.5rem; margin-bottom:var(--s2); border:1px solid var(--rule); border-radius:50%; color:var(--pine); transition:border-color var(--motion),color var(--motion); }
+.booking-door strong { font-family:var(--font-heading); font-weight:400; font-size:clamp(1.15rem,4.2vw,var(--fs-h3)); line-height:1.2; color:var(--deep); }
+.booking-door-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
+.booking-door-place { max-width:22ch; color:var(--muted); font-size:.85rem; line-height:1.45; }
+.booking-door-open { display:inline-flex; align-items:center; gap:.3rem; margin-top:var(--s3); padding:.5rem .8rem; border:1px solid var(--rule); border-radius:999px; color:var(--deep); transition:border-color var(--motion),background var(--motion),color var(--motion); }
+.booking-door-handle { position:absolute; top:50%; right:.7rem; width:4px; height:3.25rem; margin-top:-1.6rem; border-radius:4px; background:var(--rule); transition:background var(--motion); }
+.booking-door-rozmowa .booking-door-handle { right:auto; left:.7rem; }
+@media (hover:hover) {
+  .booking-picker[data-phase="closed"] .booking-door:hover { transform:rotateY(-7deg); box-shadow:18px 0 40px -24px rgba(0,0,0,.7); }
+  .booking-picker[data-phase="closed"] .booking-door-rozmowa:hover { transform:rotateY(7deg); box-shadow:-18px 0 40px -24px rgba(0,0,0,.7); }
+}
+.booking-door:is(:hover,:focus-visible) { border-color:var(--card-hover); }
+.booking-door:is(:hover,:focus-visible) :is(.booking-door-badge,.booking-door-open) { border-color:var(--ivory); color:var(--ivory); }
+.booking-door:is(:hover,:focus-visible) .booking-door-handle { background:var(--ivory); }
+.booking-picker[data-phase="opening"] .booking-door { transform:rotateY(-108deg); opacity:0; transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .3s ease .45s; }
+.booking-picker[data-phase="opening"] .booking-door-rozmowa { transform:rotateY(108deg); }
+/* Pod drzwiami kalendarz już jest; przełączniki czekają w swoim miejscu, aż drzwi się otworzą. */
+.booking-picker[data-phase="opening"] .booking-choices { visibility:hidden; }
+.booking-picker[data-phase="opening"] .availability-calendar { animation:booking-reveal .75s ease both; }
+.booking-picker[data-phase="open"] .booking-choice { animation:booking-tab-in .5s cubic-bezier(.2,.9,.25,1.15) both; }
+.booking-picker[data-phase="open"] .booking-choice:nth-child(2) { animation-delay:.09s; }
+@keyframes booking-reveal { from { opacity:.35; transform:scale(.985); } to { opacity:1; transform:none; } }
+@keyframes booking-tab-in { from { opacity:0; transform:translateY(-14px) scale(.94); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .booking-door,.booking-picker[data-phase="open"] .booking-choice { transition:none; animation:none; }
+  .booking-picker[data-phase="closed"] .booking-door:hover { transform:none; }
+}
 /* Godziny: jedna linia, sama godzina rozpoczęcia. */
 .booking-picker .calendar-slots { grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr)); }
 .booking-picker .calendar-slot { justify-content:center; min-height:48px; padding:.5rem; font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
