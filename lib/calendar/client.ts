@@ -13,6 +13,7 @@ import {
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
 import { dailySlotInputs, isBookableWithLead, weeklySlotInputs } from './model.mjs';
 import { reservationMessage } from './notification.mjs';
+import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
 import { contactEndpoint } from '../contact-endpoint.mjs';
 import { BULK_BLOCK_CHUNK_SIZE, retryWithBackoff, uniqueAvailableSlots } from './bulk.mjs';
@@ -42,6 +43,7 @@ export type BookingDetails = {
 
 export type CalendarBooking = BookingDetails & {
   slotId: string;
+  service?: BookingService;
   createdAt?: string;
 };
 
@@ -137,7 +139,7 @@ export function watchSlots(onChange: (slots: CalendarSlot[]) => void, onError: (
   return watchAdminSlots(onChange, onError);
 }
 
-export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
+export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, service: BookingService = 'konsultacja') {
   const { auth, db } = services();
   if (!isBookableWithLead(slot.start)) throw new Error('Rezerwacji można dokonać najpóźniej 2 godziny przed sesją.');
   const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
@@ -151,7 +153,8 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
     transaction.delete(publicRef);
     transaction.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status: 'booked', bookedAt: serverTimestamp() }, { merge: true });
-    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, createdAt: serverTimestamp() });
+    // Pole service zapisujemy tylko dla bezpłatnej rozmowy; konsultacja ma taki sam zapis jak dotąd.
+    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : {}), createdAt: serverTimestamp() });
   });
   let notified = false;
   const endpoint = contactEndpoint(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT);
@@ -159,7 +162,7 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails) {
     try {
       // Rezerwacja jest już zapisana; powiadomienie nie może zawiesić przycisku, więc ma limit czasu.
       const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        name: clean.name, email: clean.email, phone: clean.phone, subject: 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, clean),
+        name: clean.name, email: clean.email, phone: clean.phone, subject: service === 'rozmowa' ? 'Bezpłatna rozmowa z kalendarza' : 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, clean, service),
       }), signal: AbortSignal.timeout(18_000), credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store' });
       notified = response.ok;
     } catch { notified = false; }
@@ -350,7 +353,7 @@ export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, o
     onChange(snapshot.docs.map(item => {
       const value = item.data();
       const createdAt = value.createdAt && typeof value.createdAt.toDate === 'function' ? value.createdAt.toDate().toISOString() : undefined;
-      return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), createdAt };
+      return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), service: value.service === 'rozmowa' ? 'rozmowa' : 'konsultacja', createdAt };
     }));
   }, error => onError(error));
 }

@@ -3,8 +3,7 @@ import BookingLink from '../components/BookingLink';
 import ContactForm from '../components/ContactForm';
 import GlossaryLink from '../components/GlossaryLink';
 import {introCallSchema} from '../components/IntroCall';
-import IntroCallForm from '../components/IntroCallForm';
-import LazyAvailabilityCalendar from '../components/LazyAvailabilityCalendar';
+import BookingPicker from '../components/BookingPicker';
 import {Json} from '../components/Site';
 import {config, consultationRate} from '../lib/config';
 import {contactEndpoint} from '../lib/contact-endpoint.mjs';
@@ -43,14 +42,14 @@ export default function Home() {
             <p className="personal-option-label">Konsultacja wstępna</p>
             <p className="personal-option-meta">{consultationRate.price} zł <span>·</span> {consultationRate.duration}</p>
             <p>Spotkanie w gabinecie lub online. Pomaga uporządkować bieżącą sytuację i ustalić dalsze kroki.</p>
-            <a className="booking" href={calendarPath}>Umów konsultację</a>
+            <a className="booking" href="#konsultacja">Umów konsultację</a>
             <More href="#home-konsultacja">Jak wygląda konsultacja?</More>
           </article>
           <article id="rozmowa-organizacyjna" className="personal-option personal-option-free">
             <p className="personal-option-label">Bezpłatna rozmowa</p>
             <p className="personal-option-meta">Bez zobowiązań <span>·</span> 15 minut</p>
             <p>Krótka rozmowa wstępna przez telefon, żeby łatwiej zdecydować o pierwszym kroku.</p>
-            <IntroCallForm/>
+            <a className="button-secondary" href="#bezplatna-rozmowa">Wybierz termin rozmowy</a>
           </article>
         </div>
       </div>
@@ -82,11 +81,11 @@ export default function Home() {
 
     <section className="shell personal-calendar-home" aria-labelledby="home-calendar-heading">
       <div className="personal-calendar-intro">
-        <h2 id="home-calendar-heading">Wolne terminy konsultacji</h2>
-        <p>Termin konsultacji wstępnej można zarezerwować od razu. Wystarczą imię, adres e-mail i numer telefonu.</p>
+        <h2 id="home-calendar-heading">Wolne terminy</h2>
+        <p>W kalendarzu można od razu zarezerwować konsultację wstępną albo bezpłatną 15-minutową rozmowę telefoniczną. Wystarczą imię, adres e-mail i numer telefonu.</p>
         <p>Termin można też wybrać <a href={config.twojPsychologUrl} rel="noreferrer">w TwojPsycholog</a> lub umówić telefonicznie: <a href={`tel:${config.phoneInternational}`}>{config.phone}</a>.</p>
       </div>
-      <LazyAvailabilityCalendar />
+      <BookingPicker />
     </section>
 
     <section className="personal-services tone-light" aria-labelledby="tematy-konsultacji">

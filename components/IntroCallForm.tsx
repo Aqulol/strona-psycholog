@@ -55,7 +55,7 @@ export default function IntroCallForm() {
 
   if (!endpoint) return null;
   return <>
-    <button ref={trigger} type="button" className="button-secondary intro-call-trigger" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Umów bezpłatną rozmowę</button>
+    <button ref={trigger} type="button" className="button-secondary intro-call-trigger" aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Poproś o oddzwonienie</button>
     <dialog ref={dialog} className="intro-call-dialog" aria-labelledby={title} aria-describedby={`${title}-description`} onClose={() => trigger.current?.focus()}>
       <header className="intro-call-dialog-header">
         <h2 id={title}>Bezpłatna rozmowa</h2>

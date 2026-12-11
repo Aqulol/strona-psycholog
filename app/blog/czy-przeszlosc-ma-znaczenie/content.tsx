@@ -84,10 +84,10 @@ export const body = <>
         historią. Dzięki temu dawne reguły przestają być traktowane jak niepodważalne fakty o świecie.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
-        Psychoterapia psychodynamiczna we Wrocławiu lub online nie powinna zatrzymywać osoby w
+        Psychoterapia psychodynamiczna nie powinna zatrzymywać osoby w
         przeszłości. Jej zadaniem jest zwiększenie swobody w teraźniejszości: możliwość budowania innych relacji,
         łagodniejszego traktowania siebie i bardziej adekwatnego reagowania na bieżące sytuacje. Przeszłość ma
-        znaczenie, ale nie jest przeznaczeniem. Właśnie dlatego warto ją rozumieć - aby nie musiała nieświadomie
+        znaczenie, ale nie jest przeznaczeniem. Właśnie dlatego warto ją rozumieć: aby nie musiała nieświadomie
         decydować o przyszłości.
       </p>
 
@@ -144,7 +144,7 @@ export const body = <>
           <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-accent underline hover:text-accent/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
-          <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>
+          <p className="mt-1 leading-7 text-ink/70">jak wygląda praca w gabinecie i online</p>
         </li>
       </ul>
       <BlogReading slug="czy-przeszlosc-ma-znaczenie"/>

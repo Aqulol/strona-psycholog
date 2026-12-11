@@ -6,7 +6,7 @@ export const body = <>
         Zmieniają się imiona, okoliczności i początek znajomości, a jednak po pewnym czasie relacja zaczyna
         przypominać poprzednią. Pojawia się podobny dystans, lęk przed odrzuceniem, nadmierna odpowiedzialność
         albo poczucie, że ponownie trzeba zabiegać o czyjąś uwagę. Z perspektywy psychodynamicznej nie musi to
-        świadczyć o „złym guście” czy braku rozsądku. Często jest śladem nieświadomego wzorca relacyjnego -
+        świadczyć o „złym guście” czy braku rozsądku. Często jest śladem nieświadomego wzorca relacyjnego:
         sposobu przeżywania bliskości, który powstał wcześniej i nadal organizuje wybory, oczekiwania oraz
         reakcje.
       </p>
@@ -85,14 +85,17 @@ export const body = <>
         Celem terapii nie jest stworzenie bezbłędnego algorytmu wyboru partnera. Chodzi o większą swobodę:
         zdolność zauważania własnych potrzeb, tolerowania bliskości bez utraty siebie, przyjmowania granic
         drugiej osoby i odróżniania konfliktu od zagrożenia. Ważnym sygnałem zmiany bywa także to, że spokój
-        przestaje być mylony z obojętnością, a napięcie - z miłością.
+        przestaje być mylony z obojętnością, a napięcie z miłością.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
-        Psychoterapia psychodynamiczna we Wrocławiu lub prowadzona online może tworzyć warunki do
+        Psychoterapia psychodynamiczna, w gabinecie lub online, może tworzyć warunki do
         takiej pracy, ale tempo zmiany jest indywidualne. Rozpoznanie schematu stanowi początek. Trwalsza zmiana
         pojawia się wtedy, gdy nowe rozumienie zostaje również emocjonalnie przeżyte i wypróbowane w relacji.
       </p>
 
+
+      <h2 className="mt-12 text-4xl text-accent">Co wiemy z badań?</h2>
+      <p className="mt-4 leading-8 text-ink/80">Badanie porównujące opisy osobowości byłych i obecnych partnerów wykazało pewne podobieństwo w tej grupie. Nie wyjaśnia jednak, dlaczego konkretna osoba wchodzi w podobne relacje, ani nie potwierdza, że przyczyną zawsze są doświadczenia z dzieciństwa.</p>
       <h2 className="mt-12 text-4xl text-accent">Najczęściej zadawane pytania</h2>
       <h3 className="mt-6 text-2xl text-accent">Czy podobne wybory w relacjach zawsze są powodem do niepokoju?</h3>
       <p className="mt-2 leading-8 text-ink/80">
@@ -109,9 +112,6 @@ export const body = <>
         Zwykle jest konieczne, ale nie zawsze wystarczające. Schemat obejmuje emocje i automatyczne sposoby
         reagowania, dlatego zmiana wymaga czasu oraz wielokrotnego przepracowania.
       </p>
-
-      <h2 className="mt-12 text-4xl text-accent">Co wiemy z badań?</h2>
-      <p className="mt-4 leading-8 text-ink/80">Badanie porównujące opisy osobowości byłych i obecnych partnerów wykazało pewne podobieństwo w tej grupie. Nie wyjaśnia jednak, dlaczego konkretna osoba wchodzi w podobne relacje, ani nie potwierdza, że przyczyną zawsze są doświadczenia z dzieciństwa.</p>
       <p data-reading-ignore className="mt-8 leading-8 text-ink/80">Jeśli chce Pan/Pani przyjrzeć się powracającym trudnościom w relacjach, można sprawdzić <a className="text-link" href={paths.consult}>jak wygląda konsultacja psychologiczna</a>. Konsultacja nie zobowiązuje do rozpoczęcia terapii.</p>
 
       <p className="mt-6 leading-8">Powracający dystans w relacjach można rozważyć także od strony <a href="/blog/samotnosc/" className="text-link">samotności w związku</a>. Jeśli ważnym tematem jest zabieganie o akceptację, może zainteresować Pana/Panią artykuł o <a href="/blog/poczucie-wlasnej-wartosci/" className="text-link">poczuciu własnej wartości w relacjach</a>.</p>
@@ -131,7 +131,7 @@ export const body = <>
             href="/blog/dlaczego-sama-swiadomosc-nie-wystarcza/"
             className="text-lg font-medium text-accent underline hover:text-accent/80"
           >
-            „Wiem, skąd to się bierze, ale nadal tak robię” - dlaczego sama świadomość nie wystarcza?
+            „Wiem, skąd to się bierze, ale nadal tak robię”. Dlaczego sama świadomość nie wystarcza?
           </a>
           <p className="mt-1 leading-7 text-ink/70">sama świadomość nie zawsze zmienia schemat</p>
         </li>
@@ -148,7 +148,7 @@ export const body = <>
           <a href="/psychoterapia-psychodynamiczna-wroclaw/" className="text-lg font-medium text-accent underline hover:text-accent/80">
             Psychoterapia psychodynamiczna we Wrocławiu
           </a>
-          <p className="mt-1 leading-7 text-ink/70">psychoterapia psychodynamiczna we Wrocławiu</p>
+          <p className="mt-1 leading-7 text-ink/70">jak wygląda praca w gabinecie i online</p>
         </li>
       </ul>
       <BlogReading slug="dlaczego-wybieram-podobnych-partnerow"/>
