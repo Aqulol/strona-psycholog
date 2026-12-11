@@ -539,6 +539,14 @@ body{font-family:var(--font-body);color:var(--ink);font-size:1.0625rem;line-heig
 .site-header .header-brand{display:flex;align-items:center;min-height:44px;color:var(--ivory);text-decoration:none}
 .brand-lockup{display:inline-flex;align-items:center;gap:.7rem}
 .brand-monogram{flex:none;width:48px;height:48px}
+/* Monogram z efektem płynnego metalu: płótno leży dokładnie na wektorze, kształt przycina maska z tego samego SVG. */
+.liquid-monogram{position:relative;display:inline-block;flex:none}
+.liquid-monogram>svg{display:block;transition:opacity .6s ease}
+.liquid-monogram>canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none;
+ -webkit-mask:url(/brand/monogram-mask.svg) center/100% 100% no-repeat;mask:url(/brand/monogram-mask.svg) center/100% 100% no-repeat}
+.liquid-monogram.is-live>canvas{opacity:1}
+.liquid-monogram.is-live>svg{opacity:0}
+@media(prefers-reduced-motion:reduce){.liquid-monogram>canvas{display:none}.liquid-monogram>svg{opacity:1!important}}
 .brand-text{display:grid;gap:.15rem;line-height:1}
 .brand-name{font-family:var(--font-body);font-weight:700;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
 .brand-role{font-size:.84rem;letter-spacing:.04em;color:var(--mist-light);white-space:nowrap}
