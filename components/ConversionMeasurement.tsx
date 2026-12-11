@@ -6,8 +6,8 @@ import {calendarPath} from '../lib/site';
 import {measure,startAnalytics,stopAnalytics} from '../lib/analytics';
 import {readConversionChoice,subscribeConversionChoice} from '../lib/conversions';
 
-// Gdzie na stronie kliknięto: tylko stałe strefy. Nagłówek sekcji (np. „Depresja”) zdradzałby temat zdrowotny
-// w Google Analytics, więc nie trafia do zdarzenia.
+// Gdzie na stronie kliknięto: tylko stałe strefy, bez nagłówka sekcji (np. „Depresja”). Adres podstrony GA i tak
+// zna (page_location, za zgodą); tu nie dokładamy osobnego pola z tematem.
 function area(element:Element) {
   if (element.closest('.site-header')) return 'naglowek';
   if (element.closest('.site-footer')) return 'stopka';

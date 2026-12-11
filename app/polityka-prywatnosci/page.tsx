@@ -77,7 +77,7 @@ export default function Page() {
       <p className="mt-3 leading-8">Z danych mogą korzystać wyłącznie podmioty, które wspierają prowadzenie gabinetu:</p>
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
-          <strong>Google LLC</strong> - hosting strony (Firebase), przechowywanie archiwalnych wiadomości z dawnego formularza (Firestore); dane mogą być przekazywane do Stanów Zjednoczonych;
+          <strong>Google LLC</strong> - hosting strony (Firebase), anonimowe konto przy rezerwacji (Firebase Authentication), rezerwacje i przechowywanie archiwalnych wiadomości z dawnego formularza (Firestore); dane mogą być przekazywane do Stanów Zjednoczonych;
         </li>
         <li className="leading-8">
           <strong>Cloudflare, Inc.</strong> - przekazywanie wiadomości z formularzy i powiadomień o rezerwacji (Cloudflare Workers), ochrona przed spamem na podstawie adresu IP;
@@ -121,8 +121,8 @@ export default function Page() {
       <p className="mt-3 leading-8">Dane formularza kontaktowego (imię, e-mail, opcjonalny telefon i temat oraz treść) i formularza rozmowy organizacyjnej (telefon i dogodna pora) są przekazywane przez Cloudflare Workers do Resend i dalej do skrzynki gabinetu. Cloudflare przetwarza też dane połączenia, w tym adres IP na potrzeby ochrony przed spamem. Dostawcy mogą przetwarzać dane poza EOG; do transferów stosuje się odpowiednie zabezpieczenia, w tym standardowe klauzule umowne, gdy są wymagane. Witryna nie zapisuje nowych zgłoszeń w Firestore ani nie przekazuje treści do analityki.</p>
       <h2 id="rezerwacja" className="mt-8 text-3xl">Rezerwacja w kalendarzu</h2>
       <p className="mt-3 leading-8">Przy rezerwacji terminu przez kalendarz przetwarzamy imię, adres e-mail, numer telefonu, wybrany termin i rodzaj spotkania. Dane rezerwacji są przechowywane w Firebase/Firestore i są dostępne wyłącznie administratorowi gabinetu; służą do obsługi i potwierdzenia wizyty oraz są przekazywane przez Cloudflare i Resend w celu wysłania powiadomienia na skrzynkę gabinetu. Formularz rezerwacji nie służy do opisywania trudności ani przekazywania danych medycznych.</p>
-      <p className="mt-3 leading-8">Podstawą jest art. 6 ust. 1 lit. b RODO (umówienie wizyty na prośbę osoby). Ponieważ sam fakt umówienia wizyty u psychologa może ujawniać informacje o zdrowiu, stosujemy także art. 9 ust. 2 lit. h RODO. Dane rezerwacji przechowujemy do 12 miesięcy od terminu spotkania, potem są automatycznie usuwane. Jeśli dojdzie do współpracy terapeutycznej, dalsze dane podlegają odrębnej klauzuli informacyjnej.</p>
-      <p className="mt-3 leading-8">Do zapisania rezerwacji przeglądarka tworzy w Firebase Authentication (Google) tymczasowe, anonimowe konto bez imienia, e-maila ani hasła. Konto istnieje tylko na czas wizyty na stronie i nie jest zapisywane w przeglądarce; Google otrzymuje przy tym dane połączenia, np. adres IP. Z jednej wizyty na stronie można zarezerwować jeden termin.</p>
+      <p className="mt-3 leading-8">Podstawą jest art. 6 ust. 1 lit. b RODO (umówienie wizyty na prośbę osoby). Ponieważ sam fakt umówienia wizyty u psychologa może ujawniać informacje o zdrowiu, stosujemy także art. 9 ust. 2 lit. h RODO. Dane rezerwacji w kalendarzu (bazie Firestore) przechowujemy do 12 miesięcy od terminu spotkania, potem są automatycznie usuwane. Powiadomienie e-mail o rezerwacji w skrzynce gabinetu podlega zasadom dla wiadomości organizacyjnych (nie dłużej niż 12 miesięcy od ostatniego kontaktu); dostawca wysyłki przechowuje techniczną kopię przez krótki czas zgodnie ze swoimi zasadami. Jeśli dojdzie do współpracy terapeutycznej, dalsze dane podlegają odrębnej klauzuli informacyjnej.</p>
+      <p className="mt-3 leading-8">Do zapisania rezerwacji przeglądarka tworzy w Firebase Authentication (Google) tymczasowe, anonimowe konto bez imienia, e-maila ani hasła. Przeglądarka nie zapamiętuje tego konta po zamknięciu lub odświeżeniu strony. W Firebase Authentication pozostaje rekord konta (losowy identyfikator, data utworzenia i ostatniego użycia), bez danych kontaktowych; Google otrzymuje przy tym dane połączenia, np. adres IP. Z jednej wizyty na stronie można zarezerwować jeden termin.</p>
       <h2 className="mt-8 text-3xl">Okres przechowywania danych</h2>
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
@@ -130,7 +130,7 @@ export default function Page() {
           od ostatniego kontaktu.
         </li>
         <li className="leading-8">
-          <strong>Rezerwacje z kalendarza</strong> - do 12 miesięcy od terminu spotkania, potem automatyczne usunięcie.
+          <strong>Rezerwacje w kalendarzu</strong> - do 12 miesięcy od terminu spotkania, potem automatyczne usunięcie z bazy; powiadomienia e-mail jak wiadomości organizacyjne.
         </li>
         <li className="leading-8">
           <strong>Faktury i dokumenty księgowe</strong> - 5 lat, zgodnie z przepisami podatkowymi.
