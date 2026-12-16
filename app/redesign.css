@@ -49,6 +49,11 @@ main h3 { line-height:1.2; }
 em { font-weight:inherit; }
 .tone-light :is(h1,h2,h3) { color:var(--deep); }
 
+/* Reguły wspólne (przeniesione ze starych warstw po usunięciu stylów dawnej strony głównej) */
+.tone-light :is(h2,h3,.footer-closing-title) { color:var(--deep); }
+:is(.service-directory-card,.help-category,.knowledge-grid .editorial-card):is(:hover,:focus-within) { border-color:var(--card-hover); box-shadow:none; }
+.home-calendar .calendar-heading-block { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
 /* ---------- Nagłówek ---------- */
 .site-header { border-bottom-color:var(--rule); }
 .site-header .mast { padding-block:1rem; }
@@ -143,7 +148,7 @@ em { font-weight:inherit; }
 /* Telefon i tablet: jeden kadr nad tytułem, bez sceny przewijania. */
 @media(max-width:63.99rem){
  .journey .stage { height:min(56svh,34rem); }
- .stage-layer:not(:first-child) { display:none; }
+ .stage-layer:not(:first-child),.stage-layer figcaption { display:none; }
  .stage-layer:first-child img { object-position:50% 22% !important; }
  .journey-chapters { padding-inline:var(--gutter); }
  .chapter-hero { padding-top:2.5rem; }
@@ -151,3 +156,56 @@ em { font-weight:inherit; }
 }
 .editorial-home :is(h1,h2) { letter-spacing:-.012em; text-wrap:balance; }
 .editorial-home h3 { font-family:var(--font-heading); }
+
+/* ==========================================================================
+   Podstrony: usługi, tematy, O mnie, kontakt. Mniej ramek, więcej typografii.
+   Ramka zostaje tylko tam, gdzie coś się wybiera (karty oferty, kalendarz).
+   ========================================================================== */
+.reading .crumbs,.help-hero .crumbs { margin-bottom:clamp(1.75rem,4vw,3rem); }
+.reading > h1,.service-masthead h1,.help-hero h1,.topic-page h1 { font-size:var(--fs-h1); line-height:1; letter-spacing:-.012em; text-wrap:balance; }
+.reading .hero-copy { font-size:var(--fs-lead); line-height:1.6; color:var(--ink); max-width:40rem; }
+.reading h2,.topic-page h2 { font-size:clamp(1.85rem,3vw,2.6rem); line-height:1.08; letter-spacing:-.01em; text-wrap:balance; }
+.reading h3 { font-size:var(--fs-h3); }
+.reading > section,.reading .about-details > section { margin-top:clamp(2.75rem,6vw,4.5rem); }
+/* Nagłówek usługi: bez panelu, tytuł stoi na papierze, pod nim jedna linia. */
+.service-masthead,[data-service-category] .service-masthead { background:none; border:0; border-radius:0; padding:0 0 clamp(2rem,4vw,3rem); margin-bottom:clamp(1rem,3vw,2rem); border-bottom:1px solid var(--rule); }
+.service-masthead .eyebrow { margin-bottom:1.25rem; }
+.service-masthead .offer-meta { margin-top:1.5rem; color:var(--muted); font-size:var(--fs-meta); }
+/* „Informacje przed wizytą”: lista faktów z linią, nie skrzynka. */
+.reading .visit-details { background:none; border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:1.5rem 0 0; }
+.reading .visit-details h2 { font-size:1.6rem; }
+.reading .visit-details dt { color:var(--muted); font-size:var(--fs-meta); font-weight:400; }
+.reading .visit-details dd { color:var(--ivory); }
+@media(min-width:75rem){ main.reading:has(>.visit-details)>.visit-details { border-top:0; border-left:1px solid var(--rule); padding:0 0 0 2rem; } }
+/* Notatki, powiązane materiały, ścieżki diagnostyczne: linia nad blokiem zamiast ramki. */
+:is(.reading,.topic-page) :is(.diagnostic-note,.assessment-panel) { background:none; border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:1.5rem 0 0; margin-top:clamp(2.75rem,6vw,4rem); }
+:is(.diagnostic-note,.assessment-panel) h2 { font-size:var(--fs-h3); }
+.diagnostic-note h3 { font-family:var(--font-body); font-size:var(--fs-meta); font-weight:400; color:var(--muted); letter-spacing:.01em; margin:1rem 0 .35rem; }
+.diagnostic-note ul { padding-left:0; list-style:none; display:grid; gap:.35rem; }
+.see-also { border-top:1px solid var(--rule-section); padding-top:1.5rem; }
+.see-also h2 { font-size:var(--fs-h3); }
+/* Pytania: linia między pytaniami, pytanie krojem tytułowym. */
+.questions summary { font-family:var(--font-heading); font-size:1.3rem; font-weight:600; color:var(--ivory); }
+/* Panele z tekstem (kontakt, O mnie, rezerwacja w temacie, rozmowa wstępna): linia zamiast skrzynki. */
+:is(.booking-contact-layout > .editorial-card,.about-details section:first-child,.topic-booking,.reading .intro-call) { background:none; border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:1.5rem 0 0; }
+.booking-contact-layout { gap:clamp(2rem,4vw,3rem); }
+
+/* ==========================================================================
+   Formularze: pole z wyraźną krawędzią (≥3:1), etykieta nad polem, komunikaty w treści.
+   ========================================================================== */
+:is(.practice-contact-form,.calendar-booking-form,.intro-call-dialog) label { font-size:.9rem; color:var(--on-dark-muted); }
+:is(.practice-contact-form,.calendar-booking-form,.intro-call-dialog) :is(input,textarea,select) { background:var(--night-deep); border:1px solid #6A6D80; border-radius:10px; color:var(--ivory); padding:.7rem .85rem; min-height:48px; font:inherit; font-size:1rem; transition:border-color var(--motion),background-color var(--motion); }
+:is(.practice-contact-form,.calendar-booking-form,.intro-call-dialog) :is(input,textarea,select):hover { border-color:#8E91A3; }
+:is(.practice-contact-form,.calendar-booking-form,.intro-call-dialog) :is(input,textarea,select):focus-visible { outline:2px solid var(--ivory); outline-offset:2px; border-color:var(--ivory); box-shadow:none; }
+:is(.practice-contact-form,.calendar-booking-form) :is(input,textarea)[aria-invalid="true"] { border-color:#E8A598; }
+.contact-form-error,.calendar-error,[role=alert] { color:#F1B4A8; }
+.contact-form-privacy,.calendar-booking-form small { color:var(--muted); font-size:var(--fs-meta); }
+.calendar-success,.calendar-message { border-radius:12px; }
+
+/* ==========================================================================
+   Blog: lista i artykuł
+   ========================================================================== */
+.blog-library h1 { font-size:var(--fs-h1); }
+.editorial-card h2,.editorial-card h3 { font-weight:600; }
+article.reading,main.article-editorial { --measure:68ch; }
+.reading :is(p,li) { max-width:var(--measure); }

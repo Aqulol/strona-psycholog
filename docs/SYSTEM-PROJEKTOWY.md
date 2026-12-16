@@ -64,3 +64,24 @@ Siatka 4 px: `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 24 · `--s
 | Przejście między stronami | przenikanie (View Transitions, gdzie przeglądarka wspiera) | 180 ms | płynna nawigacja |
 
 Zasady: tylko `transform` i `opacity`; treść jest widoczna bez JavaScriptu; ukrywane są wyłącznie elementy poniżej pierwszego ekranu (brak migania i przesunięć, CLS = 0); hero, artykuły i strony tematów nie mają animacji wejścia. Przy `prefers-reduced-motion: reduce` znika cały ruch przestrzenny i przejście stron; zostają zmiany koloru. Na ekranach dotykowych strzałki nie reagują na „hover”.
+
+## Przebudowa 12.2026 (punkt odniesienia: Mira)
+
+Kod: `app/redesign.css` (ładowany ostatni, nadpisuje starsze warstwy), `components/ScrollStage.tsx`, `lib/home-stage.ts`.
+
+- **Kolory bez zmian** (granat zmierzchu `#1C2034` + krem `#F3ECE0`), dopracowane role: linie ciepłe (`--rule #33364A`, `--rule-section #434659`), tekst pomocniczy ciepły (`--muted #BAB3A7`, kontrast ok. 8:1), stopka głębsza (`--night-deep #15182A`).
+- **Tytuły: Cormorant Garamond 500/600** (OFL, w `public/fonts/`, polskie znaki w osobnym małym pliku). Treść: Lato. Lora usunięta.
+- **Skala:** display 50–116 px, h1 43–82 px, h2 34–56 px, h3 22–28 px, lead 18–21 px.
+- **Mniej ramek:** nagłówek usługi, „Informacje przed wizytą”, notatki i powiązane materiały stoją na papierze z linią nad blokiem. Ramka tylko tam, gdzie coś się wybiera (oferta, kalendarz).
+- **Pola formularzy:** krawędź `#6A6D80` (≥3:1 do tła), promień 10 px, fokus kremowy.
+
+### Scena zdjęć sterowana przewijaniem (strona główna)
+
+Mechanizm odtworzony z kodu Miry (`assets/main.js`, `assets/scene.js`): stała warstwa zdjęć, rozdziały tekstu wskazują kadr (`data-view`), pozycja przewijania wyznacza ciągły indeks kadru.
+
+- Rozdział trzyma swój kadr od chwili, gdy jego góra mija 65% ekranu, do chwili, gdy jego dół mija 85% ekranu. Między rozdziałami następny kadr przenika poprzedni na odcinku pół ekranu przewijania (krzywa ease-in-out cubic).
+- Indeks dąży do celu z bezwładnością 11% na klatkę (niezależnie od liczby klatek na sekundę); zatrzymanie w połowie zostawia oba kadry, przewijanie w górę działa symetrycznie.
+- Kadr na ekranie powoli się przybliża (skala 1,04 → 1,09) i przesuwa o 1,5% w swoim kierunku. Tylko `opacity` i `transform`; pętla `requestAnimationFrame` działa tylko, gdy obraz się zmienia.
+- Kolejne zdjęcia pobierają się 1,2 s po wczytaniu strony (pierwsze ma `fetchpriority="high"`).
+- Telefon i tablet (< 64rem): jeden kadr nad tytułem, bez sceny. `prefers-reduced-motion`: bez przybliżania i przesuwania, przejście bez bezwładności.
+- **Nowe zdjęcia** (np. gabinet): wpis w `stageViews` i numer w `HOME_VIEW` (`lib/home-stage.ts`). Tylko prawdziwe zdjęcia, bez ludzi poza właścicielem, bez stocku i AI.
