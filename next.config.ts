@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
   // request detected from ...e2b.app" - zablokuj dokładnie ten przypadek.
   allowedDevOrigins: ['*.e2b.app'],
   experimental: { cpus: 1, cssChunking: false },
+  // Build produkcyjny bez trwalego cache webpacka (.next/cache/webpack).
+  // Na Windows ten cache psul sie miedzy buildami i `npm run build` padal
+  // z "WasmHash._updateWithBuffer ... reading 'length'" (FileSystemInfo
+  // czytal z cache wpis bez hasha). Strona jest mala, pelny build trwa
+  // tyle samo, a kazdy build startuje od czystego stanu.
+  webpack(config, { dev }) {
+    if (!dev) config.cache = false;
+    return config;
+  },
 };
 
 export default function configForPhase(phase: string) {
