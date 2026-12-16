@@ -1,0 +1,4910 @@
+{
+ "/admin/kalendarz/": {
+  "title": "Panel kalendarza",
+  "description": "",
+  "canonical": "",
+  "noindex": true,
+  "h1": [
+   "Panel kalendarza"
+  ],
+  "schemas": [
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/baza-wiedzy/": {
+  "title": "Baza wiedzy psychologicznej | Grzegorz Plebaniak",
+  "description": "Artykuły o psychologii i psychoterapii, słownik pojęć i informacje dla pacjentów. Sprawdź, gdzie znaleźć wyjaśnienie lub przygotować się do wizyty.",
+  "canonical": "https://psychologplebaniak.pl/baza-wiedzy/",
+  "noindex": false,
+  "h1": [
+   "Baza wiedzy psychologicznej"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollectionPage",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/adhd-a-borderline-u-doroslych/": {
+  "title": "ADHD a borderline u dorosłych: co może je przypominać?",
+  "description": "Impulsywność i intensywne emocje mogą występować w ADHD i borderline. Jak historia trudności i ich kontekst pomagają w ocenie różnicowej?",
+  "canonical": "https://psychologplebaniak.pl/blog/adhd-a-borderline-u-doroslych/",
+  "noindex": false,
+  "h1": [
+   "ADHD a borderline u dorosłych: podobieństwa i różnice"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/blog/adhd-u-doroslych/": {
+  "title": "ADHD u dorosłych: uwaga, czas i codzienne zadania",
+  "description": "Jak ADHD może wyglądać w dorosłym życiu i dlaczego sam kłopot z koncentracją nie wystarcza do rozpoznania? Przykłady oraz wskazówki, co warto obserwować.",
+  "canonical": "https://psychologplebaniak.pl/blog/adhd-u-doroslych/",
+  "noindex": false,
+  "h1": [
+   "ADHD u dorosłych: kiedy kłopot z uwagą jest częścią większego wzorca?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/blog/cechy-borderline-a-zaburzenie-osobowosci/": {
+  "title": "Czy można mieć cechy borderline bez zaburzenia osobowości?",
+  "description": "Czym różnią się pojedyncze doświadczenia, utrwalone cechy i rozpoznanie kliniczne? Co psycholog bierze pod uwagę poza nasileniem emocji?",
+  "canonical": "https://psychologplebaniak.pl/blog/cechy-borderline-a-zaburzenie-osobowosci/",
+  "noindex": false,
+  "h1": [
+   "Czy można mieć cechy borderline bez zaburzenia osobowości?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/czy-mozna-zloscic-sie-na-psychoterapeute/": {
+  "title": "Czy można złościć się na psychoterapeutę?",
+  "description": "Jak powiedzieć o złości, niezrozumieniu lub przekroczeniu granicy podczas terapii? Kiedy rozmowa o relacji jest pomocna, a kiedy szukać wsparcia poza nią?",
+  "canonical": "https://psychologplebaniak.pl/blog/czy-mozna-zloscic-sie-na-psychoterapeute/",
+  "noindex": false,
+  "h1": [
+   "Czy można złościć się na psychoterapeutę?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/blog/czy-przeszlosc-ma-znaczenie/": {
+  "title": "Powracanie do przeszłości: czy dzieciństwo wpływa na dziś?",
+  "description": "Dlaczego wracamy pamięcią do dawnych zdarzeń i czy dzieciństwo wpływa na dzisiejsze emocje i relacje? Jak psychoterapia łączy przeszłość z teraźniejszością.",
+  "canonical": "https://psychologplebaniak.pl/blog/czy-przeszlosc-ma-znaczenie/",
+  "noindex": false,
+  "h1": [
+   "Czy przeszłość naprawdę ma aż takie znaczenie?"
+  ],
+  "schemas": [
+   "Answer",
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/dlaczego-sama-swiadomosc-nie-wystarcza/": {
+  "title": "Dlaczego sama świadomość nie wystarcza?",
+  "description": "Dlaczego rozumienie problemu nie zawsze zmienia sposób reagowania? O roli emocji, powtórzeń i relacji w pracy podczas psychoterapii psychodynamicznej.",
+  "canonical": "https://psychologplebaniak.pl/blog/dlaczego-sama-swiadomosc-nie-wystarcza/",
+  "noindex": false,
+  "h1": [
+   "Dlaczego sama świadomość nie wystarcza?"
+  ],
+  "schemas": [
+   "Answer",
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/dlaczego-wybieram-podobnych-partnerow/": {
+  "title": "Wybieranie podobnych partnerów: dlaczego się powtarza?",
+  "description": "Dlaczego wybieramy podobnych partnerów? O powtarzających się wzorcach w relacjach, granicach badań i pytaniach, które można omówić podczas konsultacji.",
+  "canonical": "https://psychologplebaniak.pl/blog/dlaczego-wybieram-podobnych-partnerow/",
+  "noindex": false,
+  "h1": [
+   "Dlaczego ciągle wybieram podobnych partnerów?"
+  ],
+  "schemas": [
+   "Answer",
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/blog/": {
+  "title": "Blog o psychologii i psychoterapii | Grzegorz Plebaniak",
+  "description": "Artykuły o emocjach, relacjach, psychoterapii psychodynamicznej i diagnozie. Znajdź informacje o poczuciu własnej wartości, samotności i ADHD.",
+  "canonical": "https://psychologplebaniak.pl/blog/",
+  "noindex": false,
+  "h1": [
+   "Artykuły o psychologii i psychoterapii"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 61
+ },
+ "/blog/jak-przygotowac-sie-do-diagnozy-adhd/": {
+  "title": "Jak przygotować się do diagnozy ADHD u dorosłych?",
+  "description": "Co warto zapisać przed oceną ADHD, jak przypomnieć sobie dzieciństwo i co zrobić, gdy brakuje dokumentów? Praktyczny poradnik bez testu do samodiagnozy.",
+  "canonical": "https://psychologplebaniak.pl/blog/jak-przygotowac-sie-do-diagnozy-adhd/",
+  "noindex": false,
+  "h1": [
+   "Jak przygotować się do diagnozy ADHD u dorosłych?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/blog/jak-rozpoznac-postepy-w-psychoterapii/": {
+  "title": "Jak rozpoznać postępy w psychoterapii?",
+  "description": "Jak zauważyć zmianę w codziennym życiu, wracać do celów terapii i porozmawiać o poczuciu, że nic się nie zmienia?",
+  "canonical": "https://psychologplebaniak.pl/blog/jak-rozpoznac-postepy-w-psychoterapii/",
+  "noindex": false,
+  "h1": [
+   "Jak rozpoznać postępy w psychoterapii?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/jak-wybrac-psychoterapeute/": {
+  "title": "Jak wybrać psychoterapeutę?",
+  "description": "Jak wybrać psychoterapeutę i o co zapytać podczas konsultacji? W tekście omawiam wykształcenie, szkolenie, superwizję i zasady regularnych spotkań.",
+  "canonical": "https://psychologplebaniak.pl/blog/jak-wybrac-psychoterapeute/",
+  "noindex": false,
+  "h1": [
+   "Jak wybrać psychoterapeutę? Praktyczny przewodnik"
+  ],
+  "schemas": [
+   "Answer",
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/blog/jak-zachecic-bliska-osobe-do-terapii/": {
+  "title": "Jak zachęcić bliską osobę do terapii i kiedy nie naciskać?",
+  "description": "Jak rozmawiać z partnerem, rodzicem lub przyjacielem o psychoterapii, czego unikać i co robić, gdy ktoś odmawia. Kiedy szukać pilnej pomocy bez czekania.",
+  "canonical": "https://psychologplebaniak.pl/blog/jak-zachecic-bliska-osobe-do-terapii/",
+  "noindex": false,
+  "h1": [
+   "Jak zachęcić bliską osobę do terapii i kiedy nie naciskać?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/blog/jak-zakonczyc-psychoterapie/": {
+  "title": "Jak zakończyć psychoterapię i powiedzieć o tym terapeucie?",
+  "description": "Skąd wiadomo, że to dobry moment na zakończenie terapii, jak powiedzieć o tym terapeucie i dlaczego warto pożegnać się na sesji, a nie wiadomością.",
+  "canonical": "https://psychologplebaniak.pl/blog/jak-zakonczyc-psychoterapie/",
+  "noindex": false,
+  "h1": [
+   "Jak zakończyć psychoterapię?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/blog/myslenie-czarno-biale-w-relacjach/": {
+  "title": "Myślenie czarno-białe w relacjach: od zachwytu do zawodu",
+  "description": "Dlaczego ktoś raz wydaje się idealny, a po jednym zawodzie zupełnie zły? O myśleniu czarno-białym w relacjach, idealizacji, dewaluacji i rozszczepieniu.",
+  "canonical": "https://psychologplebaniak.pl/blog/myslenie-czarno-biale-w-relacjach/",
+  "noindex": false,
+  "h1": [
+   "Myślenie czarno-białe w relacjach: od zachwytu do rozczarowania"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 47
+ },
+ "/blog/narcyzm-wrazliwy/": {
+  "title": "Narcyzm wrażliwy (ukryty): cechy i wpływ na związek",
+  "description": "Jak rozpoznać narcyzm wrażliwy, zwany też ukrytym? Nadwrażliwość na krytykę, wstyd, porównywanie się i lęk przed bliskością. To opis, nie diagnoza.",
+  "canonical": "https://psychologplebaniak.pl/blog/narcyzm-wrazliwy/",
+  "noindex": false,
+  "h1": [
+   "Narcyzm wrażliwy: czym jest i jak może wpływać na relacje?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/o-czym-mowic-na-terapii/": {
+  "title": "O czym mówić na terapii, gdy nie wiadomo, od czego zacząć?",
+  "description": "Pustka w głowie przed sesją, temat, który wydaje się zbyt błahy albo zbyt wstydliwy. O czym można mówić na terapii i dlaczego nie trzeba mieć planu rozmowy.",
+  "canonical": "https://psychologplebaniak.pl/blog/o-czym-mowic-na-terapii/",
+  "noindex": false,
+  "h1": [
+   "O czym mówić na terapii, gdy nie wiadomo, od czego zacząć?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/blog/pierwsze-spotkanie-mlodziez-rodzic/": {
+  "title": "Terapia młodzieży: pierwsze spotkanie z rodzicem",
+  "description": "Jak wygląda pierwsze spotkanie z nastolatkiem i rodzicem? Wyjaśniam, jak słucham obu perspektyw i o czym rozmawiamy, zanim ustalimy dalsze zasady pracy.",
+  "canonical": "https://psychologplebaniak.pl/blog/pierwsze-spotkanie-mlodziez-rodzic/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia młodzieży - pierwsze spotkanie i rola rodzica"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/blog/poczucie-wlasnej-wartosci/": {
+  "title": "Poczucie własnej wartości: skąd się biorą wahania?",
+  "description": "Czym poczucie własnej wartości różni się od samooceny i pewności siebie? O tym, jak na sposób widzenia siebie wpływają relacje, krytyka i osiągnięcia.",
+  "canonical": "https://psychologplebaniak.pl/blog/poczucie-wlasnej-wartosci/",
+  "noindex": false,
+  "h1": [
+   "Poczucie własnej wartości - jak powstaje i dlaczego bywa niestabilne?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/blog/prokrastynacja/": {
+  "title": "Prokrastynacja: dlaczego odkładam ważne sprawy?",
+  "description": "Prokrastynacja rzadko wynika z lenistwa. Jak odkładanie zadań wiąże się z emocjami, lękiem przed oceną i perfekcjonizmem i kiedy warto pomyśleć o ADHD.",
+  "canonical": "https://psychologplebaniak.pl/blog/prokrastynacja/",
+  "noindex": false,
+  "h1": [
+   "Prokrastynacja: dlaczego odkładam ważne sprawy, choć wiem, że to szkodzi?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 45
+ },
+ "/blog/przerwy-w-terapii/": {
+  "title": "Przerwy w terapii: dlaczego urlop terapeuty może poruszać?",
+  "description": "Przerwa urlopowa terapeuty może budzić ulgę, złość, smutek albo obojętność. Skąd biorą się te reakcje i dlaczego warto o nich mówić na sesji.",
+  "canonical": "https://psychologplebaniak.pl/blog/przerwy-w-terapii/",
+  "noindex": false,
+  "h1": [
+   "Przerwy w terapii: dlaczego urlop terapeuty może poruszać?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie/": {
+  "title": "Terapia psychodynamiczna: pierwsze spotkanie",
+  "description": "Jak wygląda pierwsze spotkanie w terapii psychodynamicznej? Opisuję, od czego można zacząć rozmowę i czym konsultacja różni się od psychoterapii.",
+  "canonical": "https://psychologplebaniak.pl/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia psychodynamiczna - na czym polega i jak wygląda pierwsze spotkanie"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/blog/relacja-terapeutyczna-zrodlo-zmiany/": {
+  "title": "Relacja terapeutyczna jako źródło zmiany",
+  "description": "Co dzieje się w relacji z psychoterapeutą? O tym, jak podczas spotkań można dostrzec powracające wzorce, emocje i oczekiwania wobec innych osób.",
+  "canonical": "https://psychologplebaniak.pl/blog/relacja-terapeutyczna-zrodlo-zmiany/",
+  "noindex": false,
+  "h1": [
+   "Relacja terapeutyczna jako źródło zmiany"
+  ],
+  "schemas": [
+   "Answer",
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebSite"
+  ],
+  "internalLinks": 45
+ },
+ "/blog/samotnosc/": {
+  "title": "Samotność: skąd się bierze i co może pomóc?",
+  "description": "Czym samotność różni się od przebywania w pojedynkę? O samotności emocjonalnej, bliskości w związku i o tym, kiedy warto rozważyć rozmowę z psychologiem.",
+  "canonical": "https://psychologplebaniak.pl/blog/samotnosc/",
+  "noindex": false,
+  "h1": [
+   "Samotność - skąd się bierze i dlaczego można czuć się samotnym wśród ludzi?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/blog/tfp-dla-kogo/": {
+  "title": "TFP w praktyce: dla kogo jest to podejście?",
+  "description": "Czym jest TFP i dlaczego w tej metodzie ważna jest relacja z terapeutą? Wyjaśniam na przykładzie, co badamy i jak rozmawiamy o wyborze formy terapii.",
+  "canonical": "https://psychologplebaniak.pl/blog/tfp-dla-kogo/",
+  "noindex": false,
+  "h1": [
+   "TFP - czym jest i dla kogo jest to podejście?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/blog/uczucia-wobec-terapeuty/": {
+  "title": "Przywiązanie i zakochanie w terapeucie: czy to normalne?",
+  "description": "Skąd biorą się silne uczucia wobec terapeuty, jak o nich powiedzieć na sesji i gdzie jest granica, której terapeuta nie przekracza. Także o zakochaniu.",
+  "canonical": "https://psychologplebaniak.pl/blog/uczucia-wobec-terapeuty/",
+  "noindex": false,
+  "h1": [
+   "Przywiązanie, zakochanie, tęsknota: uczucia wobec terapeuty"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/blog/zazdrosc-w-zwiazku/": {
+  "title": "Zazdrość w związku: kiedy staje się problemem?",
+  "description": "Zazdrość jest zwykłą emocją, ale może zamienić się w podejrzenia i kontrolę. Skąd się bierze, czym różni się od zawiści i kiedy staje się problemem.",
+  "canonical": "https://psychologplebaniak.pl/blog/zazdrosc-w-zwiazku/",
+  "noindex": false,
+  "h1": [
+   "Zazdrość w związku: kiedy chroni relację, a kiedy ją niszczy?"
+  ],
+  "schemas": [
+   "BlogPosting",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 46
+ },
+ "/cennik/": {
+  "title": "Cennik psychologa we Wrocławiu | Grzegorz Plebaniak",
+  "description": "Konsultacja i sesja psychoterapii kosztują po 200 zł za 50 minut. Sprawdź też koszt diagnozy ADHD i bezpłatną 15-minutową rozmowę organizacyjną.",
+  "canonical": "https://psychologplebaniak.pl/cennik/",
+  "noindex": false,
+  "h1": [
+   "Cennik konsultacji, psychoterapii i diagnozy"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OfferCatalog",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/diagnoza-adhd-wroclaw/": {
+  "title": "Diagnoza ADHD Wrocław | Grzegorz Plebaniak",
+  "description": "Diagnoza ADHD we Wrocławiu: 750 zł, 3 spotkania po 50 minut, dla dorosłych i młodzieży od 15. roku życia. Pierwsza konsultacja w cenie.",
+  "canonical": "https://psychologplebaniak.pl/diagnoza-adhd-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Diagnoza ADHD we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 44
+ },
+ "/diagnoza-osobowosci-wroclaw/": {
+  "title": "Diagnoza osobowości Wrocław | Grzegorz Plebaniak",
+  "description": "Prowadzę diagnozę osobowości we Wrocławiu. Wyjaśniam, jak ocena obrazu siebie, tożsamości, emocji i relacji różni się od rozpoznania zaburzenia osobowości.",
+  "canonical": "https://psychologplebaniak.pl/diagnoza-osobowosci-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Diagnoza osobowości we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 52
+ },
+ "/diagnoza-psychologiczna-wroclaw/": {
+  "title": "Diagnoza psychologiczna Wrocław | Grzegorz Plebaniak",
+  "description": "Sprawdź, jak przebiega diagnoza psychologiczna we Wrocławiu, od czego zacząć i jak omawiam wyniki. Osobno opisane są ścieżki oceny ADHD i osobowości.",
+  "canonical": "https://psychologplebaniak.pl/diagnoza-psychologiczna-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Diagnoza psychologiczna we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/faq/": {
+  "title": "Pytania przed pierwszą wizytą | Grzegorz Plebaniak",
+  "description": "Odpowiedzi na pytania o pierwszą konsultację, ceny, spotkania online i z młodzieżą. Sprawdź też, jak umówić krótką rozmowę organizacyjną.",
+  "canonical": "https://psychologplebaniak.pl/faq/",
+  "noindex": false,
+  "h1": [
+   "Najczęstsze pytania o psychoterapię"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/gabinet-wroclaw/": {
+  "title": "Gabinet psychologiczny Wrocław – dojazd | Plebaniak",
+  "description": "Adres gabinetu Grzegorza Plebaniaka we Wrocławiu. Sprawdź, jak trafić do oficyny Centrum Równowagi i jak otworzyć mapę dojazdu.",
+  "canonical": "https://psychologplebaniak.pl/gabinet-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Gabinet we Wrocławiu"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/": {
+  "title": "Psycholog Wrocław i online | Grzegorz Plebaniak",
+  "description": "Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15 lat. Gabinet we Wrocławiu lub online, bez skierowania.",
+  "canonical": "https://psychologplebaniak.pl/",
+  "noindex": false,
+  "h1": [
+   "Psycholog we Wrocławiu"
+  ],
+  "schemas": [
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/informacje-dla-pacjentow/": {
+  "title": "Informacje dla pacjentów | Grzegorz Plebaniak",
+  "description": "Dowiedz się, jak przygotować się do pierwszej wizyty, jak umówić spotkanie we Wrocławiu lub online i jak wyglądają zasady współpracy w gabinecie.",
+  "canonical": "https://psychologplebaniak.pl/informacje-dla-pacjentow/",
+  "noindex": false,
+  "h1": [
+   "Informacje dla pacjentów"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollectionPage",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/jaka-forme-pomocy-wybrac/": {
+  "title": "Jaką formę pomocy psychologicznej wybrać?",
+  "description": "Porównaj cele i przebieg konsultacji, poradnictwa, trzech obszarów diagnozy, psychoedukacji i psychoterapii. Sprawdź, od czego można zacząć.",
+  "canonical": "https://psychologplebaniak.pl/jaka-forme-pomocy-wybrac/",
+  "noindex": false,
+  "h1": [
+   "Jaką formę pomocy psychologicznej wybrać?"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/jakiej-pomocy-potrzebuje/": {
+  "title": "Nie wiem, jakiej pomocy potrzebuję",
+  "description": "Przewodnik po stronach gabinetu pomaga odróżnić konsultację, ocenę psychologiczną, psychoedukację i psychoterapię. Nie pyta o dane ani o objawy.",
+  "canonical": "https://psychologplebaniak.pl/jakiej-pomocy-potrzebuje/",
+  "noindex": false,
+  "h1": [
+   "Nie wiem, jakiej pomocy potrzebuję"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/kiedy-zglosic-sie-na-terapie/": {
+  "title": "W czym pomagam? | Grzegorz Plebaniak",
+  "description": "Trudności w relacjach, lęk, obniżony nastrój lub silne emocje. Sprawdź, z czym można zgłosić się na konsultację psychologiczną we Wrocławiu lub online.",
+  "canonical": "https://psychologplebaniak.pl/kiedy-zglosic-sie-na-terapie/",
+  "noindex": false,
+  "h1": [
+   "W czym mogę pomóc?"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 111
+ },
+ "/konsultacja-diagnostyczna-wroclaw/": {
+  "title": "Konsultacja diagnostyczna – zakres i dalsze kroki",
+  "description": "Czym różni się rozpoznawanie trudności podczas rozmowy z psychologiem od formalnej diagnozy? Wyjaśniam zakres konsultacji i kiedy poszukać specjalisty.",
+  "canonical": "https://psychologplebaniak.pl/konsultacja-diagnostyczna-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Konsultacja diagnostyczna"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/konsultacja-dotyczaca-wyboru-psychoterapii/": {
+  "title": "Konsultacja dotycząca wyboru psychoterapii",
+  "description": "Nie trzeba znać nurtu terapii przed pierwszym spotkaniem. Sprawdź, o co zapytać podczas konsultacji i jak omówić oczekiwania oraz możliwe formy pomocy.",
+  "canonical": "https://psychologplebaniak.pl/konsultacja-dotyczaca-wyboru-psychoterapii/",
+  "noindex": false,
+  "h1": [
+   "Konsultacja dotycząca wyboru psychoterapii"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/konsultacja-psychologiczna-dla-rodzicow/": {
+  "title": "Konsultacja dla rodziców | Rozmowa o nastolatku",
+  "description": "Jak przygotować się do rozmowy z psychologiem o emocjach i trudnościach nastolatka? Zobacz, co omówić i czym konsultacja różni się od terapii rodzinnej.",
+  "canonical": "https://psychologplebaniak.pl/konsultacja-psychologiczna-dla-rodzicow/",
+  "noindex": false,
+  "h1": [
+   "Konsultacja dla rodziców"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/konsultacja-psychologiczna-problemy-w-relacjach/": {
+  "title": "Konsultacja psychologiczna a trudności w relacjach",
+  "description": "Co można omówić na indywidualnej konsultacji, gdy trudno o bliskość, powracają konflikty lub pojawia się samotność? To nie oferta terapii dla par.",
+  "canonical": "https://psychologplebaniak.pl/konsultacja-psychologiczna-problemy-w-relacjach/",
+  "noindex": false,
+  "h1": [
+   "Konsultacja dotycząca trudności w relacjach"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/konsultacje-psychologiczne-online/": {
+  "title": "Konsultacje psychologiczne online | Jak się przygotować?",
+  "description": "Konsultacje psychologiczne online dla dorosłych i młodzieży od 15. roku życia. Sprawdź, jak zapewnić prywatność i kiedy rozważyć wizytę w gabinecie.",
+  "canonical": "https://psychologplebaniak.pl/konsultacje-psychologiczne-online/",
+  "noindex": false,
+  "h1": [
+   "Konsultacje psychologiczne online"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/konsultacje-psychologiczne-wroclaw/": {
+  "title": "Konsultacje psychologiczne Wrocław | Grzegorz Plebaniak",
+  "description": "Jak wygląda pierwsza konsultacja? Pomagam rozpoznać bieżące trudności i ustalić dalsze kroki. Wrocław i online. 200 zł za 50 minut, rezerwacja online.",
+  "canonical": "https://psychologplebaniak.pl/konsultacje-psychologiczne-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Konsultacje psychologiczne we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/kontakt/": {
+  "title": "Kontakt i rezerwacja – psycholog Wrocław | Plebaniak",
+  "description": "Adres gabinetu, telefon i e-mail. Konsultację można zarezerwować w kalendarzu online, a bezpłatną 15-minutową rozmowę przez SMS lub e-mail.",
+  "canonical": "https://psychologplebaniak.pl/kontakt/",
+  "noindex": false,
+  "h1": [
+   "Kontakt i rezerwacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/o-mnie/": {
+  "title": "O mnie – psycholog we Wrocławiu | Grzegorz Plebaniak",
+  "description": "Grzegorz Plebaniak, psycholog i psychoterapeuta w trakcie szkolenia. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.",
+  "canonical": "https://psychologplebaniak.pl/o-mnie/",
+  "noindex": false,
+  "h1": [
+   "Grzegorz Plebaniak"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/oferta/": {
+  "title": "Oferta psychologa we Wrocławiu | Grzegorz Plebaniak",
+  "description": "Sprawdź zakres konsultacji psychologicznych, psychoterapii psychodynamicznej i diagnostyki. Zobacz, jak wybrać pierwsze spotkanie i umówić wizytę.",
+  "canonical": "https://psychologplebaniak.pl/oferta/",
+  "noindex": false,
+  "h1": [
+   "Oferta gabinetu psychologicznego i psychoterapeutycznego"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/polityka-prywatnosci/": {
+  "title": "Polityka prywatności i cookies | Plebaniak",
+  "description": "Zasady przetwarzania danych w gabinecie Grzegorza Plebaniaka: kontakt, odbiorcy danych, pliki cookies, prawa osób i kontakt w sprawach prywatności.",
+  "canonical": "https://psychologplebaniak.pl/polityka-prywatnosci/",
+  "noindex": false,
+  "h1": [
+   "Polityka prywatności"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/pomoc-w-kryzysie/": {
+  "title": "Pilna pomoc w kryzysie psychicznym",
+  "description": "Numery i miejsca pilnej pomocy w Polsce przy zagrożeniu życia lub zdrowia oraz w kryzysie psychicznym. Gabinet nie prowadzi całodobowej pomocy ratunkowej.",
+  "canonical": "https://psychologplebaniak.pl/pomoc-w-kryzysie/",
+  "noindex": false,
+  "h1": [
+   "Pilna pomoc w kryzysie psychicznym"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/poradnictwo-psychologiczne-wroclaw/": {
+  "title": "Poradnictwo psychologiczne – czym jest wsparcie?",
+  "description": "Czym jest poradnictwo psychologiczne i kiedy może pomóc w decyzji lub zmianie życiowej? Wyjaśniam, czym różni się od konsultacji i psychoterapii.",
+  "canonical": "https://psychologplebaniak.pl/poradnictwo-psychologiczne-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Poradnictwo psychologiczne"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/psychoedukacja-adhd/": {
+  "title": "Psychoedukacja ADHD we Wrocławiu | Indywidualnie",
+  "description": "Indywidualna psychoedukacja ADHD we Wrocławiu: uwaga, organizacja i emocje. Poznaj różnicę między psychoedukacją, diagnozą oraz leczeniem farmakologicznym.",
+  "canonical": "https://psychologplebaniak.pl/psychoedukacja-adhd/",
+  "noindex": false,
+  "h1": [
+   "Psychoedukacja ADHD"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/psychoedukacja/": {
+  "title": "Psychoedukacja indywidualna we Wrocławiu",
+  "description": "Indywidualna psychoedukacja we Wrocławiu: emocje, stres, samoocena i relacje. Sprawdź, czym różni się od poradnictwa, diagnozy i regularnej psychoterapii.",
+  "canonical": "https://psychologplebaniak.pl/psychoedukacja/",
+  "noindex": false,
+  "h1": [
+   "Psychoedukacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/psycholog-wroclaw/": {
+  "title": "Usługi psychologiczne we Wrocławiu | Grzegorz Plebaniak",
+  "description": "Prywatny gabinet psychologa we Wrocławiu. Poznaj dostępne konsultacje, diagnostykę psychologiczną i indywidualną psychoedukację oraz zasady kontaktu.",
+  "canonical": "https://psychologplebaniak.pl/psycholog-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Usługi psychologiczne we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/psychoterapeuta-wroclaw/": {
+  "title": "Psychoterapeuta we Wrocławiu | Grzegorz Plebaniak",
+  "description": "Jak zaczyna się psychoterapia we Wrocławiu lub online? Poznaj zasady pracy, rolę konsultacji oraz miejsce podejścia TFP w psychoterapii psychodynamicznej.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapeuta-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapeuta we Wrocławiu"
+  ],
+  "schemas": [
+   "Answer",
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "FAQPage",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Question",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/psychoterapia-dorosli/": {
+  "title": "Psychoterapia dla dorosłych – Wrocław i online | Plebaniak",
+  "description": "Z czym dorośli zgłaszają się na psychoterapię i jak zaczynamy? Konsultacje, regularne spotkania psychodynamiczne i zasady pracy we Wrocławiu oraz online.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapia-dorosli/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia i konsultacje dla dorosłych"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/psychoterapia-indywidualna-wroclaw/": {
+  "title": "Psychoterapia indywidualna Wrocław | Grzegorz Plebaniak",
+  "description": "Psychoterapia indywidualna dla dorosłych i młodzieży od 15. roku życia. Sprawdź przebieg konsultacji, zasady spotkań i stawkę we Wrocławiu oraz online.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapia-indywidualna-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia indywidualna we Wrocławiu"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
+  "title": "Psycholog dla młodzieży we Wrocławiu | Od 15. roku życia",
+  "description": "Psychoterapia młodzieży od 15. roku życia we Wrocławiu i online. Wyjaśniam, jak wygląda pierwsza konsultacja z rodzicem i jak ustalamy dalszą współpracę.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapia-mlodziezy-od-15-roku-zycia/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia młodzieży od 15. roku życia"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/psychoterapia-online/": {
+  "title": "Psychoterapia online | Grzegorz Plebaniak",
+  "description": "Sprawdź, jak wyglądają konsultacje i psychoterapia psychodynamiczna online, czego potrzeba do spotkania i jak ustalamy, czy ta forma jest odpowiednia.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapia-online/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia online"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/psychoterapia-psychodynamiczna-wroclaw/": {
+  "title": "Psychoterapia psychodynamiczna Wrocław | Plebaniak",
+  "description": "Dowiedz się, na czym polega psychoterapia psychodynamiczna, jak pracuję z emocjami i relacjami oraz jak zacząć. Spotkania we Wrocławiu i online.",
+  "canonical": "https://psychologplebaniak.pl/psychoterapia-psychodynamiczna-wroclaw/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia psychodynamiczna we Wrocławiu"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/rezerwacja/": {
+  "title": "Umów konsultację psychologiczną – wolne terminy | Plebaniak",
+  "description": "Wolne terminy konsultacji psychologicznej we Wrocławiu lub online (200 zł, 50 min) i bezpłatnej 15-minutowej rozmowy telefonicznej. Rezerwacja od razu.",
+  "canonical": "https://psychologplebaniak.pl/rezerwacja/",
+  "noindex": false,
+  "h1": [
+   "Umów termin"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "Offer",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "Service",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 36
+ },
+ "/slownik-psychologiczny/acting-out/": {
+  "title": "Acting out | Słownik psychologiczny",
+  "description": "Wyrażanie napięcia lub konfliktu poprzez działanie, zanim można je dostrzec i omówić. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/acting-out/",
+  "noindex": false,
+  "h1": [
+   "Acting out"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/adhd/": {
+  "title": "ADHD | Słownik psychologiczny",
+  "description": "Zaburzenie neurorozwojowe związane z utrzymującymi się trudnościami z uwagą lub nadmierną aktywnością i impulsywnością, które wpływają na funkcjonowanie.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/adhd/",
+  "noindex": false,
+  "h1": [
+   "ADHD"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/slownik-psychologiczny/agresja-posrednia/": {
+  "title": "Agresja pośrednia | Słownik psychologiczny",
+  "description": "Zachowanie ukierunkowane na skrzywdzenie kogoś bez bezpośredniej konfrontacji, np. przez inne osoby. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/agresja-posrednia/",
+  "noindex": false,
+  "h1": [
+   "Agresja pośrednia"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/agresja-proaktywna/": {
+  "title": "Agresja proaktywna | Słownik psychologiczny",
+  "description": "Zachowanie krzywdzące inicjowane w celu uzyskania przewagi lub innej korzyści. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/agresja-proaktywna/",
+  "noindex": false,
+  "h1": [
+   "Agresja proaktywna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/agresja-reaktywna/": {
+  "title": "Agresja reaktywna | Słownik psychologiczny",
+  "description": "Zachowanie krzywdzące podejmowane w odpowiedzi na spostrzeganą prowokację lub zagrożenie. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/agresja-reaktywna/",
+  "noindex": false,
+  "h1": [
+   "Agresja reaktywna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/agresja/": {
+  "title": "Agresja | Słownik psychologiczny",
+  "description": "W psychologii ogólnej agresja oznacza zachowanie podejmowane z zamiarem wyrządzenia krzywdy. W teorii Kernberga termin obejmuje również organizację afektów…",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/agresja/",
+  "noindex": false,
+  "h1": [
+   "Agresja – czym jest w psychologii i psychoterapii psychodynamicznej?"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 49
+ },
+ "/slownik-psychologiczny/badanie-przesiewowe/": {
+  "title": "Badanie przesiewowe | Słownik psychologiczny",
+  "description": "Wstępna ocena służąca rozpoznaniu, czy warto rozważyć pełniejszą diagnostykę. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/badanie-przesiewowe/",
+  "noindex": false,
+  "h1": [
+   "Badanie przesiewowe"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/dewaluacja/": {
+  "title": "Dewaluacja | Słownik psychologiczny",
+  "description": "Skrajne obniżenie wartości przypisywanej sobie lub innej osobie, przy pominięciu bardziej złożonego obrazu. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/dewaluacja/",
+  "noindex": false,
+  "h1": [
+   "Dewaluacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/diada-relacji-z-obiektem/": {
+  "title": "Diada relacji z obiektem | Słownik psychologiczny",
+  "description": "W TFP: powiązane reprezentacje siebie i drugiej osoby połączone dominującym afektem. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/diada-relacji-z-obiektem/",
+  "noindex": false,
+  "h1": [
+   "Diada relacji z obiektem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/diagnoza-roznicowa/": {
+  "title": "Diagnoza różnicowa | Słownik psychologiczny",
+  "description": "Porównywanie prawdopodobnych wyjaśnień objawów i trudności. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/diagnoza-roznicowa/",
+  "noindex": false,
+  "h1": [
+   "Diagnoza różnicowa"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/dyfuzja-tozsamosci/": {
+  "title": "Dyfuzja tożsamości | Słownik psychologiczny",
+  "description": "W modelu Kernberga: ograniczona spójność i ciągłość obrazu siebie oraz znaczących innych. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/dyfuzja-tozsamosci/",
+  "noindex": false,
+  "h1": [
+   "Dyfuzja tożsamości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/elastycznosc-poznawcza/": {
+  "title": "Elastyczność poznawcza | Słownik psychologiczny",
+  "description": "Zdolność zmiany reguły, perspektywy lub strategii po zmianie celu albo warunków. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/elastycznosc-poznawcza/",
+  "noindex": false,
+  "h1": [
+   "Elastyczność poznawcza"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/enactment/": {
+  "title": "Enactment | Słownik psychologiczny",
+  "description": "W języku psychodynamicznym: współodgrywanie wzorca relacyjnego, który staje się widoczny w reakcjach obu uczestników spotkania.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/enactment/",
+  "noindex": false,
+  "h1": [
+   "Enactment"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/formacja-kompromisowa/": {
+  "title": "Formacja kompromisowa | Słownik psychologiczny",
+  "description": "W psychoanalizie: zmieniona postać nieświadomego dążenia, która częściowo je wyraża, a jednocześnie przed nim chroni.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/formacja-kompromisowa/",
+  "noindex": false,
+  "h1": [
+   "Formacja kompromisowa"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/frustracja/": {
+  "title": "Frustracja | Słownik psychologiczny",
+  "description": "Stan związany z przeszkodą w osiągnięciu ważnego celu lub zaspokojeniu potrzeby. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/frustracja/",
+  "noindex": false,
+  "h1": [
+   "Frustracja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/slownik-psychologiczny/funkcje-wykonawcze/": {
+  "title": "Funkcje wykonawcze | Słownik psychologiczny",
+  "description": "Procesy pozwalające kierować działaniem z myślą o celu, np. utrzymać plan, hamować reakcję i zmienić strategię.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/funkcje-wykonawcze/",
+  "noindex": false,
+  "h1": [
+   "Funkcje wykonawcze"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/slownik-psychologiczny/hamowanie-reakcji/": {
+  "title": "Hamowanie reakcji | Słownik psychologiczny",
+  "description": "Zdolność powstrzymania rozpoczętej lub dominującej reakcji, gdy nie odpowiada aktualnemu celowi. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/hamowanie-reakcji/",
+  "noindex": false,
+  "h1": [
+   "Hamowanie reakcji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/holding/": {
+  "title": "Podtrzymywanie (holding) | Słownik psychologiczny",
+  "description": "U Winnicotta: funkcja środowiska, które zapewnia ciągłość i ochronę przed nadmiarem zakłóceń. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/holding/",
+  "noindex": false,
+  "h1": [
+   "Podtrzymywanie (holding)"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/idealizacja/": {
+  "title": "Idealizacja | Słownik psychologiczny",
+  "description": "Ujęcie siebie lub drugiej osoby w nadmiernie korzystny sposób, z pominięciem informacji komplikujących ten obraz.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/idealizacja/",
+  "noindex": false,
+  "h1": [
+   "Idealizacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/identyfikacja-projekcyjna/": {
+  "title": "Identyfikacja projekcyjna | Słownik psychologiczny",
+  "description": "Pojęcie teorii relacji z obiektem opisujące przypisywanie drugiej osobie trudnego do przyjęcia aspektu własnego doświadczenia i, w części ujęć, jego…",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/identyfikacja-projekcyjna/",
+  "noindex": false,
+  "h1": [
+   "Identyfikacja projekcyjna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/": {
+  "title": "Słownik psychologiczny | Grzegorz Plebaniak",
+  "description": "Przystępne wyjaśnienia pojęć z psychologii, psychoterapii psychodynamicznej i diagnostyki. Sprawdź między innymi, czym są superwizja, TFP i przeniesienie.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/",
+  "noindex": false,
+  "h1": [
+   "Słownik psychologiczny"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollectionPage",
+   "CollegeOrUniversity",
+   "DefinedTermSet",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebSite"
+  ],
+  "internalLinks": 108
+ },
+ "/slownik-psychologiczny/intelektualizacja/": {
+  "title": "Intelektualizacja | Słownik psychologiczny",
+  "description": "Odwoływanie się do abstrakcji i analiz w sposób, który ogranicza bezpośredni kontakt z uczuciami. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/intelektualizacja/",
+  "noindex": false,
+  "h1": [
+   "Intelektualizacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/interpretacja-psychodynamiczna/": {
+  "title": "Interpretacja psychodynamiczna | Słownik psychologiczny",
+  "description": "Hipoteza łącząca znaczenie uczuć, zachowań, konfliktów lub wzorców ujawniających się w relacji. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/interpretacja-psychodynamiczna/",
+  "noindex": false,
+  "h1": [
+   "Interpretacja psychodynamiczna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/izolacja-afektu/": {
+  "title": "Izolacja afektu | Słownik psychologiczny",
+  "description": "Oddzielenie emocjonalnego tonu doświadczenia od jego treści poznawczej. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/izolacja-afektu/",
+  "noindex": false,
+  "h1": [
+   "Izolacja afektu"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/klaryfikacja/": {
+  "title": "Klaryfikacja | Słownik psychologiczny",
+  "description": "Doprecyzowanie tego, co osoba przeżywa lub opisuje, zanim sformułuje się bardziej złożoną hipotezę. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/klaryfikacja/",
+  "noindex": false,
+  "h1": [
+   "Klaryfikacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/konfrontacja-terapeutyczna/": {
+  "title": "Konfrontacja terapeutyczna | Słownik psychologiczny",
+  "description": "W TFP: zestawienie aspektów wypowiedzi lub zachowania, których związek albo rozbieżność nie są jeszcze widoczne dla rozmówcy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/konfrontacja-terapeutyczna/",
+  "noindex": false,
+  "h1": [
+   "Konfrontacja terapeutyczna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/kontenerowanie/": {
+  "title": "Kontenerowanie | Słownik psychologiczny",
+  "description": "W modelu Biona: przyjmowanie i przekształcanie trudnego do pomyślenia doświadczenia w coś, co można zacząć rozpoznawać.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/kontenerowanie/",
+  "noindex": false,
+  "h1": [
+   "Kontenerowanie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/kontrakt-terapeutyczny/": {
+  "title": "Kontrakt terapeutyczny | Słownik psychologiczny",
+  "description": "Uzgodnione ramy psychoterapii: cele, role, granice i warunki współpracy. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/kontrakt-terapeutyczny/",
+  "noindex": false,
+  "h1": [
+   "Kontrakt terapeutyczny"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/mechanizmy-obronne/": {
+  "title": "Mechanizmy obronne | Słownik psychologiczny",
+  "description": "W ujęciu psychodynamicznym są to sposoby regulowania trudnych przeżyć, często poza świadomością. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/mechanizmy-obronne/",
+  "noindex": false,
+  "h1": [
+   "Mechanizmy obronne"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/neutralnosc-techniczna/": {
+  "title": "Neutralność techniczna | Słownik psychologiczny",
+  "description": "W podejściu psychodynamicznym postawa polegająca na nieopowiadaniu się automatycznie po jednej stronie konfliktu psychicznego.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/neutralnosc-techniczna/",
+  "noindex": false,
+  "h1": [
+   "Neutralność techniczna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/obiekt-wewnetrzny/": {
+  "title": "Obiekt wewnętrzny | Słownik psychologiczny",
+  "description": "W teorii relacji z obiektem: uwewnętrzniony sposób przeżywania ważnej osoby, związany z emocjami i oczekiwaniami.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/obiekt-wewnetrzny/",
+  "noindex": false,
+  "h1": [
+   "Obiekt wewnętrzny"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/objaw-cecha-stan/": {
+  "title": "Objaw, cecha i stan | Słownik psychologiczny",
+  "description": "Trzy osie opisu: wskaźnik trudności, względnie trwała dyspozycja i aktualne przeżywanie lub funkcjonowanie. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/objaw-cecha-stan/",
+  "noindex": false,
+  "h1": [
+   "Objaw, cecha i stan"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/obrona-maniakalna/": {
+  "title": "Obrona maniakalna | Słownik psychologiczny",
+  "description": "W teorii Klein: odwracanie się od zależności, straty lub winy poprzez kontrolę, triumf lub pogardę. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/obrona-maniakalna/",
+  "noindex": false,
+  "h1": [
+   "Obrona maniakalna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/ocena-funkcjonalna/": {
+  "title": "Ocena funkcjonowania | Słownik psychologiczny",
+  "description": "Opis, jak trudność wpływa na codzienne zadania i role w różnych warunkach. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/ocena-funkcjonalna/",
+  "noindex": false,
+  "h1": [
+   "Ocena funkcjonowania"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/ocena-psychologiczna/": {
+  "title": "Ocena psychologiczna | Słownik psychologiczny",
+  "description": "Ustrukturyzowany proces zbierania i interpretowania informacji o funkcjonowaniu osoby w odpowiedzi na określone pytanie.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/ocena-psychologiczna/",
+  "noindex": false,
+  "h1": [
+   "Ocena psychologiczna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/organizacja-borderline/": {
+  "title": "Organizacja osobowości borderline | Słownik psychologiczny",
+  "description": "W modelu Kernberga poziom organizacji opisywany m.in. przez słabszą integrację tożsamości i dominację obron związanych z rozszczepieniem, przy zasadniczo…",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/organizacja-borderline/",
+  "noindex": false,
+  "h1": [
+   "Organizacja osobowości borderline"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/organizacja-neurotyczna/": {
+  "title": "Neurotyczna organizacja osobowości | Słownik psychologiczny",
+  "description": "W modelach psychodynamicznych poziom funkcjonowania zwykle wiązany ze względnie zintegrowaną tożsamością i zachowanym testowaniem rzeczywistości.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/organizacja-neurotyczna/",
+  "noindex": false,
+  "h1": [
+   "Neurotyczna organizacja osobowości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/organizacja-osobowosci/": {
+  "title": "Organizacja osobowości | Słownik psychologiczny",
+  "description": "Psychodynamiczny model opisujący sposób zorganizowania funkcjonowania osobowości. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/organizacja-osobowosci/",
+  "noindex": false,
+  "h1": [
+   "Organizacja osobowości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/organizacja-psychotyczna/": {
+  "title": "Psychotyczna organizacja osobowości | Słownik psychologiczny",
+  "description": "W modelach strukturalnych poziom, na którym szczególne trudności mogą dotyczyć m.in. różnicowania doświadczenia wewnętrznego od świata zewnętrznego.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/organizacja-psychotyczna/",
+  "noindex": false,
+  "h1": [
+   "Psychotyczna organizacja osobowości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/pamiec-robocza/": {
+  "title": "Pamięć robocza | Słownik psychologiczny",
+  "description": "Czasowe utrzymywanie informacji dostępnej do wykonania zadania, często połączone z jej przekształcaniem. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/pamiec-robocza/",
+  "noindex": false,
+  "h1": [
+   "Pamięć robocza"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/pozycja-depresyjna/": {
+  "title": "Pozycja depresyjna | Słownik psychologiczny",
+  "description": "W teorii Klein: sposób przeżywania, który pozwala widzieć tę samą osobę jako kochaną i budzącą złość. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/pozycja-depresyjna/",
+  "noindex": false,
+  "h1": [
+   "Pozycja depresyjna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/pozycja-paranoidalno-schizoidalna/": {
+  "title": "Pozycja paranoidalno-schizoidalna | Słownik psychologiczny",
+  "description": "W teorii Klein: sposób organizowania przeżyć, w którym doświadczenia dobre i złe pozostają rozdzielone, a zagrożenie lokowane jest na zewnątrz.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/pozycja-paranoidalno-schizoidalna/",
+  "noindex": false,
+  "h1": [
+   "Pozycja paranoidalno-schizoidalna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/projekcja/": {
+  "title": "Projekcja | Słownik psychologiczny",
+  "description": "Przypisywanie innej osobie przeżyć, które trudno rozpoznać jako własne. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/projekcja/",
+  "noindex": false,
+  "h1": [
+   "Projekcja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/przeciwprzeniesienie/": {
+  "title": "Przeciwprzeniesienie | Słownik psychologiczny",
+  "description": "Reakcje terapeuty wobec osoby oraz sytuacji terapeutycznej, rozumiane różnie w zależności od szkoły. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/przeciwprzeniesienie/",
+  "noindex": false,
+  "h1": [
+   "Przeciwprzeniesienie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/slownik-psychologiczny/przemieszczenie/": {
+  "title": "Przemieszczenie | Słownik psychologiczny",
+  "description": "Przeniesienie reakcji z jej pierwotnego przedmiotu na inny, łatwiejszy do zniesienia lub mniej ryzykowny. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/przemieszczenie/",
+  "noindex": false,
+  "h1": [
+   "Przemieszczenie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/przeniesienie/": {
+  "title": "Przeniesienie | Słownik psychologiczny",
+  "description": "Pojawienie się w bieżącej relacji oczekiwań, uczuć lub sposobów działania znanych z innych ważnych relacji. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/przeniesienie/",
+  "noindex": false,
+  "h1": [
+   "Przeniesienie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/psychoanaliza/": {
+  "title": "Psychoanaliza | Słownik psychologiczny",
+  "description": "Tradycja badania i leczenia psychiki zapoczątkowana przez Freuda, zwracająca szczególną uwagę na procesy nieświadome.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/psychoanaliza/",
+  "noindex": false,
+  "h1": [
+   "Psychoanaliza"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/psychologia-rozwojowa/": {
+  "title": "Psychologia rozwojowa | Słownik psychologiczny",
+  "description": "Dziedzina psychologii badająca zmiany i względną stałość funkcjonowania w ciągu życia. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/psychologia-rozwojowa/",
+  "noindex": false,
+  "h1": [
+   "Psychologia rozwojowa"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/psychopatologia/": {
+  "title": "Psychopatologia | Słownik psychologiczny",
+  "description": "Obszar wiedzy i opisu klinicznego dotyczący objawów oraz zaburzeń funkcjonowania psychicznego. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/psychopatologia/",
+  "noindex": false,
+  "h1": [
+   "Psychopatologia"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/psychoterapia-psychodynamiczna/": {
+  "title": "Psychoterapia psychodynamiczna | Słownik psychologiczny",
+  "description": "Rodzina podejść terapeutycznych badających związki między emocjami, konfliktami i powtarzającymi się wzorcami relacji.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/psychoterapia-psychodynamiczna/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia psychodynamiczna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/racjonalizacja/": {
+  "title": "Racjonalizacja | Słownik psychologiczny",
+  "description": "Nadawanie działaniu wiarygodnego wyjaśnienia, które zasłania trudniejszy do uznania motyw. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/racjonalizacja/",
+  "noindex": false,
+  "h1": [
+   "Racjonalizacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/reakcja-upozorowana/": {
+  "title": "Reakcja upozorowana | Słownik psychologiczny",
+  "description": "Przyjmowanie postawy przeciwnej wobec uczucia lub dążenia, które z trudem daje się zaakceptować. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/reakcja-upozorowana/",
+  "noindex": false,
+  "h1": [
+   "Reakcja upozorowana"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/regulacja-emocji/": {
+  "title": "Regulacja emocji | Słownik psychologiczny",
+  "description": "Procesy wpływające na przebieg, nasilenie lub wyrażanie emocji. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/regulacja-emocji/",
+  "noindex": false,
+  "h1": [
+   "Regulacja emocji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/relacja-interpersonalna/": {
+  "title": "Relacja interpersonalna | Słownik psychologiczny",
+  "description": "Więź lub względnie trwały sposób odnoszenia się do drugiej osoby. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/relacja-interpersonalna/",
+  "noindex": false,
+  "h1": [
+   "Relacja interpersonalna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/relacje-z-obiektem/": {
+  "title": "Relacje z obiektem | Słownik psychologiczny",
+  "description": "W teorii psychodynamicznej: sposoby przeżywania siebie i innych w relacji, wraz z towarzyszącymi emocjami. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/relacje-z-obiektem/",
+  "noindex": false,
+  "h1": [
+   "Relacje z obiektem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/rozszczepienie/": {
+  "title": "Rozszczepienie | Słownik psychologiczny",
+  "description": "Trudność w jednoczesnym utrzymaniu sprzecznych aspektów doświadczenia siebie lub innych osób. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/rozszczepienie/",
+  "noindex": false,
+  "h1": [
+   "Rozszczepienie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/separacja-indywiduacja/": {
+  "title": "Separacja–indywiduacja | Słownik psychologiczny",
+  "description": "W klasycznej teorii Mahler: proces różnicowania siebie od opiekuna i stopniowego kształtowania odrębności psychicznej.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/separacja-indywiduacja/",
+  "noindex": false,
+  "h1": [
+   "Separacja–indywiduacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/styl-osobowosci/": {
+  "title": "Styl osobowości | Słownik psychologiczny",
+  "description": "Charakterystyczny sposób przeżywania, interpretowania i reagowania, który sam w sobie nie oznacza zaburzenia. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/styl-osobowosci/",
+  "noindex": false,
+  "h1": [
+   "Styl osobowości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/sublimacja/": {
+  "title": "Sublimacja | Słownik psychologiczny",
+  "description": "W psychoanalizie przekształcanie impulsu w działanie znajdujące inne, możliwe do przyjęcia ujście. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/sublimacja/",
+  "noindex": false,
+  "h1": [
+   "Sublimacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/superwizja/": {
+  "title": "Superwizja | Słownik psychologiczny",
+  "description": "Superwizja to konsultacja zawodowa, podczas której psychoterapeuta omawia swoją pracę z doświadczonym superwizorem.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/superwizja/",
+  "noindex": false,
+  "h1": [
+   "Superwizja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/testowanie-rzeczywistosci/": {
+  "title": "Testowanie rzeczywistości | Słownik psychologiczny",
+  "description": "Zdolność do odróżniania doświadczeń wewnętrznych od tego, co dzieje się na zewnątrz, oraz do sprawdzania interpretacji.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/testowanie-rzeczywistosci/",
+  "noindex": false,
+  "h1": [
+   "Testowanie rzeczywistości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/tfp/": {
+  "title": "Psychoterapia skoncentrowana na przeniesieniu (TFP)",
+  "description": "Ustrukturyzowany model psychoterapii psychodynamicznej wykorzystujący analizę relacji z terapeutą do pracy nad integracją obrazu siebie i innych.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/tfp/",
+  "noindex": false,
+  "h1": [
+   "Psychoterapia skoncentrowana na przeniesieniu (TFP)"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/tlumienie/": {
+  "title": "Tłumienie | Słownik psychologiczny",
+  "description": "Świadome odłożenie uwagi poświęcanej trudnej myśli lub emocji. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/tlumienie/",
+  "noindex": false,
+  "h1": [
+   "Tłumienie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/tolerancja-frustracji/": {
+  "title": "Tolerancja frustracji | Słownik psychologiczny",
+  "description": "Zdolność pozostania w kontakcie z rozczarowaniem i rozważenia reakcji, gdy ważna potrzeba nie jest od razu zaspokojona.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/tolerancja-frustracji/",
+  "noindex": false,
+  "h1": [
+   "Tolerancja frustracji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/wrogosc/": {
+  "title": "Wrogość | Słownik psychologiczny",
+  "description": "Nieżyczliwe lub antagonistyczne nastawienie wobec osoby lub grupy. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/wrogosc/",
+  "noindex": false,
+  "h1": [
+   "Wrogość"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/wyparcie/": {
+  "title": "Wyparcie | Słownik psychologiczny",
+  "description": "W psychoanalizie nieświadome ograniczenie dostępu do psychicznie konfliktowego doświadczenia lub wyobrażenia. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/wyparcie/",
+  "noindex": false,
+  "h1": [
+   "Wyparcie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/slownik-psychologiczny/wywiad-rozwojowy/": {
+  "title": "Wywiad rozwojowy | Słownik psychologiczny",
+  "description": "Rozmowa porządkująca informacje o występowaniu trudności, zasobach i zmianach funkcjonowania na wcześniejszych etapach życia.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/wywiad-rozwojowy/",
+  "noindex": false,
+  "h1": [
+   "Wywiad rozwojowy"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/slownik-psychologiczny/zaprzeczanie/": {
+  "title": "Zaprzeczanie | Słownik psychologiczny",
+  "description": "Niedopuszczanie do uznania aspektu rzeczywistości, którego znaczenie jest trudne do przyjęcia. Wyjaśnienie pojęcia i różnice wobec podobnych terminów.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/zaprzeczanie/",
+  "noindex": false,
+  "h1": [
+   "Zaprzeczanie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/slownik-psychologiczny/zawisc/": {
+  "title": "Zawiść | Słownik psychologiczny",
+  "description": "W ujęciu Klein: bolesna reakcja na dobro przeżywane jako posiadane przez obiekt, z tendencją do jego umniejszenia lub zniszczenia.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/zawisc/",
+  "noindex": false,
+  "h1": [
+   "Zawiść"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/slownik-psychologiczny/zlosc/": {
+  "title": "Złość | Słownik psychologiczny",
+  "description": "Emocja, która może pojawić się m.in. przy przeszkodzie, poczuciu niesprawiedliwości albo naruszeniu granicy. Wyjaśnienie pojęcia i podobne terminy.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/zlosc/",
+  "noindex": false,
+  "h1": [
+   "Złość"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 43
+ },
+ "/slownik-psychologiczny/zwracanie-przeciw-sobie/": {
+  "title": "Zwrócenie przeciwko sobie | Słownik psychologiczny",
+  "description": "Hipoteza psychodynamiczna, że impuls lub wrogość wobec innej osoby znajduje wyraz w sposobie odnoszenia się do siebie.",
+  "canonical": "https://psychologplebaniak.pl/slownik-psychologiczny/zwracanie-przeciw-sobie/",
+  "noindex": false,
+  "h1": [
+   "Zwrócenie przeciwko sobie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
+  "title": "Psychoterapia TFP – na czym polega? | Grzegorz Plebaniak",
+  "description": "Czym jest terapia skoncentrowana na przeniesieniu? Dowiedz się, jak TFP wykorzystuje relację z terapeutą i jakie znaczenie ma rytm spotkań.",
+  "canonical": "https://psychologplebaniak.pl/terapia-skoncentrowana-na-przeniesieniu-tfp/",
+  "noindex": false,
+  "h1": [
+   "Terapia skoncentrowana na przeniesieniu (TFP)"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/w-czym-pomagam/asertywnosc-i-granice/": {
+  "title": "Trudności z asertywnością i stawianiem granic - konsultacja",
+  "description": "Można porozmawiać o tym, co utrudnia odmowę, wyrażenie sprzeciwu lub proszenie o zmianę, oraz o tym, jakie reakcje innych osób trzeba wziąć pod uwagę.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/asertywnosc-i-granice/",
+  "noindex": false,
+  "h1": [
+   "Trudności z asertywnością i stawianiem granic"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/borderline/": {
+  "title": "Borderline - konsultacja i psychoterapia we Wrocławiu",
+  "description": "Na konsultacji można omówić rozpoznanie borderline, dotychczasową pomoc i możliwości leczenia, w tym to, czy psychoterapia TFP odpowiada potrzebom.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/borderline/",
+  "noindex": false,
+  "h1": [
+   "Zaburzenie osobowości borderline"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/brak-satysfakcji-z-zycia/": {
+  "title": "Brak satysfakcji z życia – konsultacja psychologiczna",
+  "description": "Konsultacja, gdy życie nie daje satysfakcji mimo zachowanej zdolności do przeżywania przyjemności. O potrzebach, wartościach i ograniczeniach.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/brak-satysfakcji-z-zycia/",
+  "noindex": false,
+  "h1": [
+   "Brak satysfakcji z życia"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/budowanie-bliskich-relacji/": {
+  "title": "Trudności w budowaniu bliskich relacji – konsultacja",
+  "description": "Konsultacja indywidualna, gdy można poznawać ludzi, ale trudno pogłębić więź, rozmawiać o wzajemnych potrzebach lub pozostać w kontakcie po konflikcie.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/budowanie-bliskich-relacji/",
+  "noindex": false,
+  "h1": [
+   "Trudności w budowaniu bliskich relacji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/dda/": {
+  "title": "DDA - konsultacja po dorastaniu z problemem alkoholu",
+  "description": "Konsultacja dla osób, które dorastały w rodzinie z problemem alkoholowym. Można omówić znaczenie doświadczeń z domu dla obecnego życia, bez diagnozowania.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/dda/",
+  "noindex": false,
+  "h1": [
+   "Dorastanie w rodzinie z problemem alkoholowym (DDA)"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/depresja/": {
+  "title": "Depresja i obniżony nastrój - konsultacja we Wrocławiu",
+  "description": "Konsultacja psychologiczna we Wrocławiu przy obniżonym nastroju lub rozpoznanej depresji. O czym można porozmawiać i kiedy potrzebna jest inna pomoc?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/depresja/",
+  "noindex": false,
+  "h1": [
+   "Depresja i obniżony nastrój"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/dorastanie-i-tozsamosc/": {
+  "title": "Dorastanie i kształtowanie tożsamości – konsultacja",
+  "description": "Konsultacja od 15. roku życia o dorastaniu, przynależności i własnych wyborach. Tożsamość płciowa i orientacja seksualna nie są zaburzeniami.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/dorastanie-i-tozsamosc/",
+  "noindex": false,
+  "h1": [
+   "Dorastanie i kształtowanie tożsamości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/doswiadczenie-przemocy/": {
+  "title": "Doświadczenie przemocy - konsultacja",
+  "description": "Na konsultacji można porozmawiać o wpływie doświadczenia przemocy na emocje, zaufanie i relacje. W sytuacji zagrożenia pierwszeństwo ma bezpieczeństwo.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/doswiadczenie-przemocy/",
+  "noindex": false,
+  "h1": [
+   "Doświadczenie przemocy"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/doswiadczenie-zdrady/": {
+  "title": "Zdrada w związku – konsultacja psychologiczna Wrocław",
+  "description": "Indywidualna konsultacja po doświadczeniu zdrady. Można rozmawiać o zaufaniu, pytaniach i granicach bez nacisku na wybaczenie lub rozstanie.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/doswiadczenie-zdrady/",
+  "noindex": false,
+  "h1": [
+   "Zdrada w związku"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/impulsywnosc/": {
+  "title": "Impulsywność – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja dotycząca działań podejmowanych zanim da się ocenić ich skutki. O związku impulsywności z emocjami, frustracją i codziennymi relacjami.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/impulsywnosc/",
+  "noindex": false,
+  "h1": [
+   "Impulsywność"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/intensywne-emocje/": {
+  "title": "Intensywne emocje – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja, gdy emocje narastają szybko i trudno odzyskać równowagę. Można omówić przebieg reakcji, jej skutki i sytuacje, wymagające pilnej pomocy.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/intensywne-emocje/",
+  "noindex": false,
+  "h1": [
+   "Intensywne emocje"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/kryzys-w-zwiazku/": {
+  "title": "Kryzys w związku – konsultacja psychologiczna Wrocław",
+  "description": "Indywidualna konsultacja w kryzysie związku. Można omówić konflikt, niepewność co do przyszłości i własne potrzeby, bez terapii par lub mediacji.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/kryzys-w-zwiazku/",
+  "noindex": false,
+  "h1": [
+   "Kryzys w związku"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/kryzys-zyciowy/": {
+  "title": "Kryzys życiowy i trudne zmiany - konsultacja",
+  "description": "Konsultacja psychologiczna po stracie, rozstaniu lub innej ważnej zmianie. Rozmowa o najpilniejszych potrzebach i o tym, czy warto rozważyć dalszą pomoc.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/kryzys-zyciowy/",
+  "noindex": false,
+  "h1": [
+   "Kryzys życiowy i trudne zmiany"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/lek-przed-bliskoscia/": {
+  "title": "Lęk przed bliskością - konsultacja psychologiczna",
+  "description": "Na konsultacji można porozmawiać o sytuacjach, w których wzajemne zaangażowanie budzi napięcie, i odróżnić potrzebę przestrzeni od obawy przed bliskością.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/lek-przed-bliskoscia/",
+  "noindex": false,
+  "h1": [
+   "Lęk przed bliskością"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/lek-przed-odrzuceniem/": {
+  "title": "Lęk przed odrzuceniem - konsultacja psychologiczna",
+  "description": "Konsultacja, gdy obawa przed utratą ważnej relacji utrudnia mówienie o potrzebach. Można omówić konkretne sytuacje i to, jak wpływają na codzienne decyzje.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/lek-przed-odrzuceniem/",
+  "noindex": false,
+  "h1": [
+   "Lęk przed odrzuceniem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/lek-przed-porazka/": {
+  "title": "Lęk przed porażką – konsultacja psychologiczna Wrocław",
+  "description": "Kiedy strach przed niepowodzeniem prowadzi do rezygnacji z ważnych wyzwań, można omówić związek lęku ze wstydem, oceną i wymaganiami wobec siebie.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/lek-przed-porazka/",
+  "noindex": false,
+  "h1": [
+   "Lęk przed porażką"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/lek-spoleczny/": {
+  "title": "Lęk społeczny (fobia społeczna) - konsultacja",
+  "description": "Konsultacja, gdy obawa przed oceną utrudnia rozmowy, spotkania, naukę lub pracę. O różnicy między nieśmiałością a lękiem, który ogranicza codzienne życie.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/lek-spoleczny/",
+  "noindex": false,
+  "h1": [
+   "Lęk społeczny (fobia społeczna)"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/nadmierne-analizowanie/": {
+  "title": "Nadmierne analizowanie – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja, gdy ciągłe analizowanie rozmów lub decyzji utrudnia odpoczynek i działanie. O ruminacjach, zamartwianiu się oraz tolerowaniu niepewności.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/nadmierne-analizowanie/",
+  "noindex": false,
+  "h1": [
+   "Nadmierne analizowanie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/nadmierne-poczucie-winy/": {
+  "title": "Nadmierne poczucie winy – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja dotycząca wyrzutów sumienia po naprawieniu szkody lub przy odmowie. O różnicy między przeżywaną winą a rzeczywistą odpowiedzialnością.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/nadmierne-poczucie-winy/",
+  "noindex": false,
+  "h1": [
+   "Nadmierne poczucie winy"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/nadmierny-samokrytycyzm/": {
+  "title": "Nadmierny samokrytycyzm – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja dotycząca surowych standardów, podejścia do własnych błędów i wewnętrznych ocen, które utrudniają naukę, odpoczynek lub kończenie zadań.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/nadmierny-samokrytycyzm/",
+  "noindex": false,
+  "h1": [
+   "Nadmierny samokrytycyzm"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/nadwrazliwosc-na-krytyke/": {
+  "title": "Trudności w radzeniu sobie z krytyką – konsultacja",
+  "description": "Konsultacja, gdy informacja zwrotna wywołuje silny wstyd, złość lub potrzebę wycofania. Można omówić, co w ocenie innych okazuje się szczególnie trudne.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/nadwrazliwosc-na-krytyke/",
+  "noindex": false,
+  "h1": [
+   "Trudności w radzeniu sobie z krytyką"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/narcyzm/": {
+  "title": "Narcyzm i trudności narcystyczne – konsultacja",
+  "description": "Na konsultacji można omówić zależność samooceny od uznania, wstyd i napięcie w relacjach. Potoczne użycie słowa „narcyzm” nie jest rozpoznaniem klinicznym.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/narcyzm/",
+  "noindex": false,
+  "h1": [
+   "Narcyzm i trudności narcystyczne"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/natlok-mysli/": {
+  "title": "Natłok myśli - konsultacja psychologiczna",
+  "description": "Natłok myśli to trudność z uporządkowaniem wielu równoczesnych wątków. Konsultacja pomaga rozróżnić przeciążenie od ciągłego analizowania jednej sprawy.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/natlok-mysli/",
+  "noindex": false,
+  "h1": [
+   "Natłok myśli"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/nawiazywanie-kontaktow-spolecznych/": {
+  "title": "Trudności w nawiązywaniu znajomości – konsultacja",
+  "description": "Konsultacja przy trudnościach z nawiązywaniem znajomości. O różnicy między brakiem okazji, niepewnością na początku i trudnością z jej podtrzymaniem.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/nawiazywanie-kontaktow-spolecznych/",
+  "noindex": false,
+  "h1": [
+   "Trudności w nawiązywaniu znajomości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/niestabilna-samoocena/": {
+  "title": "Niestabilna samoocena - konsultacja psychologiczna",
+  "description": "Konsultacja przy dużych zmianach w ocenie siebie po sukcesie, krytyce lub porównaniu z innymi. O tym, jak zauważać te zmiany i ich wpływ na wybory.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/niestabilna-samoocena/",
+  "noindex": false,
+  "h1": [
+   "Niestabilna samoocena"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/niska-samoocena/": {
+  "title": "Niskie poczucie własnej wartości - konsultacja",
+  "description": "Na konsultacji można porozmawiać o surowej ocenie siebie, poczuciu, że trzeba stale udowadniać swoją wartość, oraz o wpływie samooceny na decyzje.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/niska-samoocena/",
+  "noindex": false,
+  "h1": [
+   "Niskie poczucie własnej wartości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/obraz-ciala/": {
+  "title": "Trudności związane z obrazem ciała",
+  "description": "Wstyd związany z wyglądem, porównywanie się i unikanie bliskości. Czym są trudności z obrazem ciała i kiedy warto poszukać konsultacji psychologicznej?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/obraz-ciala/",
+  "noindex": false,
+  "h1": [
+   "Trudności związane z obrazem ciała"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/odpoczynek-i-przeciazenie/": {
+  "title": "Trudności z odpoczynkiem – konsultacja psychologiczna",
+  "description": "Konsultacja, gdy mimo chwili wolnego trudno odłożyć obowiązki i odpocząć. Można porozmawiać o obciążeniach i o tym, co dzieje się po zwolnieniu tempa.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/odpoczynek-i-przeciazenie/",
+  "noindex": false,
+  "h1": [
+   "Trudności z odpoczynkiem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/perfekcjonizm/": {
+  "title": "Perfekcjonizm – konsultacja psychologiczna Wrocław",
+  "description": "Perfekcjonizm potrafi utrudniać kończenie zadań i odpoczynek. Konsultacja pozwala przyjrzeć się związkom wymagań i błędów z poczuciem własnej wartości.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/perfekcjonizm/",
+  "noindex": false,
+  "h1": [
+   "Perfekcjonizm"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/poczucie-niewystarczalnosci/": {
+  "title": "Poczucie bycia niewystarczającym – konsultacja",
+  "description": "Na konsultacji można porozmawiać o poczuciu, że nawet dobry wynik nie wystarcza, by uznać własny wysiłek lub pozwolić sobie na odpoczynek po zadaniu.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/poczucie-niewystarczalnosci/",
+  "noindex": false,
+  "h1": [
+   "Poczucie bycia niewystarczającym"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/poczucie-pustki/": {
+  "title": "Poczucie pustki i braku sensu życia - konsultacja",
+  "description": "Na konsultacji można porozmawiać o poczuciu pustki, braku satysfakcji i trudnościach z rozpoznaniem tego, co jest ważne, także gdy trudno je nazwać.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/poczucie-pustki/",
+  "noindex": false,
+  "h1": [
+   "Poczucie pustki i braku sensu życia"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/podobni-partnerzy/": {
+  "title": "Wybieranie podobnych partnerów – konsultacja psychologiczna",
+  "description": "Indywidualna konsultacja, gdy kolejne związki zaczynają się podobnie lub prowadzą do znajomych rozczarowań. O tym, co można zauważyć przed zaangażowaniem.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/podobni-partnerzy/",
+  "noindex": false,
+  "h1": [
+   "Wybieranie podobnych partnerów"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/potrzeba-akceptacji/": {
+  "title": "Zależność od akceptacji innych – konsultacja psychologiczna",
+  "description": "Konsultacja, gdy opinie innych mają większy wpływ na wybory niż własne potrzeby. O różnicy między potrzebą przynależności a stałym zabieganiem o zgodę.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/potrzeba-akceptacji/",
+  "noindex": false,
+  "h1": [
+   "Zależność od akceptacji innych"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/powracajace-wspomnienia/": {
+  "title": "Powracające wspomnienia trudnych wydarzeń – konsultacja",
+  "description": "Konsultacja o tym, kiedy wracają trudne wspomnienia i jak wpływają na codzienność. Nie trzeba opowiadać szczegółów ani odtwarzać przebiegu zdarzenia.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/powracajace-wspomnienia/",
+  "noindex": false,
+  "h1": [
+   "Powracające wspomnienia trudnych wydarzeń"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/": {
+  "title": "Powtarzające się trudności w relacjach – konsultacja",
+  "description": "Konsultacja, gdy podobne konflikty lub rozczarowania wracają w różnych relacjach. Można zobaczyć, co je łączy, a czym różnią się poszczególne sytuacje.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/",
+  "noindex": false,
+  "h1": [
+   "Powtarzające się trudności w relacjach"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/problemowe-uzywanie-substancji/": {
+  "title": "Problemowe używanie alkoholu lub innych substancji",
+  "description": "Kiedy alkohol lub inne substancje zaczynają wpływać na pracę, zdrowie i relacje? Czym różni się konsultacja psychologiczna od oceny w poradni uzależnień?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/problemowe-uzywanie-substancji/",
+  "noindex": false,
+  "h1": [
+   "Problemowe używanie alkoholu lub innych substancji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 41
+ },
+ "/w-czym-pomagam/problemy-w-relacjach/": {
+  "title": "Problemy w relacjach - psychoterapia indywidualna",
+  "description": "Konsultacja indywidualna we Wrocławiu, gdy trudno stawiać granice, mówić o potrzebach albo zrozumieć powtarzające się konflikty w bliskich relacjach.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/problemy-w-relacjach/",
+  "noindex": false,
+  "h1": [
+   "Problemy w relacjach a psychoterapia indywidualna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/radzenie-sobie-ze-zloscia/": {
+  "title": "Problemy ze złością – konsultacja psychologiczna Wrocław",
+  "description": "Na konsultacji można omówić złość, którą trudno wyrazić, albo reakcje, których skutki budzą niepokój. O różnicy między uczuciem a podjętym działaniem.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/radzenie-sobie-ze-zloscia/",
+  "noindex": false,
+  "h1": [
+   "Problemy ze złością"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/relacje-rodzinne-mlodziezy/": {
+  "title": "Problemy w relacjach rodzinnych – konsultacja psychologiczna",
+  "description": "Indywidualna pomoc dla młodzieży od 15. roku życia przy napięciu w domu, konfliktach lub zmianach rodzinnych. To nie oferta terapii rodzinnej ani mediacji.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/relacje-rodzinne-mlodziezy/",
+  "noindex": false,
+  "h1": [
+   "Problemy w relacjach rodzinnych"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/relacje-z-rowiesnikami/": {
+  "title": "Problemy w relacjach z rówieśnikami – konsultacja",
+  "description": "Konsultacja od 15. roku życia, gdy trudność dotyczy przyjaźni, wykluczenia lub miejsca w grupie. O perspektywie młodej osoby i dostępnej pomocy dorosłych.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/relacje-z-rowiesnikami/",
+  "noindex": false,
+  "h1": [
+   "Problemy w relacjach z rówieśnikami"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/rodzicielstwo/": {
+  "title": "Trudności związane z rodzicielstwem",
+  "description": "Przeciążenie opieką, poczucie winy i stawianie granic. Na czym polega indywidualna konsultacja psychologiczna dla rodzica we Wrocławiu lub online?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/rodzicielstwo/",
+  "noindex": false,
+  "h1": [
+   "Trudności związane z rodzicielstwem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/rozpoznawanie-emocji/": {
+  "title": "Trudności w rozumieniu emocji – konsultacja psychologiczna",
+  "description": "Konsultacja, gdy trudno nazwać własne emocje lub odróżnić je od siebie. Punktem wyjścia mogą być sygnały z ciała, sytuacja i to, na co ma się wtedy ochotę.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/rozpoznawanie-emocji/",
+  "noindex": false,
+  "h1": [
+   "Trudności w rozumieniu emocji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/rozstanie-i-rozwod/": {
+  "title": "Rozstanie i rozwód - konsultacja indywidualna",
+  "description": "Indywidualna konsultacja po rozstaniu lub rozwodzie. Można porozmawiać o trudnych emocjach, dalszym kontakcie z byłym partnerem i zmianach w codzienności.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/rozstanie-i-rozwod/",
+  "noindex": false,
+  "h1": [
+   "Rozstanie i rozwód"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/samoocena-mlodziezy/": {
+  "title": "Niska samoocena u młodzieży – konsultacja psychologiczna",
+  "description": "Konsultacja od 15. roku życia, gdy oceny, porównania i reakcje rówieśników przesłaniają własne zdanie o sobie. O wpływie szkoły, relacji i oczekiwań.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/samoocena-mlodziezy/",
+  "noindex": false,
+  "h1": [
+   "Niska samoocena u młodzieży"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/samotnosc-w-zwiazku/": {
+  "title": "Samotność w związku – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja indywidualna, gdy mimo bycia w związku brakuje rozmowy, wsparcia lub poczucia bycia zauważonym. Nie jest to oferta terapii par lub małżeńskiej.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/samotnosc-w-zwiazku/",
+  "noindex": false,
+  "h1": [
+   "Samotność w związku"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/samotnosc/": {
+  "title": "Samotność - konsultacja psychologiczna we Wrocławiu",
+  "description": "Można porozmawiać o samotności także wtedy, gdy wokół są ludzie. Konsultacja pozwala przyjrzeć się temu, jakiego kontaktu brakuje i co utrudnia bliskość.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/samotnosc/",
+  "noindex": false,
+  "h1": [
+   "Samotność i trudności w budowaniu bliskości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/seksualnosc-i-intymnosc/": {
+  "title": "Seksualność i intymność - konsultacja psychologiczna",
+  "description": "Bliskość, wstyd, granice i różnice w potrzebach seksualnych. Kiedy pomocna jest konsultacja psychologiczna, a kiedy warto zwrócić się do specjalisty?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/seksualnosc-i-intymnosc/",
+  "noindex": false,
+  "h1": [
+   "Seksualność i intymność"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/stabilny-obraz-siebie/": {
+  "title": "Niestabilny obraz siebie – konsultacja psychologiczna",
+  "description": "Na konsultacji można omówić poczucie, że w różnych relacjach trudno rozpoznać własne potrzeby, granice i wybory. Nie oznacza to samo w sobie rozpoznania.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/stabilny-obraz-siebie/",
+  "noindex": false,
+  "h1": [
+   "Niestabilny obraz siebie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/stres-mniejszosciowy/": {
+  "title": "Stres mniejszościowy i dyskryminacja",
+  "description": "Jak dyskryminacja, przewidywanie odrzucenia i ukrywanie części tożsamości wpływają na samopoczucie, poczucie przynależności oraz relacje z innymi?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/stres-mniejszosciowy/",
+  "noindex": false,
+  "h1": [
+   "Stres mniejszościowy i dyskryminacja"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/stres-szkolny/": {
+  "title": "Stres szkolny - konsultacja dla młodzieży od 15 lat",
+  "description": "Konsultacja dla młodzieży od 15. roku życia, gdy wymagania szkolne utrudniają odpoczynek. Jak rozmawiać o przeciążeniu i jak wygląda pierwsze spotkanie?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/stres-szkolny/",
+  "noindex": false,
+  "h1": [
+   "Stres szkolny"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 37
+ },
+ "/w-czym-pomagam/stres/": {
+  "title": "Przewlekły stres i przeciążenie - konsultacja",
+  "description": "Konsultacja psychologiczna przy długotrwałym przeciążeniu. Można omówić źródła stresu, jego wpływ na odpoczynek i to, na co jest się w stanie wpłynąć.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/stres/",
+  "noindex": false,
+  "h1": [
+   "Przewlekły stres i przeciążenie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudne-doswiadczenia-z-dziecinstwa/": {
+  "title": "Trudne doświadczenia z dzieciństwa - konsultacja",
+  "description": "Na konsultacji można porozmawiać o tym, czy dawne doświadczenia mają znaczenie dla obecnych relacji i samopoczucia, bez obowiązku opowiadania szczegółów.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudne-doswiadczenia-z-dziecinstwa/",
+  "noindex": false,
+  "h1": [
+   "Trudne doświadczenia z dzieciństwa"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-emocjonalne-mlodziezy/": {
+  "title": "Trudności emocjonalne młodzieży – konsultacja psychologiczna",
+  "description": "Konsultacja dla młodzieży od 15. roku życia, gdy przygnębienie, napięcie lub silne emocje zaczynają utrudniać naukę, odpoczynek lub kontakty z innymi.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-emocjonalne-mlodziezy/",
+  "noindex": false,
+  "h1": [
+   "Trudności emocjonalne młodzieży"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/trudnosci-emocjonalne/": {
+  "title": "Trudności w regulacji emocji - konsultacja",
+  "description": "Konsultacja może być miejscem rozmowy o silnych emocjach, odcinaniu się od nich i sytuacjach, w których trudno zrozumieć własną reakcję lub ją wyrazić.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-emocjonalne/",
+  "noindex": false,
+  "h1": [
+   "Trudności w regulacji emocji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/trudnosci-komunikacyjne/": {
+  "title": "Trudności komunikacyjne – konsultacja psychologiczna Wrocław",
+  "description": "Na indywidualnej konsultacji można omówić rozmowy, w których trudno usłyszeć drugą osobę, wyjaśnić nieporozumienie lub powiedzieć, czego się potrzebuje.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-komunikacyjne/",
+  "noindex": false,
+  "h1": [
+   "Trudności komunikacyjne"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/trudnosci-okoloporodowe/": {
+  "title": "Trudności emocjonalne w okresie okołoporodowym",
+  "description": "Lęk w ciąży, zmiany nastroju po porodzie i trudności z odnalezieniem się w nowej roli. Kiedy skorzystać z konsultacji, a kiedy potrzebna jest pilna pomoc?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-okoloporodowe/",
+  "noindex": false,
+  "h1": [
+   "Trudności emocjonalne w okresie okołoporodowym"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-w-okresleniu-tozsamosci/": {
+  "title": "Trudności w określeniu własnej tożsamości – konsultacja",
+  "description": "Konsultacja przy trudnościach w rozpoznaniu własnych wartości, celów i poczucia ciągłości. Poszukiwanie tożsamości nie jest samo w sobie zaburzeniem.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-w-okresleniu-tozsamosci/",
+  "noindex": false,
+  "h1": [
+   "Trudności w określeniu własnej tożsamości"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-w-podejmowaniu-decyzji/": {
+  "title": "Trudności w podejmowaniu decyzji – konsultacja",
+  "description": "Konsultacja, gdy niezdecydowanie blokuje wybór mimo informacji. O sprzecznych potrzebach, koszcie rezygnacji z opcji i odpowiedzialności za decyzje.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-w-podejmowaniu-decyzji/",
+  "noindex": false,
+  "h1": [
+   "Trudności w podejmowaniu decyzji"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-z-odzywianiem/": {
+  "title": "Trudności związane z odżywianiem",
+  "description": "Gdy jedzenie wiąże się z napięciem, restrykcjami lub utratą kontroli: co omówić na konsultacji psychologicznej i kiedy potrzebna jest pomoc specjalisty?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-z-odzywianiem/",
+  "noindex": false,
+  "h1": [
+   "Trudności związane z odżywianiem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-z-zaufaniem/": {
+  "title": "Trudności z zaufaniem – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja, gdy trudno polegać na innych lub powierzać im ważne sprawy. Można rozróżnić uzasadnioną ostrożność od obaw powracających w różnych relacjach.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-z-zaufaniem/",
+  "noindex": false,
+  "h1": [
+   "Trudności z zaufaniem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-ze-snem/": {
+  "title": "Problemy ze snem – konsultacja psychologiczna Wrocław",
+  "description": "Rozmowa o trudnościach z zasypianiem, nocnych pobudkach i ich wpływie na samopoczucie. Konsultacja nie zastępuje oceny możliwych przyczyn medycznych.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-ze-snem/",
+  "noindex": false,
+  "h1": [
+   "Problemy ze snem"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/trudnosci-zwiazane-z-choroba/": {
+  "title": "Trudności związane z chorobą – konsultacja psychologiczna",
+  "description": "Konsultacja psychologiczna, gdy choroba lub leczenie wpływają na samodzielność, relacje i plany. Rozmowa nie zastępuje diagnostyki ani leczenia medycznego.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/trudnosci-zwiazane-z-choroba/",
+  "noindex": false,
+  "h1": [
+   "Trudności związane z chorobą"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/utrata-pracy-i-zmiany-zawodowe/": {
+  "title": "Utrata pracy i zmiany zawodowe – konsultacja psychologiczna",
+  "description": "Konsultacja po utracie pracy lub zmianie zawodowej. Można porozmawiać o niepewności, utracie roli i decyzjach podejmowanych pod presją czasu.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/utrata-pracy-i-zmiany-zawodowe/",
+  "noindex": false,
+  "h1": [
+   "Utrata pracy i zmiany zawodowe"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/wazne-zmiany-zyciowe/": {
+  "title": "Trudności w przystosowaniu się do zmian – konsultacja",
+  "description": "Konsultacja w okresie przeprowadzki, usamodzielnienia lub ważnej zmiany. Można rozmawiać o niepewności także wtedy, gdy zmiana była chciana i planowana.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/wazne-zmiany-zyciowe/",
+  "noindex": false,
+  "h1": [
+   "Trudności w przystosowaniu się do zmian"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/wczesniejsze-doswiadczenia-a-relacje/": {
+  "title": "Wpływ przeszłości na relacje – konsultacja psychologiczna",
+  "description": "Indywidualna konsultacja, gdy dawne doświadczenia wydają się wpływać na to, jak przeżywa się dzisiejszą bliskość, niezgodę lub zależność od innych osób.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/wczesniejsze-doswiadczenia-a-relacje/",
+  "noindex": false,
+  "h1": [
+   "Wpływ przeszłości na relacje"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/w-czym-pomagam/wstyd/": {
+  "title": "Wstyd – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja, gdy wstyd utrudnia mówienie o potrzebach, przyjmowanie wsparcia lub bycie widocznym. O różnicy między wstydem, winą i obawą przed oceną.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/wstyd/",
+  "noindex": false,
+  "h1": [
+   "Wstyd"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/wypalenie-zawodowe/": {
+  "title": "Wypalenie zawodowe - konsultacja we Wrocławiu",
+  "description": "Konsultacja psychologiczna, gdy wyczerpanie i dystans wobec pracy utrzymują się mimo odpoczynku. O warunkach pracy, granicach i możliwościach pomocy.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/wypalenie-zawodowe/",
+  "noindex": false,
+  "h1": [
+   "Wypalenie zawodowe i trudności związane z pracą"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/zaburzenia-lekowe/": {
+  "title": "Lęk i zaburzenia lękowe - konsultacja we Wrocławiu",
+  "description": "Gdy zamartwianie się, napięcie lub unikanie zaczynają ograniczać codzienne życie, można omówić je na konsultacji psychologicznej we Wrocławiu lub online.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zaburzenia-lekowe/",
+  "noindex": false,
+  "h1": [
+   "Lęk i zaburzenia lękowe"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/zaburzenia-osobowosci/": {
+  "title": "Zaburzenia osobowości - konsultacja i psychoterapia",
+  "description": "Konsultacja przy rozpoznaniu zaburzenia osobowości lub trwałych trudnościach. Można omówić dotychczasową pomoc i zasadność psychoterapii psychodynamicznej.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zaburzenia-osobowosci/",
+  "noindex": false,
+  "h1": [
+   "Zaburzenia osobowości - konsultacja i możliwości psychoterapii"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 42
+ },
+ "/w-czym-pomagam/zaburzenia-psychosomatyczne/": {
+  "title": "Zaburzenia psychosomatyczne – konsultacja psychologiczna",
+  "description": "Konsultacja dotycząca związku samopoczucia z dolegliwościami fizycznymi. Objawy są realne, a pomoc psychologiczna nie zastępuje diagnostyki ani leczenia.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zaburzenia-psychosomatyczne/",
+  "noindex": false,
+  "h1": [
+   "Zaburzenia psychosomatyczne"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/zaleznosc-emocjonalna/": {
+  "title": "Zależność emocjonalna – konsultacja psychologiczna Wrocław",
+  "description": "Konsultacja, gdy obawa przed utratą więzi utrudnia samodzielne decyzje i wyrażanie sprzeciwu. O różnicy między wzajemnym oparciem a podporządkowaniem.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zaleznosc-emocjonalna/",
+  "noindex": false,
+  "h1": [
+   "Zależność emocjonalna"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/zaloba/": {
+  "title": "Strata i żałoba - konsultacja psychologiczna",
+  "description": "Na konsultacji można porozmawiać o życiu po śmierci bliskiej osoby, o zmieniających się emocjach i o wsparciu, którego potrzeba w codziennych sytuacjach.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zaloba/",
+  "noindex": false,
+  "h1": [
+   "Strata bliskiej osoby i żałoba"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ },
+ "/w-czym-pomagam/zdrowie-fizyczne-i-psychiczne/": {
+  "title": "Zdrowie fizyczne i funkcjonowanie psychiczne",
+  "description": "Jak ból, stres i ograniczenia fizyczne wpływają na samopoczucie oraz relacje? Co może wnieść konsultacja psychologiczna we Wrocławiu lub online?",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zdrowie-fizyczne-i-psychiczne/",
+  "noindex": false,
+  "h1": [
+   "Zdrowie fizyczne i funkcjonowanie psychiczne"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 39
+ },
+ "/w-czym-pomagam/zrozumienie-siebie/": {
+  "title": "Trudności w zrozumieniu siebie – konsultacja psychologiczna",
+  "description": "Konsultacja, gdy powtarzające się wybory lub sprzeczne potrzeby trudno zrozumieć. Pierwsza rozmowa nie wymaga diagnozy ani gotowego wyjaśnienia decyzji.",
+  "canonical": "https://psychologplebaniak.pl/w-czym-pomagam/zrozumienie-siebie/",
+  "noindex": false,
+  "h1": [
+   "Trudności w zrozumieniu siebie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 40
+ },
+ "/wsparcie-psychologiczne-w-kryzysie/": {
+  "title": "Wsparcie psychologiczne w kryzysie | Gdzie zacząć?",
+  "description": "Jak rozróżnić planową rozmowę z psychologiem po stracie, rozstaniu czy przeciążeniu od pomocy pilnej? Sprawdź kroki i numery wsparcia w nagłym kryzysie.",
+  "canonical": "https://psychologplebaniak.pl/wsparcie-psychologiczne-w-kryzysie/",
+  "noindex": false,
+  "h1": [
+   "Wsparcie psychologiczne w kryzysie"
+  ],
+  "schemas": [
+   "BreadcrumbList",
+   "City",
+   "CollegeOrUniversity",
+   "GeoCoordinates",
+   "ListItem",
+   "LocalBusiness",
+   "OpeningHoursSpecification",
+   "Person",
+   "PostalAddress",
+   "WebPage",
+   "WebSite"
+  ],
+  "internalLinks": 38
+ }
+}
