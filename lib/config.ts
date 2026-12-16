@@ -12,7 +12,7 @@ export const config = {
   name: 'Grzegorz Plebaniak',
   /** Nazwa witryny dla Google (wiersz nad adresem w wynikach): ta sama w WebSite schema i og:site_name. */
   siteName: 'Psycholog Grzegorz Plebaniak',
-  title: 'Psycholog, psychoterapeuta (w trakcie szkolenia)',
+  title: 'Psycholog, psychoterapeuta',
   phone,
   phoneInternational: `+48${phone.replace(/\s/g, '')}`,
   email: 'gpplebaniak@gmail.com',

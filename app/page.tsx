@@ -31,7 +31,7 @@ export default function Home() {
       <div className="shell personal-hero">
       <div className="personal-intro">
         <p className="personal-location">Grzegorz Plebaniak</p>
-        <p className="personal-role">Psycholog <span>Psychoterapeuta <small>(w trakcie szkolenia)</small></span></p>
+        <p className="personal-role">Psycholog <span>Psychoterapeuta</span></p>
         <h1 id="home-name">Psycholog <em>we Wrocławiu</em></h1>
         <div className="personal-intro-copy">
           <p>Pomagam osobom, które mierzą się z trudnościami w relacjach, lękiem, obniżonym nastrojem lub silnymi emocjami.</p>

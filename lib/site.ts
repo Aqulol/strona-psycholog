@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { config, visitRatesText } from './config';
 export const domain = 'https://psychologplebaniak.pl';
 export const details = 'Szczegóły ustalamy podczas konsultacji, a w razie pytań zapraszam do kontaktu telefonicznego lub mailowego.';
-export const status = 'Grzegorz Plebaniak · psycholog, psychoterapeuta (w trakcie szkolenia)';
+export const status = 'Grzegorz Plebaniak · psycholog, psychoterapeuta';
 export const faq = [
  ['Czy muszę wiedzieć, z czym przychodzę?', 'Nie. Można zacząć od opowiedzenia o tym, co niepokoi lub zabiera siły, nawet jeśli trudno to nazwać.'],
  ['Ile trwa i kosztuje spotkanie?', visitRatesText],
@@ -30,7 +30,7 @@ export const paths = {
 };
 export const calendarPath = '/rezerwacja/';
 const snippets: Record<string, [string, string]> = {
- [paths.about]: ['O mnie – psycholog we Wrocławiu | Grzegorz Plebaniak', 'Grzegorz Plebaniak, psycholog i psychoterapeuta w trakcie szkolenia. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.'],
+ [paths.about]: ['O mnie – psycholog we Wrocławiu | Grzegorz Plebaniak', 'Grzegorz Plebaniak, psycholog i psychoterapeuta we Wrocławiu. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.'],
  [paths.signs]: ['W czym pomagam? | Grzegorz Plebaniak', 'Trudności w relacjach, lęk, obniżony nastrój lub silne emocje. Sprawdź, z czym można zgłosić się na konsultację psychologiczną we Wrocławiu lub online.'],
  '/oferta/': ['Oferta psychologa we Wrocławiu | Grzegorz Plebaniak', 'Sprawdź zakres konsultacji psychologicznych, psychoterapii psychodynamicznej i diagnostyki. Zobacz, jak wybrać pierwsze spotkanie i umówić wizytę.'],
  '/cennik/': ['Cennik psychologa we Wrocławiu | Grzegorz Plebaniak', 'Konsultacja i sesja psychoterapii kosztują po 200 zł za 50 minut. Sprawdź też koszt diagnozy ADHD i bezpłatną 15-minutową rozmowę organizacyjną.'],
