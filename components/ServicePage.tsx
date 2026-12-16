@@ -80,7 +80,7 @@ export default function ServicePage({kind}:{kind:Kind}){
  {kind==='about' ? <header className="about-hero">
    <div>
      <h1>{page.h1}</h1>
-     <p className="about-role">Psycholog i psychoterapeuta w trakcie szkolenia</p>
+     <p className="about-role">Psycholog i psychoterapeuta</p>
      {intro}
      <Booking/>
    </div>

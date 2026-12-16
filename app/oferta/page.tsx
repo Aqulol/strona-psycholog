@@ -13,7 +13,7 @@ export default function OfferPage() {
     <Crumbs path={offerPath} title="Oferta"/><Json data={webPage(offerPath,title,description)}/>
     <h1>{title}</h1>
     <p className="hero-copy">Prowadzę konsultacje, diagnozę psychologiczną i psychoterapię indywidualną. Psychoedukacja jest metodą pracy podczas konsultacji i psychoterapii. Poniżej można porównać ich cele i sprawdzić, jak zapytać o spotkanie.</p>
-    <p>Gabinet prowadzi <a href={paths.about}>Grzegorz Plebaniak</a>, psycholog i psychoterapeuta (w trakcie szkolenia).</p>
+    <p>Gabinet prowadzi <a href={paths.about}>Grzegorz Plebaniak</a>, psycholog i psychoterapeuta.</p>
     <p><a className="text-link" href="/jakiej-pomocy-potrzebuje/">Nie wiem, jakiej pomocy potrzebuję</a></p>
  <p><a data-context-link href={comparisonPath}>Porównaj cele i przebieg form pomocy</a>.</p>
     <OfferGroups categories={['support','diagnosis','education','therapy','online']}/>

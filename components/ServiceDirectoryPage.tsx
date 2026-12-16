@@ -58,7 +58,7 @@ function Psychologist() {
       <p>Osobno opisuję <a href={paths.adults}>pomoc dla dorosłych</a> i <a href={paths.youth}>pomoc dla młodzieży od 15. roku życia</a>. Na pierwsze spotkanie z osobą niepełnoletnią zapraszam rodzica lub rodziców; udział rodziców w kolejnych spotkaniach i granice poufności omawiamy podczas konsultacji.</p>
     </Section>
     <Section title="Psycholog czy psychoterapeuta?">
-      <p>Konsultacja psychologiczna pomaga zrozumieć sytuację i ustalić dalszy krok. Psychoterapia to uzgodniona, regularna praca, która wymaga osobnego szkolenia. Jestem psychologiem i <a href={servicePaths.therapist}>psychoterapeutą (w trakcie szkolenia)</a>, więc po konsultacjach mogę też zaproponować psychoterapię, jeśli będzie odpowiednia.</p>
+      <p>Konsultacja psychologiczna pomaga zrozumieć sytuację i ustalić dalszy krok. Psychoterapia to uzgodniona, regularna praca, która wymaga osobnego szkolenia. Jestem psychologiem i <a href={servicePaths.therapist}>psychoterapeutą</a>, więc po konsultacjach mogę też zaproponować psychoterapię, jeśli będzie odpowiednia.</p>
     </Section>
     <Section title="Przed rozmową na konkretny temat">
       <p>Te przewodniki pomagają przygotować się do konsultacji. Nie są osobnymi usługami do rezerwacji.</p>
@@ -74,7 +74,7 @@ function Psychologist() {
 }
 function Therapist() {
   return <>
-    <p className="hero-copy">Jestem psychologiem i psychoterapeutą (w trakcie szkolenia). Prowadzę psychoterapię indywidualną w nurcie psychodynamicznym, wykorzystując podejście skoncentrowane na przeniesieniu (TFP). Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
+    <p className="hero-copy">Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną w nurcie psychodynamicznym, wykorzystując podejście skoncentrowane na przeniesieniu (TFP). Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
     <VisitDetails therapy/>
     <Section title="Kiedy warto rozważyć psychoterapię?">
       <p>Psychoterapia to regularne spotkania, podczas których przyglądamy się temu, jak przeżywa Pan/Pani emocje i relacje. Warto ją rozważyć, gdy mimo prób zmiany wraca na przykład <a href="/w-czym-pomagam/lek-przed-odrzuceniem/">lęk przed odrzuceniem</a> albo utrzymują się <a href="/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/">trudności w relacjach</a>. Sama nazwa problemu nie przesądza, czy psychoterapia jest właściwą formą pomocy; to ustalamy na konsultacjach.</p>
@@ -90,7 +90,6 @@ function Therapist() {
       <p>Prowadzę <a href={paths.adults}>psychoterapię dorosłych</a> oraz <a href={paths.youth}>psychoterapię młodzieży od 15. roku życia</a>. Jeśli dojazd jest trudny, można sprawdzić, jak wyglądają <a href={paths.online}>spotkania online</a>.</p>
     </Section>
     <Section title="Najczęściej zadawane pytania"><Questions items={[
-      ['Co oznacza „w trakcie szkolenia”?', 'Jestem w trakcie szkolenia psychoterapeutycznego w Międzynarodowej Szkole Psychoterapii Psychodynamicznej. Swoją pracę z pacjentami regularnie omawiam na superwizji.'],
       ['Czy mogę od razu umówić sesję psychoterapii?', 'Pierwszym krokiem jest konsultacja wstępna. Po konsultacjach wspólnie decydujemy, czy rozpocząć psychoterapię.'],
     ]}/></Section>
     <Practical title="Umów konsultację wstępną"><p>Psychoterapię zaczynamy od konsultacji, więc to ją rezerwuje się w kalendarzu. Jeśli woli Pan/Pani najpierw o coś zapytać, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></Practical>

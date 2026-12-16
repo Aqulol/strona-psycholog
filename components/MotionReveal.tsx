@@ -6,13 +6,12 @@ import { useEffect } from 'react';
 // Treść jest widoczna bez JavaScriptu; ukrywane są tylko elementy poniżej pierwszego ekranu,
 // zanim użytkownik do nich przewinie, więc nic nie miga i nie przesuwa układu.
 const targets = [
-  '.editorial-home > section:not(:first-child)',
+  '.editorial-home > section',
+  '.journey-chapters > .chapter:not(:first-child) > *',
   '.help-card-grid > .help-category',
   '.offer-cards > .service-directory-card',
   '.knowledge-grid > .editorial-card',
   '.site-footer .footer-closing',
-  '.editorial-home .personal-steps > li',
-  '.editorial-home .personal-concerns > li',
   'main.reading > section',
 ].join(',');
 
@@ -51,7 +50,7 @@ export default function MotionReveal() {
     for (const el of pending) {
       const index = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
       // Lista tematów schodzi krótszym krokiem (8 pozycji), karty i kroki po trzy.
-      const delay = el.parentElement?.matches('.personal-concerns') ? Math.min(index, 7) * 45 : (index % 3) * 70;
+      const delay = el.parentElement?.matches('.concerns') ? Math.min(index, 7) * 45 : (index % 3) * 70;
       el.style.setProperty('--reveal-delay', `${delay}ms`);
       el.classList.add('reveal-pending');
       observer.observe(el);
