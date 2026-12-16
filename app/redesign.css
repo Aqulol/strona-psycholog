@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Przebudowa 12.2026 (punkt odniesienia: Mira) – warstwa nadrzędna, ładowana ostatnia.
+   Paleta bez zmian (granat + krem z wizytówki), dopracowane role i kontrast.
+   Typografia: Cormorant Garamond w tytułach (charakter editorial), Lato w treści.
+   Opis: docs/SYSTEM-PROJEKTOWY.md, sekcja „Przebudowa 12.2026”.
+   ========================================================================== */
+
+@font-face { font-family:'Cormorant Garamond'; font-style:normal; font-weight:300 700; font-display:swap;
+ src:url(/fonts/cormorant-garamond-latin-wght-normal.woff2) format('woff2-variations');
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Cormorant Garamond'; font-style:normal; font-weight:300 700; font-display:swap;
+ src:url(/fonts/cormorant-polish-normal.woff2) format('woff2'); unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C; }
+@font-face { font-family:'Cormorant Garamond'; font-style:italic; font-weight:300 700; font-display:swap;
+ src:url(/fonts/cormorant-garamond-latin-wght-italic.woff2) format('woff2-variations');
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family:'Cormorant Garamond'; font-style:italic; font-weight:300 700; font-display:swap;
+ src:url(/fonts/cormorant-polish-italic.woff2) format('woff2'); unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C; }
+/* Zastępczy krój o zbliżonej szerokości: tekst nie przeskakuje, gdy font się wczyta. */
+@font-face { font-family:'Cormorant Fallback'; src:local('Georgia'),local('Times New Roman'); size-adjust:86%; ascent-override:92%; descent-override:28%; }
+
+:root {
+ /* Role kolorów. Granat zmierzchu jako papier, krem jako tusz; linie ciepłe, nie niebieskie. */
+ --night-page:#1C2034; --night-raised:#22263B; --night-deep:#15182A;
+ --paper:var(--night-page); --surface:var(--night-raised);
+ --ink:#E6DFD3; --deep:var(--ivory); --muted:#BAB3A7; --on-dark-muted:#C9C2B6;
+ --rule:#33364A; --rule-section:#434659; --card-hover:#5A5D70;
+ --font-heading:'Cormorant Garamond','Cormorant Fallback',Georgia,serif;
+ /* Skala: Cormorant ma niską wysokość x, więc tytuły są o stopień większe niż przy Lorze. */
+ --fs-display:clamp(3.1rem,7.2vw,7.25rem);
+ --fs-h1:clamp(2.7rem,5.4vw,5.1rem);
+ --fs-h2:clamp(2.15rem,3.7vw,3.5rem);
+ --fs-h3:clamp(1.4rem,1.8vw,1.75rem);
+ --fs-lead:clamp(1.15rem,1.45vw,1.32rem);
+ --measure:66ch;
+ --chapter-space:clamp(5rem,12vh,9rem);
+ /* Ruch: jedno wyhamowanie dla całej strony; długość zależy od drogi, nie od elementu. */
+ --ease-out:cubic-bezier(.16,1,.3,1); --ease-in-out:cubic-bezier(.65,0,.35,1);
+ --motion:200ms var(--ease-out); --motion-slow:700ms var(--ease-out);
+}
+@media(max-width:400px){ :root { --fs-h1:clamp(2.1rem,10vw,2.7rem); --fs-display:clamp(2.6rem,12.5vw,3.1rem); } }
+
+/* ---------- Typografia ---------- */
+:is(h1,h2,h3,em,.footer-closing-title) { font-family:var(--font-heading); }
+:is(main,footer,dialog) :is(h1,h2) { font-weight:500; letter-spacing:-.012em; }
+:is(main,footer,dialog) h3 { font-weight:600; letter-spacing:-.005em; }
+main h1 { line-height:1; }
+main h2 { line-height:1.06; }
+main h3 { line-height:1.2; }
+em { font-weight:inherit; }
+.tone-light :is(h1,h2,h3) { color:var(--deep); }
+
+/* ---------- Nagłówek ---------- */
+.site-header { border-bottom-color:var(--rule); }
+.site-header .mast { padding-block:1rem; }
+.desktop-menu :is(.nav-items>li>a,.nav-parent>a) { font-size:.9rem; letter-spacing:.01em; }
+
+/* ---------- Zgoda na statystyki: mały panel w rogu, nie zasłania treści ---------- */
+.privacy-preferences { border-radius:14px; padding:1.25rem 1.35rem; gap:.6rem; }
+@media(min-width:48rem){ .privacy-preferences { inset:auto auto 1.25rem 1.25rem; width:min(26rem,calc(100% - 2.5rem)); margin:0; } }
+.privacy-preferences h2 { font-size:1.45rem; }
+
+/* ---------- Stopka ---------- */
+.site-footer { background:var(--night-deep); }
+.footer-closing-title { font-size:var(--fs-display); font-weight:500; line-height:.98; letter-spacing:-.015em; }
+.footer-grid .footer-name { letter-spacing:.16em; }
+
+/* ==========================================================================
+   Strona główna: rozdziały obok sceny zdjęć (components/ScrollStage.tsx)
+   ========================================================================== */
+.editorial-home { padding:0; }
+.journey { position:relative; }
+.stage { position:relative; overflow:hidden; background:var(--night-deep); }
+.stage-layer { position:absolute; inset:0; margin:0; }
+.stage-layer:not(:first-child) { opacity:0; visibility:hidden; }
+.stage.is-live .stage-layer { will-change:opacity,transform; }
+.stage-layer img { width:100%; height:100%; object-fit:cover; display:block; }
+/* Płaskie przyciemnienie (bez gradientu): zdjęcie nie świeci mocniej niż tekst obok. */
+.stage-layer::after { content:''; position:absolute; inset:0; background:rgba(21,24,42,.16); pointer-events:none; }
+.stage-layer figcaption { position:absolute; left:clamp(1rem,2.5vw,2rem); bottom:clamp(1rem,2.5vw,2rem); z-index:1; padding:.4rem .75rem; background:var(--night-page); color:var(--ivory); font-size:.8rem; letter-spacing:.02em; border-radius:999px; }
+
+.chapter { display:flex; flex-direction:column; justify-content:center; padding-block:var(--chapter-space); }
+.chapter > * { max-width:38rem; margin-block:0; }
+.chapter > * + * { margin-top:1.25rem; }
+.chapter > p + p { margin-top:.75rem; }
+.chapter h2 { font-size:var(--fs-h2); }
+.chapter > h2 + * { margin-top:1.5rem; }
+.chapter h3 { font-size:var(--fs-h3); }
+.chapter p { color:var(--ink); }
+.chapter + .chapter { border-top:1px solid var(--rule); }
+
+.chapter-hero { padding-top:calc(5.5rem + var(--chapter-space) * .5); }
+.chapter-hero h1 { font-size:var(--fs-display); line-height:.96; max-width:none; }
+.chapter-hero h1 em { display:inline-block; }
+.hero-signature { display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1rem; font-size:.8rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--ivory); }
+.hero-signature span { font-weight:400; letter-spacing:.02em; text-transform:none; font-size:.9rem; color:var(--muted); }
+.hero-lead { font-size:var(--fs-lead); line-height:1.55; color:var(--ink); max-width:34rem; }
+.chapter > .hero-lead { margin-top:1.75rem; }
+.hero-meta { color:var(--muted); }
+.hero-actions,.chapter-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.85rem 1.5rem; }
+.chapter > :is(.hero-actions,.chapter-actions) { margin-top:2rem; }
+.hero-facts,.chapter-facts { display:flex; flex-wrap:wrap; gap:1rem 2.75rem; padding-top:1.25rem; border-top:1px solid var(--rule); }
+.chapter > :is(.hero-facts,.chapter-facts) { margin-top:2.25rem; }
+.hero-facts dt,.chapter-facts dt { font-size:.82rem; color:var(--muted); }
+.hero-facts dd,.chapter-facts dd { margin:.15rem 0 0; font-family:var(--font-heading); font-size:1.35rem; font-weight:500; color:var(--ivory); font-variant-numeric:lining-nums; }
+
+.concerns { list-style:none; padding:0; border-top:1px solid var(--rule); }
+.concerns li { padding:.8rem 0; border-bottom:1px solid var(--rule); font-family:var(--font-heading); font-size:clamp(1.3rem,1.6vw,1.5rem); font-weight:500; line-height:1.25; color:var(--ivory); }
+.chapter > h3 { margin-top:2.75rem; }
+.chapter > h1 { margin-top:.6rem; }
+.help-forms { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:0 2rem; }
+.help-forms a { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:48px; padding:.6rem 0; border-bottom:1px solid var(--rule); color:var(--ivory); text-decoration:none; transition:color var(--motion),border-color var(--motion); }
+.help-forms a::after { content:''; flex:none; width:1rem; height:1rem; background:currentColor; -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform 320ms var(--ease-out); }
+.help-forms a:hover { border-color:var(--ivory); }
+.help-forms a:hover::after { transform:translateX(4px); }
+
+.method-list { list-style:none; padding:0; display:grid; gap:0; }
+.method-list li { padding:1.5rem 0; border-top:1px solid var(--rule); }
+.method-list h3 { margin:0 0 .5rem; }
+.method-list p { margin:0; }
+
+/* Pasma pod sceną: rezerwacja i kontakt */
+.home-band { padding-block:var(--section-space); border-top:1px solid var(--rule); }
+.home-band h2 { font-size:var(--fs-h2); margin:0 0 1.25rem; }
+.home-calendar-grid,.home-office-grid { display:grid; gap:clamp(2rem,5vw,5rem); align-items:start; }
+.home-calendar-intro p,.home-office p { max-width:34rem; }
+.home-office address { display:grid; gap:.5rem; font-style:normal; margin:1.5rem 0; }
+.home-form { border-top:1px solid var(--rule); padding-top:1.5rem; }
+.home-form h3 { font-size:var(--fs-h3); margin:0 0 1rem; }
+@media(min-width:64rem){
+ .home-calendar-grid { grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); }
+ .home-office-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+ .home-form { border-top:0; padding-top:0; }
+}
+
+/* Komputer: zdjęcie stoi po prawej na całą wysokość ekranu, rozdziały przewijają się po lewej. */
+@media(min-width:64rem){
+ .journey { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46vw); }
+ .journey .stage { grid-column:2; grid-row:1; position:sticky; top:0; height:100vh; height:100svh; }
+ .journey-chapters { grid-column:1; grid-row:1; padding-inline:max(var(--gutter),calc((100vw - var(--shell)) / 2)) clamp(2.5rem,5vw,6rem); }
+ .chapter { min-height:92vh; min-height:92svh; }
+ .chapter-hero { min-height:100svh; }
+}
+/* Telefon i tablet: jeden kadr nad tytułem, bez sceny przewijania. */
+@media(max-width:63.99rem){
+ .journey .stage { height:min(56svh,34rem); }
+ .stage-layer:not(:first-child) { display:none; }
+ .stage-layer:first-child img { object-position:50% 22% !important; }
+ .journey-chapters { padding-inline:var(--gutter); }
+ .chapter-hero { padding-top:2.5rem; }
+ .chapter { padding-block:clamp(3.5rem,10vw,5rem); }
+}
+.editorial-home :is(h1,h2) { letter-spacing:-.012em; text-wrap:balance; }
+.editorial-home h3 { font-family:var(--font-heading); }

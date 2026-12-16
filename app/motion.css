@@ -9,17 +9,11 @@
 .reveal-pending { opacity:0; transform:translateY(14px); }
 .reveal-in { transition:opacity var(--motion-slow),transform var(--motion-slow); transition-delay:var(--reveal-delay,0ms); }
 
-/* 2. Linia nad sekcją strony głównej rysuje się od lewej */
-.editorial-home :is(.personal-row,.personal-method,.personal-calendar-home) { position:relative; border-top-color:transparent; }
-.editorial-home .personal-meeting .personal-row::before { content:none; }
-.editorial-home :is(.personal-row,.personal-method,.personal-calendar-home)::before {
- content:''; position:absolute; inset:0 auto auto 0; width:100%; height:1px; background:var(--rule-section);
- transform-origin:left center;
-}
-.editorial-home .reveal-pending :is(.personal-row,.personal-method,.personal-calendar-home)::before,
-.editorial-home .reveal-pending:is(.personal-row,.personal-method,.personal-calendar-home)::before { transform:scaleX(0); }
-.editorial-home .reveal-in :is(.personal-row,.personal-method,.personal-calendar-home)::before,
-.editorial-home .reveal-in:is(.personal-row,.personal-method,.personal-calendar-home)::before { transition:transform 1100ms var(--ease-out); }
+
+
+
+
+
 /* Sama linia nie zanika razem z treścią: sekcja pojawia się, linia się rysuje. */
 
 /* 3. Nacisk przycisku */
@@ -89,7 +83,7 @@
 @media (prefers-reduced-motion:reduce) {
  .reveal-pending { opacity:1; transform:none; }
  .reveal-in { transition:none; }
- .editorial-home :is(.personal-row,.personal-method,.personal-calendar-home)::before { transform:none!important; transition:none!important; }
+ 
  :is(.booking,.button-secondary,.help-cta-button):active:not(:disabled) { transform:none; }
  main a.booking::after,main a.button-secondary::after,.site-footer a.booking::after,.help-links a>svg,.help-youth-cta>svg,.offer-actions .text-link>svg,.help-more summary svg,.questions summary::after { transition:none; }
  .site-menu[open] .mobile-menu-panel { animation:none; }
