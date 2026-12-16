@@ -139,11 +139,12 @@ em { font-weight:inherit; }
 
 /* Komputer: zdjęcie stoi po prawej na całą wysokość ekranu, rozdziały przewijają się po lewej. */
 @media(min-width:64rem){
- .journey { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46vw); }
+ .journey:has(> .stage) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46vw); }
  .journey .stage { grid-column:2; grid-row:1; position:sticky; top:0; height:100vh; height:100svh; }
- .journey-chapters { grid-column:1; grid-row:1; padding-inline:max(var(--gutter),calc((100vw - var(--shell)) / 2)) clamp(2.5rem,5vw,6rem); }
- .chapter { min-height:92vh; min-height:92svh; }
- .chapter-hero { min-height:100svh; }
+ .journey:not(:has(> .stage)) .journey-chapters { padding-inline:max(var(--gutter),calc((100vw - var(--shell)) / 2)); }
+ .journey:has(> .stage) .journey-chapters { grid-column:1; grid-row:1; padding-inline:max(var(--gutter),calc((100vw - var(--shell)) / 2)) clamp(2.5rem,5vw,6rem); }
+ .journey:has(> .stage) .chapter { min-height:92vh; min-height:92svh; }
+ .chapter-hero { min-height:88svh; }
 }
 /* Telefon i tablet: jeden kadr nad tytułem, bez sceny przewijania. */
 @media(max-width:63.99rem){
@@ -209,3 +210,6 @@ em { font-weight:inherit; }
 .editorial-card h2,.editorial-card h3 { font-weight:600; }
 article.reading,main.article-editorial { --measure:68ch; }
 .reading :is(p,li) { max-width:var(--measure); }
+
+/* Bez zdjęć: hero zaczyna się pod przezroczystym nagłówkiem także na telefonie. */
+.journey:not(:has(> .stage)) .chapter-hero { padding-top:calc(5.5rem + var(--chapter-space) * .5); }

@@ -119,6 +119,7 @@ export default function ScrollStage({ views, priority = true }: { views: StageVi
     };
   }, [views]);
 
+  if (!views.length) return null;
   return <div ref={root} className="stage" data-active="0">
     {views.map((view, i) => <figure key={view.src} className="stage-layer" aria-hidden={i > 0 ? true : undefined}>
       <img src={view.src} srcSet={view.srcSet} sizes="(min-width: 64rem) 46vw, 100vw" width={view.width} height={view.height}

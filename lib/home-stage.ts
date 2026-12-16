@@ -13,20 +13,9 @@ export type StageView = {
   pan: [number, number];
 };
 
-const set = (name: string, widths: number[]) => widths.map(w => `/images/responsive/${name}-${w}.webp ${w}w`).join(', ');
-
-export const stageViews: StageView[] = [
-  {
-    src: '/images/responsive/scena-portret-720.webp', srcSet: set('scena-portret', [480, 720, 1024]), width: 1024, height: 1280,
-    alt: 'Grzegorz Plebaniak, psycholog i psychoterapeuta we Wrocławiu', caption: 'Grzegorz Plebaniak',
-    focus: '45% 28%', pan: [-1, 0],
-  },
-  {
-    src: '/images/responsive/scena-portret2-684.webp', srcSet: set('scena-portret2', [480, 684]), width: 684, height: 855,
-    alt: 'Grzegorz Plebaniak, psycholog', caption: 'Psycholog, psychoterapeuta',
-    focus: '50% 30%', pan: [1, -.3],
-  },
-];
+// Wpis: { src, srcSet: '/images/responsive/<nazwa>-<szer>.webp <szer>w, ...', width, height, alt, caption, focus, pan }.
+// Pusto do czasu nowych zdjęć gabinetu (decyzja 16.12.2026). Bez zdjęć strona główna ma jedną kolumnę tekstu.
+export const stageViews: StageView[] = [];
 
 // Który kadr stoi za którym rozdziałem strony głównej.
 export const HOME_VIEW = { hero: 0, help: 0, consult: 1, method: 1, about: 1 } as const;
