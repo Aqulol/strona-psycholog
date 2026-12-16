@@ -22,7 +22,9 @@
     "check:structured-data": "node --test scripts/structured-data.test.mjs",
     "redirects:sync-html": "node scripts/sync-html-redirects.mjs",
     "check:conversions": "node --test analytics-worker/*.test.mjs contact-worker/hosting.test.mjs",
-    "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-strona-psycholog \"node --test scripts/firestore-rules.test.mjs\""
+    "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-strona-psycholog \"node --test scripts/firestore-rules.test.mjs\"",
+    "seo:baseline": "node scripts/seo-baseline.mjs --write docs/seo-baseline.json",
+    "check:seo-baseline": "node scripts/seo-baseline.mjs --compare docs/seo-baseline.json"
   },
   "dependencies": {
     "firebase": "13.4.0",
