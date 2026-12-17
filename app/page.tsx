@@ -88,7 +88,7 @@ export default function Home() {
         <section id="o-mnie" className="chapter" data-view={HOME_VIEW.about} aria-labelledby="home-about">
           <div className="pin-inner">
           <h2 id="home-about">O mnie</h2>
-          <p>Jestem psychologiem i psychoterapeutą. Ukończyłem psychologię kliniczną na Uniwersytecie Wrocławskim.</p>
+          <p>Jestem psychologiem i psychoterapeutą. Ukończyłem psychologię na Uniwersytecie Wrocławskim, specjalność: psychologia kliniczna i zdrowia.</p>
           <More href={paths.about}>Poznaj mnie</More>
           </div>
         </section>
