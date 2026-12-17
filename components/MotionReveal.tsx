@@ -12,7 +12,7 @@ const targets = [
   '.help-card-grid > .help-category',
   '.offer-cards > .service-directory-card',
   '.knowledge-grid > .editorial-card',
-  '.site-footer .footer-closing',
+  '.site-footer > .shell',
   'main.reading > section',
 ].join(',');
 
@@ -41,7 +41,7 @@ export default function MotionReveal() {
     const scrubbed = CSS.supports('animation-timeline: view()');
     const pending = [...document.querySelectorAll<HTMLElement>(targets)]
       .filter(el => el.getBoundingClientRect().top > fold)
-      .filter(el => !(scrubbed && el.closest('.journey-chapters')));
+      .filter(el => !(scrubbed && el.closest('.journey-chapters, .editorial-home > .home-band')));
     if (!pending.length) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
