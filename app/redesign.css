@@ -269,8 +269,8 @@ article.reading,main.article-editorial { --measure:68ch; }
   .journey-chapters > .chapter { view-timeline:--chapter block; }
   .journey-chapters > .chapter:not(.chapter-hero) .pin-inner > * { animation:chapter-scrub linear both; animation-timeline:--chapter; }
   .journey-chapters > .chapter-hero > .pin-inner { animation:hero-away linear both; animation-timeline:--chapter; }
-  .editorial-home > .home-band { view-timeline:--band block; }
-  .editorial-home > .home-band > .shell > * { animation:chapter-scrub linear both; animation-timeline:--band; }
+  .editorial-home > .home-office { view-timeline:--band block; }
+  .editorial-home > .home-office > .shell > * { animation:chapter-scrub linear both; animation-timeline:--band; }
  }
 }
 @keyframes chapter-scrub {
@@ -296,15 +296,12 @@ article.reading,main.article-editorial { --measure:68ch; }
 @media (max-width:63.99rem) and (prefers-reduced-motion:no-preference) {
  .journey:not(:has(> .stage)) .journey-chapters > .chapter:not(.is-scrubbing) { --hold:35svh; }
 }
-/* To samo dla „Wolnych terminów” i „Gabinetu i kontaktu”. Po otwarciu kalendarza sekcja przestaje się zatrzymywać,
-   żeby dało się swobodnie przewijać terminy i formularz. Stopka (z „Umów konsultację”) to jeden ostatni ekran, bez zatrzymania. */
+/* To samo dla „Gabinetu i kontaktu”. „Wolne terminy” celowo bez zatrzymania i bez rozmycia: kalendarz to narzędzie,
+   ma stać ostro i nie skakać przy klikaniu. Stopka (z „Umów konsultację”) to jedna całość, bez zatrzymania. */
 @media (prefers-reduced-motion:no-preference) {
- .editorial-home > .home-band { --hold:45svh; min-height:calc(100svh + var(--hold)); padding-block:0; }
- .editorial-home > .home-band > .shell { position:sticky; top:0; min-height:100vh; min-height:100svh; align-content:center; padding-block:clamp(5rem,12vh,8rem); }
- .editorial-home > .home-office > .shell { display:grid; }
- .editorial-home > .home-calendar:has(.booking-picker:not([data-phase="closed"])) { --hold:0px; min-height:0; padding-block:var(--section-space); }
- .editorial-home > .home-calendar:has(.booking-picker:not([data-phase="closed"])) > .shell { position:static; min-height:0; padding-block:0; }
+ .editorial-home > .home-office { --hold:45svh; min-height:calc(100svh + var(--hold)); padding-block:0; }
+ .editorial-home > .home-office > .shell { position:sticky; top:0; min-height:100vh; min-height:100svh; display:grid; align-content:center; padding-block:clamp(5rem,12vh,8rem); }
 }
 @media (max-width:63.99rem) and (prefers-reduced-motion:no-preference) {
- .editorial-home > .home-band { --hold:30svh; }
+ .editorial-home > .home-office { --hold:30svh; }
 }
