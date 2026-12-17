@@ -243,3 +243,7 @@ a.contact-tile-value:hover { color:var(--ink); text-decoration:underline; text-u
 .reservation-alt ul .icon { color:var(--mist); flex:none; }
 body:has(.contact-page) .footer-closing { display:none; }
 @media(max-width:959px){ .reservation-points { order:2; } }
+main .contact-tiles a.contact-tile-value { text-decoration:none; }
+main .contact-tiles a.contact-tile-value:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em; }
+main .contact-tiles a.contact-tile-value:focus-visible { outline:2px solid var(--ivory); outline-offset:4px; border-radius:4px; }
+.contact-tile-value { font-variant-numeric:lining-nums; }

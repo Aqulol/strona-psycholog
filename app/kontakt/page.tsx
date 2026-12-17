@@ -20,17 +20,17 @@ export default function ContactPage() {
 
     <ul className="contact-tiles" role="list">
       <li>
-        <Icon name="phone" size={20}/>
+        <Icon name="phone" size={18}/>
         <p className="contact-tile-label">Telefon</p>
         <a className="contact-tile-value" href={`tel:${config.phoneInternational}`}>{config.phone}</a>
       </li>
       <li>
-        <Icon name="mail" size={20}/>
+        <Icon name="mail" size={18}/>
         <p className="contact-tile-label">E-mail</p>
         <a className="contact-tile-value" href={`mailto:${config.email}`}>{config.email}</a>
       </li>
       <li>
-        <Icon name="pin" size={20}/>
+        <Icon name="pin" size={18}/>
         <p className="contact-tile-label">Gabinet</p>
         <p className="contact-tile-value">{config.address.replace(/(\d{2})-(\d{3})/, "$1\u2011$2")}</p>
         <a className="contact-tile-link" href={paths.office}>Jak dojechać</a>
