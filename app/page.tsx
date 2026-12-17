@@ -1,3 +1,4 @@
+import {Fragment, type CSSProperties} from 'react';
 import {Icon, type IconName} from '../components/icons/Icon';
 import {introCallSchema} from '../components/IntroCall';
 import BookingPicker from '../components/BookingPicker';
@@ -16,6 +17,11 @@ function More({href, children, icon}: {href: string; children: React.ReactNode; 
   return <a className="personal-link" href={href}>{icon && <Icon name={icon} size={18}/>}{children}</a>;
 }
 
+// Słowa tytułu wysuwają się spod linii przy wejściu na stronę (app/redesign.css, „Przewijanie jak Mira”).
+function Words({text, from = 0}: {text: string; from?: number}) {
+  return <>{text.split(' ').map((word, i) => <Fragment key={word}>{i > 0 && ' '}<span className="w" style={{'--i': from + i} as CSSProperties}><span>{word}</span></span></Fragment>)}</>;
+}
+
 export default function Home() {
   return <main id="tresc" className="editorial-home">
     <Json data={webPage('/', homeTitle, homeDescription)}/>
@@ -28,7 +34,7 @@ export default function Home() {
       <div className="journey-chapters">
         <section className="chapter chapter-hero" data-view={HOME_VIEW.hero} aria-labelledby="home-name">
           <p className="hero-signature">Grzegorz Plebaniak <span>Psycholog, psychoterapeuta</span></p>
-          <h1 id="home-name">Psycholog <em>we Wrocławiu</em></h1>
+          <h1 id="home-name"><Words text="Psycholog" from={0}/> <em><Words text="we Wrocławiu" from={1}/></em></h1>
           <p className="hero-lead">Konsultacje i psychoterapia dla dorosłych i młodzieży od 15 lat. W gabinecie we Wrocławiu lub online.</p>
           <div className="hero-actions" role="group" aria-label="Pierwszy kontakt">
             <a className="booking" href="#konsultacja">Umów konsultację</a>
@@ -36,7 +42,8 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="chapter" data-view={HOME_VIEW.help} aria-labelledby="tematy-konsultacji">
+        <section className="chapter chapter-pinned" data-view={HOME_VIEW.help} aria-labelledby="tematy-konsultacji">
+          <div className="pin-inner">
           <h2 id="tematy-konsultacji">W czym mogę <em>pomóc?</em></h2>
           <p>Pomagam osobom, które mierzą się między innymi z:</p>
           <ul className="concerns">
@@ -48,6 +55,7 @@ export default function Home() {
           <div className="chapter-actions">
             <More href="/oferta/">Zobacz ofertę</More>
             <More href={paths.signs}>W czym jeszcze pomagam</More>
+          </div>
           </div>
         </section>
 
