@@ -27,6 +27,8 @@ export const config = {
 
   // Wizytówka Google (stały adres po identyfikatorze CID).
   googleBusinessUrl: `https://maps.google.com/?cid=${googleCid}`,
+  // Formularz opinii w tej samej wizytówce (Place ID odpowiadający CID). Używa go strona /opinia/: link do kodu QR w gabinecie i do e-maila po diagnozie.
+  googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJvRxHC01Jqa0RwBxMMC0Lz-I',
   // Godziny przyjęć: wtorek–czwartek.
   openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
   // Współrzędne budynku Krasińskiego 13 (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
