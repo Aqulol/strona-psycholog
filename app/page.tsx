@@ -49,10 +49,10 @@ export default function Home() {
           <h2 id="tematy-konsultacji">W czym mogę <em>pomóc?</em></h2>
           <p>Pomagam osobom, które mierzą się między innymi z:</p>
           <ul className="concerns">
-            <li>powtarzającymi się konfliktami lub trudnościami z bliskością,</li>
-            <li>lękiem, napięciem i ciągłym zamartwianiem się,</li>
-            <li>obniżonym nastrojem i utratą radości z codziennych spraw,</li>
-            <li>stresem, przeciążeniem lub wypaleniem zawodowym.</li>
+            <li><a href="/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/">powtarzającymi się konfliktami lub trudnościami z bliskością</a>,</li>
+            <li><a href="/w-czym-pomagam/zaburzenia-lekowe/">lękiem, napięciem i ciągłym zamartwianiem się</a>,</li>
+            <li><a href="/w-czym-pomagam/depresja/">obniżonym nastrojem i utratą radości z codziennych spraw</a>,</li>
+            <li><a href="/w-czym-pomagam/stres/">stresem, przeciążeniem lub wypaleniem zawodowym</a>.</li>
           </ul>
           <div className="chapter-actions">
             <More href="/oferta/">Zobacz ofertę</More>

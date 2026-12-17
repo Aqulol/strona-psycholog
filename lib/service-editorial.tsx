@@ -36,7 +36,7 @@ export const editorial = {
     ], faq:[['Czy ocena zawsze kończy się rozpoznaniem zaburzenia?', 'Nie. Może pomóc opisać utrwalone trudności i ich kontekst bez rozpoznania zaburzenia osobowości.'],['Czy trudności w relacjach oznaczają zaburzenie osobowości?', 'Nie. Znaczenie ma przebieg trudności, ich nasilenie, kontekst i wpływ na funkcjonowanie. Utrwalony wzorzec ocenia się w odniesieniu do możliwych innych wyjaśnień.']],
   },
   adhd: {
-    title:'Diagnoza ADHD Wrocław | Grzegorz Plebaniak', h1:'Diagnoza ADHD we Wrocławiu',
+    title:'Diagnoza ADHD dorosłych i młodzieży Wrocław | Plebaniak', h1:'Diagnoza ADHD we Wrocławiu',
     description:`Diagnoza ADHD we Wrocławiu: ${adhdAssessment.price} zł, ${adhdDuration}, dla dorosłych i młodzieży od 15. roku życia. Pierwsza konsultacja w cenie.`,
     intro:'Diagnoza kliniczna obejmuje historię rozwoju i funkcjonowania neurorozwojowego, wywiad diagnostyczny, ocenę objawów i diagnozę różnicową. Proces odbywa się wyłącznie w gabinecie we Wrocławiu.',
     sections:[
@@ -78,9 +78,16 @@ export const editorial = {
     description:'Jak zacząć psychoterapię indywidualną we Wrocławiu? Poznaj etapy od konsultacji wstępnych do kontraktu i regularnych sesji w gabinecie albo przez internet.',
     intro:'Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną dorosłych i młodzieży od 15. roku życia w nurcie psychodynamicznym, wykorzystując podejście TFP pod superwizją.',
     sections:[
+      ['Z czym można zgłosić się na psychoterapię?',<p>Najczęściej powodem są trudności, które powtarzają się mimo prób poradzenia sobie z nimi: {topic('zaburzenia-lekowe','lęk i ciągłe zamartwianie się')}, {topic('depresja','obniżony nastrój')}, {topic('powtarzajace-sie-trudnosci-w-relacjach','podobne konflikty w kolejnych relacjach')}, {topic('niska-samoocena','niska samoocena')} albo {topic('kryzys-zyciowy','kryzys po ważnej zmianie')}. Nie trzeba mieć diagnozy ani umieć nazwać problemu. Wystarczy opisać, co dziś sprawia trudność. Więcej przykładów jest w katalogu <a data-context-link href={paths.signs}>„W czym pomagam?”</a>.</p>],
+      ['Jak wygląda sesja?',<p>Sesja trwa 50 minut i jest rozmową, której tematu nie narzucam z góry. Zaczyna się od tego, co jest ważne dla Pana/Pani w danym tygodniu. W pracy psychodynamicznej przyglądamy się emocjom, myślom i temu, co powtarza się w relacjach, także w relacji z terapeutą. Celem jest lepsze rozumienie siebie i większa swoboda w wyborach, a nie gotowe rady.</p>],
       ['Zanim zdecydujemy o współpracy',<p>Zaczynamy od {service('consult','konsultacji psychologicznych')}, zwykle około czterech. Rozmawiamy o powodach zgłoszenia oraz o tym, czego oczekuje Pan/Pani od pomocy. Kolejnym krokiem może być terapia, inna forma pomocy albo zakończenie na konsultacjach.</p>],
       ['Kontrakt, cele i regularność spotkań',<p>Jeśli zdecydujemy się na współpracę, ustalimy jej cele, rytm i zasady organizacyjne. Zwykle spotykamy się raz lub dwa razy w tygodniu. Spotkania mogą się odbywać w gabinecie lub online. Psychoterapia ma charakter długoterminowy, bez z góry określonej liczby spotkań. Można wracać do rozmowy o celach i o tym, jak przebiega współpraca.</p>],
       ['Jedna osoba i terapeuta',<p>To nie terapia par ani rodziny. W pracy z młodzieżą zachowuję opisane osobno <a data-context-link href={paths.youth}>zasady udziału rodziców i poufności</a>. O sposobie pracy i metodzie można przeczytać na stronie {service('method','psychoterapii psychodynamicznej')}, w tym o {service('tfp','modelu TFP')}, a o warunkach na odległość w opisie {service('onlineTherapy','psychoterapii online')}.</p>],
+    ],
+    faq:[
+      ['Czy potrzebne jest skierowanie?', 'Nie. To prywatny gabinet, więc skierowanie ani wcześniejsza diagnoza nie są potrzebne.'],
+      ['Ile trwa psychoterapia indywidualna?', 'Psychoterapia psychodynamiczna jest zwykle długoterminowa i nie ma z góry ustalonej liczby sesji. Czas trwania zależy od celów i omawiamy go w trakcie współpracy.'],
+      ['Czy można zacząć online?', 'Tak. Konsultacje i sesje mogą odbywać się w gabinecie we Wrocławiu albo online. Przy pierwszych spotkaniach ustalamy, która forma będzie odpowiednia.'],
     ],
   },
   onlineConsult: {
