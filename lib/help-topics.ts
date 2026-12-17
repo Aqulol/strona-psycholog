@@ -29,14 +29,15 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany']], sources: [['https://www.nice.org.uk/guidance/ng222', 'NICE: depresja u dorosłych']],
   },
   {
-    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Lęk i zaburzenia lękowe - konsultacja we Wrocławiu',
-    description: 'Gdy zamartwianie się, napięcie lub unikanie zaczynają ograniczać codzienne życie, można omówić je na konsultacji psychologicznej we Wrocławiu lub online.',
+    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Terapia lęku i zaburzeń lękowych – Wrocław',
+    description: 'Gdy zamartwianie się, napięcie lub unikanie ograniczają codzienne życie. Konsultacja i psychoterapia lęku we Wrocławiu lub online; kiedy potrzebny jest psychiatra.',
     intro: 'Czasem lęk sprawia, że coraz więcej decyzji podejmuje się z myślą o tym, jak uniknąć trudnej sytuacji. Innym razem trudno przerwać rozważanie tego, co może pójść nie tak, nawet gdy nic szczególnego się nie wydarzyło.',
     sections: [
       ['Kiedy lęk zaczyna ograniczać codzienność', 'Lęk bywa zwykłą reakcją na zagrożenie lub niepewność. Warto omówić go, jeśli często powraca i utrudnia sen, pracę, podróżowanie albo spotkania. Znaczenie ma to, czego dotyczy i jak wpływa na życie. Żaden z tych przykładów sam w sobie nie oznacza zaburzenia lękowego.'],
       ['Jak można pracować z lękiem', 'Na konsultacji można opisać sytuację, w której pojawił się lęk, i to, co zmieniło się przez niego w zachowaniu. W pracy psychodynamicznej można badać, czy napięcie wiąże się na przykład z obawą przed oceną lub konsekwencjami wyrażenia sprzeciwu. Nie każdy lęk będzie miał taki kontekst. Zależnie od objawów potrzebna może być ocena lekarska albo inna metoda leczenia.'],
+      ['Psycholog, psychoterapeuta czy psychiatra?', 'Psycholog i psychoterapeuta nie przepisują leków. Jeśli lęk jest bardzo nasilony, pojawiają się częste napady paniki, trudności ze snem utrzymują się od tygodni albo codzienne funkcjonowanie jest mocno ograniczone, warto skonsultować się także z lekarzem psychiatrą. Leczenie farmakologiczne i psychoterapię można łączyć. Na konsultacji psychologicznej można wspólnie ocenić, od czego zacząć.'],
     ],
-    related: [[topicPath('lek-spoleczny'), 'Lęk społeczny i obawa przed oceną'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']], sources: [['https://www.nice.org.uk/guidance/cg113', 'NICE: zaburzenie lękowe uogólnione i zaburzenie paniczne u dorosłych']],
+    related: [['/psychoterapia-indywidualna-wroclaw/', 'Psychoterapia indywidualna we Wrocławiu'], [topicPath('lek-spoleczny'), 'Lęk społeczny i obawa przed oceną'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']], sources: [['https://www.nice.org.uk/guidance/cg113', 'NICE: zaburzenie lękowe uogólnione i zaburzenie paniczne u dorosłych']],
   },
   {
     slug: 'problemy-w-relacjach', group: helpGroups[2], label: 'Problemy w relacjach', h1: 'Problemy w relacjach a psychoterapia indywidualna', title: 'Problemy w relacjach - psychoterapia indywidualna',

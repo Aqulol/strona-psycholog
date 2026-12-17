@@ -24,7 +24,8 @@
     "check:conversions": "node --test analytics-worker/*.test.mjs contact-worker/hosting.test.mjs",
     "test:rules": "npx --yes firebase-tools@14 emulators:exec --only firestore --project demo-strona-psycholog \"node --test scripts/firestore-rules.test.mjs\"",
     "seo:baseline": "node scripts/seo-baseline.mjs --write docs/seo-baseline.json",
-    "check:seo-baseline": "node scripts/seo-baseline.mjs --compare docs/seo-baseline.json"
+    "check:seo-baseline": "node scripts/seo-baseline.mjs --compare docs/seo-baseline.json",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "firebase": "13.4.0",
