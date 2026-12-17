@@ -37,7 +37,11 @@ export default function MotionReveal() {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const fold = window.innerHeight;
-    const pending = [...document.querySelectorAll<HTMLElement>(targets)].filter(el => el.getBoundingClientRect().top > fold);
+    // Gdy przeglądarka steruje rozdziałami strony głównej przewijaniem (CSS view()), nie dokładamy drugiego pojawiania się.
+    const scrubbed = CSS.supports('animation-timeline: view()');
+    const pending = [...document.querySelectorAll<HTMLElement>(targets)]
+      .filter(el => el.getBoundingClientRect().top > fold)
+      .filter(el => !(scrubbed && el.closest('.journey-chapters')));
     if (!pending.length) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
