@@ -13,8 +13,8 @@ const preload = () => void loadCalendar().catch(() => undefined);
 const order: BookingService[] = ['konsultacja', 'rozmowa'];
 const icon = (key: BookingService) => key === 'rozmowa' ? 'phone' : 'calendar';
 const anchor = (key: BookingService) => key === 'rozmowa' ? 'bezplatna-rozmowa' : 'konsultacja';
-// Czas otwierania „drzwi” (musi zgadzać się z animacją w app/motion.css).
-const DOOR_MS = 720;
+// Czas wygaszania kafelków wyboru (musi zgadzać się z animacją w app/motion.css).
+const DOOR_MS = 140;
 
 export default function BookingPicker() {
   const [service, setService] = useState<BookingService | null>(null);
@@ -37,7 +37,7 @@ export default function BookingPicker() {
   }
 
   useEffect(() => {
-    // Po otwarciu drzwi fokus przechodzi na wybrany przełącznik (drzwi znikają z DOM).
+    // Po zniknięciu kafelków fokus przechodzi na wybrany przełącznik (kafelki znikają z DOM).
     if (phase === 'open' && service && document.activeElement === document.body) switchRefs.current[service]?.focus({ preventScroll: true });
   }, [phase, service]);
 
