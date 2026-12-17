@@ -380,8 +380,8 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice[aria-pressed="true"] small { color:#4C5068; }
 .booking-picker-note { margin:0; color:var(--muted); font-size:.9rem; }
 .booking-picker .availability-calendar { margin-top:0; }
-.booking-doors { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); perspective:1600px; z-index:1; }
-.booking-door { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s3); padding:var(--s5) var(--s4); text-align:center; border:1px solid var(--rule); border-radius:var(--edge-card); background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; transition:border-color var(--motion),background var(--motion); backface-visibility:hidden; }
+.booking-doors { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); z-index:1; }
+.booking-door { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s3); padding:var(--s5) var(--s4); text-align:center; border:1px solid var(--rule); border-radius:var(--edge-card); background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; transition:border-color var(--motion),background var(--motion); }
 .booking-door:is(:hover,:focus-visible) { border-color:var(--ivory); }
 .booking-door-icon { color:var(--ivory); margin-bottom:var(--s2); }
 .booking-door strong { font-family:var(--font-heading); font-weight:400; font-size:clamp(1.3rem,2.4vw,1.9rem); line-height:1.15; color:var(--deep); }
