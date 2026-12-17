@@ -1,5 +1,6 @@
 import BookingPicker from '../../components/BookingPicker';
 import {Crumbs, Json} from '../../components/Site';
+import {Icon} from '../../components/icons/Icon';
 import {config, consultationRate} from '../../lib/config';
 import {webPage} from '../../lib/entities';
 import {calendarPath, meta, paths} from '../../lib/site';
@@ -15,15 +16,19 @@ export default function ReservationPage() {
     <div className="reservation-layout">
       <div className="reservation-intro">
         <h1>Umów termin</h1>
-        <p className="page-lead">Można od razu zarezerwować konsultację wstępną w <a href={paths.office}>gabinecie we Wrocławiu</a> lub online albo bezpłatną 15-minutową rozmowę telefoniczną. Po wyborze rodzaju spotkania otworzy się kalendarz z wolnymi terminami. Do rezerwacji wystarczą imię, e-mail i numer telefonu.</p>
+        <p className="page-lead">Wybierz rodzaj spotkania. Otworzy się kalendarz z wolnymi terminami.</p>
+        <ul className="reservation-points" role="list">
+          <li>Bez zakładania konta</li>
+          <li>Wystarczą imię, e-mail i telefon</li>
+          <li>Konsultacja w <a href={paths.office}>gabinecie we Wrocławiu</a> lub online</li>
+        </ul>
         <div className="reservation-alt">
           <h2>Inny sposób</h2>
-          <ul>
-            <li><a href={`tel:${config.phoneInternational}`}>{config.phone}</a></li>
-            <li><a href={config.twojPsychologUrl} rel="noreferrer">Terminy w TwojPsycholog</a></li>
-            <li><a href={paths.contact}>Wiadomość przez formularz</a></li>
+          <ul role="list">
+            <li><a href={`tel:${config.phoneInternational}`}><Icon name="phone" size={18}/>{config.phone}</a></li>
+            <li><a href={config.twojPsychologUrl} rel="noreferrer"><Icon name="arrow-up-right" size={18}/>TwojPsycholog</a></li>
+            <li><a href={paths.contact}><Icon name="mail" size={18}/>Wiadomość</a></li>
           </ul>
-          <p><a href={paths.consult}>Jak wygląda pierwsze spotkanie</a></p>
         </div>
       </div>
       <BookingPicker />

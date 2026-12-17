@@ -12,9 +12,8 @@ import { contextLinks } from '../lib/context-links';
 import { servicePaths } from '../lib/service-paths';
 import YouthConsultationTopics from './YouthConsultationTopics';
 import {webPage} from '../lib/entities';
-import {Booking, ContactLinks, Crumbs, Json, Questions, SeeAlso} from './Site';
+import {Booking, Crumbs, Json, Questions, SeeAlso} from './Site';
 import ExternalFrame from './ExternalFrame';
-import BookingAndContact from './BookingAndContact';
 import {pages} from '../lib/pages';
 import {calendarPath, faq, paths} from '../lib/site';
 import {config} from '../lib/config';
@@ -93,10 +92,6 @@ export default function ServicePage({kind}:{kind:Kind}){
  {kind==='method' && <p>W <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a> wykorzystuję <a data-context-link href={paths.tfp}>model skoncentrowany na przeniesieniu (TFP)</a> w ramach <GlossaryLink slug="psychoterapia-psychodynamiczna">nurtu psychodynamicznego</GlossaryLink>. To opis mojego sposobu pracy, nie osobna usługa do wyboru.</p>}
  {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w <a href={paths.method}>nurcie psychodynamicznym</a> z wykorzystaniem TFP. Zmienia się forma spotkań, nie sposób pracy.</p>}
  {kind==='youth' && <YouthConsultationTopics/>}
- {kind==='contact' && <>
-   <section><h2>Telefon, e-mail i adres</h2><ContactLinks/><p>{config.address}</p><p>Godziny przyjęć: {config.openingHoursText}.</p><p>Jak trafić do gabinetu, opisuję na stronie <a href={paths.office}>adres i dojazd</a>.</p></section>
-   <section><h2>Rezerwacja i wiadomość</h2><BookingAndContact/></section>
- </>}
 
  {kind==='about' ? <div className="about-details">{sections}</div> : sections}
 
@@ -124,5 +119,5 @@ export default function ServicePage({kind}:{kind:Kind}){
    <NextStep title="Jak umówić pierwszą konsultację?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></NextStep>
  </>}
  {kind==='online' && <NextStep title="Jak umówić konsultację online?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>, a w razie pytań <a href={paths.contact}>zadzwonić lub napisać</a>. Jeśli chce Pan/Pani najpierw omówić bieżącą sytuację, bez nastawienia na regularne spotkania, warto przeczytać o <a data-context-link href={services.onlineConsult.href}>konsultacjach psychologicznych online</a>.</p></NextStep>}
- {kind!=='about' && kind!=='contact' && <SeeAlso currentPath={paths[kind]} links={page.related}/>}</main>;
+ {kind!=='about' && <SeeAlso currentPath={paths[kind]} links={page.related}/>}</main>;
 }
