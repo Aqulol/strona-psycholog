@@ -1,10 +1,10 @@
-// Jednorazowo: node scripts/build-liquid-monogram-texture.mjs 384 public/brand/monogram-liquid.png 5 (wymaga Playwright, nie jest zależnością projektu).
-// Grubsza kreska (5) i kwadratowe końcówki tylko w teksturze: kształt na stronie przycina maska SVG 2.5, więc metal wypełnia całą kreskę.
+// Jednorazowo: node scripts/build-liquid-monogram-texture.mjs 384 public/brand/monogram-liquid.png 6 (wymaga Playwright, nie jest zależnością projektu).
+// Grubsza kreska (5) i kwadratowe końcówki tylko w teksturze: kształt na stronie przycina maska SVG 3, więc metal wypełnia całą kreskę.
 // Generates the bevel texture (Poisson solve) for the GP monogram, same algorithm as paper-design/liquid-logo parse-logo-image.ts
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'node:fs';
-const S = +process.argv[2] || 384, out = process.argv[3], SW = process.argv[4] || 2.5;
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-linecap="square" stroke-width="${SW}"><path d="M29.4 8.2A15 15 0 1 0 19 34H35.5a8.5 8.5 0 0 0 0-17H15"/><path d="M28 17V45"/></svg>`;
+const S = +process.argv[2] || 384, out = process.argv[3], SW = process.argv[4] || 3;
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-linecap="square" stroke-width="${SW}"><path d="M29.22 10.5A14 14 0 1 0 18.5 33.5H36a7.5 7.5 0 0 0 0-15H18"/><path d="M26.5 18.5V46"/></svg>`;
 const b = await chromium.launch(); const p = await b.newPage();
 const dataUrl = await p.evaluate(async ({svg,S}) => {
   const img = new Image(); img.src = 'data:image/svg+xml;base64,' + btoa(svg); await img.decode();
