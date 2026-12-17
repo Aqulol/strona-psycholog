@@ -3,6 +3,14 @@
     "context7": {
       "type": "http",
       "url": "https://mcp.context7.com/mcp"
+    },
+    "dembrandt": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "dembrandt@0.48.0",
+        "mcp"
+      ]
     }
   }
 }
