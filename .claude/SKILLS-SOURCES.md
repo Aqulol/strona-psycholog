@@ -16,6 +16,7 @@ wszystkie znaleziska HIGH okazały się fałszywymi alarmami (np. teksty obronne
 | skill-inspector | github.com/NVIDIA/SkillSpector `skills/skill-inspector` | 5982766 | Apache-2.0 | Do przeglądu nowych skilli przed dodaniem. CLI `skillspector` nie jest zainstalowane w repo. |
 | vercel-react-best-practices | github.com/vercel-labs/agent-skills `skills/react-best-practices` | 18e8440 | MIT | Sam tekst (SKILL.md, REFERENCE.md, rules/), bez skryptów; przegląd ręczny 2026-12-16. Część reguł (API routes, SWR, serwer) nie dotyczy statycznego eksportu. |
 | logo-design | github.com/kaankiziltug/logo-design-skill `skills/logo-design` | v1.4.5 (zip od użytkownika, 2026-12-17) | MIT | Wersja lite: bez 1 432 plików SVG cudzych logo i gallery.html (znaki towarowe), dopisana o tym linijka w SKILL.md. Skrypty Python bez zależności, bez sieci; podglądy przez lokalny Chrome/rsvg/Inkscape. Przegląd ręczny (bez CLI SkillSpector) 2026-12-17. |
+| humanizer | github.com/blader/humanizer `SKILL.md` | a7d8ee0 | MIT (Siqi Chen) | Sam tekst, bez skryptów i sieci; przegląd ręczny 2026-12-17. Usuwa ślady pisania AI z tekstów (opisy profili, blog). Przykłady po angielsku, przy polskich tekstach zachowuj głos autora i zasady z `CLAUDE.md` (forma Pan/Pani). |
 | sprawdz-przebudowe | własny (2026-12-16) | - | - | Tylko na żądanie (`/sprawdz-przebudowe`). Używa `scripts/seo-baseline.mjs` i `scripts/screenshots.mjs`. |
 
 ## MCP w repo
