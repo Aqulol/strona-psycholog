@@ -1,9 +1,7 @@
 import {officeId} from '../../lib/entities';
-import IntroCall from '../../components/IntroCall';
-import {Booking, Crumbs, Json} from '../../components/Site';
+import {Booking, Crumbs, Json, Questions} from '../../components/Site';
 import {meta} from '../../lib/site';
 import { adhdAssessment, adhdDuration, adhdPriceSplit, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
-import { config } from '../../lib/config';
 
 export const metadata=meta('/cennik/','Psycholog Wrocław - cennik konsultacji i terapii','Sprawdź cenę konsultacji psychologicznej i sesji psychoterapii we Wrocławiu lub online. Sprawdź też cenę pełnej diagnozy ADHD i zasady pierwszej konsultacji diagnostycznej.');
 
@@ -46,18 +44,7 @@ export default function CennikPage() {
           Cennik konsultacji, psychoterapii i diagnozy
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/80">
-          Konsultacja psychologiczna i sesja psychoterapii kosztują tyle samo w gabinecie przy
-          ul. {config.address} (placówka:{' '}
-          <a
-            className="text-accent underline"
-            href={config.officeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            centrumrownowagi.com
-          </a>
-          ) i online. Diagnoza ADHD odbywa się wyłącznie stacjonarnie. Pierwszym krokiem jest
-          zawsze konsultacja, więc nie trzeba z góry wybierać rodzaju pomocy.
+          Ta sama cena w gabinecie i online. Diagnoza ADHD tylko stacjonarnie.
         </p>
 
         <div className="price-ledger">
@@ -79,45 +66,18 @@ export default function CennikPage() {
           <p>Pierwsza konsultacja w ramach <a href={services.general.href}>diagnozy psychologicznej</a> lub <a href={services.personality.href}>diagnozy osobowości</a>: {firstAssessmentConsult}. Dalszy zakres ustalamy indywidualnie.</p>
           <p>{psychoeducationTerms} Nie ma odrębnej stawki.</p>
         </section>
-        <IntroCall/>
-
-        <h2 className="mt-14 text-4xl text-accent">Czym różni się konsultacja od psychoterapii?</h2>
-        <p className="mt-4 leading-8 text-ink/80">
-          Konsultacje, zwykle cztery, służą poznaniu sytuacji i wspólnej decyzji o dalszych krokach.
-          Nie zobowiązują do terapii. Psychoterapia to regularna, długoterminowa praca w nurcie
-          psychodynamicznym, nastawiona na głębsze rozumienie emocji, relacji i powtarzających się
-          wzorców. Jej zasady ustalamy po konsultacjach.
-        </p>
-
-        <h2 className="mt-12 text-4xl text-accent">Jak często odbywają się spotkania?</h2>
-        <p className="mt-4 leading-8 text-ink/80">
-          Sesje psychoterapii odbywają się zwykle raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość
-          zależy od potrzeb, możliwości i ustaleń kontraktu terapeutycznego. Niektóre osoby
-          korzystają z kilku konsultacji, inne decydują się na dłuższą, regularną pracę.
-        </p>
+        <Questions items={[
+          ['Czym różni się konsultacja od psychoterapii?', 'Konsultacje, zwykle cztery, służą poznaniu sytuacji i wspólnej decyzji o dalszych krokach. Nie zobowiązują do terapii. Psychoterapia to regularna, długoterminowa praca w nurcie psychodynamicznym. Jej zasady ustalamy po konsultacjach.'],
+          ['Jak często odbywają się spotkania?', 'Sesje psychoterapii odbywają się zwykle raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość zależy od potrzeb, możliwości i ustaleń kontraktu terapeutycznego.'],
+        ]}/>
 
         <h2 className="mt-12 text-4xl text-accent">Jak umówić wizytę?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Termin konsultacji można wybrać w kalendarzu rezerwacji, bez zakładania konta. W sprawie
+          Termin konsultacji albo bezpłatnej 15-minutowej rozmowy telefonicznej można wybrać w kalendarzu, bez zakładania konta. W sprawie
           diagnozy lub gdy żaden termin nie pasuje, zapraszam do <a className="text-accent underline" href="/kontakt/">kontaktu telefonicznego lub mailowego</a>.
         </p>
         <p className="mt-6"><Booking/></p>
 
-        <h2 className="mt-12 text-4xl text-accent">Zobacz także</h2>
-        <ul className="mt-4 space-y-4">
-          <li>
-            <a href="/blog/jak-wybrac-psychoterapeute/" className="text-lg font-medium text-accent underline hover:text-accent/80">
-              Jak wybrać psychoterapeutę? Praktyczny przewodnik
-            </a>
-            <p className="mt-1 leading-7 text-ink/70">na co zwrócić uwagę przy wyborze i pierwszej konsultacji</p>
-          </li>
-          <li>
-            <a href="/blog/dlaczego-wybieram-podobnych-partnerow/" className="text-lg font-medium text-accent underline hover:text-accent/80">
-              Dlaczego ciągle wybieram podobnych partnerów?
-            </a>
-            <p className="mt-1 leading-7 text-ink/70">nieświadome schematy relacyjne z perspektywy psychodynamicznej</p>
-          </li>
-        </ul>
       </main>
 
       <Json data={ld} />

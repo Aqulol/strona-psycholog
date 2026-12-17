@@ -2,7 +2,7 @@ import {Icon} from './icons/Icon';
 import type {ReactNode} from 'react';
 import ProfileLinks from './ProfileLinks';
 import VisitDetails from './VisitDetails';
-import IntroCall, {introCallAnswer, introCallQuestion} from './IntroCall';
+import {introCallAnswer, introCallQuestion} from './IntroCall';
 import IntroCallForm from './IntroCallForm';
 import {responsiveSrcSet} from '../lib/responsive-images';
 import { empathyStudy } from '../lib/research';
@@ -66,7 +66,7 @@ export default function ServicePage({kind}:{kind:Kind}){
  const prose = <>
    <p className="hero-copy">{page.intro}</p>
    {page.sections.map(([heading,...paragraphs])=>{
-     const supervision = kind === 'about' && heading === 'Superwizja';
+     const supervision = kind === 'about' && heading === 'Szkolenie i superwizja';
      return <section key={heading} id={supervision?'superwizja':undefined}>
        <h2>{heading}</h2>
        {paragraphs.map(p=><p key={p}>{p}</p>)}
@@ -96,12 +96,11 @@ export default function ServicePage({kind}:{kind:Kind}){
  {kind==='contact' && <>
    <section><h2>Telefon, e-mail i adres</h2><ContactLinks/><p>{config.address}</p><p>Godziny przyjęć: {config.openingHoursText}.</p><p>Jak trafić do gabinetu, opisuję na stronie <a href={paths.office}>adres i dojazd</a>.</p></section>
    <section><h2>Rezerwacja i wiadomość</h2><BookingAndContact/></section>
-   <IntroCall privacy/>
  </>}
 
  {kind==='about' ? <div className="about-details">{sections}</div> : sections}
 
- {(kind==='about' || kind==='contact') && <ProfileLinks/>}
+ {kind==='about' && <ProfileLinks/>}
  {kind==='about' && <section id="publikacje"><h2>Działalność naukowa i publikacje</h2><p>Grzegorz Plebaniak jest współautorem publikacji naukowej:</p><p><cite lang="en">{empathyStudy.title}</cite>. {empathyStudy.journal}.</p><details><summary>Pełna lista autorów</summary><p>{empathyStudy.authors}.</p></details><p><a href={`https://doi.org/${empathyStudy.doi}`}>Publikacja u wydawcy (DOI: {empathyStudy.doi})</a></p></section>}
  {kind==='faq'&&<section><h2>Przed pierwszym spotkaniem</h2><Questions items={[[introCallQuestion,introCallAnswer],...faq]}/><IntroCallForm/></section>}
 
@@ -125,5 +124,5 @@ export default function ServicePage({kind}:{kind:Kind}){
    <NextStep title="Jak umówić pierwszą konsultację?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></NextStep>
  </>}
  {kind==='online' && <NextStep title="Jak umówić konsultację online?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>, a w razie pytań <a href={paths.contact}>zadzwonić lub napisać</a>. Jeśli chce Pan/Pani najpierw omówić bieżącą sytuację, bez nastawienia na regularne spotkania, warto przeczytać o <a data-context-link href={services.onlineConsult.href}>konsultacjach psychologicznych online</a>.</p></NextStep>}
- <SeeAlso currentPath={paths[kind]} links={page.related}/></main>;
+ {kind!=='about' && kind!=='contact' && <SeeAlso currentPath={paths[kind]} links={page.related}/>}</main>;
 }
