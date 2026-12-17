@@ -41,7 +41,7 @@ export default function MotionReveal() {
     const scrubbed = CSS.supports('animation-timeline: view()');
     const pending = [...document.querySelectorAll<HTMLElement>(targets)]
       .filter(el => el.getBoundingClientRect().top > fold)
-      .filter(el => !(scrubbed && el.closest('.journey-chapters, .editorial-home > .home-band')));
+      .filter(el => !(scrubbed && el.closest('.journey-chapters, .editorial-home > .home-office')));
     if (!pending.length) return;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
