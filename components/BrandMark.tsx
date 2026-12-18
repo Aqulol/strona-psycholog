@@ -11,7 +11,7 @@ export function Monogram({className, size = 48}: {className?: string; size?: num
 }
 
 /** Sygnet z nazwiskiem jak na wizytówce: monogram, nazwisko wersalikami, rola pod spodem. */
-export function BrandLockup({role = 'Psycholog · Psychoterapeuta'}: {role?: string}) {
+export function BrandLockup({role = 'Psycholog, psychoterapeuta'}: {role?: string}) {
   return <span className="brand-lockup">
     <LiquidMonogram className="brand-monogram"/>
     <span className="brand-text"><span className="brand-name">Grzegorz Plebaniak</span><span className="brand-role">{role}</span></span>

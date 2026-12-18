@@ -280,7 +280,7 @@
     "category": "Teoria psychodynamiczna",
     "status": "published",
     "definition": "W teorii psychodynamicznej: sposoby przeżywania siebie i innych w relacji, wraz z towarzyszącymi emocjami.",
-    "explanation": "Słowo obiekt może odnosić się do znaczącej osoby lub jej psychicznej reprezentacji. Różne teorie nie posługują się dokładnie takim samym modelem. Klein podkreślała znaczenie nieświadomych fantazji i pozycji, Winnicott – środowiska podtrzymującego i warunków rozwoju, a Kernberg integrował reprezentacje siebie i obiektu z afektami. Zbieżne słownictwo nie oznacza tożsamych modeli.",
+    "explanation": "Słowo obiekt może odnosić się do znaczącej osoby lub jej psychicznej reprezentacji. Różne teorie nie posługują się dokładnie takim samym modelem. Klein podkreślała znaczenie nieświadomych fantazji i pozycji, Winnicott zwracał uwagę na środowisko podtrzymujące i warunki rozwoju, a Kernberg integrował reprezentacje siebie i obiektu z afektami. Zbieżne słownictwo nie oznacza tożsamych modeli.",
     "distinction": "Wewnętrzna reprezentacja nie jest portretem faktycznej osoby; odnosi się do tego, jak dana relacja jest przeżywana.",
     "related": [
       "organizacja-osobowosci",
@@ -448,7 +448,7 @@
   {
     "slug": "agresja",
     "term": "Agresja",
-    "h1": "Agresja – czym jest w psychologii i psychoterapii psychodynamicznej?",
+    "h1": "Agresja: czym jest w psychologii i psychoterapii psychodynamicznej?",
     "category": "Emocje i relacje",
     "categories": [
       "Teoria psychodynamiczna",
@@ -1190,7 +1190,7 @@
     "examples": [
       "Zamiast natychmiast rozstrzygać, kto zawinił, terapeuta i pacjent próbują znaleźć słowa dla poczucia bezradności."
     ],
-    "distinction": "Holding kładzie nacisk na podtrzymujące warunki; kontenerowanie – na przekształcanie przeżyć. Nie są wymienne.",
+    "distinction": "Holding kładzie nacisk na podtrzymujące warunki; kontenerowanie na przekształcanie przeżyć. Nie są wymienne.",
     "related": [
       "relacje-z-obiektem",
       "holding",
@@ -1423,7 +1423,7 @@
     "examples": [
       "Skłonność do dokładności pomaga przy pracy z danymi, a w czasie wolnym ta sama osoba potrafi przyjąć rozwiązanie wystarczająco dobre."
     ],
-    "distinction": "Cecha opisuje wymiar, styl – konfigurację cech, a zaburzenie wymaga odrębnej oceny diagnostycznej.",
+    "distinction": "Cecha opisuje wymiar, styl to konfiguracja cech, a zaburzenie wymaga odrębnej oceny diagnostycznej.",
     "related": [
       "organizacja-osobowosci"
     ],
@@ -1593,7 +1593,7 @@
     "examples": [
       "Jedna osoba oczekuje krytyki, druga staje się coraz bardziej dyrektywna; dostrzeżenie układu pozwala o nim porozmawiać."
     ],
-    "distinction": "Acting out podkreśla funkcję czynu dla osoby; enactment – rozwijanie się układu między osobami.",
+    "distinction": "Acting out podkreśla funkcję czynu dla osoby; enactment opisuje rozwijanie się układu między osobami.",
     "related": [
       "przeniesienie",
       "acting-out",
@@ -1868,7 +1868,7 @@
     "category": "Proces terapeutyczny",
     "status": "published",
     "definition": "Rodzina podejść terapeutycznych badających związki między emocjami, konfliktami i powtarzającymi się wzorcami relacji.",
-    "explanation": "Rozmowa może uwzględniać znaczenie przeszłych doświadczeń i tego, co dzieje się obecnie – także między pacjentem a terapeutą. Poszczególne modele różnią się techniką oraz zakresem pracy z przeniesieniem.",
+    "explanation": "Rozmowa może uwzględniać znaczenie przeszłych doświadczeń i tego, co dzieje się obecnie, także między pacjentem a terapeutą. Poszczególne modele różnią się techniką oraz zakresem pracy z przeniesieniem.",
     "examples": [
       "Osoba zauważa, że nie prosi o pomoc również w terapii, bo spodziewa się krytyki. Terapeuta i pacjent sprawdzają, w jakich relacjach powtarza się to oczekiwanie."
     ],

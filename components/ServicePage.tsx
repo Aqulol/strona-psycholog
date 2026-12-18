@@ -52,7 +52,7 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
       <p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><Icon name="pin" size={18}/>Wyznacz trasę w Mapach Google</a></p>
       <p>Jeśli potrzebuje Pan/Pani informacji o wejściu lub dostępności architektonicznej, proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p>
       <p>Po otwarciu mapy jej dostawca otrzyma informacje o połączeniu.</p>
-      <ExternalFrame src={config.mapsUrl} title={`Mapa - gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/>
+      <ExternalFrame src={config.mapsUrl} title={`Mapa: gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/>
     </>,
     'Wizyta w gabinecie': <p>Szczegóły zawiera <a href="/cennik/">cennik</a>. Termin można wybrać w <a href={calendarPath}>kalendarzu rezerwacji</a>.</p>,
   },

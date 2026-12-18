@@ -73,7 +73,7 @@ export const consultationTopics: ConsultationTopic[] = [
   {
     slug: 'seksualnosc-i-intymnosc',
     label: 'Seksualność i intymność',
-    title: 'Seksualność i intymność - konsultacja psychologiczna',
+    title: 'Seksualność i intymność: konsultacja psychologiczna',
     description: 'Bliskość, wstyd, granice i różnice w potrzebach seksualnych. Kiedy pomocna jest konsultacja psychologiczna, a kiedy warto zwrócić się do specjalisty?',
     intro: 'Trudność w sferze intymnej może dotyczyć nie tylko aktywności seksualnej, ale i poczucia bezpieczeństwa, swobody wyrażania potrzeb oraz możliwości powiedzenia „nie”. Bliskość emocjonalna i seksualna nie zawsze pojawiają się razem.',
     sections: [

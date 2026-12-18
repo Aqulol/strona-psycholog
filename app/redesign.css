@@ -68,8 +68,6 @@ em { font-family:inherit; font-weight:inherit; }
 /* Etykiety zwykłym zapisem (bez wersalików i rozstrzelenia): czyta się je jak zdanie, nie jak szyld. */
 .home-kicker,.home-eyebrow,.home-forms-tag,.home-values h2 { font-family:var(--font-body); font-size:.875rem; font-weight:400; letter-spacing:.01em; line-height:1.4; }
 .home-kicker,.home-eyebrow { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; color:var(--accent); }
-:is(.home-kicker,.home-eyebrow)::after { content:''; flex:none; width:2.5rem; height:1px; background:currentColor; opacity:.7; }
-@media(max-width:47.99rem){ .home-eyebrow::after { display:none; } }
 .editorial-home h1.home-eyebrow { font-family:var(--font-body); font-size:.875rem; font-weight:400; letter-spacing:.01em; line-height:1.4; max-width:none; color:var(--accent); text-wrap:wrap; }
 
 .home-hero { padding:calc(5.5rem + clamp(3rem,9vw,7rem)) 0 clamp(3.5rem,7vw,6rem); }
@@ -100,11 +98,10 @@ em { font-family:inherit; font-weight:inherit; }
 .home-concerns li { border-bottom:1px solid var(--rule); }
 .home-concerns a { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:3.25rem; padding:.5rem 0; font-family:var(--font-heading); font-size:clamp(1.2rem,1.4vw,1.35rem); font-weight:500; line-height:1.2; color:var(--ivory); text-decoration:none; transition:color var(--motion); }
 .home-concerns a::after { content:''; flex:none; width:1rem; height:1rem; background:var(--accent); -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform var(--motion); }
-.home-concerns a:hover { color:var(--ink); }
-.home-concerns a:hover::after { transform:translateX(4px); }
+@media (hover:hover) { .home-concerns a:hover { color:var(--ink); } .home-concerns a:hover::after { transform:translateX(4px); } }
 .home-forms { display:grid; gap:1px; margin-top:clamp(2rem,4vw,3rem); background:var(--rule); border:1px solid var(--rule); }
 .home-forms li { position:relative; display:grid; align-content:start; gap:.5rem; padding:clamp(1.5rem,3vw,2.25rem); background:var(--night-raised); transition:background-color var(--motion); }
-.home-forms li:hover { background:var(--navy-panel); }
+@media (hover:hover) { .home-forms li:hover { background:var(--navy-panel); } }
 .home-forms-tag { margin:0; color:var(--accent); }
 .home-forms h3 { margin:0; font-size:var(--fs-h3); }
 .home-forms h3 a { color:var(--ivory); text-decoration:none; }

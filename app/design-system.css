@@ -275,14 +275,14 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 /* ---------- v5: bliżej Miry (10.12, 22:51) ---------- */
 a[href^="tel:"] { white-space:nowrap; }
 /* Przyciski: wyraźny, spokojny hover – kółko ze strzałką rośnie, tło się rozjaśnia. */
-.booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 140ms var(--ease-out); }
-main a.booking::after,.site-footer a.booking::after { transition:transform 320ms var(--ease-out); }
+.booking,.button-secondary,.help-cta-button { transition:background-color var(--motion),border-color var(--motion),color var(--motion),transform 140ms var(--ease-out); }
+main a.booking::after,.site-footer a.booking::after { transition:transform var(--motion); }
 main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px); }
 .button-secondary:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
 :is(.booking,.button-secondary,.help-cta-button):active { transform:scale(.97); }
 /* Menu: kreska rysuje się pod linkiem przy najechaniu. */
 .desktop-menu :is(.nav-items>li>a,.nav-parent>a) { position:relative; }
-.desktop-menu :is(.nav-items>li>a,.nav-parent>a)::after { content:''; position:absolute; left:0; right:0; bottom:-.3rem; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform 300ms var(--ease-out); }
+.desktop-menu :is(.nav-items>li>a,.nav-parent>a)::after { content:''; position:absolute; left:0; right:0; bottom:-.3rem; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform var(--motion); }
 .desktop-menu :is(.nav-items>li>a,.nav-parent>a):hover::after { transform:scaleX(1); }
 @media (hover:none),(prefers-reduced-motion:reduce) { .desktop-menu :is(.nav-items>li>a,.nav-parent>a)::after { transition:none; } }
 /* Strona główna: przezroczysty nagłówek nad zdjęciem, który ciemnieje po przewinięciu. */

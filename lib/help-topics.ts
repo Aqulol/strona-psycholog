@@ -19,7 +19,7 @@ const borderlineGuide: [string, string] = ['https://www.nice.org.uk/guidance/cg7
 
 const existingTopics: Topic[] = [
   {
-    slug: 'depresja', group: helpGroups[0], label: 'Depresja i obniżony nastrój', title: 'Depresja i obniżony nastrój - konsultacja we Wrocławiu',
+    slug: 'depresja', group: helpGroups[0], label: 'Depresja i obniżony nastrój', title: 'Depresja i obniżony nastrój: konsultacja we Wrocławiu',
     description: 'Konsultacja psychologiczna we Wrocławiu przy obniżonym nastroju lub rozpoznanej depresji. O czym można porozmawiać i kiedy potrzebna jest inna pomoc?',
     intro: 'Zwykłe czynności mogą zacząć wymagać dużego wysiłku, a to, co wcześniej sprawiało przyjemność, przestaje cieszyć. Można porozmawiać o takiej zmianie także wtedy, gdy nie wiadomo, czy ma ona związek z depresją.',
     sections: [
@@ -29,7 +29,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany']], sources: [['https://www.nice.org.uk/guidance/ng222', 'NICE: depresja u dorosłych']],
   },
   {
-    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Terapia lęku i zaburzeń lękowych – Wrocław',
+    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Terapia lęku i zaburzeń lękowych we Wrocławiu',
     description: 'Gdy zamartwianie się, napięcie lub unikanie ograniczają codzienne życie. Konsultacja i psychoterapia lęku we Wrocławiu lub online; kiedy potrzebny jest psychiatra.',
     intro: 'Czasem lęk sprawia, że coraz więcej decyzji podejmuje się z myślą o tym, jak uniknąć trudnej sytuacji. Innym razem trudno przerwać rozważanie tego, co może pójść nie tak, nawet gdy nic szczególnego się nie wydarzyło.',
     sections: [
@@ -40,7 +40,7 @@ const existingTopics: Topic[] = [
     related: [['/psychoterapia-indywidualna-wroclaw/', 'Psychoterapia indywidualna we Wrocławiu'], [topicPath('lek-spoleczny'), 'Lęk społeczny i obawa przed oceną'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']], sources: [['https://www.nice.org.uk/guidance/cg113', 'NICE: zaburzenie lękowe uogólnione i zaburzenie paniczne u dorosłych']],
   },
   {
-    slug: 'problemy-w-relacjach', group: helpGroups[2], label: 'Problemy w relacjach', h1: 'Problemy w relacjach a psychoterapia indywidualna', title: 'Problemy w relacjach - psychoterapia indywidualna',
+    slug: 'problemy-w-relacjach', group: helpGroups[2], label: 'Problemy w relacjach', h1: 'Problemy w relacjach a psychoterapia indywidualna', title: 'Problemy w relacjach: psychoterapia indywidualna',
     description: 'Konsultacja indywidualna we Wrocławiu, gdy trudno stawiać granice, mówić o potrzebach albo zrozumieć powtarzające się konflikty w bliskich relacjach.',
     intro: 'Można chcieć bliskości i wycofywać się, gdy druga osoba staje się ważna. Można też ustępować w obawie przed konfliktem, a później czuć żal, że własne potrzeby pozostają niezauważone.',
     sections: [
@@ -50,7 +50,7 @@ const existingTopics: Topic[] = [
     related: [['/blog/dlaczego-wybieram-podobnych-partnerow/', 'Dlaczego wybieram podobnych partnerów?'], [topicPath('samotnosc'), 'Samotność i trudności w budowaniu bliskości']],
   },
   {
-    slug: 'niska-samoocena', group: helpGroups[3], label: 'Niskie poczucie własnej wartości', title: 'Niskie poczucie własnej wartości - konsultacja',
+    slug: 'niska-samoocena', group: helpGroups[3], label: 'Niskie poczucie własnej wartości', title: 'Niskie poczucie własnej wartości: konsultacja',
     description: 'Na konsultacji można porozmawiać o surowej ocenie siebie, poczuciu, że trzeba stale udowadniać swoją wartość, oraz o wpływie samooceny na decyzje.',
     intro: 'Jedna uwaga potrafi przesłonić wszystko, co się udało. Pochwała przynosi ulgę tylko na chwilę, a przed kolejnym zadaniem wraca wrażenie, że znów trzeba udowodnić swoją wartość.',
     sections: [
@@ -60,7 +60,7 @@ const existingTopics: Topic[] = [
     related: [['/blog/poczucie-wlasnej-wartosci/', 'Jak kształtuje się poczucie własnej wartości?'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
   },
   {
-    slug: 'samotnosc', group: helpGroups[2], label: 'Samotność', h1: 'Samotność i trudności w budowaniu bliskości', title: 'Samotność - konsultacja psychologiczna we Wrocławiu',
+    slug: 'samotnosc', group: helpGroups[2], label: 'Samotność', h1: 'Samotność i trudności w budowaniu bliskości', title: 'Samotność: konsultacja psychologiczna we Wrocławiu',
     description: 'Można porozmawiać o samotności także wtedy, gdy wokół są ludzie. Konsultacja pozwala przyjrzeć się temu, jakiego kontaktu brakuje i co utrudnia bliskość.',
     intro: 'Samotność można odczuwać także w związku, wśród znajomych albo w domu pełnym ludzi. Nie trzeba rezygnować z czasu spędzanego samemu, żeby zastanowić się, jakich relacji brakuje.',
     sections: [
@@ -70,7 +70,7 @@ const existingTopics: Topic[] = [
     related: [['/blog/samotnosc/', 'Więcej o różnych doświadczeniach samotności'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
   },
   {
-    slug: 'zaburzenia-osobowosci', group: helpGroups[6], label: 'Zaburzenia osobowości', h1: 'Zaburzenia osobowości - konsultacja i możliwości psychoterapii', title: 'Zaburzenia osobowości - konsultacja i psychoterapia',
+    slug: 'zaburzenia-osobowosci', group: helpGroups[6], label: 'Zaburzenia osobowości', h1: 'Zaburzenia osobowości: konsultacja i możliwości psychoterapii', title: 'Zaburzenia osobowości: konsultacja i psychoterapia',
     description: 'Konsultacja przy rozpoznaniu zaburzenia osobowości lub trwałych trudnościach. Można omówić dotychczasową pomoc i zasadność psychoterapii psychodynamicznej.',
     intro: 'Po rozpoznaniu zaburzenia osobowości można mieć pytania o jego znaczenie i dalsze możliwości leczenia. Na konsultację można też zgłosić się bez rozpoznania, jeśli od dłuższego czasu powtarzają się trudności w relacjach lub przeżywaniu emocji.',
     sections: [
@@ -80,7 +80,7 @@ const existingTopics: Topic[] = [
     related: [tfp, [topicPath('borderline'), 'Zaburzenie osobowości borderline'], ['/blog/narcyzm-wrazliwy/', 'Artykuł o narcyzmie wrażliwym']], sources: [['https://www.who.int/publications/i/item/9789240077263', 'WHO: opisy kliniczne i wymagania diagnostyczne ICD-11']],
   },
   {
-    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Zaburzenie osobowości borderline', title: 'Borderline - konsultacja i psychoterapia we Wrocławiu',
+    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Zaburzenie osobowości borderline', title: 'Borderline: konsultacja i psychoterapia we Wrocławiu',
     description: 'Na konsultacji można omówić rozpoznanie borderline, dotychczasową pomoc i możliwości leczenia, w tym to, czy psychoterapia TFP odpowiada potrzebom.',
     intro: 'Po rozpoznaniu borderline można mieć pytania o dotychczasowe leczenie albo o to, jakiej pomocy szukać dalej. W rozmowie można zacząć od tego, co w obecnej sytuacji jest najtrudniejsze.',
     sections: [
@@ -90,7 +90,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [tfp, [topicPath('zaburzenia-osobowosci'), 'Zaburzenia osobowości: możliwości dalszej pomocy']], sources: [borderlineGuide, ['https://doi.org/10.1176/ajp.2007.164.6.922', 'Clarkin i wsp.: porównanie trzech form psychoterapii w zaburzeniu osobowości borderline']],
   },
   {
-    slug: 'stres', group: helpGroups[1], label: 'Przewlekły stres', h1: 'Przewlekły stres i przeciążenie', title: 'Przewlekły stres i przeciążenie - konsultacja',
+    slug: 'stres', group: helpGroups[1], label: 'Przewlekły stres', h1: 'Przewlekły stres i przeciążenie', title: 'Przewlekły stres i przeciążenie: konsultacja',
     description: 'Konsultacja psychologiczna przy długotrwałym przeciążeniu. Można omówić źródła stresu, jego wpływ na odpoczynek i to, na co jest się w stanie wpłynąć.',
     intro: 'Trudno odpocząć, jeśli po zakończeniu jednego obowiązku od razu trzeba zająć się kolejnym. Przeciążenie może się nasilać, gdy sprawy zawodowe, opieka nad bliską osobą lub niepewność finansowa nakładają się na siebie.',
     sections: [
@@ -100,7 +100,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('wypalenie-zawodowe'), 'Wypalenie zawodowe'], [topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany']],
   },
   {
-    slug: 'kryzys-zyciowy', group: helpGroups[4], label: 'Kryzysy życiowe', h1: 'Kryzys życiowy i trudne zmiany', title: 'Kryzys życiowy i trudne zmiany - konsultacja',
+    slug: 'kryzys-zyciowy', group: helpGroups[4], label: 'Kryzysy życiowe', h1: 'Kryzys życiowy i trudne zmiany', title: 'Kryzys życiowy i trudne zmiany: konsultacja',
     description: 'Konsultacja psychologiczna po stracie, rozstaniu lub innej ważnej zmianie. Rozmowa o najpilniejszych potrzebach i o tym, czy warto rozważyć dalszą pomoc.',
     intro: 'Rozstanie, strata, przeprowadzka lub zmiana pracy mogą sprawić, że dotychczasowy sposób radzenia sobie przestaje wystarczać. Nawet oczekiwana zmiana może nieść ze sobą niepewność.',
     sections: [
@@ -110,7 +110,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('zaloba'), 'Strata bliskiej osoby i żałoba'], [topicPath('samotnosc'), 'Samotność po zmianie lub stracie'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']],
   },
   {
-    slug: 'wypalenie-zawodowe', group: helpGroups[1], label: 'Wypalenie zawodowe', h1: 'Wypalenie zawodowe i trudności związane z pracą', title: 'Wypalenie zawodowe - konsultacja we Wrocławiu',
+    slug: 'wypalenie-zawodowe', group: helpGroups[1], label: 'Wypalenie zawodowe', h1: 'Wypalenie zawodowe i trudności związane z pracą', title: 'Wypalenie zawodowe: konsultacja we Wrocławiu',
     description: 'Konsultacja psychologiczna, gdy wyczerpanie i dystans wobec pracy utrzymują się mimo odpoczynku. O warunkach pracy, granicach i możliwościach pomocy.',
     intro: 'Wolny weekend może nie wystarczyć, gdy w pracy od dawna brakuje czasu, wsparcia lub poczucia wpływu. Oprócz zmęczenia może pojawić się dystans do obowiązków, które wcześniej miały znaczenie.',
     sections: [
@@ -120,7 +120,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('stres'), 'Przewlekły stres poza pracą'], [topicPath('depresja'), 'Depresja i obniżony nastrój']], sources: [['https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon', 'WHO: wypalenie jako zjawisko zawodowe w ICD-11']],
   },
   {
-    slug: 'poczucie-pustki', group: helpGroups[0], label: 'Poczucie pustki i braku sensu życia', title: 'Poczucie pustki i braku sensu życia - konsultacja',
+    slug: 'poczucie-pustki', group: helpGroups[0], label: 'Poczucie pustki i braku sensu życia', title: 'Poczucie pustki i braku sensu życia: konsultacja',
     description: 'Na konsultacji można porozmawiać o poczuciu pustki, braku satysfakcji i trudnościach z rozpoznaniem tego, co jest ważne, także gdy trudno je nazwać.',
     intro: 'Z zewnątrz życie może wyglądać tak jak wcześniej: praca, spotkania, obowiązki. A jednak trudno poczuć, że coś naprawdę cieszy, porusza albo ma znaczenie. O takim doświadczeniu można porozmawiać bez gotowego wyjaśnienia.',
     sections: [
@@ -131,7 +131,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('depresja'), 'Depresja i obniżony nastrój'], [topicPath('samotnosc'), 'Samotność i potrzeba bliskości']],
   },
   {
-    slug: 'trudnosci-emocjonalne', group: helpGroups[0], label: 'Trudności w regulacji emocji', title: 'Trudności w regulacji emocji - konsultacja',
+    slug: 'trudnosci-emocjonalne', group: helpGroups[0], label: 'Trudności w regulacji emocji', title: 'Trudności w regulacji emocji: konsultacja',
     description: 'Konsultacja może być miejscem rozmowy o silnych emocjach, odcinaniu się od nich i sytuacjach, w których trudno zrozumieć własną reakcję lub ją wyrazić.',
     intro: 'Po rozmowie może zostać poczucie, że złość była silniejsza, niż można się było spodziewać. Bywa też odwrotnie: dopiero po kilku godzinach przychodzi myśl, że w ważnej chwili trudno było w ogóle coś poczuć albo odpowiedzieć.',
     sections: [
@@ -141,7 +141,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('asertywnosc-i-granice'), 'Stawianie granic i wyrażanie potrzeb'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']],
   },
   {
-    slug: 'natlok-mysli', group: helpGroups[1], label: 'Natłok myśli', title: 'Natłok myśli - konsultacja psychologiczna',
+    slug: 'natlok-mysli', group: helpGroups[1], label: 'Natłok myśli', title: 'Natłok myśli: konsultacja psychologiczna',
     description: 'Natłok myśli to trudność z uporządkowaniem wielu równoczesnych wątków. Konsultacja pomaga rozróżnić przeciążenie od ciągłego analizowania jednej sprawy.',
     intro: 'Przy natłoku myśli trudno wybrać, na czym skupić uwagę: kolejne wątki pojawiają się szybko, jeden przerywa drugi, a powrót do zadania wymaga wysiłku. To inne doświadczenie niż uporczywe rozważanie jednej sprawy.',
     sections: [
@@ -151,7 +151,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('nadmierne-analizowanie'), 'Nadmierne analizowanie'], [topicPath('trudnosci-ze-snem'), 'Problemy ze snem']],
   },
   {
-    slug: 'asertywnosc-i-granice', group: helpGroups[2], label: 'Trudności z asertywnością i stawianiem granic', title: 'Trudności z asertywnością i stawianiem granic - konsultacja',
+    slug: 'asertywnosc-i-granice', group: helpGroups[2], label: 'Trudności z asertywnością i stawianiem granic', title: 'Trudności z asertywnością i stawianiem granic: konsultacja',
     description: 'Można porozmawiać o tym, co utrudnia odmowę, wyrażenie sprzeciwu lub proszenie o zmianę, oraz o tym, jakie reakcje innych osób trzeba wziąć pod uwagę.',
     intro: 'Czasem łatwiej zgodzić się od razu, niż znieść czyjeś rozczarowanie. Dopiero później pojawia się złość albo poczucie, że kolejny raz nie było miejsca na własną decyzję. W innej sytuacji odmowa jest możliwa, ale długo towarzyszy jej poczucie winy.',
     sections: [
@@ -161,7 +161,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('problemy-w-relacjach'), 'Powtarzające się trudności w relacjach'], [topicPath('doswiadczenie-przemocy'), 'Konsultacja po doświadczeniu przemocy']],
   },
   {
-    slug: 'trudne-doswiadczenia-z-dziecinstwa', group: helpGroups[5], label: 'Trudne doświadczenia z dzieciństwa', title: 'Trudne doświadczenia z dzieciństwa - konsultacja',
+    slug: 'trudne-doswiadczenia-z-dziecinstwa', group: helpGroups[5], label: 'Trudne doświadczenia z dzieciństwa', title: 'Trudne doświadczenia z dzieciństwa: konsultacja',
     description: 'Na konsultacji można porozmawiać o tym, czy dawne doświadczenia mają znaczenie dla obecnych relacji i samopoczucia, bez obowiązku opowiadania szczegółów.',
     intro: 'O dzieciństwie można zacząć myśleć na nowo przy okazji ważnej zmiany albo w chwili, gdy w dorosłej relacji powraca znajome napięcie. Nie trzeba wcześniej rozstrzygać, czy przeszłość ma z tym związek.',
     sections: [
@@ -171,7 +171,7 @@ const existingTopics: Topic[] = [
     related: [['/blog/czy-przeszlosc-ma-znaczenie/', 'Czy przeszłość ma znaczenie?'], [topicPath('dda'), 'Dorastanie w rodzinie z problemem alkoholowym'], [topicPath('doswiadczenie-przemocy'), 'Doświadczenie przemocy']],
   },
   {
-    slug: 'dda', group: helpGroups[5], label: 'Dorastanie w rodzinie z problemem alkoholowym (DDA)', title: 'DDA - konsultacja po dorastaniu z problemem alkoholu',
+    slug: 'dda', group: helpGroups[5], label: 'Dorastanie w rodzinie z problemem alkoholowym (DDA)', title: 'DDA: konsultacja po dorastaniu z problemem alkoholu',
     description: 'Konsultacja dla osób, które dorastały w rodzinie z problemem alkoholowym. Można omówić znaczenie doświadczeń z domu dla obecnego życia, bez diagnozowania.',
     intro: 'Jeśli w domu rodzinnym dużo zależało od tego, w jakim stanie wróci dorosły, uważne obserwowanie innych mogło być ważne dla codziennego bezpieczeństwa. Po latach niektóre osoby zauważają, że trudno im przestać brać odpowiedzialność za nastrój lub decyzje bliskich. Nie jest to doświadczenie każdej osoby wychowanej w takim domu.',
     sections: [
@@ -181,7 +181,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('trudne-doswiadczenia-z-dziecinstwa'), 'Trudne doświadczenia z dzieciństwa'], [topicPath('asertywnosc-i-granice'), 'Asertywność i granice w relacjach']],
   },
   {
-    slug: 'doswiadczenie-przemocy', group: helpGroups[5], label: 'Doświadczenie przemocy', title: 'Doświadczenie przemocy - konsultacja',
+    slug: 'doswiadczenie-przemocy', group: helpGroups[5], label: 'Doświadczenie przemocy', title: 'Doświadczenie przemocy: konsultacja',
     description: 'Na konsultacji można porozmawiać o wpływie doświadczenia przemocy na emocje, zaufanie i relacje. W sytuacji zagrożenia pierwszeństwo ma bezpieczeństwo.',
     intro: 'Po doświadczeniu przemocy można mieć trudność z poczuciem bezpieczeństwa również w sytuacjach, które wcześniej nie budziły obaw. Można też nie wiedzieć, od czego zacząć rozmowę. Doświadczenie przemocy lub traumy może być powodem konsultacji. Nie trzeba opowiadać szczegółów wydarzenia na pierwszym spotkaniu.',
     sections: [
@@ -192,7 +192,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('powracajace-wspomnienia'), 'Powracające wspomnienia trudnych wydarzeń'], [topicPath('trudne-doswiadczenia-z-dziecinstwa'), 'Wpływ wcześniejszych doświadczeń']],
   },
   {
-    slug: 'lek-spoleczny', group: helpGroups[1], label: 'Lęk społeczny (fobia społeczna)', title: 'Lęk społeczny (fobia społeczna) - konsultacja',
+    slug: 'lek-spoleczny', group: helpGroups[1], label: 'Lęk społeczny (fobia społeczna)', title: 'Lęk społeczny (fobia społeczna): konsultacja',
     description: 'Konsultacja, gdy obawa przed oceną utrudnia rozmowy, spotkania, naukę lub pracę. O różnicy między nieśmiałością a lękiem, który ogranicza codzienne życie.',
     intro: 'Można chcieć zabrać głos na spotkaniu, a jednak milczeć z obawy, że inni zauważą zdenerwowanie. Czasem napięcie pojawia się już przed spotkaniem, a po nim długo wraca się myślami do tego, jak wypadła rozmowa.',
     sections: [
@@ -203,7 +203,7 @@ const existingTopics: Topic[] = [
     sources: [['https://www.nice.org.uk/guidance/cg159', 'NICE: rozpoznawanie, ocena i leczenie zaburzenia lęku społecznego']],
   },
   {
-    slug: 'zaloba', group: helpGroups[4], label: 'Strata i żałoba', h1: 'Strata bliskiej osoby i żałoba', title: 'Strata i żałoba - konsultacja psychologiczna',
+    slug: 'zaloba', group: helpGroups[4], label: 'Strata i żałoba', h1: 'Strata bliskiej osoby i żałoba', title: 'Strata i żałoba: konsultacja psychologiczna',
     description: 'Na konsultacji można porozmawiać o życiu po śmierci bliskiej osoby, o zmieniających się emocjach i o wsparciu, którego potrzeba w codziennych sytuacjach.',
     intro: 'Po śmierci bliskiej osoby może brakować nie tylko rozmów i wspólnych planów, ale też zwykłych rytuałów. Niekiedy trudność staje się bardziej odczuwalna później, gdy inni wracają do swoich spraw, a codzienne życie nadal wygląda inaczej.',
     sections: [
@@ -213,7 +213,7 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany'], [topicPath('samotnosc'), 'Samotność po zmianie lub stracie']],
   },
   {
-    slug: 'lek-przed-odrzuceniem', group: helpGroups[2], label: 'Lęk przed odrzuceniem', title: 'Lęk przed odrzuceniem - konsultacja psychologiczna',
+    slug: 'lek-przed-odrzuceniem', group: helpGroups[2], label: 'Lęk przed odrzuceniem', title: 'Lęk przed odrzuceniem: konsultacja psychologiczna',
     description: 'Konsultacja, gdy obawa przed utratą ważnej relacji utrudnia mówienie o potrzebach. Można omówić konkretne sytuacje i to, jak wpływają na codzienne decyzje.',
     intro: 'Krótka odpowiedź albo odwołane spotkanie mogą uruchomić obawę, że relacja się kończy. Czasem trudno o tym zapytać wprost, bo sama rozmowa wydaje się ryzykiem.',
     sections: [
@@ -224,7 +224,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('lek-przed-bliskoscia'), 'Lęk przed bliskością'], [topicPath('asertywnosc-i-granice'), 'Trudność z odmową i stawianiem granic']],
   },
   {
-    slug: 'lek-przed-bliskoscia', group: helpGroups[2], label: 'Lęk przed bliskością', title: 'Lęk przed bliskością - konsultacja psychologiczna',
+    slug: 'lek-przed-bliskoscia', group: helpGroups[2], label: 'Lęk przed bliskością', title: 'Lęk przed bliskością: konsultacja psychologiczna',
     description: 'Na konsultacji można porozmawiać o sytuacjach, w których wzajemne zaangażowanie budzi napięcie, i odróżnić potrzebę przestrzeni od obawy przed bliskością.',
     intro: 'Na początku znajomość może sprawiać przyjemność. Kiedy druga osoba zaczyna częściej szukać kontaktu albo pyta o wspólne plany, może pojawić się napięcie i potrzeba wycofania.',
     sections: [
@@ -234,7 +234,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('lek-przed-odrzuceniem'), 'Lęk przed odrzuceniem'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
   },
   {
-    slug: 'rozstanie-i-rozwod', group: helpGroups[7], label: 'Rozstanie i rozwód', title: 'Rozstanie i rozwód - konsultacja indywidualna',
+    slug: 'rozstanie-i-rozwod', group: helpGroups[7], label: 'Rozstanie i rozwód', title: 'Rozstanie i rozwód: konsultacja indywidualna',
     description: 'Indywidualna konsultacja po rozstaniu lub rozwodzie. Można porozmawiać o trudnych emocjach, dalszym kontakcie z byłym partnerem i zmianach w codzienności.',
     intro: 'Po rozstaniu decyzja o zakończeniu związku może być przemyślana, a jednocześnie może brakować wspólnej codzienności. Gdy kontakt trwa ze względu na dzieci lub sprawy organizacyjne, zakończenie związku nie oznacza końca wszystkich rozmów.',
     sections: [
@@ -245,7 +245,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany'], [topicPath('samotnosc'), 'Samotność po zmianie']],
   },
   {
-    slug: 'niestabilna-samoocena', group: helpGroups[3], label: 'Niestabilna samoocena', title: 'Niestabilna samoocena - konsultacja psychologiczna',
+    slug: 'niestabilna-samoocena', group: helpGroups[3], label: 'Niestabilna samoocena', title: 'Niestabilna samoocena: konsultacja psychologiczna',
     description: 'Konsultacja przy dużych zmianach w ocenie siebie po sukcesie, krytyce lub porównaniu z innymi. O tym, jak zauważać te zmiany i ich wpływ na wybory.',
     intro: 'Po udanej rozmowie można czuć się kompetentnie, a po jednej uwadze tego samego dnia nabrać przekonania, że nic się nie umie. Trudność dotyczy wtedy nie tylko tego, jak surowa jest ocena, lecz także tego, jak gwałtownie się zmienia.',
     sections: [
@@ -255,7 +255,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('niska-samoocena'), 'Niskie poczucie własnej wartości'], ['/blog/poczucie-wlasnej-wartosci/', 'Jak kształtuje się poczucie własnej wartości?']],
   },
   {
-    slug: 'stres-szkolny', group: helpGroups[8], label: 'Stres szkolny', title: 'Stres szkolny - konsultacja dla młodzieży od 15. roku życia',
+    slug: 'stres-szkolny', group: helpGroups[8], label: 'Stres szkolny', title: 'Stres szkolny: konsultacja dla młodzieży od 15. roku życia',
     description: 'Konsultacja dla młodzieży od 15. roku życia, gdy wymagania szkolne utrudniają odpoczynek. Jak rozmawiać o przeciążeniu i jak wygląda pierwsze spotkanie?',
     intro: 'Stres szkolny to reakcja na wymagania związane z nauką i życiem w grupie. Jeśli napięcie utrzymuje się po zakończeniu obowiązków, może odbierać czas i energię potrzebne na sen, odpoczynek i relacje.',
     sections: [
@@ -288,7 +288,7 @@ function relatedTopics(links: string[]): Topic['related'] {
 
 // Najdłuższy wariant, który mieści się w ~60 znakach wyświetlanych w wynikach wyszukiwania.
 function topicTitle(label: string) {
-  return [`${label} – konsultacja psychologiczna Wrocław`, `${label} – konsultacja psychologiczna`, `${label} – konsultacja`]
+  return [`${label}: konsultacja psychologiczna Wrocław`, `${label}: konsultacja psychologiczna`, `${label}: konsultacja`]
     .find(title => title.length <= 60) ?? label;
 }
 

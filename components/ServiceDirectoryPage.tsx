@@ -20,11 +20,11 @@ const metadataByKind = {
     description: 'Jak zaczyna się psychoterapia we Wrocławiu lub online? Poznaj zasady pracy, rolę konsultacji oraz miejsce podejścia TFP w psychoterapii psychodynamicznej.',
   },
   diagnostic: {
-    h1: 'Konsultacja diagnostyczna', title: 'Konsultacja diagnostyczna – zakres i dalsze kroki',
+    h1: 'Konsultacja diagnostyczna', title: 'Konsultacja diagnostyczna: zakres i dalsze kroki',
     description: 'Czym różni się rozpoznawanie trudności podczas rozmowy z psychologiem od formalnej diagnozy? Wyjaśniam zakres konsultacji i kiedy poszukać specjalisty.',
   },
   counselling: {
-    h1: 'Poradnictwo psychologiczne', title: 'Poradnictwo psychologiczne – czym jest wsparcie?',
+    h1: 'Poradnictwo psychologiczne', title: 'Poradnictwo psychologiczne: czym jest wsparcie?',
     description: 'Czym jest poradnictwo psychologiczne i kiedy może pomóc w decyzji lub zmianie życiowej? Wyjaśniam, czym różni się od konsultacji i psychoterapii.',
   },
 };
