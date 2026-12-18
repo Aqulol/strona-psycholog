@@ -38,6 +38,7 @@ Najważniejsze fakty:
 - [Najczęstsze pytania](https://psychologplebaniak.pl/faq/): pierwsza konsultacja, częstotliwość spotkań, młodzież, online.
 - [W czym pomagam](https://psychologplebaniak.pl/kiedy-zglosic-sie-na-terapie/): z jakimi trudnościami można się zgłosić.
 - [Pilna pomoc](https://psychologplebaniak.pl/pomoc-w-kryzysie/): gdzie szukać pomocy w kryzysie.
+- [Polityka dostępu dla narzędzi AI](https://psychologplebaniak.pl/polityka-dostepu-ai/): zasady cytowania treści przez AI, autor treści i kontakt.
 
 ## Optional
 
