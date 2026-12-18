@@ -13,6 +13,10 @@ Czytelnik ma ADHD. Stosuj skill `i-have-adhd` (`.claude/skills/i-have-adhd/SKILL
 7. Pokaż wprost, co teraz działa.
 8. Błędy rzeczowo: przyczyna i poprawka, bez „ups”.
 
+## Zmiany w kodzie (zawsze)
+
+Przy każdej pracy na kodzie (pisanie, poprawki, refaktor, review, wybór zależności) stosuj skill `ponytail` (`.claude/skills/ponytail/SKILL.md`) na poziomie `full`, bez czekania na `/ponytail`. Najmniejsza zmiana, która w całości rozwiązuje zadanie; na końcu jedna linia: czego nie sprawdzono i jakie jest ryzyko. Wyłącz na „stop ponytail” lub „normal mode”.
+
 ## Szukanie w kodzie (zawsze)
 
 Repo jest zindeksowane w Graphify (connector MCP `Graphify`, repo `Aqulol/strona-psycholog`). Przy każdym pytaniu o kod najpierw użyj Graphify, potem dopiero grep/czytanie plików:
