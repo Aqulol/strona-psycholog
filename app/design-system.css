@@ -280,7 +280,7 @@ a[href^="tel:"] { white-space:nowrap; }
 /* Przyciski: wyraźny, spokojny hover – kółko ze strzałką rośnie, tło się rozjaśnia. */
 .booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 140ms var(--ease-out); }
 main a.booking::after,.site-footer a.booking::after { transition:transform 320ms var(--ease-out); }
-main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px) scale(1.12); }
+main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px); }
 .button-secondary:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
 :is(.booking,.button-secondary,.help-cta-button):active { transform:scale(.97); }
 /* Menu: kreska rysuje się pod linkiem przy najechaniu. */
