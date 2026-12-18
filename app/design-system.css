@@ -79,7 +79,7 @@ main h3,.editorial-home h3 { font-weight:500; }
 .booking,.help-cta-button { --chip:var(--night-page); background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
 .booking:hover,.help-cta-button:hover { background:#E2D6C3; border-color:#E2D6C3; color:var(--night-page); }
 .tone-light :is(.booking,.help-cta-button) { --chip:var(--ivory); background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
-.tone-light :is(.booking,.help-cta-button):hover { background:#353C66; border-color:#353C66; color:var(--ivory); }
+.tone-light :is(.booking,.help-cta-button):hover { background:#2E4A68; border-color:#2E4A68; color:var(--ivory); }
 .button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 60%,transparent); }
 .button-secondary:hover:hover { background:color-mix(in srgb,var(--ivory) 8%,transparent); border-color:var(--ivory); color:var(--ivory); }
 .tone-light .button-secondary { color:var(--night-page); border-color:var(--night-page); }
@@ -243,12 +243,12 @@ main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 
 /* ---------- Kierunek B: granat, kość słoniowa, łuk (10.12) ---------- */
 em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
-.tone-light { --ink:#1C2034; --deep:#1C2034; --muted:#4C5068; --pine:#353C66; --rule:#D6CCBC; --rule-section:#CBBFAD; --mist:#5E6380; --link-color:#353C66; background:#EDE5D8; color:var(--ink); }
+.tone-light { --ink:#071426; --deep:#071426; --muted:#46505E; --pine:#2E4A68; --rule:#D3C6B3; --rule-section:#C6B79F; --mist:#56708C; --link-color:#2E4A68; background:#ECE0D0; color:var(--ink); }
 
 .tone-light :is(.personal-link,.footer-closing-actions>a:not(.booking)) { color:var(--pine); }
 .tone-light .personal-link:hover { color:var(--deep); }
 .tone-light .footer-closing-copy { color:var(--muted); }
-.footer-closing.tone-light { box-shadow:0 0 0 100vmax #EDE5D8; clip-path:inset(0 -100vmax); border-bottom:0; }
+.footer-closing.tone-light { box-shadow:0 0 0 100vmax #ECE0D0; clip-path:inset(0 -100vmax); border-bottom:0; }
 
 
 
@@ -259,7 +259,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 
 
 
-.editorial-home .tone-light,.tone-light { background:#EDE5D8; }
+.editorial-home .tone-light,.tone-light { background:#ECE0D0; }
 
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
@@ -376,7 +376,7 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice small { font-size:.8rem; color:var(--muted); font-variant-numeric:lining-nums tabular-nums; }
 .booking-choice:is(:hover,:focus-visible) { border-color:var(--card-hover); }
 .booking-choice[aria-pressed="true"] { background:var(--ivory); border-color:var(--ivory); }
-.booking-choice[aria-pressed="true"] :is(strong,.booking-choice-icon) { color:#1C2034; }
+.booking-choice[aria-pressed="true"] :is(strong,.booking-choice-icon) { color:#040E17; }
 .booking-choice[aria-pressed="true"] small { color:#4C5068; }
 .booking-picker-note { margin:0; color:var(--muted); font-size:.9rem; }
 .booking-picker .availability-calendar { margin-top:0; }
@@ -388,7 +388,7 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-door-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
 .booking-door-place { max-width:22ch; color:var(--muted); font-size:.95rem; }
 .booking-door-action { margin-top:var(--s3); padding:.55rem 1.1rem; border:1px solid var(--strong-rule); border-radius:999px; font-size:.9rem; font-weight:600; color:var(--deep); }
-.booking-door:is(:hover,:focus-visible) .booking-door-action { background:var(--ivory); border-color:var(--ivory); color:#1C2034; }
+.booking-door:is(:hover,:focus-visible) .booking-door-action { background:var(--ivory); border-color:var(--ivory); color:#040E17; }
 @media(max-width:40rem){ .booking-door { padding:var(--s4) var(--s2); } .booking-door-place { display:none; } .booking-door-action { padding:.5rem .8rem; } }
 /* Godziny: jedna linia, sama godzina rozpoczęcia. */
 .booking-picker .calendar-slots { grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr)); }

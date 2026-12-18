@@ -6,18 +6,18 @@
  --navy:#01285A;      /* monogram GP, wersja jasna */
  --graphite:#2E2B2C;  /* tekst wizytówki jasnej */
  --cream:#FDF9F3;     /* tło wizytówki jasnej */
- --ivory:#F3ECE0;     /* monogram na wizytówce czarnej */
- --night:#04050B;     /* tło wizytówki czarnej */
- --mist:#9CAAB6;      /* linia pod specjalizacją */
+ --ivory:#EFE3D5;     /* piaskowy krem: tytuły i przyciski (paleta 18.12.2026) */
+ --night:#040E17;     /* najgłębszy granat: stopka, tekst na jasnych przyciskach */
+ --mist:#88A1BB;      /* stalowy błękit: akcent, małe nagłówki */
  /* Pochodne dla ciemnego motywu (baza: czarna wizytówka) */
- --night-page:#1C2034; --night-raised:#252A41; --night-band:#191C2E; --navy-panel:#252A41;
- --ivory-soft:#E6DFD3; --steel-light:#C9CDE0; --mist-light:#C9D1DB; --mist-muted:#B3B7C8;
- --hairline:#363B55; --control-rule:#8C91AB;
+ --night-page:#071426; --night-raised:#0B1A2C; --night-band:#06111F; --navy-panel:#0E2034;
+ --ivory-soft:#C5C8CE; --steel-light:#B9C8D8; --mist-light:#C5C8CE; --mist-muted:#9FA8B4;
+ --hairline:#1E2C3D; --control-rule:#6F8196;
  /* Role (używane w komponentach) */
  --paper:var(--night-page);--surface:var(--night-raised);--deep:var(--ivory);--pine:var(--steel-light);
  --sage:var(--navy-panel);--sand:var(--night-band);--gold:var(--mist);--ink:var(--ivory-soft);--muted:var(--mist-muted);
  --rule:var(--hairline);--strong-rule:var(--control-rule);--focus:var(--ivory);--white:#fff;
- --on-accent:var(--night);--field:#20243A;--on-dark:var(--ivory);--on-dark-muted:var(--mist-light);
+ --on-accent:var(--night);--field:#0B1A2C;--on-dark:var(--ivory);--on-dark-muted:var(--mist-light);
  --font-heading:'Cormorant Garamond',Georgia,serif;--font-body:'Lato',system-ui,sans-serif;
  --gutter:clamp(1.25rem,4vw,3.5rem);--shell:96rem;--measure:69ch;
  --section-space:clamp(3.6rem,7vw,7rem);--edge:.25rem;--edge-card:.375rem;
@@ -531,7 +531,7 @@ body{font-family:var(--font-body);color:var(--ink);font-size:1.0625rem;line-heig
 .help-hero,.article-editorial h1{border-top-color:var(--mist)}
 
 /* Stopka = wizytówka ciemna: czerń, monogram i tekst w ivory. */
-.site-footer{background:#15182A;color:var(--on-dark);border-top:1px solid var(--hairline)}
+.site-footer{background:#040E17;color:var(--on-dark);border-top:1px solid var(--hairline)}
 .footer-monogram{display:block;width:48px;height:48px;color:var(--ivory);margin-bottom:1.1rem}
 .site-footer .footer-name{font-family:var(--font-body);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.25rem);letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
 .footer-menu p{color:var(--on-dark-muted)}
