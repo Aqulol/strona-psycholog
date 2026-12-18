@@ -164,7 +164,6 @@ body{background:var(--paper);color:var(--ink)}
 .reading[data-practice-page=about]{width:min(100% - 2 * var(--gutter),var(--shell));text-align:start}
 .about-hero{display:grid;align-items:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(1rem,3vw,2.5rem)}
 .about-hero h1{font-size:clamp(2rem,4.8vw,3.6rem);margin:0}
-.about-hero .about-role{margin:.55rem 0 0;color:var(--deep);font-weight:650}
 .about-hero .booking{margin-top:.2rem}
 .about-hero .practice-portrait{display:block;width:min(100%,22rem);height:auto;justify-self:start;border-radius:var(--edge)}
 .practice-editorial[data-practice-page=about]>:is(section,.see-also){max-inline-size:52rem}

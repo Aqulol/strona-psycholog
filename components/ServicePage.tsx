@@ -78,9 +78,15 @@ export default function ServicePage({kind}:{kind:Kind}){
  return <main id="tresc" className="reading practice-editorial" data-practice-page={kind}><Json data={webPage(paths[kind], page.h1, page.description, service?.name, service?.rate ?? undefined)}/><Crumbs path={paths[kind]} title={page.h1}/>
  {kind==='about' ? <header className="about-hero">
    <div>
+     <p className="page-kicker">Psycholog i psychoterapeuta</p>
      <h1>{page.h1}</h1>
-     <p className="about-role">Psycholog i psychoterapeuta</p>
      {intro}
+     <dl className="home-facts about-facts">
+       <div><dt>Wykształcenie</dt><dd>psychologia, Uniwersytet Wrocławski</dd></div>
+       <div><dt>Nurt</dt><dd>psychodynamiczny, TFP</dd></div>
+       <div><dt>Szkolenie</dt><dd>MSPPD, 4 lata</dd></div>
+       <div><dt>Superwizja</dt><dd>regularna</dd></div>
+     </dl>
      <Booking/>
    </div>
    <img className="practice-portrait" fetchPriority="high" decoding="async" src="/images/portret.webp" srcSet={responsiveSrcSet('portret')} sizes="(min-width: 25rem) 352px, calc(100vw - 2rem)" width="1280" height="1280" alt="Portret Grzegorza Plebaniaka"/>
