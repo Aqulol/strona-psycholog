@@ -76,7 +76,6 @@ em { font-weight:inherit; }
 .editorial-home { padding:0; }
 .editorial-home :is(h1,h2) { letter-spacing:-.012em; text-wrap:balance; }
 .editorial-home h3 { font-family:var(--font-heading); }
-.editorial-home em { color:var(--accent); }
 /* Etykiety zwykłym zapisem (bez wersalików i rozstrzelenia): czyta się je jak zdanie, nie jak szyld. */
 .home-kicker,.home-eyebrow,.home-forms-tag,.home-values h2 { font-family:var(--font-body); font-size:.875rem; font-weight:400; letter-spacing:.01em; line-height:1.4; }
 .home-kicker,.home-eyebrow { display:flex; align-items:center; gap:.75rem; margin:0 0 1.25rem; color:var(--accent); }
@@ -87,7 +86,6 @@ em { font-weight:inherit; }
 .home-hero { padding:calc(5.5rem + clamp(3rem,9vw,7rem)) 0 clamp(3.5rem,7vw,6rem); }
 .home-hero-grid,.home-split { display:grid; gap:clamp(2.5rem,6vw,5rem); }
 .home-claim { margin:0; font-family:var(--font-heading); font-size:var(--fs-display); font-weight:500; line-height:.98; letter-spacing:-.012em; color:var(--ivory); text-wrap:balance; max-width:13ch; }
-.home-claim em { font-style:italic; font-weight:400; }
 .hero-lead { margin:1.75rem 0 0; font-size:var(--fs-lead); line-height:1.55; color:var(--ink); max-width:34rem; }
 .hero-actions,.chapter-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; margin-top:2rem; }
 .home-facts { margin:0; align-self:center; border-top:1px solid var(--rule); }
