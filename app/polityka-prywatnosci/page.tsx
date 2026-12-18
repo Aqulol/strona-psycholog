@@ -40,9 +40,6 @@ export default function Page() {
           <strong>Dane podane przy kontakcie</strong> - imię, adres e-mail, opcjonalny numer telefonu i temat oraz treść
           wiadomości.
         </li>
-        <li className="leading-8">
-          <strong>Dane niezbędne do wystawienia faktury</strong> - imię, nazwisko, adres, a także NIP, jeśli dotyczy.
-        </li>
       </ul>
       <p className="mt-3 leading-8">
         Kontakt organizacyjny nie służy do przesyłania danych o zdrowiu. Proszę nie przesyłać dokumentacji ani opisu objawów. Informacje o zdrowiu można omówić podczas pierwszej wizyty.
@@ -62,10 +59,6 @@ export default function Page() {
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
           <strong>Odpowiedź na zapytanie i umówienie wizyty</strong> - art. 6 ust. 1 lit. b RODO w przypadku kontaktu w sprawie zawarcia umowy, a przy innych pytaniach organizacyjnych art. 6 ust. 1 lit. f RODO (uzasadniony interes: obsługa korespondencji).
-        </li>
-        <li className="leading-8">
-          <strong>Prowadzenie dokumentacji i rozliczeń, w tym wystawianie faktur</strong> - art. 6 ust. 1 lit. c RODO
-          (obowiązek prawny).
         </li>
         <li className="leading-8">
           <strong>Ewentualne dochodzenie lub obrona roszczeń</strong> - art. 6 ust. 1 lit. f RODO (prawnie uzasadniony
@@ -107,9 +100,6 @@ export default function Page() {
           );
         </li>
         <li className="leading-8">
-          <strong>Biuro rachunkowe lub księgowość</strong> - w zakresie faktur i rozliczeń;
-        </li>
-        <li className="leading-8">
           <strong>Podmioty świadczące usługi informatyczne i hostingowe</strong>.
         </li>
       </ul>
@@ -131,9 +121,6 @@ export default function Page() {
         </li>
         <li className="leading-8">
           <strong>Rezerwacje w kalendarzu</strong> - do 12 miesięcy od terminu spotkania, potem automatyczne usunięcie z bazy; powiadomienia e-mail jak wiadomości organizacyjne.
-        </li>
-        <li className="leading-8">
-          <strong>Faktury i dokumenty księgowe</strong> - 5 lat, zgodnie z przepisami podatkowymi.
         </li>
         <li className="leading-8">
           <strong>Dokumentacja związana z terapią</strong> - zgodnie z przepisami o dokumentacji medycznej (20 lat).
