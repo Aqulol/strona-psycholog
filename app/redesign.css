@@ -234,3 +234,44 @@ main .contact-tiles a.contact-tile-value:focus-visible { outline:2px solid var(-
 .site-footer .tone-light .footer-closing-actions > a.footer-phone:focus-visible { outline:2px solid var(--night-page); outline-offset:3px; }
 .footer-phone .icon { flex:none; }
 
+/* ==========================================================================
+   Dopracowanie 18.12.2026 (impeccable polish): spójne krawędzie i wyrównania.
+   ========================================================================== */
+/* Jeden promień dla paneli i siatek kafelków (oferta, cennik, kontakt, formy pomocy, rezerwacja). */
+:root { --radius-panel:16px; }
+.home-forms { border-radius:var(--radius-panel); overflow:hidden; }
+.booking-door { border-radius:var(--radius-panel); }
+
+/* Kafelki rezerwacji: treść obu kafelków w tych samych wierszach (ikona, tytuł, cena, przycisk na jednej linii). */
+@media(min-width:40.01rem){
+ .booking-doors { grid-template-rows:1fr repeat(5,auto) 1fr; row-gap:0; }
+ .booking-door { display:grid; grid-row:1 / -1; grid-template-rows:subgrid; justify-items:center; row-gap:0; }
+ .booking-door > :nth-child(1) { grid-row:2; margin-bottom:var(--s4); }
+ .booking-door > :nth-child(2) { grid-row:3; }
+ .booking-door > :nth-child(3) { grid-row:4; margin-top:var(--s3); }
+ .booking-door > :nth-child(4) { grid-row:5; margin-top:var(--s3); }
+ .booking-door > :nth-child(5) { grid-row:6; margin-top:var(--s5); align-self:start; }
+}
+/* Telefon: kafelki jeden pod drugim, przycisk w jednej linii. */
+@media(max-width:40rem){
+ .booking-doors { grid-template-columns:1fr; }
+ .booking-door { gap:var(--s2); }
+ .booking-door-icon { margin-bottom:0; }
+ .booking-door-action { margin-top:var(--s2); padding:.5rem 1rem; white-space:nowrap; }
+}
+
+/* Gabinet i kontakt: dwie kolumny jak „W czym mogę pomóc?”, kontakt jako wiersze ze strzałką. */
+.home-office address { margin:0; color:var(--ink); }
+.home-office-links a { font-variant-numeric:lining-nums; overflow-wrap:anywhere; }
+
+/* Kontakt i rezerwacja zaczynają się na tej samej linii co logo i reszta podstron. */
+main.contact-page,main.reservation-page { margin-inline:max(var(--gutter),(100% - var(--shell)) / 2) auto; }
+/* Blog: tytuł na tej samej wysokości co na innych podstronach. */
+main.blog-library { padding-top:1.5rem; }
+
+/* Stopka: „Ustawienia prywatności” w jednej linii i tym samym kroju co sąsiednie linki. */
+.footer-bottom .footer-utility { align-items:center; }
+.footer-utility .privacy-preferences-trigger { display:inline-flex; align-items:center; font-weight:600; color:inherit; }
+
+/* Cytaty w artykułach: o stopień większe niż treść. */
+.article-editorial blockquote { font-size:1.15rem; line-height:1.5; }

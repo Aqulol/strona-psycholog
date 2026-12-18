@@ -128,20 +128,20 @@ export default function Home() {
     </section>
 
     <section className="home-band home-office" aria-labelledby="home-contact">
-      <div className="shell">
+      <div className="shell home-split">
         <div>
           <h2 id="home-contact">Gabinet i kontakt</h2>
           <address>
             <span>{config.address}</span>
             <span>Godziny przyjęć: {config.openingHoursText}</span>
-            <More href={`tel:${config.phoneInternational}`} icon="phone">{config.phone}</More>
-            <More href={`mailto:${config.email}`} icon="mail">{config.email}</More>
           </address>
-          <div className="chapter-actions">
-            <More href={paths.office} icon="pin">Dojazd</More>
-            <More href={paths.contact}>Napisz wiadomość</More>
-          </div>
         </div>
+        <ul className="home-concerns home-office-links">
+          <li><a href={`tel:${config.phoneInternational}`}>{config.phone}</a></li>
+          <li><a href={`mailto:${config.email}`}>{config.email}</a></li>
+          <li><a href={paths.office}>Dojazd do gabinetu</a></li>
+          <li><a href={paths.contact}>Napisz wiadomość</a></li>
+        </ul>
       </div>
     </section>
   </main>;
