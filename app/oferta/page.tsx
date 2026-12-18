@@ -10,6 +10,7 @@ export const metadata = meta(offerPath,'Oferta gabinetu psychologicznego we Wroc
 export default function OfferPage() {
   return <main id="tresc" className="shell reading offer-shell">
     <Crumbs path={offerPath} title="Oferta"/><Json data={webPage(offerPath,title,description)}/>
+    <p className="page-kicker">Oferta</p>
     <h1>{title}</h1>
     <p className="hero-copy">Konsultacje, diagnoza psychologiczna i psychoterapia indywidualna. W gabinecie we Wrocławiu lub <a href={services.onlineConsult.href}>online</a>, dla dorosłych i młodzieży od 15 lat.</p>
     <p><a className="text-link" href="/jakiej-pomocy-potrzebuje/">Nie wiem, jakiej pomocy potrzebuję</a></p>
