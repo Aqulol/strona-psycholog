@@ -433,6 +433,11 @@
         "type": 301
       },
       {
+        "source": "/polityka-dostepu-ai.html",
+        "destination": "/polityka-dostepu-ai/",
+        "type": 301
+      },
+      {
         "source": "/polityka-prywatnosci.html",
         "destination": "/polityka-prywatnosci/",
         "type": 301
