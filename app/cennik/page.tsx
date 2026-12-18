@@ -56,7 +56,7 @@ export default function CennikPage() {
               <p className="mt-4 leading-7 text-ink/80">
                 {p.category === 'diagnosis' ? `Cena całego procesu (${adhdPriceSplit}) obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
                   ? 'Spotkanie, na którym omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Psychoterapię poprzedzają zwykle cztery konsultacje, po których wspólnie ustalamy dalszą formę pomocy.'
-                  : 'Regularne sesje psychoterapii indywidualnej w nurcie psychodynamicznym z wykorzystaniem TFP, raz lub dwa razy w tygodniu. Ta sama stawka obowiązuje w gabinecie i online.'}
+                  : 'Regularne sesje psychoterapii indywidualnej w nurcie psychodynamicznym i TFP, raz lub dwa razy w tygodniu. Ta sama stawka obowiązuje w gabinecie i online.'}
               </p>
             </div>
           ))}

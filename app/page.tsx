@@ -54,7 +54,7 @@ export default function Home() {
         </div>
         <dl className="home-facts">
           <div><dt>Konsultacja</dt><dd>{consultationRate.duration} · {consultationRate.price} zł</dd></div>
-          <div><dt>Nurt</dt><dd>psychodynamiczny, TFP</dd></div>
+          <div><dt>Nurt</dt><dd>psychodynamiczny i TFP</dd></div>
           <div><dt>Forma</dt><dd>stacjonarnie lub online</dd></div>
         </dl>
       </div>
@@ -110,7 +110,7 @@ export default function Home() {
         </div>
         <ul className="home-quals">
           <li><strong>Psychologia</strong><span>Uniwersytet Wrocławski, specjalność psychologia kliniczna i zdrowia</span></li>
-          <li><strong>Psychoterapia psychodynamiczna</strong><span>Także <a href={paths.tfp}>terapia skoncentrowana na przeniesieniu (TFP)</a></span></li>
+          <li><strong>Nurt psychodynamiczny i TFP</strong><span><a href={paths.tfp}>Psychoterapia skoncentrowana na przeniesieniu</a> (Transference-Focused Psychotherapy)</span></li>
           <li><strong>Superwizja</strong><span>Regularna superwizja pracy terapeutycznej</span></li>
         </ul>
       </div>

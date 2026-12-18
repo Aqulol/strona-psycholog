@@ -6,7 +6,7 @@ export const personId = `${domain}/#osoba`;
 export const officeId = `${domain}/#gabinet`;
 export const websiteId = `${domain}/#witryna`;
 // Zakres usług z oferty gabinetu (bez terapii par, leczenia uzależnień i coachingu).
-const practiceTopics = ['Konsultacja psychologiczna', 'Diagnoza psychologiczna', 'Diagnoza ADHD', 'Diagnoza osobowości', 'Poradnictwo psychologiczne', 'Psychoterapia indywidualna', 'Psychoterapia psychodynamiczna', 'Terapia skoncentrowana na przeniesieniu (TFP)'];
+const practiceTopics = ['Konsultacja psychologiczna', 'Diagnoza psychologiczna', 'Diagnoza ADHD', 'Diagnoza osobowości', 'Poradnictwo psychologiczne', 'Psychoterapia indywidualna', 'Psychoterapia psychodynamiczna', 'Psychoterapia skoncentrowana na przeniesieniu (TFP, Transference-Focused Psychotherapy)'];
 const wroclaw = { '@type': 'City', name: 'Wrocław', sameAs: 'https://www.wikidata.org/wiki/Q1799' };
 
 export const entities = {
