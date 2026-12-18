@@ -7,7 +7,7 @@ import {officeId, webPage} from '../lib/entities';
 import {calendarPath, domain, meta, paths} from '../lib/site';
 
 const homeTitle = 'Psycholog Wrocław i online | Grzegorz Plebaniak';
-const homeDescription = 'Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15 lat. Gabinet we Wrocławiu lub online, bez skierowania.';
+const homeDescription = 'Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia. Stacjonarnie we Wrocławiu lub online.';
 export const metadata = meta('/', homeTitle, homeDescription);
 
 function More({href, children, icon}: {href: string; children: React.ReactNode; icon?: IconName}) {
@@ -29,23 +29,24 @@ const concerns: [string, string][] = [
 const forms = [
   {tag:'Pierwszy krok', title:'Konsultacje psychologiczne', href:paths.consult, text:'Zwykle cztery spotkania po 50 minut. Przyglądamy się trudnościom, określamy cele i wybieramy formę dalszej pracy.'},
   {tag:'Regularna praca', title:'Psychoterapia psychodynamiczna', href:paths.method, text:'Bieżące trudności i mniej świadome wzorce w relacjach. Zwykle długoterminowo, raz lub dwa razy w tygodniu.'},
-  {tag:'Młodzież', title:'Psychoterapia od 15 lat', href:paths.youth, text:'Konsultacje i psychoterapia dla nastolatków. Na pierwsze spotkanie zapraszam też rodzica.'},
-  {tag:'Diagnoza', title:'Diagnoza ADHD', href:'/diagnoza-adhd-wroclaw/', text:'Ocena trudności z uwagą, nadruchliwością i impulsywnością. Zwykle trzy spotkania, wyłącznie w gabinecie.'},
+  {tag:'Młodzież', title:'Psychoterapia od 15. roku życia', href:paths.youth, text:'Konsultacje i psychoterapia dla nastolatków. Na pierwsze spotkanie zapraszam też rodzica.'},
+  {tag:'Diagnoza', title:'Diagnoza ADHD', href:'/diagnoza-adhd-wroclaw/', text:'Ocena trudności z uwagą, nadruchliwością i impulsywnością. Zwykle trzy spotkania, wyłącznie stacjonarnie.'},
 ];
 
 export default function Home() {
   return <main id="tresc" className="editorial-home">
     <Json data={webPage('/', homeTitle, homeDescription)}/>
     <Json data={{'@context':'https://schema.org','@graph':[
-      {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja w gabinecie we Wrocławiu lub online.', url:domain + paths.consult, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:domain + calendarPath}},
+      {'@type':'Service', '@id':`${domain}/#konsultacja`, name:'Konsultacja psychologiczna', provider:{'@id':officeId}, description:'Konsultacja psychologiczna stacjonarnie we Wrocławiu lub online.', url:domain + paths.consult, audience:{'@type':'PeopleAudience', suggestedMinAge:15}, offers:{'@type':'Offer',price:consultationRate.price,priceCurrency:'PLN',description:consultationRate.duration,url:domain + calendarPath}},
       introCallSchema,
+      {'@id':officeId, hasOfferCatalog:{'@type':'OfferCatalog', name:'Formy pomocy', itemListElement:forms.map(f => ({'@type':'Offer', itemOffered:{'@type':'Service', name:f.title, url:domain + f.href, description:f.text, provider:{'@id':officeId}}}))}},
     ]}}/>
     <section className="home-hero" aria-labelledby="home-name">
       <div className="shell home-hero-grid">
         <div>
           <h1 id="home-name" className="home-eyebrow">Psycholog i psychoterapeuta we Wrocławiu</h1>
           <p className="home-claim">Lepiej rozumieć siebie <em>i relacje z innymi</em></p>
-          <p className="hero-lead">Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15 lat, a także diagnoza ADHD. W gabinecie przy ul. Krasińskiego 13 lub online.</p>
+          <p className="hero-lead">Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia, a także diagnoza ADHD. Stacjonarnie we Wrocławiu, przy ul. Krasińskiego 13, lub online.</p>
           <div className="hero-actions" role="group" aria-label="Pierwszy kontakt">
             <a className="booking" href="#konsultacja">Umów konsultację</a>
             <a className="button-secondary" href="#bezplatna-rozmowa">Bezpłatna rozmowa, 15 min</a>
@@ -54,8 +55,7 @@ export default function Home() {
         <dl className="home-facts">
           <div><dt>Konsultacja</dt><dd>{consultationRate.duration} · {consultationRate.price} zł</dd></div>
           <div><dt>Nurt</dt><dd>psychodynamiczny, TFP</dd></div>
-          <div><dt>Forma</dt><dd>gabinet lub online</dd></div>
-          <div><dt>Skierowanie</dt><dd>niepotrzebne</dd></div>
+          <div><dt>Forma</dt><dd>stacjonarnie lub online</dd></div>
         </dl>
       </div>
     </section>
@@ -65,7 +65,7 @@ export default function Home() {
         <div><h2>Dorośli i młodzież</h2><p>Pracuję z osobami dorosłymi i z młodzieżą od 15. roku życia.</p></div>
         <div><h2>Bez zobowiązań</h2><p>Konsultacje nie zobowiązują do rozpoczęcia psychoterapii.</p></div>
         <div><h2>Superwizja</h2><p>Swoją pracę regularnie poddaję superwizji.</p></div>
-        <div><h2>Gabinet i online</h2><p>Gabinet w centrum Wrocławia albo spotkania przez internet.</p></div>
+        <div><h2>Stacjonarnie lub online</h2><p>Gabinet w centrum Wrocławia albo spotkanie przez internet.</p></div>
       </div>
     </section>
 

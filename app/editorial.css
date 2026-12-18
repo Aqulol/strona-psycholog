@@ -18,7 +18,7 @@
  --sage:var(--navy-panel);--sand:var(--night-band);--gold:var(--mist);--ink:var(--ivory-soft);--muted:var(--mist-muted);
  --rule:var(--hairline);--strong-rule:var(--control-rule);--focus:var(--ivory);--white:#fff;
  --on-accent:var(--night);--field:#0B1A2C;--on-dark:var(--ivory);--on-dark-muted:var(--mist-light);
- --font-heading:'Cormorant Garamond',Georgia,serif;--font-body:'Lato',system-ui,sans-serif;
+ --font-heading:'Newsreader',Georgia,serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;
  --gutter:clamp(1.25rem,4vw,3.5rem);--shell:96rem;--measure:69ch;
  --section-space:clamp(3.6rem,7vw,7rem);--edge:.25rem;--edge-card:.375rem;
  --ease-out:cubic-bezier(.22,1,.36,1);--motion:180ms var(--ease-out);--motion-slow:420ms var(--ease-out);
@@ -494,7 +494,7 @@ a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent}
 
 /* ── Identyfikacja z wizytówki: Luxury Editorial ─────────────────────────────
    Ciemny motyw: czerń z ivory jak na wizytówce ciemnej, granat jako tło paneli.
-   Nagłówki szeryfowe (Lora, cięższy krój tylko tam, gdzie trzeba), treść Lato jak na karcie.
+   Nagłówki szeryfowe (Newsreader), treść Hanken Grotesk.
    Stalowa mgła = cienka linia z wizytówki: wyłącznie ornament, nigdy tekst na jasnym tle. */
 body{font-family:var(--font-body);color:var(--ink);font-size:1.0625rem;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 :is(h1,h2,h3){font-family:var(--font-heading);font-weight:450;color:var(--deep)}

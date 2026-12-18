@@ -255,7 +255,7 @@ const existingTopics: Topic[] = [
     related: [[topicPath('niska-samoocena'), 'Niskie poczucie własnej wartości'], ['/blog/poczucie-wlasnej-wartosci/', 'Jak kształtuje się poczucie własnej wartości?']],
   },
   {
-    slug: 'stres-szkolny', group: helpGroups[8], label: 'Stres szkolny', title: 'Stres szkolny - konsultacja dla młodzieży od 15 lat',
+    slug: 'stres-szkolny', group: helpGroups[8], label: 'Stres szkolny', title: 'Stres szkolny - konsultacja dla młodzieży od 15. roku życia',
     description: 'Konsultacja dla młodzieży od 15. roku życia, gdy wymagania szkolne utrudniają odpoczynek. Jak rozmawiać o przeciążeniu i jak wygląda pierwsze spotkanie?',
     intro: 'Stres szkolny to reakcja na wymagania związane z nauką i życiem w grupie. Jeśli napięcie utrzymuje się po zakończeniu obowiązków, może odbierać czas i energię potrzebne na sen, odpoczynek i relacje.',
     sections: [
