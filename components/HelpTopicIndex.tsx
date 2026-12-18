@@ -128,13 +128,13 @@ export default function HelpTopicIndex({ scope }: { scope: ReactNode }) {
     </section>
     <section id={`obszar-${categories.length-1}`} className="help-youth help-width" aria-labelledby="help-youth-heading">
       <div className="help-panel-heading"><HelpBadge {...youth}/><h2 id="help-youth-heading">{youth.title}</h2></div>
-      <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. · {youth.topics.length} tematów</p>
+      <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. {youth.topics.length} tematów</p>
       <HelpLinks topics={youth.topics}/>
       <a className="help-youth-cta" href={paths.youth}>Jak wygląda konsultacja dla młodzieży? <Icon name="arrow-right" size={18}/></a>
     </section>
     <section id={`obszar-${categories.length}`} className="help-scope help-width" aria-labelledby="help-scope-heading">
       <div className="help-panel-heading"><HelpBadge {...services}/><h2 id="help-scope-heading">{services.title}</h2></div>
-      <p className="help-category-description">Kiedy może być potrzebna pomoc innego rodzaju. · 1 temat</p>
+      <p className="help-category-description">Kiedy może być potrzebna pomoc innego rodzaju. 1 temat</p>
       <HelpLinks topics={services.topics}/>
       {scope}
     </section>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { config, visitRatesText } from './config';
 export const domain = 'https://psychologplebaniak.pl';
 export const details = 'Szczegóły ustalamy podczas konsultacji, a w razie pytań zapraszam do kontaktu telefonicznego lub mailowego.';
-export const status = 'Grzegorz Plebaniak · psycholog, psychoterapeuta';
+export const status = 'Grzegorz Plebaniak, psycholog, psychoterapeuta';
 export const faq = [
  ['Czy muszę wiedzieć, z czym przychodzę?', 'Nie. Można zacząć od opowiedzenia o tym, co niepokoi lub zabiera siły, nawet jeśli trudno to nazwać.'],
  ['Ile trwa i kosztuje spotkanie?', visitRatesText],
@@ -30,7 +30,7 @@ export const paths = {
 };
 export const calendarPath = '/rezerwacja/';
 const snippets: Record<string, [string, string]> = {
- [paths.about]: ['O mnie – psycholog we Wrocławiu | Grzegorz Plebaniak', 'Grzegorz Plebaniak, psycholog i psychoterapeuta we Wrocławiu. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.'],
+ [paths.about]: ['O mnie: psycholog we Wrocławiu | Grzegorz Plebaniak', 'Grzegorz Plebaniak, psycholog i psychoterapeuta we Wrocławiu. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.'],
  [paths.signs]: ['W czym pomagam? | Grzegorz Plebaniak', 'Trudności w relacjach, lęk, obniżony nastrój lub silne emocje. Sprawdź, z czym można zgłosić się na konsultację psychologiczną we Wrocławiu lub online.'],
  '/oferta/': ['Oferta psychologa we Wrocławiu | Grzegorz Plebaniak', 'Sprawdź zakres konsultacji psychologicznych, psychoterapii psychodynamicznej i diagnostyki. Zobacz, jak wybrać pierwsze spotkanie i umówić wizytę.'],
  '/cennik/': ['Cennik: psycholog i psychoterapia Wrocław | Plebaniak', 'Konsultacja i sesja psychoterapii kosztują po 200 zł za 50 minut. Sprawdź też koszt diagnozy ADHD i bezpłatną 15-minutową rozmowę organizacyjną.'],
@@ -39,9 +39,9 @@ const snippets: Record<string, [string, string]> = {
  '/psychoterapia-indywidualna-wroclaw/': ['Psychoterapia indywidualna Wrocław | Grzegorz Plebaniak', 'Psychoterapia indywidualna dla dorosłych i młodzieży od 15. roku życia. Sprawdź przebieg konsultacji, zasady spotkań i stawkę we Wrocławiu oraz online.'],
  [paths.method]: ['Psychoterapia psychodynamiczna Wrocław | Plebaniak', 'Dowiedz się, na czym polega psychoterapia psychodynamiczna, jak pracuję z emocjami i relacjami oraz jak zacząć. Spotkania we Wrocławiu i online.'],
  [paths.online]: ['Psychoterapia online | Grzegorz Plebaniak', 'Sprawdź, jak wyglądają konsultacje i psychoterapia psychodynamiczna online, czego potrzeba do spotkania i jak ustalamy, czy ta forma jest odpowiednia.'],
- [paths.tfp]: ['Psychoterapia TFP – na czym polega? | Grzegorz Plebaniak', 'Czym jest terapia skoncentrowana na przeniesieniu? Dowiedz się, jak TFP wykorzystuje relację z terapeutą i jakie znaczenie ma rytm spotkań.'],
- [paths.office]: ['Gabinet psychologiczny Wrocław – dojazd | Plebaniak', 'Adres gabinetu Grzegorza Plebaniaka we Wrocławiu. Sprawdź, jak trafić do oficyny Centrum Równowagi i jak otworzyć mapę dojazdu.'],
- [paths.contact]: ['Kontakt i rezerwacja – psycholog Wrocław | Plebaniak', 'Adres gabinetu, telefon i e-mail. Konsultację można zarezerwować w kalendarzu online, a bezpłatną 15-minutową rozmowę przez SMS lub e-mail.'],
+ [paths.tfp]: ['Psychoterapia TFP: na czym polega? | Grzegorz Plebaniak', 'Czym jest terapia skoncentrowana na przeniesieniu? Dowiedz się, jak TFP wykorzystuje relację z terapeutą i jakie znaczenie ma rytm spotkań.'],
+ [paths.office]: ['Gabinet psychologiczny Wrocław: dojazd | Plebaniak', 'Adres gabinetu Grzegorza Plebaniaka we Wrocławiu. Sprawdź, jak trafić do oficyny Centrum Równowagi i jak otworzyć mapę dojazdu.'],
+ [paths.contact]: ['Kontakt i rezerwacja: psycholog Wrocław | Plebaniak', 'Adres gabinetu, telefon i e-mail. Konsultację można zarezerwować w kalendarzu online, a bezpłatną 15-minutową rozmowę przez SMS lub e-mail.'],
  [paths.faq]: ['Pytania przed pierwszą wizytą | Grzegorz Plebaniak', 'Odpowiedzi na pytania o pierwszą konsultację, ceny, spotkania online i z młodzieżą. Sprawdź też, jak umówić krótką rozmowę organizacyjną.'],
  '/blog/': ['Blog o psychologii i psychoterapii | Grzegorz Plebaniak', 'Artykuły o emocjach, relacjach, psychoterapii psychodynamicznej i diagnozie. Znajdź informacje o poczuciu własnej wartości, samotności i ADHD.'],
  '/baza-wiedzy/': ['Baza wiedzy psychologicznej | Grzegorz Plebaniak', 'Artykuły o psychologii i psychoterapii, słownik pojęć i informacje dla pacjentów. Sprawdź, gdzie znaleźć wyjaśnienie lub przygotować się do wizyty.'],
@@ -51,7 +51,7 @@ const snippets: Record<string, [string, string]> = {
 
 export function meta(path:string, title:string, description:string, article = false): Metadata {
  const [pageTitle, pageDescription] = snippets[path] ?? [title, description];
- const image = {url:'/og-image.png',width:1200,height:630,alt:'Grzegorz Plebaniak – psycholog we Wrocławiu, psychoterapia psychodynamiczna'};
+ const image = {url:'/og-image.png',width:1200,height:630,alt:'Grzegorz Plebaniak, psycholog we Wrocławiu, psychoterapia psychodynamiczna'};
  return {
   title:pageTitle, description:pageDescription, alternates:{canonical:path},
   openGraph:{title:pageTitle,description:pageDescription,url:path,locale:'pl_PL',siteName:config.siteName,type:article?'article':'website',images:[image]},

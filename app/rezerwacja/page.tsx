@@ -5,7 +5,7 @@ import {config, consultationRate} from '../../lib/config';
 import {webPage} from '../../lib/entities';
 import {calendarPath, meta, paths} from '../../lib/site';
 
-const title = 'Umów konsultację psychologiczną – wolne terminy | Plebaniak';
+const title = 'Umów konsultację psychologiczną: wolne terminy | Plebaniak';
 const description = `Wolne terminy konsultacji psychologicznej we Wrocławiu lub online (${consultationRate.price} zł, ${consultationRate.duration}) i bezpłatnej 15-minutowej rozmowy telefonicznej. Rezerwacja od razu.`;
 export const metadata = meta(calendarPath, title, description);
 

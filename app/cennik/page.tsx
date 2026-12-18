@@ -3,7 +3,7 @@ import {Booking, Crumbs, Json, Questions} from '../../components/Site';
 import {meta} from '../../lib/site';
 import { adhdAssessment, adhdDuration, adhdPriceSplit, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
 
-export const metadata=meta('/cennik/','Psycholog Wrocław - cennik konsultacji i terapii','Sprawdź cenę konsultacji psychologicznej i sesji psychoterapii we Wrocławiu lub online. Sprawdź też cenę pełnej diagnozy ADHD i zasady pierwszej konsultacji diagnostycznej.');
+export const metadata=meta('/cennik/','Cennik konsultacji i terapii, psycholog Wrocław','Sprawdź cenę konsultacji psychologicznej i sesji psychoterapii we Wrocławiu lub online. Sprawdź też cenę pełnej diagnozy ADHD i zasady pierwszej konsultacji diagnostycznej.');
 
 /**
  * Podstrona /cennik/ - osobny adres pod frazy „cennik psychoterapia Wrocław”.
@@ -17,7 +17,7 @@ export default function CennikPage() {
     '@graph': [
       {
         '@type': 'OfferCatalog',
-        name: 'Cennik - psycholog Grzegorz Plebaniak Wrocław',
+        name: 'Cennik: psycholog Grzegorz Plebaniak, Wrocław',
         url: 'https://psychologplebaniak.pl/cennik/',
         itemListElement: prices.map((p) => ({
           '@type': 'Offer',

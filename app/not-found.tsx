@@ -1,9 +1,9 @@
 
 export const metadata = {
   robots: { index: false, follow: true },
-  title: '404 - strona nie istnieje',
+  title: 'Nie ma takiej strony (404)',
   description:
-    'Nie znaleźliśmy tej strony. Adres mógł się zmienić - wróć na stronę główną lub zajrzyj na bloga gabinetu psychologicznego we Wrocławiu.',
+    'Nie znaleźliśmy tej strony. Adres mógł się zmienić. Proszę wrócić na stronę główną lub zajrzyj na bloga gabinetu psychologicznego we Wrocławiu.',
 };
 
 /**
