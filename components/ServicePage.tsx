@@ -90,7 +90,7 @@ export default function ServicePage({kind}:{kind:Kind}){
  {kind==='consult' && <VisitDetails/>}
  {(kind==='method' || kind==='adults' || kind==='youth' || kind==='online') && <VisitDetails therapy/>}
  {kind==='method' && <p>W <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a> wykorzystuję <a data-context-link href={paths.tfp}>model skoncentrowany na przeniesieniu (TFP)</a> w ramach <GlossaryLink slug="psychoterapia-psychodynamiczna">nurtu psychodynamicznego</GlossaryLink>. To opis mojego sposobu pracy, nie osobna usługa do wyboru.</p>}
- {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w <a href={paths.method}>nurcie psychodynamicznym</a> z wykorzystaniem TFP. Zmienia się forma spotkań, nie sposób pracy.</p>}
+ {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w <a href={paths.method}>nurcie psychodynamicznym</a> i TFP. Zmienia się forma spotkań, nie sposób pracy.</p>}
  {kind==='youth' && <YouthConsultationTopics/>}
 
  {kind==='about' ? <div className="about-details">{sections}</div> : sections}

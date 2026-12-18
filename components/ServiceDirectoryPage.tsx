@@ -74,7 +74,7 @@ function Psychologist() {
 }
 function Therapist() {
   return <>
-    <p className="hero-copy">Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną w nurcie psychodynamicznym, wykorzystując podejście skoncentrowane na przeniesieniu (TFP). Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
+    <p className="hero-copy">Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną w nurcie psychodynamicznym oraz skoncentrowanym na przeniesieniu (TFP). Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
     <VisitDetails therapy/>
     <Section title="Kiedy warto rozważyć psychoterapię?">
       <p>Psychoterapia to regularne spotkania, podczas których przyglądamy się temu, jak przeżywa Pan/Pani emocje i relacje. Warto ją rozważyć, gdy mimo prób zmiany wraca na przykład <a href="/w-czym-pomagam/lek-przed-odrzuceniem/">lęk przed odrzuceniem</a> albo utrzymują się <a href="/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/">trudności w relacjach</a>. Sama nazwa problemu nie przesądza, czy psychoterapia jest właściwą formą pomocy; to ustalamy na konsultacjach.</p>

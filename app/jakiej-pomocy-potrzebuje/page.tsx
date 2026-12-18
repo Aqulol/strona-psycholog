@@ -11,7 +11,7 @@ const steps=[
  ['Chcę lepiej zrozumieć swoje funkcjonowanie',services.general.href,'Ocena psychologiczna','Pogłębiona ocena wyjaśnia, jak objawy i ich kontekst mogą wpływać na funkcjonowanie.'],
  ['Mam pytania dotyczące ADHD',services.adhd.href,'Diagnoza ADHD','Opis oceny rozwojowej i znaczenia wywiadu. Przesiew nie zastępuje diagnozy.'],
  ['Chcę zrozumieć utrwalone wzorce w relacjach',services.personality.href,'Diagnoza osobowości','Informacje o ocenie obrazu siebie, emocji i relacji, nie lista cech do samodzielnej oceny.'],
- ['Zastanawiam się nad rozpoczęciem psychoterapii',services.individual.href,'Psychoterapia indywidualna','Jak od konsultacji można przejść do regularnej pracy w nurcie psychodynamicznym z wykorzystaniem TFP.'],
+ ['Zastanawiam się nad rozpoczęciem psychoterapii',services.individual.href,'Psychoterapia indywidualna','Jak od konsultacji można przejść do regularnej pracy w nurcie psychodynamicznym i TFP.'],
  ['Potrzebuję wsparcia po stracie lub zmianie',services.crisis.href,'Planowa rozmowa w trudnym okresie','Czym rozmowa o stracie lub przeciążeniu różni się od pomocy pilnej.'],
  ['Szukam pomocy dla nastolatka',paths.youth,'Pomoc od 15. roku życia','Informacje o pierwszym spotkaniu i udziale rodziców.'],
  ['Chcę najpierw dowiedzieć się więcej',knowledgePath,'Baza wiedzy','Artykuły, pojęcia i informacje praktyczne do samodzielnego czytania.'],

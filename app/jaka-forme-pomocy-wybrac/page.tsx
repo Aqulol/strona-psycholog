@@ -15,7 +15,7 @@ const options: [ServiceKey,string,string,string][] = [
  ['adhd','Ocena, czy historia i przebieg trudności odpowiadają ADHD lub wymagają innego wyjaśnienia.','Problemy z uwagą, rozpoczęciem zadań i organizacją występują w różnych sytuacjach.','Ocena uwzględnia historię rozwojową i wpływ na codzienność. Nie jest przesiewem ani konsultacją w sprawie leków.'],
  ['edu','Zrozumienie mechanizmów psychologicznych i rozpoznanie ich w codziennym życiu.','Trudno nazwać emocje albo zrozumieć własne reakcje.','Indywidualna rozmowa edukacyjna, nie diagnoza, psychoterapia ani zajęcia grupowe.'],
  ['eduAdhd','Lepsze zrozumienie codziennego funkcjonowania z ADHD.','Planowanie, przechodzenie między zadaniami lub organizacja dnia wymagają dużego wysiłku.','Wspólne omawianie trudności i możliwych strategii. Nie potwierdza rozpoznania.'],
- ['individual','Regularna praca nad utrwalonymi trudnościami emocjonalnymi i relacyjnymi.','Ważne trudności powracają, mimo prób poradzenia sobie z nimi.','Jedna psychoterapia indywidualna: nurt psychodynamiczny z wykorzystaniem TFP. Online to forma spotkań, nie osobna metoda.'],
+ ['individual','Regularna praca nad utrwalonymi trudnościami emocjonalnymi i relacyjnymi.','Ważne trudności powracają, mimo prób poradzenia sobie z nimi.','Jedna psychoterapia indywidualna: nurt psychodynamiczny i TFP. Online to forma spotkań, nie osobna metoda.'],
 ];
 export default function Page(){return <KnowledgePage path={comparisonPath} title={title} description={description}>
  <p className="hero-copy">Formy pomocy różnią się pytaniem, na które mają odpowiedzieć. Nie trzeba samodzielnie nazywać problemu ani wybierać rodzaju diagnozy przed pierwszą rozmową.</p>
