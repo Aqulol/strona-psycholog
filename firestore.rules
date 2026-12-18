@@ -117,11 +117,13 @@ service cloud.firestore {
         && request.resource.data.name.matches('[^\\x00-\\x1F\\x7F]+')
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 160
-        && request.resource.data.email.matches('[^@\\s]+@[^@\\s]+[.][^@\\s]+')
+        // E-mail i telefon jak w contact-worker/index.mjs (MAILBOX, validPhone): inaczej Worker odrzuci powiadomienie.
+        && request.resource.data.email.matches("[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+([.][a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?([.][a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?)+")
         && request.resource.data.phone is string
         && request.resource.data.phone.size() >= 6
         && request.resource.data.phone.size() <= 24
         && request.resource.data.phone.matches('[+]?[0-9 ()-]+')
+        && request.resource.data.phone.replace('[^0-9]', '').matches('[0-9]{7,15}')
         && request.resource.data.createdAt == request.time
         // Usunięcie ok. 12 miesięcy po terminie spotkania: purgeExpiredBookings() w panelu admina.
         && request.resource.data.expireAt is timestamp

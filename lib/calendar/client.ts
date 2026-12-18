@@ -16,6 +16,7 @@ import { reservationMessage } from './notification.mjs';
 import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
 import { contactEndpoint } from '../contact-endpoint.mjs';
+import { validBookingContact } from '../booking-contact.mjs';
 import { BULK_BLOCK_CHUNK_SIZE, retryWithBackoff, uniqueAvailableSlots } from './bulk.mjs';
 
 export type SlotStatus = 'available' | 'booked' | 'blocked';
@@ -156,7 +157,7 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
-  if (clean.name.length < 2 || /[\u0000-\u001f\u007f]/.test(clean.name) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean.email) || clean.phone.replace(/\D/g, '').length < 6 || !/^\+?[0-9 ()-]+$/.test(clean.phone)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
+  if (!validBookingContact(clean)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');

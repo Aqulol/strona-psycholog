@@ -68,6 +68,11 @@ describe('publiczna rezerwacja', () => {
     await assertFails(book(anonymous('u1'), 'u1', slot, { booking: { expireAt: Timestamp.fromMillis(Date.now() + 3650 * DAY) } }));
   });
   test('imię ze znakami sterującymi jest odrzucane', async () => { await assertFails(book(anonymous('u1'), 'u1', await publicSlot(), { booking: { name: 'Jan\u0007' } })); });
+  // Te same przypadki co contact-worker/booking-contract.test.mjs: reguły nie mogą przyjąć tego, co Worker odrzuci.
+  for (const [label, booking] of [['telefon 6 cyfr', { phone: '600600' }], ['telefon 16 cyfr', { phone: '1234567890123456' }], ['e-mail z polską literą', { email: 'łukasz@example.pl' }], ['e-mail z podwójną kropką', { email: 'jan..test@example.pl' }]]) {
+    test(`${label} jest odrzucany`, async () => { await assertFails(book(anonymous('u1'), 'u1', await publicSlot(), { booking })); });
+  }
+  test('telefon +48 z nawiasami i e-mail z plusem przechodzą', async () => { await assertSucceeds(book(anonymous('u1'), 'u1', await publicSlot(), { booking: { phone: '+48 (71) 600-60-60', email: 'jan+wizyta@example.pl' } })); });
   test('rezerwacja na cudzy uid jest odrzucana', async () => { await assertFails(book(anonymous('u1'), 'u2', await publicSlot())); });
   test('logowanie inne niż anonimowe nie rezerwuje', async () => {
     const db = env.authenticatedContext('u1', { firebase: { sign_in_provider: 'password' } }).firestore();
