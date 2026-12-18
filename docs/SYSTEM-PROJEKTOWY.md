@@ -70,7 +70,7 @@ Zasady: tylko `transform` i `opacity`; treść jest widoczna bez JavaScriptu; uk
 Kod: `app/redesign.css` (ładowany ostatni, nadpisuje starsze warstwy), `components/ScrollStage.tsx`, `lib/home-stage.ts`.
 
 - **Kolory bez zmian** (granat zmierzchu `#1C2034` + krem `#F3ECE0`), dopracowane role: linie ciepłe (`--rule #33364A`, `--rule-section #434659`), tekst pomocniczy ciepły (`--muted #BAB3A7`, kontrast ok. 8:1), stopka głębsza (`--night-deep #15182A`).
-- **Tytuły: Cormorant Garamond 500/600** (OFL, w `public/fonts/`, polskie znaki w osobnym małym pliku). Treść: Lato. Lora usunięta.
+- **Tytuły: Newsreader 450/550, treść: Hanken Grotesk** (18.12.2026, OFL, w `public/fonts/`, polskie znaki w osobnym małym pliku, `font-display:optional` + preload). Cormorant, Lato i Lora usunięte. W tytułach bez kursywy.
 - **Skala:** display 50–116 px, h1 43–82 px, h2 34–56 px, h3 22–28 px, lead 18–21 px.
 - **Mniej ramek:** nagłówek usługi, „Informacje przed wizytą”, notatki i powiązane materiały stoją na papierze z linią nad blokiem. Ramka tylko tam, gdzie coś się wybiera (oferta, kalendarz).
 - **Pola formularzy:** krawędź `#6A6D80` (≥3:1 do tła), promień 10 px, fokus kremowy.

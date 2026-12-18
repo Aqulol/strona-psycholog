@@ -44,7 +44,7 @@ function Practical({ title, children }: { title: string; children: ReactNode }) 
 }
 function Psychologist() {
   return <>
-    <p className="hero-copy">Jestem psychologiem, absolwentem Uniwersytetu Wrocławskiego (specjalność: psychologia kliniczna i zdrowia dorosłych). W prywatnym gabinecie prowadzę konsultacje dla dorosłych i młodzieży od 15. roku życia, we Wrocławiu i online. Nie trzeba mieć diagnozy, żeby zacząć rozmowę.</p>
+    <p className="hero-copy">Jestem psychologiem, absolwentem Uniwersytetu Wrocławskiego (specjalność: psychologia kliniczna i zdrowia). W prywatnym gabinecie prowadzę konsultacje dla dorosłych i młodzieży od 15. roku życia, we Wrocławiu i online. Nie trzeba mieć diagnozy, żeby zacząć rozmowę.</p>
     <VisitDetails/>
     <Section title="Z czym można się zgłosić?">
       <p>Powodem może być <a href="/w-czym-pomagam/samotnosc/">samotność</a>, powtarzające się <a href="/w-czym-pomagam/problemy-w-relacjach/">problemy w relacjach</a> albo trudność w odnalezieniu się po ważnej zmianie. Konsultację można rozważyć również wtedy, gdy nie wiadomo, co się właściwie zmieniło, ale zwykłe sprawy kosztują więcej wysiłku niż dawniej. Więcej przykładów zawiera <a href={paths.signs}>katalog „W czym pomagam?”</a>.</p>

@@ -28,8 +28,6 @@
  --motion:200ms var(--ease-out); --motion-slow:640ms var(--ease-out);
  /* Ikony w CSS (strzałka, chevron) rysowane tym samym piórem co components/icons. */
  --icon-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
- --arrow-ivory:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F3ECE0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
- --arrow-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C2034' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12H19M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
  --icon-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5 12 15l5.5-5.5'/%3E%3C/svg%3E");
 }
 
@@ -71,23 +69,22 @@ main h3,.editorial-home h3 { font-weight:500; }
 
 /* ---------- Przyciski ---------- */
 .booking,.button-secondary,.help-cta-button {
- min-height:48px; padding:.75rem 1.5rem; border-radius:999px;
+ min-height:48px; padding:.75rem 1.5rem; border-radius:10px;
  font-size:var(--fs-small); font-weight:700; letter-spacing:.01em; line-height:1.2;
  transition:background-color var(--motion),border-color var(--motion),color var(--motion);
 }
-/* Pigułka: kość słoniowa na granacie, granat na jasnym tle (.tone-light). */
-.booking,.help-cta-button { --chip:var(--night-page); background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
+/* Przycisk: kość słoniowa na granacie, granat na jasnym tle (.tone-light). */
+.booking,.help-cta-button { background:var(--ivory); color:var(--night-page); border:1px solid var(--ivory); }
 .booking:hover,.help-cta-button:hover { background:#E2D6C3; border-color:#E2D6C3; color:var(--night-page); }
-.tone-light :is(.booking,.help-cta-button) { --chip:var(--ivory); background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
+.tone-light :is(.booking,.help-cta-button) { background:var(--night-page); color:var(--ivory); border-color:var(--night-page); }
 .tone-light :is(.booking,.help-cta-button):hover { background:#2E4A68; border-color:#2E4A68; color:var(--ivory); }
 .button-secondary { background:transparent; color:var(--ivory); border:1px solid color-mix(in srgb,var(--ivory) 60%,transparent); }
 .button-secondary:hover:hover { background:color-mix(in srgb,var(--ivory) 8%,transparent); border-color:var(--ivory); color:var(--ivory); }
 .tone-light .button-secondary { color:var(--night-page); border-color:var(--night-page); }
 .booking:disabled,.button-secondary:disabled { opacity:.55; cursor:not-allowed; }
-/* Strzałka w kółku przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. */
-main a.booking,.site-footer a.booking { padding-right:.45rem; gap:.9rem; }
-main a.booking::after,.site-footer a.booking::after { content:''; flex:none; width:2.25rem; height:2.25rem; border-radius:50%; background:var(--chip) var(--arrow-ivory) center/1rem no-repeat; transition:transform var(--motion); }
-.tone-light a.booking::after { background-image:var(--arrow-navy); }
+/* Strzałka przy przyciskach prowadzących dalej (linki), nie przy wysyłce formularza. Kolor tekstu, bez kółka. */
+main a.booking,.site-footer a.booking { gap:.5rem; }
+main a.booking::after,.site-footer a.booking::after { content:''; flex:none; width:1.05em; height:1.05em; background:currentColor; -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform var(--motion); }
 main a.button-secondary::after { content:''; flex:none; width:1.05em; height:1.05em; background:currentColor; -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform var(--motion); }
 .help-youth-cta>svg,.personal-link>.icon:last-child { transition:transform var(--motion); }
 main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.booking:hover::after,
@@ -263,7 +260,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 
 .site-footer .tone-light a.booking,.site-footer .tone-light a.booking:hover { color:var(--ivory); }
 .tone-light .footer-closing-copy { font-size:var(--fs-body); }
-.site-menu>summary { border-radius:999px; }
+.site-menu>summary { border-radius:10px; }
 /* Nagłówek przyklejony; chowa się przy przewijaniu w dół. */
 .site-header { position:sticky; top:0; z-index:20; transition:transform 320ms var(--ease-out); }
 .site-header.is-hidden { transform:translateY(-100%); }
@@ -280,7 +277,7 @@ a[href^="tel:"] { white-space:nowrap; }
 /* Przyciski: wyraźny, spokojny hover – kółko ze strzałką rośnie, tło się rozjaśnia. */
 .booking,.button-secondary,.help-cta-button { transition:background-color 260ms var(--ease-out),border-color 260ms var(--ease-out),color 260ms var(--ease-out),transform 140ms var(--ease-out); }
 main a.booking::after,.site-footer a.booking::after { transition:transform 320ms var(--ease-out); }
-main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px) scale(1.12); }
+main a.booking:hover::after,.site-footer a.booking:hover::after { transform:translateX(3px); }
 .button-secondary:hover { background:color-mix(in srgb,currentColor 10%,transparent); }
 :is(.booking,.button-secondary,.help-cta-button):active { transform:scale(.97); }
 /* Menu: kreska rysuje się pod linkiem przy najechaniu. */
@@ -387,9 +384,9 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-door strong { font-family:var(--font-heading); font-weight:400; font-size:clamp(1.3rem,2.4vw,1.9rem); line-height:1.15; color:var(--deep); }
 .booking-door-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
 .booking-door-place { max-width:22ch; color:var(--muted); font-size:.95rem; }
-.booking-door-action { margin-top:var(--s3); padding:.55rem 1.1rem; border:1px solid var(--strong-rule); border-radius:999px; font-size:.9rem; font-weight:600; color:var(--deep); }
+.booking-door-action { margin-top:var(--s3); padding:.5rem 1rem; border:1px solid var(--strong-rule); border-radius:10px; font-size:.9rem; font-weight:600; color:var(--deep); }
 .booking-door:is(:hover,:focus-visible) .booking-door-action { background:var(--ivory); border-color:var(--ivory); color:#040E17; }
-@media(max-width:40rem){ .booking-door { padding:var(--s4) var(--s2); } .booking-door-place { display:none; } .booking-door-action { padding:.5rem .8rem; } }
+@media(max-width:40rem){ .booking-door { padding:var(--s4) var(--s2); } .booking-door-place { display:none; } .booking-door-action { padding:.5rem .75rem; } }
 /* Godziny: jedna linia, sama godzina rozpoczęcia. */
 .booking-picker .calendar-slots { grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr)); }
 .booking-picker .calendar-slot { justify-content:center; min-height:48px; padding:.5rem; font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
