@@ -45,7 +45,7 @@ export default function Home() {
       <div className="shell home-hero-grid">
         <div>
           <h1 id="home-name" className="home-eyebrow">Psycholog i psychoterapeuta we Wrocławiu</h1>
-          <p className="home-claim">Lepiej rozumieć siebie <em>i relacje z innymi</em></p>
+          <p className="home-claim">Lepiej rozumieć siebie i relacje z innymi</p>
           <p className="hero-lead">Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia, a także diagnoza ADHD. Stacjonarnie we Wrocławiu, przy ul. Krasińskiego 13, lub online.</p>
           <div className="hero-actions" role="group" aria-label="Pierwszy kontakt">
             <a className="booking" href="#konsultacja">Umów konsultację</a>
@@ -73,7 +73,7 @@ export default function Home() {
       <div className="shell home-split">
         <div>
           <p className="home-kicker">Z czym można przyjść</p>
-          <h2 id="tematy-konsultacji">W czym mogę <em>pomóc?</em></h2>
+          <h2 id="tematy-konsultacji">W czym mogę pomóc?</h2>
           <p>Można się zgłosić także wtedy, gdy trudno nazwać, co dokładnie się dzieje.</p>
           <div className="chapter-actions">
             <More href="/oferta/">Zobacz ofertę</More>
@@ -89,7 +89,7 @@ export default function Home() {
     <section className="home-section home-section-raised" aria-labelledby="home-konsultacja">
       <div className="shell">
         <p className="home-kicker">Formy pomocy</p>
-        <h2 id="home-konsultacja">Od pierwszej rozmowy <em>do regularnej pracy</em></h2>
+        <h2 id="home-konsultacja">Od pierwszej rozmowy do regularnej pracy</h2>
         <ul className="home-forms">
           {forms.map(f => <li key={f.href}>
             <p className="home-forms-tag">{f.tag}</p>
