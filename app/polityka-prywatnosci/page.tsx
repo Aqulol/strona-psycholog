@@ -107,9 +107,6 @@ export default function Page() {
           );
         </li>
         <li className="leading-8">
-          <strong>Biuro rachunkowe lub księgowość</strong> - w zakresie faktur i rozliczeń;
-        </li>
-        <li className="leading-8">
           <strong>Podmioty świadczące usługi informatyczne i hostingowe</strong>.
         </li>
       </ul>
