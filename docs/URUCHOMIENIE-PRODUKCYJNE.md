@@ -27,7 +27,7 @@ Oczekiwane: `204`, `Access-Control-Allow-Origin: https://psychologplebaniak.pl`,
 
 ## 2. Sprawdź aktywne reguły Firebase i przygotuj eksport
 
-W [konsoli projektu](https://console.firebase.google.com/project/psychologplebaniak-e4480/overview) potwierdź **Spark**. Otwórz **Firestore Database → Rules** oraz **Storage → Rules**, jeśli usługa istnieje. Porównaj aktywne reguły z `firestore.rules` i `storage.rules`. W **Project settings → Users and permissions** sprawdź osoby i konta techniczne z dostępem, również w Google Cloud IAM. Zweryfikuj bez pobierania treści, czy inne aplikacje potrzebują zasobów i czy dawne `/messages` nie są dostępne dla zwykłego zalogowanego użytkownika. Storage nie jest potrzebny tej witrynie i nie trzeba go aktywować. Nie publikuj reguł w ciemno, nie usuwaj danych i nie generuj klucza konta usługi tylko do audytu. `deploy --only hosting` nie zmienia reguł. Alternatywny PowerShell do obsługi nowych wiadomości nie jest potrzebny: nie zapisujemy ich do Firestore.
+W [konsoli projektu](https://console.firebase.google.com/project/psychologplebaniak-e4480/overview) potwierdź **Spark**. Otwórz **Firestore Database → Rules** oraz **Storage → Rules**, jeśli usługa istnieje. Porównaj aktywne reguły z `firestore.rules` i `storage.rules`. W **Project settings → Users and permissions** sprawdź osoby i konta techniczne z dostępem, również w Google Cloud IAM. Zweryfikuj bez pobierania treści, czy inne aplikacje potrzebują zasobów i czy dawne `/messages` nie są dostępne dla zwykłego zalogowanego użytkownika. Storage nie jest potrzebny tej witrynie i nie trzeba go aktywować. Nie publikuj reguł w ciemno, nie usuwaj danych i nie generuj klucza konta usługi tylko do audytu. `deploy --only hosting` nie zmienia reguł; zwykłe `firebase deploy` (bez `--only`) publikuje też `firestore.rules` i `firestore.indexes.json`. Reguły publikuj osobno: `npm run test:rules`, potem `firebase deploy --only firestore`. Alternatywny PowerShell do obsługi nowych wiadomości nie jest potrzebny: nie zapisujemy ich do Firestore.
 
 W tej samej konsoli PowerShell wykonaj:
 
@@ -35,10 +35,10 @@ W tej samej konsoli PowerShell wykonaj:
 $env:NEXT_PUBLIC_CONTACT_ENDPOINT = $endpoint
 Remove-Item Env:NEXT_PUBLIC_CONVERSION_ENDPOINT -ErrorAction SilentlyContinue
 $workerOrigin = ([uri]$endpoint).GetLeftPart([System.UriPartial]::Authority)
-Write-Output "connect-src 'self' $workerOrigin;"
+Write-Output $workerOrigin
 ```
 
-Otwórz `firebase.json`. W nagłówku `Content-Security-Policy` reguły `**` zastąp dokładnie fragment `connect-src 'self';` wypisanym wierszem. Nie dopisuj wildcardów ani domen GA4. Usuń ewentualną wartość `NEXT_PUBLIC_CONVERSION_ENDPOINT` z lokalnych plików `.env*`, aby pomiar pozostał wyłączony. Zmienna `NEXT_PUBLIC_CONTACT_ENDPOINT` jest publiczna, nie wpisuj do niej klucza. Następnie:
+Otwórz `firebase.json`. W nagłówku `Content-Security-Policy` reguły `**` dyrektywa `connect-src` zawiera już origin produkcyjnego Workera (`https://gabinet-kontakt.gabinet-plebaniak.workers.dev`), adresy Firebase (kalendarz) i domeny GA4. Jeśli wypisany origin jest inny, zamień w `connect-src` tylko stary origin Workera na wypisany. Nie dopisuj wildcardów. Usuń ewentualną wartość `NEXT_PUBLIC_CONVERSION_ENDPOINT` z lokalnych plików `.env*`, aby pomiar pozostał wyłączony. Zmienna `NEXT_PUBLIC_CONTACT_ENDPOINT` jest publiczna, nie wpisuj do niej klucza. Następnie:
 
 ```powershell
 npm ci
@@ -62,4 +62,4 @@ node scripts/check-hosting.mjs https://psychologplebaniak.pl
 
 - W `/kontakt/` prześlij **jedną syntetyczną wiadomość** z kontrolowanym adresem zwrotnym. W zakładce **Network** sprawdź odpowiedź `200` i `status: accepted`, a w Resend status dostawy. Następnie odbierz wiadomość w Gmailu, sprawdź Spam i pole odpowiedzi. Sam komunikat witryny oznacza przyjęcie do wysyłki, nie dostarczenie. Przy braku potwierdzenia nie wysyłaj wielokrotnie tej samej wiadomości; sprawdź wpis dostawcy i konfigurację CSP/Workera.
 - Otwórz stronę w oknie prywatnym na telefonie i komputerze. „Sprawdź dostępne terminy” ma otworzyć publiczny profil Booksy bez zgody w witrynie. Nie twórz próbnej wizyty.
-- **GA4: niczego nie instaluj ani nie konfiguruj na stronie.** Dawna właściwość nie jest używana przez ten kod, nie zakładaj nowej. Opcjonalny licznik także pozostaje wyłączony. W czystym profilu przeglądarki w **Network** sprawdź brak `google-analytics`, `googletagmanager` i żądań `/zdarzenie`, również po wyszukiwaniu i kliknięciu linków. Jeżeli stary skrypt nadal działa na produkcji, najpierw sprawdź opublikowaną wersję i ustawienia hostingu, nie dodawaj kolejnego tagu.
+- **GA4 działa tylko po zgodzie.** Identyfikator jest w `lib/config.ts` (`ga4Id`), skrypt ładuje `lib/analytics.ts` dopiero po wyborze „tak” w banerze. Nie dodawaj drugiego tagu ani GTM. Opcjonalny licznik `/zdarzenie` pozostaje wyłączony. W czystym profilu przeglądarki w **Network** sprawdź, że **przed zgodą** nie ma żądań `google-analytics` ani `googletagmanager` (również po wyszukiwaniu i kliknięciu linków), a po zgodzie pojawia się `googletagmanager.com/gtag/js`. Żądań `/zdarzenie` nie powinno być wcale.

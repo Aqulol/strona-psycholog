@@ -1,6 +1,6 @@
 # Konfiguracja kalendarza rezerwacji
 
-Kalendarz korzysta z Firebase Authentication i Cloud Firestore. Dane formularza rezerwacji są przechowywane w Firestore, a po zapisie wysyłane przez istniejący endpoint kontaktowy (Resend).
+Kalendarz korzysta z Firebase Authentication i Cloud Firestore. Dane formularza rezerwacji są przechowywane w Firestore, a po zapisie wysyłane przez istniejący endpoint kontaktowy (Resend). Opis kolekcji i przepływu: [kalendarz-architektura.md](kalendarz-architektura.md).
 
 ## Jednorazowa konfiguracja w Firebase
 
@@ -18,17 +18,20 @@ Po konfiguracji uruchom:
 
 ```text
 firebase login --reauth
-firebase deploy --only firestore:rules
+npm run test:rules
+firebase deploy --only firestore:rules,firestore:indexes
 npm run build
 firebase deploy --only hosting
 ```
+
+Indeks `calendarPublicSlots` (`status` + `start`) z `firestore.indexes.json` jest potrzebny publicznemu kalendarzowi; bez niego zapytanie na `/rezerwacja/` zwraca błąd. Zwykłe `firebase deploy` (bez `--only`) publikuje reguły i indeksy razem z Hostingiem.
 
 Nie umieszczaj w `.env` kluczy serwerowych ani danych logowania. Konfiguracja Web Firebase jest publiczna; dostęp administratora ograniczają reguły Firestore do wskazanego adresu e-mail Google.
 
 ## Test ręczny
 
-1. Wejdź na `/admin/kalendarz/` i zaloguj się kontem administratora.
-2. Dodaj przyszły termin i ustaw go jako „Wolny”.
+1. Wejdź na `/admin/kalendarz/` i zaloguj się kontem administratora. Przy pierwszym logowaniu panel zapisuje regułę dostępności (codziennie 10:00–20:00, sesje 50 min) i publikuje wolne terminy na 730 dni do przodu; przy każdym kolejnym wejściu dopisuje brakujące dni, żeby horyzont stale wynosił 730 dni. Poczekaj na komunikat o synchronizacji.
+2. Terminów nie dodaje się ręcznie: wszystkie godziny z reguły są wolne, dopóki ich nie zablokujesz.
 3. Otwórz `/rezerwacja/` w oknie prywatnym, wybierz termin i wyślij formularz bez opisu trudności.
 4. Sprawdź, że termin zmienił się na „Zajęty”, pojawiła się rezerwacja w panelu i dotarła wiadomość z istniejącego endpointu Resend.
-5. W panelu ustaw termin jako „Wolny” lub „Zablokuj”, aby ręcznie zmienić dostępność.
+5. W panelu wybierz dzień i godzinę, a potem „Zablokuj wybrany termin” albo „Udostępnij wybrany termin”. Zajętego terminu panel nie zwalnia (nie ma akcji odwołania rezerwacji).

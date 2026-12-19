@@ -1,6 +1,8 @@
-# Pomiar skuteczności — domyślnie wyłączony
+# Pomiar skuteczności: licznik domyślnie wyłączony
 
-**Nie uruchamiać bez decyzji właściciela.** Firebase pozostaje na Spark, nie ma wdrożonej analityki ani skonfigurowanego endpointu. Brak `NEXT_PUBLIC_CONVERSION_ENDPOINT` oznacza brak wysyłki i brak opcji pomiaru w UI. Same ustawienia kalendarza Booksy nie uruchamiają pomiaru. Projekt nie wymaga GA, GTM, Firebase Auth ani zmian DNS.
+> Stan od grudnia 2026: strona używa **Google Analytics 4 po zgodzie** (`ga4Id` w `lib/config.ts`, ładowanie w `lib/analytics.ts`, bez sygnałów Google i personalizacji reklam). Baner zgody pokazuje się, gdy włączony jest GA4 albo licznik. Poniższy opis dotyczy tylko opcjonalnego licznika Workers + D1, który nadal jest wyłączony.
+
+**Licznika nie uruchamiać bez decyzji właściciela.** Firebase pozostaje na Spark, endpoint licznika nie jest skonfigurowany. Brak `NEXT_PUBLIC_CONVERSION_ENDPOINT` oznacza brak wysyłki do licznika. Same ustawienia kalendarza Booksy nie uruchamiają pomiaru. Licznik nie wymaga GTM ani zmian DNS.
 
 ## Co i jak liczymy
 
@@ -31,7 +33,7 @@ Nie publikować małych liczebności ani łączyć ich z kalendarzem pacjentów.
 | Workers Free + D1 Free (przygotowane) | Jeden dodatkowy transport do Cloudflare, opt-in bez cookie/ID, wyłącznie sumy dzienne; brak zewnętrznego skryptu | [Workers](https://developers.cloudflare.com/workers/platform/limits/): 100 tys. żądań/dzień, 10 ms CPU/żądanie, 5 cronów/konto na Free. [D1](https://developers.cloudflare.com/d1/platform/pricing/) 100 tys. zapisów/5 mln odczytów wierszy dziennie, 5 GB/konto; [limity](https://developers.cloudflare.com/d1/platform/limits/) 10 baz, 500 MB/baza. Na Free przekroczenie limitu oznacza błędy, nie zgodę na plan płatny. Potwierdzić rezerwy na koncie; jeśli współdzielony limit może zaszkodzić kontaktowi, nie uruchamiać. |
 | Sam Firebase Spark | Hosting statyczny nie przyjmuje POST do własnego procesu. Firestore: 1 GiB, 20 tys. zapisów i 50 tys. odczytów dokumentów dziennie w standardowym limicie; otwarty zapis nie jest bezpieczną alternatywą | [Cennik Firebase](https://firebase.google.com/pricing): Hosting na Spark; Functions i Storage niedostępne w bieżącej tabeli Spark. Nie zmieniać planu, nie otwierać reguł, nie podpinać licznika do archiwum kontaktu. |
 | Simple Analytics | Bez cookies wg dostawcy, ale standardowe wdrożenie zbiera metadane ruchu; nie zatwierdzono trybu wyłącznie pięciu zdarzeń. Brak instalacji | [Cennik](https://www.simpleanalytics.com/pricing): 20 USD/mies. przy pokazanych 100 tys. odsłon, Free dla hobby z badge i 30 dniami historii; nie zakładamy kwalifikacji gabinetu. [Zakres danych](https://docs.simpleanalytics.com/what-we-collect). |
-| GA4 / GTM | GA4 raportuje również automatyczne pola lokalizacji, tytułu, referrera i rozdzielczości, także dla custom events. GTM to mechanizm publikacji tagów, nie baza sum; nie gwarantuje minimalizacji danych. Odrzucone | Standardowa Analytics wg [Firebase](https://firebase.google.com/pricing) bez opłaty; koszt nie rozwiązuje tego przepływu danych. [Domyślne parametry GA4](https://support.google.com/analytics/answer/9234069). |
+| GA4 / GTM | GA4 raportuje również automatyczne pola lokalizacji, tytułu, referrera i rozdzielczości, także dla custom events. GTM to mechanizm publikacji tagów, nie baza sum; nie gwarantuje minimalizacji danych. Pierwotnie odrzucone; od grudnia 2026 GA4 działa po zgodzie (gtag.js), kontener GTM nie jest używany | Standardowa Analytics wg [Firebase](https://firebase.google.com/pricing) bez opłaty; koszt nie rozwiązuje tego przepływu danych. [Domyślne parametry GA4](https://support.google.com/analytics/answer/9234069). |
 
 ## Warunki przed decyzją o uruchomieniu
 

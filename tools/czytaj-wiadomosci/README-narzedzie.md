@@ -1,5 +1,14 @@
 # Program do odczytu wiadomości z formularza
 
+> **Narzędzie przestarzałe. Nie używaj go i nie twórz klucza konta usługi.**
+> Program czyta kolekcję `messages`, do której nic już nie zapisuje: formularz
+> kontaktowy wysyła wiadomości e-mailem przez Worker i Resend, a rezerwacje
+> kalendarza trafiają do kolekcji `calendar*` (widocznych w panelu
+> `/admin/kalendarz/`). Klucz JSON konta usługi daje szeroki dostęp do projektu;
+> [instrukcja produkcyjna](../../docs/URUCHOMIENIE-PRODUKCYJNE.md) zaleca go nie
+> generować. Archiwalne `messages` sprawdzaj w konsoli Firebase. Poniższy opis
+> zostaje wyłącznie jako historia.
+
 To lokalny program wiersza poleceń: pobiera najnowsze wiadomości z kolekcji
 `messages` w Firestore i wyświetla datę, imię, dane kontaktowe oraz treść.
 Nie wymaga instalowania pakietów npm; potrzebny jest Node.js 20 lub nowszy.
