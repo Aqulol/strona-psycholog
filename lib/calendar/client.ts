@@ -7,7 +7,7 @@ import {
   GoogleAuthProvider, type Auth, type User,
 } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, onSnapshot, orderBy, query,
+  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, onSnapshot, orderBy, query,
   runTransaction, serverTimestamp, setDoc, Timestamp, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
@@ -115,6 +115,9 @@ function monthBounds(month: string) {
   return { start: start.toISOString(), end: end.toISOString() };
 }
 
+// Musi być <= limitu `list` dla calendarPublicSlots w firestore.rules (miesiąc to ok. 31 × 10 = 310 terminów).
+export const PUBLIC_SLOTS_QUERY_LIMIT = 500;
+
 export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]) => void, onError: (error: Error) => void) {
   const { db } = services();
   const bounds = monthBounds(month);
@@ -124,6 +127,7 @@ export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]
     where('start', '>=', bounds.start),
     where('start', '<', bounds.end),
     orderBy('start'),
+    limit(PUBLIC_SLOTS_QUERY_LIMIT),
   );
   let cancelled = false;
   void getDocs(publicQuery).then(snapshot => {

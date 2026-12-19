@@ -264,7 +264,7 @@ test('public booking requires a phone and homepage embeds the calendar', () => {
   assert.match(bookingForm, /name="phone"|id="phone"/);
   assert.match(bookingForm, /type="tel"/);
   assert.match(bookingForm, /name="phone" required/);
-  assert.match(client, /clean\.phone\.replace/);
+  assert.match(client, /validBookingContact\(clean\)/);
   assert.match(rules, /request\.resource\.data\.phone\.size\(\) >= 6/);
   assert.match(homepage, /BookingPicker/);
   assert.match(readFileSync(new URL('../components/BookingPicker.tsx', import.meta.url), 'utf8'), /import\('.\/AvailabilityCalendar'\)/);

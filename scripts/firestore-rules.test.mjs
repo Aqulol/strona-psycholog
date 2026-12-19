@@ -3,7 +3,7 @@
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, where, writeBatch } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, limit, orderBy, query, serverTimestamp, setDoc, Timestamp, where, writeBatch } from 'firebase/firestore';
 
 const ADMIN_EMAIL = 'gpplebaniak@gmail.com';
 const DAY = 24 * 60 * 60 * 1000;
@@ -95,6 +95,16 @@ describe('dostęp do danych', () => {
     const db = env.unauthenticatedContext().firestore();
     await assertSucceeds(getDoc(doc(db, 'calendarPublicSlots', slot.id)));
     await assertFails(getDoc(doc(db, 'calendarSlots', slot.id)));
+  });
+  // Lista bez limitu zużyłaby dzienny limit odczytów; limit jak PUBLIC_SLOTS_QUERY_LIMIT w lib/calendar/client.ts.
+  test('wolne terminy: lista tylko z limitem do 500, admin bez limitu', async () => {
+    await publicSlot();
+    const db = env.unauthenticatedContext().firestore();
+    const slots = collection(db, 'calendarPublicSlots');
+    await assertFails(getDocs(slots));
+    await assertFails(getDocs(query(slots, where('status', '==', 'available'), limit(501))));
+    await assertSucceeds(getDocs(query(slots, where('status', '==', 'available'), where('start', '>=', '2027-01-01T00:00:00.000Z'), orderBy('start'), limit(500))));
+    await assertSucceeds(getDocs(collection(admin(), 'calendarPublicSlots')));
   });
   test('admin czyta rezerwacje i publikuje terminy', async () => {
     await assertSucceeds(getDoc(doc(admin(), 'calendarBookings', 'x')));

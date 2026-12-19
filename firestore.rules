@@ -78,7 +78,11 @@ service cloud.firestore {
     match /calendarPublicSlots/{slotId} {
       // This collection is intentionally public and contains only free slots. Its write rule
       // prevents booked or blocked documents from ever being published here.
-      allow read: if true;
+      // Lista tylko z limitem: inaczej jedno zapytanie o całą kolekcję (ok. 7300 dokumentów)
+      // zużywa dzienny limit odczytów. 500 > miesiąc w kalendarzu (31 × 10 = 310 terminów);
+      // ta sama wartość co PUBLIC_SLOTS_QUERY_LIMIT w lib/calendar/client.ts. Admin (synchronizacja) bez limitu.
+      allow get: if true;
+      allow list: if admin() || request.query.limit <= 500;
       allow create, update: if admin()
         && request.resource.data.keys().hasOnly(['id', 'start', 'end', 'status'])
         && request.resource.data.id == slotId
