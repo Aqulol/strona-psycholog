@@ -3,6 +3,11 @@ const LIMIT = 8192;
 const MAILBOX = /^[a-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+\/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
 const FIELDS = {name:80, email:160, phone:24, subject:120, message:1000, website:0};
 
+// One line per failure. Only fixed codes and HTTP statuses: never the payload, address, IP, secret or provider body.
+function logFailure(level, event, status, upstream) {
+  console[level](JSON.stringify({event, status, upstream}));
+}
+
 function validPhone(phone) {
   return /^\+?[0-9 ()-]+$/.test(phone) && /^\d{7,15}$/.test(phone.replace(/\D/g,''));
 }
@@ -80,7 +85,10 @@ export default {
     if (request.headers.get('Content-Type')?.split(';',1)[0].trim().toLowerCase() !== 'application/json') return fail(415,'content_type');
     try {
       const ip = request.headers.get('CF-Connecting-IP');
-      if (!ip || !env.RESEND_API_KEY || !MAILBOX.test(env.MAIL_FROM ?? '')) return fail(503,'unavailable');
+      if (!ip || !env.RESEND_API_KEY || !MAILBOX.test(env.MAIL_FROM ?? '')) {
+        logFailure('error', ip ? 'config_missing' : 'no_client_ip', 503, null);
+        return fail(503,'unavailable');
+      }
       if (!(await env.PER_IP.limit({key:ip})).success) {
         headers.set('Retry-After','60');
         return fail(429,'rate');
@@ -99,13 +107,23 @@ export default {
         headers:{Authorization:`Bearer ${env.RESEND_API_KEY}`,'Content-Type':'application/json'},
         body:JSON.stringify({from:env.MAIL_FROM,to:[RECIPIENT],...data}),
       });
-      if (response.status === 429) return fail(429,'provider_limit');
-      if (!response.ok) return fail(503,'delivery_unconfirmed');
+      if (response.status === 429) {
+        logFailure('warn','provider_limit',429,429);
+        return fail(429,'provider_limit');
+      }
+      if (!response.ok) {
+        logFailure('error','send_failed',503,response.status);
+        return fail(503,'delivery_unconfirmed');
+      }
       const receipt = await response.json();
-      if (typeof receipt?.id !== 'string' || !receipt.id.trim()) return fail(503,'delivery_unconfirmed');
+      if (typeof receipt?.id !== 'string' || !receipt.id.trim()) {
+        logFailure('error','no_receipt',503,response.status);
+        return fail(503,'delivery_unconfirmed');
+      }
       return json(200,{status:'accepted'});
-    } catch {
-      // Do not log the payload, address, secret, or provider response.
+    } catch (error) {
+      // Error name only (e.g. TimeoutError, SyntaxError): no message, payload, address, secret or provider response.
+      logFailure('error',`exception_${error?.name ?? 'unknown'}`,503,null);
       return fail(503,'delivery_unconfirmed');
     }
   },

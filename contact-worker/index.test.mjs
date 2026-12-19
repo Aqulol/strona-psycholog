@@ -108,3 +108,16 @@ test('network failure and non-JSON provider response cannot confirm acceptance',
   mock.mock.mockImplementation(async()=>new Response('not a receipt'));
   await rejected(request(),env,503);
 });
+
+test('failed delivery logs one line with codes and statuses only, never personal data', async(t)=>{
+  const lines = [];
+  for (const level of ['error','warn','log','info']) t.mock.method(console,level,(...args)=>lines.push(args.join(' ')));
+  const mock = t.mock.method(globalThis,'fetch',async()=>Response.json({message:'provider says no'},{status:401}));
+  await rejected(request(),env,503);
+  assert.deepEqual(lines.map(line=>JSON.parse(line)),[{event:'send_failed',status:503,upstream:401}]);
+  mock.mock.mockImplementation(async()=>{throw new Error(payload.email);});
+  await rejected(request(),env,503);
+  const all = lines.join('\n');
+  for (const secret of [payload.name,payload.email,payload.message,'192.0.2.1',env.RESEND_API_KEY,'provider says no']) assert.ok(!all.includes(secret),secret);
+  assert.equal(lines.length,2);
+});

@@ -4,8 +4,14 @@ compatibility_date = "2026-11-26"
 workers_dev = true
 preview_urls = false
 
+# Workers Logs: only the code's own console.warn/error lines (fixed codes, no personal data).
+# Invocation logs are off because they record request metadata (URL, headers, client details).
 [observability]
-enabled = false
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+invocation_logs = false
 
 [vars]
 SITE_ORIGIN = "https://psychologplebaniak.pl"
