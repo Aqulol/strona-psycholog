@@ -3,7 +3,7 @@
 import { getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import {
-  browserPopupRedirectResolver, getRedirectResult, initializeAuth, inMemoryPersistence,
+  browserPopupRedirectResolver, initializeAuth, inMemoryPersistence,
   onAuthStateChanged, signInAnonymously, signInWithPopup, signOut,
   GoogleAuthProvider, type Auth, type User,
 } from 'firebase/auth';
@@ -12,7 +12,7 @@ import {
   runTransaction, serverTimestamp, setDoc, Timestamp, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
-import { dailySlotInputs, isBookableWithLead, weeklySlotInputs } from './model.mjs';
+import { dailySlotInputs, isBookableWithLead } from './model.mjs';
 import { reservationMessage } from './notification.mjs';
 import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
@@ -150,10 +150,6 @@ export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]
   return () => { cancelled = true; };
 }
 
-export function watchSlots(onChange: (slots: CalendarSlot[]) => void, onError: (error: Error) => void) {
-  return watchAdminSlots(onChange, onError);
-}
-
 // Reguły pozwalają na jedną rezerwację w jednej sesji (jedno wejście na stronę).
 const SESSION_LIMIT_MESSAGE = 'W jednej wizycie na stronie można zarezerwować jeden termin. Kolejny termin proszę umówić telefonicznie lub e-mailem.';
 // Dane rezerwacji usuwa purgeExpiredBookings() ok. 12 miesięcy po spotkaniu (patrz polityka prywatności).
@@ -211,13 +207,7 @@ export function watchAuth(onChange: (user: User | null) => void, onError?: (erro
     }
     onChange(user);
   };
-  const unsubscribe = onAuthStateChanged(auth, notify);
-  if ((adminAuthFlow as string) === 'redirect') {
-    void getRedirectResult(auth, browserPopupRedirectResolver).then(result => {
-      if (result?.user) notify(result.user);
-    }).catch(error => onError?.(error instanceof Error ? error : new Error('Logowanie Google nie powiodło się.')));
-  }
-  return unsubscribe;
+  return onAuthStateChanged(auth, notify);
 }
 
 export async function signInAdmin() {
@@ -238,24 +228,6 @@ export async function logOut() {
   const { auth } = services();
   await signOut(auth);
 }
-
-export async function createRecurringSlots(start: string, end: string, status: SlotStatus = 'available', count = 1) {
-  const { db } = services();
-  const slots = weeklySlotInputs(start, end, count, status);
-  const refs = slots.map(slot => doc(db, 'calendarSlots', slot.id));
-  await runTransaction(db, async transaction => {
-    const existing = [];
-    for (const ref of refs) existing.push(await transaction.get(ref));
-    const conflict = existing.find(snapshot => snapshot.exists());
-    if (conflict) throw new Error('Termin już istnieje. Seria nie została zapisana.');
-    slots.forEach((slot, index) => {
-      transaction.set(refs[index], slot);
-      if (slot.status === 'available') transaction.set(doc(db, 'calendarPublicSlots', slot.id), slot);
-    });
-  });
-  return slots;
-}
-
 
 export async function setDailyAvailability(enabled = true) {
   const { db } = services();

@@ -10,6 +10,16 @@ import { isPlannedBlockedDate, PLANNED_BLOCKED_DATES_2026_2027, PLANNED_BLOCKED_
 
 const now = '2026-12-01T10:00:00.000Z';
 
+// Panel kalendarza jest podzielony na kilka plików; testy źródła sprawdzają je razem.
+const adminSource = () => [
+  '../components/CalendarAdmin.tsx',
+  '../components/calendar-admin/useCalendarAdminData.ts',
+  '../components/calendar-admin/AdminMonthBrowser.tsx',
+  '../components/calendar-admin/AdminBulkBlock.tsx',
+  '../components/calendar-admin/AdminRecords.tsx',
+  '../lib/calendar/admin-view.mjs',
+].map(path => readFileSync(new URL(path, import.meta.url), 'utf8')).join('\n');
+
 test('normalizes a future slot and creates a stable UTC id', () => {
   const slot = normalizeSlotInput({
     start: '2026-12-02T09:00:00+01:00',
@@ -197,9 +207,8 @@ test('allows Firebase Google API loader in the Hosting CSP', () => {
   assert.match(hosting, /connect-src[^\n]*https:\/\/twojpsycholog\.pl/);
 });
 
-test('creates single and recurring slots transactionally without overwriting conflicts', () => {
+test('blocks slots transactionally in chunks without overwriting conflicts', () => {
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
-  assert.match(client, /createRecurringSlots/);
   assert.match(client, /blockSlots/);
   assert.match(client, /onProgress/);
   assert.match(client, /BLOCK_CHUNK_SIZE/);
@@ -209,13 +218,12 @@ test('creates single and recurring slots transactionally without overwriting con
   assert.match(client, /permission-denied/);
   assert.match(client, /runTransaction/);
   assert.match(client, /transaction\.get/);
-  assert.match(client, /Termin już istnieje/);
   assert.match(client, /calendarAvailabilityRules/);
   assert.match(client, /virtual/);
 });
 
 test('admin form exposes status and weekly recurrence choices', () => {
-  const admin = readFileSync(new URL('../components/CalendarAdmin.tsx', import.meta.url), 'utf8');
+  const admin = adminSource();
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
   assert.match(admin, /Zablokuj wiele terminów/);
   assert.match(admin, /Wybierz dni tygodnia/);
@@ -287,7 +295,7 @@ test('public booking requires a phone and homepage embeds the calendar', () => {
 
 test('calendar controls use valid native semantics and matching accessible names', () => {
   const booking = readFileSync(new URL('../components/AvailabilityCalendar.tsx', import.meta.url), 'utf8');
-  const admin = readFileSync(new URL('../components/CalendarAdmin.tsx', import.meta.url), 'utf8');
+  const admin = adminSource();
   assert.doesNotMatch(booking, /role="grid(cell|columnheader)?"/);
   assert.doesNotMatch(admin, /role="grid(cell|columnheader)?"/);
   assert.match(booking, /aria-label=\{`\$\{dayNumber\}[\s\S]*wolne terminy/);
@@ -297,7 +305,7 @@ test('calendar controls use valid native semantics and matching accessible names
 test('public calendar reads only materialized free slots while admin keeps the private watcher', () => {
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
   const booking = readFileSync(new URL('../components/AvailabilityCalendar.tsx', import.meta.url), 'utf8');
-  const admin = readFileSync(new URL('../components/CalendarAdmin.tsx', import.meta.url), 'utf8');
+  const admin = adminSource();
   assert.match(client, /watchPublicSlots/);
   assert.match(client, /calendarPublicSlots/);
   assert.match(client, /where\('status', '==', 'available'\)/);
@@ -309,7 +317,7 @@ test('public calendar reads only materialized free slots while admin keeps the p
 
 test('public calendar uses a one-shot month read instead of a persistent Firestore listener', () => {
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
-  const publicFunction = client.match(/export function watchPublicSlots[\s\S]*?\n}\n\nexport function watchSlots/)[0];
+  const publicFunction = client.match(/export function watchPublicSlots[\s\S]*?\n}\n/)[0];
   assert.match(publicFunction, /getDocs\(publicQuery\)/);
   assert.doesNotMatch(publicFunction, /onSnapshot\(/);
 });
