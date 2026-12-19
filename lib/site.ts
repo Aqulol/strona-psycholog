@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { config, visitRatesText } from './config';
 export const domain = 'https://psychologplebaniak.pl';
+export const blogPath = (slug: string) => `/blog/${slug}/`;
 export const details = 'Szczegóły ustalamy podczas konsultacji, a w razie pytań zapraszam do kontaktu telefonicznego lub mailowego.';
 export const status = 'Grzegorz Plebaniak, psycholog, psychoterapeuta';
 export const faq = [

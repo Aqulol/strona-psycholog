@@ -1,5 +1,5 @@
-import BlogReading from '../../../components/BlogReading';
-import {paths} from '../../../lib/site';
+import BlogReading from '../../components/BlogReading';
+import {paths} from '../site';
 
 export const body = <>
       <p className="mt-6 leading-8 text-ink/80">

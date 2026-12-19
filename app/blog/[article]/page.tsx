@@ -8,7 +8,10 @@ import { topicPath } from '../../../lib/help-topics';
 import { notFound } from 'next/navigation';
 import { articleJsonLd } from '../../../lib/articleJsonLd';
 import ArticleByline from '../../../components/ArticleByline';
-import { domain, meta, paths } from '../../../lib/site';
+import { blogPath, domain, meta, paths } from '../../../lib/site';
+import { formatPublicationDate, standalonePublication } from '../../../lib/blog-publication';
+import { isStandalone, standaloneArticles, type StandaloneArticle as Standalone } from '../../../lib/standalone-articles';
+import StandaloneArticle from '../../../components/StandaloneArticle';
 import { Crumbs, Json, SeeAlso } from '../../../components/Site';
 
 type Props = { params: Promise<{ article: string }> };
@@ -17,21 +20,30 @@ const consultationLinks: Record<string, [string,string]> = {
   'poczucie-wlasnej-wartosci': [topicPath('niska-samoocena'), 'jak wygląda konsultacja dotycząca samooceny'],
 };
 export const dynamicParams = false;
-export function generateStaticParams() { return generatedArticles.map(a => ({ article: a.slug })); }
+export function generateStaticParams() { return [...Object.keys(standaloneArticles), ...generatedArticles.map(a => a.slug)].map(article => ({ article })); }
 async function getPage(params: Props['params']) {
   const { article } = await params;
   const a = generatedArticles.find(p => p.slug === article);
   if (!a) notFound();
-  return { a, path: `/blog/${article}/` };
+  return { a, path: blogPath(article) };
 }
 export async function generateMetadata({ params }: Props) {
+  const { article } = await params;
+  if (isStandalone(article)) {
+    const { description, published } = standalonePublication[article];
+    const { title, updated }: Standalone = standaloneArticles[article];
+    const metadata = meta(blogPath(article), title, description, true);
+    return { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const, publishedTime: published, ...(updated ? { modifiedTime: updated } : {}) } };
+  }
   const { a, path } = await getPage(params);
   const metadata = meta(path, a.title, a.description, true);
   return a.published ? { ...metadata, openGraph: { ...metadata.openGraph, type: 'article' as const, publishedTime: a.published } } : metadata;
 }
 export default async function Page({ params }: Props) {
+  const { article } = await params;
+  if (isStandalone(article)) return <StandaloneArticle slug={article}/>;
   const { a, path } = await getPage(params);
-  const date = a.published && new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(a.published));
+  const date = a.published && formatPublicationDate(a.published);
   const body = contextLinks(path,a.body);
   const editorialByline = 'editorialByline' in a && a.editorialByline === true;
   const linkLabel = 'linkLabel' in a ? a.linkLabel : undefined;

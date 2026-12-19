@@ -1,6 +1,6 @@
-import BlogReading from '../../../components/BlogReading';
-import {config} from '../../../lib/config';
-import ArticleBookingCta from '../../../components/ArticleBookingCta';
+import BlogReading from '../../components/BlogReading';
+import {config} from '../config';
+import ArticleBookingCta from '../../components/ArticleBookingCta';
 
 export const faq: [string, string][] = [
   [

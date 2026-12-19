@@ -1,5 +1,5 @@
-import ArticleSources from '../../../components/ArticleSources';
-import ArticleBookingCta from '../../../components/ArticleBookingCta';
+import ArticleSources from '../../components/ArticleSources';
+import ArticleBookingCta from '../../components/ArticleBookingCta';
 
 export const body = <>
         <p className="mt-6 leading-8 text-ink/80">

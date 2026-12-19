@@ -64,7 +64,7 @@ Pobierz kopię starego katalogu publicznego przez menedżer plików lub SFTP, a 
 
 - Strona główna: `app/page.tsx`; podstrony informacyjne: `lib/pages.ts`; usługi: `lib/services.ts` i `lib/service-editorial.tsx`; pytania: `lib/site.ts`.
 - Wspólne menu, przycisk i stopka: `components/Site.tsx`. Linki i kontakt: `lib/config.ts`.
-- Blog i plan: `lib/editorial.ts`; zachowane artykuły: `app/blog/<adres>/page.tsx`. Meta, adresy i linki planu są wypisane także w `docs/SEO.md`.
+- Blog i plan: `lib/editorial.ts`; zachowane artykuły: `lib/standalone-articles.tsx` (treść w `lib/blog-standalone/`, daty w `lib/blog-publication.ts`). Meta, adresy i linki planu są wypisane także w `docs/SEO.md`.
 - Obrazy: `public/images/*.webp`, `public/og-image.png`. Logo to monogram SVG w kodzie (`components/BrandMark.tsx`), nie plik. Zastąp plik o tej samej nazwie. Jeśli zmienia się kadr lub rozmiar, popraw `alt`, `width` i `height` w miejscu użycia (np. `components/ServicePage.tsx`, `components/BookingSidebar.tsx`). Szatę graficzną znajdziesz w `app/globals.css`.
 
 ## Do potwierdzenia przed publikacją

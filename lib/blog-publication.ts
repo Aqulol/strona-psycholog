@@ -20,3 +20,7 @@ export const firstPublication = {
   'czy-mozna-zloscic-sie-na-psychoterapeute': '2026-11-27',
   'adhd-u-doroslych': '2026-11-27',
 } as const;
+
+const dateFormatter = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long', timeZone: 'UTC' });
+// "2026-08-11" -> "11 sierpnia 2026"
+export const formatPublicationDate = (isoDate: string) => dateFormatter.format(new Date(isoDate));

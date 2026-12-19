@@ -1,4 +1,5 @@
 import {officeId, personId} from './entities';
+import {blogPath, domain} from './site';
 /**
  * Structured data (schema.org) dla artykułów bloga.
  * Spójne z JSON-LD strony głównej (app/page.tsx): ten sam @context,
@@ -18,7 +19,7 @@ export function articleJsonLd(opts: {
   editorialByline?: boolean;
 }): Record<string, unknown> {
   // Końcówka '/' zgodna z canonical i rzeczywistym adresem (trailingSlash: true).
-  const url = `https://psychologplebaniak.pl/blog/${opts.slug}/`;
+  const url = domain + blogPath(opts.slug);
   return {
     '@context': 'https://schema.org',
     '@graph': [
