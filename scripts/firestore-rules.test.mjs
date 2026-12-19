@@ -110,6 +110,12 @@ describe('dostęp do danych', () => {
     await assertSucceeds(getDoc(doc(admin(), 'calendarBookings', 'x')));
     await assertSucceeds(setDoc(doc(admin(), 'calendarPublicSlots', 'p1'), { id: 'p1', start: 'a', end: 'b', status: 'available' }));
   });
+  test('admin zapisuje horyzont publicznych terminów, anonim nie', async () => {
+    await assertSucceeds(setDoc(doc(admin(), 'calendarPublicSync', 'daily-default'), { version: 1, syncedAt: serverTimestamp(), horizon: '2028-12-09', written: 0, deleted: 0 }));
+    await assertSucceeds(setDoc(doc(admin(), 'calendarPublicSync', 'daily-default'), { horizon: '2029-01-01', extendedAt: serverTimestamp() }, { merge: true }));
+    await assertFails(setDoc(doc(anonymous('u1'), 'calendarPublicSync', 'daily-default'), { horizon: '2099-01-01' }, { merge: true }));
+    await assertFails(getDoc(doc(anonymous('u1'), 'calendarPublicSync', 'daily-default')));
+  });
   test('admin wyszukuje i usuwa przeterminowane rezerwacje i znaczniki', async () => {
     const db = admin();
     const now = Timestamp.now();

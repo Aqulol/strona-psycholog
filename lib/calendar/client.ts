@@ -18,6 +18,7 @@ import { adminAuthFlow } from './auth.mjs';
 import { contactEndpoint } from '../contact-endpoint.mjs';
 import { validBookingContact } from '../booking-contact.mjs';
 import { BULK_BLOCK_CHUNK_SIZE, retryWithBackoff, uniqueAvailableSlots } from './bulk.mjs';
+import { horizonAfter, missingPublicRange } from './sync.mjs';
 
 export type SlotStatus = 'available' | 'booked' | 'blocked';
 
@@ -263,7 +264,9 @@ export type PublicSyncProgress = { completed: number; total: number; written: nu
 export async function syncPublicAvailability(onProgress?: (progress: PublicSyncProgress) => void, force = false) {
   const { db } = services();
   const metaRef = doc(db, 'calendarPublicSync', 'daily-default');
-  if (!force && (await getDoc(metaRef)).exists()) return { skipped: true, written: 0, deleted: 0 };
+  const meta = await getDoc(metaRef);
+  if (!force && meta.exists()) return extendPublicAvailability(db, metaRef, meta.data(), onProgress);
+  const horizon = horizonAfter(new Date());
 
   const [ruleSnapshot, concreteSnapshot, publicSnapshot] = await Promise.all([
     getDoc(doc(db, 'calendarAvailabilityRules', 'daily-default')),
@@ -276,10 +279,18 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
   concreteSnapshot.docs.forEach(item => merged.set(item.id, asSlot(item.id, item.data())));
   const desired = [...merged.values()].filter(slot => slot.status === 'available');
   const desiredIds = new Set(desired.map(slot => slot.id));
-  const operations: Array<{ kind: 'set' | 'delete'; slot?: CalendarSlot; ref: ReturnType<typeof doc> }> = [];
+  const operations: PublicOperation[] = [];
   desired.forEach(slot => operations.push({ kind: 'set', slot, ref: doc(db, 'calendarPublicSlots', slot.id) }));
   publicSnapshot.docs.forEach(item => { if (!desiredIds.has(item.id)) operations.push({ kind: 'delete', ref: doc(db, 'calendarPublicSlots', item.id) }); });
 
+  const { written, deleted } = await commitPublicOperations(db, operations, onProgress);
+  await setDoc(metaRef, { version: 1, syncedAt: serverTimestamp(), horizon, written, deleted });
+  return { skipped: false, written, deleted };
+}
+
+type PublicOperation = { kind: 'set' | 'delete'; slot?: CalendarSlot; ref: ReturnType<typeof doc> };
+
+async function commitPublicOperations(db: Firestore, operations: PublicOperation[], onProgress?: (progress: PublicSyncProgress) => void) {
   let written = 0;
   let deleted = 0;
   onProgress?.({ completed: 0, total: operations.length, written, deleted });
@@ -297,8 +308,34 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
     deleted += chunk.filter(operation => operation.kind === 'delete').length;
     onProgress?.({ completed: Math.min(index + chunk.length, operations.length), total: operations.length, written, deleted });
   }
-  await setDoc(metaRef, { version: 1, syncedAt: serverTimestamp(), written, deleted });
-  return { skipped: false, written, deleted };
+  return { written, deleted };
+}
+
+// Dopisuje tylko dni między zapisanym horyzontem a dziś + 730 dni (bez pełnej resynchronizacji).
+async function extendPublicAvailability(db: Firestore, metaRef: ReturnType<typeof doc>, meta: Record<string, unknown>, onProgress?: (progress: PublicSyncProgress) => void) {
+  const skipped = { skipped: true, written: 0, deleted: 0 };
+  const syncedAt = meta.syncedAt instanceof Timestamp ? meta.syncedAt.toDate() : null;
+  // Znacznik sprzed pola horizon: pierwsza synchronizacja publikowała syncedAt + 730 dni.
+  const horizon = typeof meta.horizon === 'string' ? meta.horizon : syncedAt ? horizonAfter(syncedAt) : null;
+  if (!horizon) return skipped;
+  const range = missingPublicRange(new Date(), horizon);
+  if (!range) return skipped;
+  const ruleSnapshot = await getDoc(doc(db, 'calendarAvailabilityRules', 'daily-default'));
+  // Bez reguły nie przesuwamy horyzontu, żeby po jej włączeniu dopisać pominięte dni.
+  if (!ruleSnapshot.exists()) return skipped;
+  const ruleValue = ruleSnapshot.data();
+  const virtual = dailySlotInputs(range.start, range.days, Number(ruleValue.startHour), Number(ruleValue.endHour));
+  const merged = new Map<string, CalendarSlot>(virtual.map(slot => [slot.id, slot]));
+  if (virtual.length) {
+    // Zajęte i zablokowane terminy z tego zakresu nie trafiają do publicznej listy (jak w pełnej synchronizacji).
+    const concrete = await getDocs(query(collection(db, 'calendarSlots'), where('start', '>=', virtual[0].start), where('start', '<=', virtual[virtual.length - 1].start), orderBy('start')));
+    concrete.docs.forEach(item => merged.set(item.id, asSlot(item.id, item.data())));
+  }
+  const operations: PublicOperation[] = [...merged.values()].filter(slot => slot.status === 'available')
+    .map(slot => ({ kind: 'set', slot, ref: doc(db, 'calendarPublicSlots', slot.id) }));
+  const { written } = await commitPublicOperations(db, operations, onProgress);
+  await setDoc(metaRef, { horizon: range.horizon, extendedAt: serverTimestamp() }, { merge: true });
+  return { skipped: false, written, deleted: 0 };
 }
 
 const BLOCK_CHUNK_SIZE = BULK_BLOCK_CHUNK_SIZE;
