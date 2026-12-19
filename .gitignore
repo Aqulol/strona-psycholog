@@ -67,3 +67,6 @@ yarn-error.log*
 /.next-build-failed/
 /.superpowers/
 zrzuty/
+
+# raporty pluginu comprehensive-review (/full-review)
+.full-review/
