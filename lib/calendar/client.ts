@@ -57,11 +57,13 @@ let db: Firestore | undefined;
 function services() {
   if (!calendarConfigured) throw new Error('Kalendarz nie jest jeszcze skonfigurowany.');
   if (!app) {
-    app = getApps()[0] ?? initializeApp(firebaseConfig);
+    const existing = getApps()[0];
+    app = existing ?? initializeApp(firebaseConfig);
     // App Check (reCAPTCHA v3) chroni Firestore/Auth przed skryptami. Bez klucza strona działa jak dotąd.
     // Skrypt reCAPTCHA ładuje się dopiero tutaj, czyli tylko na stronach z kalendarzem.
+    // Tylko przy nowej aplikacji: po przeładowaniu modułu (HMR) App Check już działa.
     const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
-    if (siteKey) initializeAppCheck(app, { provider: new ReCaptchaV3Provider(siteKey), isTokenAutoRefreshEnabled: true });
+    if (siteKey && !existing) initializeAppCheck(app, { provider: new ReCaptchaV3Provider(siteKey), isTokenAutoRefreshEnabled: true });
   }
   // Bez popupRedirectResolver: inaczej każdy pacjent oglądający terminy pobiera skrypty logowania Google.
   // Resolver jest podawany tylko w funkcjach logowania admina.
