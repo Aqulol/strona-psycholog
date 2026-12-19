@@ -2,7 +2,7 @@
   "name": "gabinet-plebaniak",
   "version": "0.1.0",
   "private": true,
-  "description": "Strona gabinetu psychologicznego Grzegorza Plebaniaka - Wrocław (Next.js 15, static export, Firebase Hosting)",
+  "description": "Strona gabinetu psychologicznego Grzegorza Plebaniaka - Wrocław (Next.js 16, static export, Firebase Hosting)",
   "engines": {
     "node": ">=22"
   },
@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "firebase": "13.4.0",
-    "next": "~15.5.31",
+    "next": "~16.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -52,9 +52,6 @@
     "postcss": "$postcss",
     "source-map-js": "^1.2.2",
     "nanoid": "^3.3.18",
-    "@grpc/grpc-js": "^1.14.7",
-    "next": {
-      "sharp": "0.35.5"
-    }
+    "@grpc/grpc-js": "^1.14.7"
   }
 }

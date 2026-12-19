@@ -6,16 +6,18 @@ const filename = `${out}/sitemap.xml`;
 const write = process.argv.includes('--write');
 if (!write) assert.ok(existsSync(filename), `Brak ${filename}. Uruchom npm run build (sam next build nie generuje mapy).`);
 const { pages, excluded, redirects } = readExport();
+const duplicateErrorPages = ['404/index.html', '_not-found/index.html'];
 if (write) {
-  // Next duplicates the error template at /404/, which Hosting would serve
-  // with status 200. Keep only the custom fallback at out/404.html.
-  if (excluded.get('404/index.html') === 'error') {
-    rmSync(`${out}/404/index.html`);
-    excluded.delete('404/index.html');
+  // Next duplicates the error template at /404/ (and, since Next 16, at
+  // /_not-found/), which Hosting would serve with status 200. Keep only the
+  // custom fallback at out/404.html.
+  for (const dup of duplicateErrorPages) if (excluded.get(dup) === 'error') {
+    rmSync(`${out}/${dup}`);
+    excluded.delete(dup);
   }
   writeFileSync(filename, serialize(pages), 'utf8');
 } else {
-  assert.ok(!excluded.has('404/index.html'), 'Duplicate error template would expose /404/ as HTTP 200; run npm run build');
+  for (const dup of duplicateErrorPages) assert.ok(!excluded.has(dup), `Duplicate error template would expose /${dup.replace('index.html', '')} as HTTP 200; run npm run build`);
 }
 const entries = parseSitemap(readFileSync(filename, 'utf8'));
 const missing = [...pages.keys()].filter(path => !entries.has(path));

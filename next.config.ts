@@ -5,7 +5,7 @@ import firebase from './firebase.json';
 import {validateContactHosting} from './lib/contact-endpoint.mjs';
 
 /**
- * Konfiguracja Next.js 15 - eksport statyczny (output: "export").
+ * Konfiguracja Next.js 16 - eksport statyczny (output: "export").
  * Gotowy build trafia do katalogu `out/` jako czyste pliki HTML/CSS/JS,
  * które wgrywa się na Firebase Hosting (firebase deploy --only hosting).
  */
@@ -19,21 +19,17 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
-  eslint: { ignoreDuringBuilds: true },
   // Podgląd na żywo w Arena działa pod hostem *.e2b.app (reverse proxy na
   // port deweloperski). Bez tej listy Next.js ostrzega o "cross origin
   // request detected from ...e2b.app" - zablokuj dokładnie ten przypadek.
   allowedDevOrigins: ['*.e2b.app'],
-  experimental: { cpus: 1, cssChunking: false },
-  // Build produkcyjny bez trwalego cache webpacka (.next/cache/webpack).
-  // Na Windows ten cache psul sie miedzy buildami i `npm run build` padal
+  // Build produkcyjny bez trwalego cache bundlera. Za webpacka (Next 15)
+  // na Windows cache .next/cache/webpack psul sie miedzy buildami i `npm run build` padal
   // z "WasmHash._updateWithBuffer ... reading 'length'" (FileSystemInfo
   // czytal z cache wpis bez hasha). Strona jest mala, pelny build trwa
-  // tyle samo, a kazdy build startuje od czystego stanu.
-  webpack(config, { dev }) {
-    if (!dev) config.cache = false;
-    return config;
-  },
+  // tyle samo, a kazdy build startuje od czystego stanu. Next 16 buduje
+  // Turbopackiem; odpowiednik to wylaczony cache .next/cache/turbopack.
+  experimental: { cpus: 1, turbopackFileSystemCacheForBuild: false },
 };
 
 export default function configForPhase(phase: string) {

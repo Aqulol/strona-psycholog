@@ -82,7 +82,8 @@ assert.doesNotMatch(homepage, /portret-hero/, 'Homepage: no hero photo');
 // The shared, immutable stylesheet avoids duplicating CSS in every exported HTML.
 const styles = [...homepage.split('</head>')[0].matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
 assert.equal(styles.length,1,'Expected one shared stylesheet for the homepage');
-assert.match(styles[0],/^\/_next\/static\/css\/[a-f0-9]+\.css$/);
+// Next 16 (Turbopack) writes CSS to /_next/static/chunks/ with base36 names.
+assert.match(styles[0],/^\/_next\/static\/chunks\/[a-z0-9_-]+\.css$/);
 assert.ok(gzipSync(homepage).length + gzipSync(read(join('out',styles[0]))).length < 39_500, 'Homepage HTML and CSS gzip budget');
 
 const hosting = JSON.parse(read('firebase.json')).hosting;
