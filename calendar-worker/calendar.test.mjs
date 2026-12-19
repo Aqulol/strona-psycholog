@@ -224,7 +224,7 @@ test('admin form exposes status and weekly recurrence choices', () => {
   assert.match(admin, /Co 2 tygodnie/);
   assert.match(admin, /Co 3 tygodnie/);
   assert.match(admin, /Zablokuj zaplanowane weekendy/);
-  assert.match(admin, /PLANNED_BLOCKED_DATES_2026_2027/);
+  assert.match(admin, /isPlannedBlockedDate/);
   assert.doesNotMatch(admin, /type="datetime-local"/);
   assert.match(admin, /calendar-admin-month-grid/);
   assert.match(admin, /calendar-admin-day/);
@@ -290,7 +290,8 @@ test('calendar controls use valid native semantics and matching accessible names
   const admin = readFileSync(new URL('../components/CalendarAdmin.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(booking, /role="grid(cell|columnheader)?"/);
   assert.doesNotMatch(admin, /role="grid(cell|columnheader)?"/);
-  assert.match(booking, /aria-label=\{`\$\{dayNumber\}[\s\S]*availableCount[\s\S]*wolne/);
+  assert.match(booking, /aria-label=\{`\$\{dayNumber\}[\s\S]*wolne terminy/);
+  assert.doesNotMatch(booking, /availableCount/);
 });
 
 test('public calendar reads only materialized free slots while admin keeps the private watcher', () => {
@@ -320,14 +321,11 @@ test('privacy policy explains calendar booking data', () => {
   assert.match(privacy, /danych medycznych|informacji medycznych/);
 });
 
-test('contact booking includes the TwójPsycholog widget and keeps a fallback link', () => {
-  const bookingContact = readFileSync(new URL('../components/BookingAndContact.tsx', import.meta.url), 'utf8');
-  const widget = readFileSync(new URL('../components/TwojPsychologWidget.tsx', import.meta.url), 'utf8');
-  assert.match(bookingContact, /TwojPsychologWidget/);
-  assert.match(widget, /data-twoj-psycholog-therapist-id="11609"/);
-  assert.match(widget, /data-twoj-psycholog-variant="simple"/);
-  assert.match(widget, /twoj-psycholog-widget\.js/);
-  assert.match(widget, /config\.twojPsychologUrl/);
+test('contact booking links to the calendar and TwójPsycholog without the embedded widget', () => {
+  const bookingContact = readFileSync(new URL('../app/kontakt/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(bookingContact, /TwojPsychologWidget/);
+  assert.match(bookingContact, /calendarPath/);
+  assert.match(bookingContact, /config\.twojPsychologUrl/);
 });
 
 test('professional profiles include the Zaufany Psycholog logo and profile', () => {
@@ -341,10 +339,11 @@ test('professional profiles include the Zaufany Psycholog logo and profile', () 
   assert.match(hosting, /img-src[^\n]*https:\/\/www\.zaufany-psycholog\.pl/);
 });
 
-test('robots explicitly allow Google crawlers while keeping AI bot policy unchanged', () => {
+test('robots explicitly allow Google crawlers and do not block AI bots', () => {
   const robots = readFileSync(new URL('../app/robots.ts', import.meta.url), 'utf8');
   assert.match(robots, /Googlebot/);
   assert.match(robots, /Google-InspectionTool/);
   assert.match(robots, /GoogleOther/);
-  assert.match(robots, /GPTBot.*ClaudeBot/);
+  assert.doesNotMatch(robots, /disallow/i);
+  assert.match(robots, /userAgent: '\*', allow: '\/'/);
 });

@@ -6,13 +6,14 @@ const reservation = read('rezerwacja');
 const admin = read('admin/kalendarz');
 const homepage = readFileSync('out/index.html', 'utf8');
 
-assert.match(reservation, /<h1[^>]*>Umów termin konsultacji<\/h1>/);
-assert.match(reservation, /Wybierz dogodny termin/);
+assert.match(reservation, /<h1[^>]*>Umów termin<\/h1>/);
+assert.match(reservation, /Wybierz rodzaj spotkania/);
 assert.doesNotMatch(reservation, /Zajęty|Niedostępny|Zablokowany/);
 assert.match(admin, /Panel kalendarza/);
-assert.match(admin, /Zaloguj się kontem Google/);
+// Login button renders client-side after auth check; the static export holds the loading state.
+assert.match(admin, /Ładowanie panelu/);
 assert.match(admin, /name="robots" content="noindex/);
-assert.match(homepage, /href="\/rezerwacja\/"[^>]*>Wybierz termin w kalendarzu<\/a>/);
+assert.match(homepage, /<a class="booking" href="\/rezerwacja\/">Umów konsultację<\/a>/);
 
 const sitemap = readFileSync('out/sitemap.xml', 'utf8');
 assert.match(sitemap, /<loc>https:\/\/psychologplebaniak\.pl\/rezerwacja\/<\/loc>/);

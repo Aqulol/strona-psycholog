@@ -61,7 +61,7 @@ const homepage = read(file('/'));
 const aboutPage = read(file('/o-mnie/'));
 const supervisionPath = '/slownik-psychologiczny/superwizja/';
 assert.ok(paths.includes(supervisionPath));
-assert.match(aboutPage, /<h2>Superwizja<\/h2>/);
+assert.match(aboutPage, /<h2>Szkolenie i superwizja<\/h2>/);
 assert.match(aboutPage, /<a data-context-link="true" href="\/slownik-psychologiczny\/superwizja\/">Czym jest superwizja<\/a>/);
 assert.ok(read(file(supervisionPath)).includes('href="/o-mnie/#superwizja"'));
 assert.match(aboutPage, /id="publikacje"/);
@@ -77,14 +77,8 @@ for (const folder of ['public/images', 'public/images/responsive', 'out/images',
 assert.match(read(file('/gabinet-wroclaw/')), /Jak trafić do gabinetu/);
 // The header logo is the inline GP monogram from the business card (components/BrandMark.tsx).
 assert.match(homepage, /class="header-brand"><span class="brand-lockup"><svg class="brand-monogram"/s, 'Homepage: inline brand monogram');
-for (const name of ['portret-hero']) {
-  const match = homepage.match(new RegExp(`srcSet="([^"]*/responsive/${name}-[^"]*)"`, 'i'));
-  assert.ok(match, `Homepage: responsive ${name}`);
-  for (const candidate of match[1].split(', ')) {
-    assert.ok(existsSync(join('out', candidate.split(' ')[0])), `Responsive asset: ${candidate}`);
-  }
-}
-assert.match(homepage, /<img\b(?=[^>]*portret-hero-855\.webp)(?=[^>]*fetchpriority="high")[^>]*>/i);
+// The homepage has no hero photo since 50aacfa (static chapters, no ScrollStage).
+assert.doesNotMatch(homepage, /portret-hero/, 'Homepage: no hero photo');
 // The shared, immutable stylesheet avoids duplicating CSS in every exported HTML.
 const styles = [...homepage.split('</head>')[0].matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
 assert.equal(styles.length,1,'Expected one shared stylesheet for the homepage');
@@ -307,14 +301,14 @@ for (const path of helpPaths) {
   assert.match(html, /rel="noreferrer"><img[^>]*src="\/images\/profiles\/twojpsycholog\.ico"[^>]*\/>TwojPsycholog<\/a>/);
   assert.doesNotMatch(html, /booksy\.com\/widget|gabinet-booksy-consent/);
 }
-// The contact page intentionally uses the TwojPsycholog widget, with a plain-link fallback.
+// Since ee24cce the contact page links to TwojPsycholog without the embedded widget and without the profile list.
 {
   const contactHtml = read(file('/kontakt/'));
-  assert.equal((contactHtml.match(/class="twojpsycholog-widget-shell"/g) ?? []).length, 1, '/kontakt/: one booking widget');
-  assert.match(contactHtml, /twojpsycholog-widget-fallback[\s\S]*href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609"/);
+  assert.doesNotMatch(contactHtml, /twojpsycholog-widget-shell/, '/kontakt/: no embedded booking widget');
+  assert.match(contactHtml, /href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609"/);
   assert.doesNotMatch(contactHtml, /booksy\.com\/widget|gabinet-booksy-consent/);
 }
-for (const path of ['/kontakt/', '/o-mnie/']) {
+for (const path of ['/o-mnie/']) {
   const main = read(file(path)).replaceAll('<!-- -->','').match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
   for (const label of ['Booksy','ZnanyLekarz','TwójPsycholog','Psycheo','Facebook','Instagram']) {
     assert.ok(new RegExp(`<a href="https://[^\"]+" rel="noreferrer"><img[^>]*src="/images/profiles/[^\"]+"[^>]*><span>${label}</span></a>`).test(main), `${path}: ${label} link with icon`);
@@ -323,28 +317,24 @@ for (const path of ['/kontakt/', '/o-mnie/']) {
 
 const homeMain = homepage.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
 assert.doesNotMatch(homepage, /<dialog[^>]+class="site-search"/);
-// Bezpłatna rozmowa jest w pierwszym ekranie (bez powtórzonej sekcji niżej).
+// Homepage layout after the redesign (50aacfa, ee24cce): hero, values, concerns, forms, about, booking picker, office.
 assert.equal((homeMain.match(/<section\b/g) ?? []).length, 7);
-assert.match(homeMain, /id="rozmowa-organizacyjna" class="personal-option personal-option-free"/);
 assert.doesNotMatch(homeMain, /nie udziela pomocy w nagłych/, "Homepage: emergency note removed by owner decision");
 assert.doesNotMatch(homeMain, /href="sms:|href="mailto:[^"]+\?subject=|Przygotuj e-mail|Przygotuj SMS/);
 assert.match(homeMain, /id="bezplatna-rozmowa"/);
-assert.match(homeMain, /<h1[^>]*>Psycholog <em>we Wrocławiu<\/em><\/h1>/);
-assert.match(homeMain, /Jak wygląda konsultacja wstępna\?/);
-assert.match(homeMain, /Pierwsze spotkanie nie zobowiązuje do rozpoczęcia psychoterapii\./);
+assert.match(homeMain, /id="konsultacja"/);
+assert.match(homeMain, /<h1 id="home-name"[^>]*>Psycholog i psychoterapeuta we Wrocławiu<\/h1>/);
+assert.match(homeMain, /Konsultacje nie zobowiązują do rozpoczęcia psychoterapii\./);
 assert.doesNotMatch(homeMain, /home-uslugi|home-offer-card|trust-band|support-list|process-grid|home-knowledge|home-latest|"@type":"FAQPage"/);
-assert.match(homeMain, /<form class="practice-contact-form"|<h3>Pytania przed wizytą<\/h3>/);
-assert.match(homeMain, /class="personal-option personal-option-paid"/);
-assert.match(homeMain, /class="personal-option-meta">200(?:<!--[\s\S]*?-->)?\s* zł[\s\S]*?50 min/);
-assert.match(homeMain, /class="personal-option personal-option-free"[\s\S]*?Bez zobowiązań[\s\S]*?15 minut[\s\S]*?Wybierz termin rozmowy/);
-assert.match(homeMain, /href="#home-konsultacja">Jak wygląda konsultacja\?<\/a>/);
-assert.ok(homeMain.indexOf('id="home-konsultacja"') < homeMain.indexOf('id="tematy-konsultacji"'));
+assert.match(homeMain, /<a class="booking" href="#konsultacja">Umów konsultację<\/a>/);
+assert.match(homeMain, /class="booking-door booking-door-left"[\s\S]*?50 min[\s\S]*?200 zł/);
+assert.match(homeMain, /class="booking-door booking-door-right"[\s\S]*?15 min[\s\S]*?bezpłatnie/);
+assert.ok(homeMain.indexOf('id="tematy-konsultacji"') < homeMain.indexOf('id="home-konsultacja"'));
 assert.match(homeMain, /href="\/o-mnie\/">Poznaj mnie<\/a>/);
 assert.match(homeMain, /<section id="o-mnie"/);
-for (const path of ['/konsultacje-psychologiczne-wroclaw/', '/psychoterapia-psychodynamiczna-wroclaw/', '/diagnoza-psychologiczna-wroclaw/']) {
+for (const path of ['/konsultacje-psychologiczne-wroclaw/', '/psychoterapia-psychodynamiczna-wroclaw/', '/diagnoza-adhd-wroclaw/', '/kontakt/']) {
   assert.ok(homeMain.includes(`href="${path}"`), path);
 }
-assert.equal((homeMain.match(/class="booking" href="\/rezerwacja\/"/g) ?? []).length, 2);
 assert.match(homeMain, /href="https:\/\/twojpsycholog\.pl\/profil-psychologa\/grzegorz-plebaniak-11609" rel="noreferrer"/);
 for(const anchor of ['/oferta/','/psycholog-wroclaw/','/psychoterapeuta-wroclaw/',...diagnosisRoutes,
   '/psychoedukacja/','/psychoterapia-dorosli/','/psychoterapia-mlodziezy-od-15-roku-zycia/','/psychoterapia-online/',...knowledgeDestinations,'/faq/']) {

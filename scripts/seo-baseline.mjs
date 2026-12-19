@@ -28,7 +28,7 @@ function* types(value) {
 function snapshot() {
   const pages = {};
   for (const path of walk(folder).sort()) {
-    const url = '/' + path.slice(folder.length + 1).replace(/index\.html$/, '');
+    const url = '/' + path.slice(folder.length + 1).replaceAll('\\', '/').replace(/index\.html$/, '');
     const tree = all(parse(readFileSync(path, 'utf8')));
     const meta = name => tree.find(n => n.tagName === 'meta' && attr(n, 'name') === name);
     const robots = attr(meta('robots') ?? {}, 'content') ?? '';

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          # Public placeholders only. The contact endpoint must match connect-src in firebase.json
+          # (next.config.ts validates it); the conversion endpoint stays empty like in .env.example.
+          NEXT_PUBLIC_CONTACT_ENDPOINT: https://gabinet-kontakt.gabinet-plebaniak.workers.dev/kontakt
+          NEXT_PUBLIC_CONVERSION_ENDPOINT: ''
+          NEXT_PUBLIC_FIREBASE_API_KEY: ci-dummy-key
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: psychologplebaniak-e4480.firebaseapp.com
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: psychologplebaniak-e4480
+          NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: ''
+          NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ''
+          NEXT_PUBLIC_FIREBASE_APP_ID: ci-dummy-app-id
