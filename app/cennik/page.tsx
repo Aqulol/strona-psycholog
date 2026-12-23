@@ -1,6 +1,7 @@
 import {officeId} from '../../lib/entities';
 import {Booking, Crumbs, Json, Questions} from '../../components/Site';
 import {meta} from '../../lib/site';
+import {consultationRate, therapyRate} from '../../lib/config';
 import { adhdAssessment, adhdDuration, adhdPriceSplit, adhdDocumentation, firstAssessmentConsult, psychoeducationTerms, priceServices, services } from '../../lib/services';
 
 export const metadata=meta('/cennik/','Cennik konsultacji i terapii, psycholog Wrocław','Sprawdź cenę konsultacji psychologicznej i sesji psychoterapii we Wrocławiu lub online. Sprawdź też cenę pełnej diagnozy ADHD i zasady pierwszej konsultacji diagnostycznej.');
@@ -67,6 +68,10 @@ export default function CennikPage() {
           <p>{psychoeducationTerms} Nie ma odrębnej stawki.</p>
         </section>
         <Questions items={[
+          ['Ile kosztuje miesiąc psychoterapii?', `Przy jednej sesji w tygodniu ${4*therapyRate.price} zł za cztery spotkania, a przy dwóch ${8*therapyRate.price} zł za osiem. W miesiącu z dodatkowym tygodniem dochodzi jedna lub dwie sesje.`],
+          ['Ile kosztuje psycholog we Wrocławiu prywatnie?', `U mnie konsultacja i sesja psychoterapii kosztują po ${consultationRate.price} zł za 50 minut. W 10 wrocławskich cennikach sprawdzonych 23 grudnia 2026 r. indywidualne spotkanie osoby dorosłej kosztowało od 200 do 350 zł, najczęściej 200–275 zł.`],
+          ['Co obejmuje cena?', 'Całe spotkanie: 50 minut rozmowy w gabinecie albo online. Piętnastominutowa rozmowa telefoniczna przed pierwszą wizytą jest bezpłatna.'],
+          ['Czy można przyjść na NFZ?', 'Nie, gabinet we Wrocławiu jest prywatny. Dorośli mogą skorzystać z bezpłatnej pomocy w centrach zdrowia psychicznego, bez skierowania.'],
           ['Czym różni się konsultacja od psychoterapii?', 'Konsultacje, zwykle cztery, służą poznaniu sytuacji i wspólnej decyzji o dalszych krokach. Nie zobowiązują do terapii. Psychoterapia to regularna, długoterminowa praca w nurcie psychodynamicznym. Jej zasady ustalamy po konsultacjach.'],
           ['Jak często odbywają się spotkania?', 'Sesje psychoterapii odbywają się zwykle raz lub dwa razy w tygodniu, o stałej porze. Częstotliwość zależy od potrzeb, możliwości i ustaleń kontraktu terapeutycznego.'],
         ]}/>
