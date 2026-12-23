@@ -72,7 +72,7 @@ const existingTopics: Topic[] = [
   {
     slug: 'zaburzenia-osobowosci', group: helpGroups[6], label: 'Zaburzenia osobowości', h1: 'Zaburzenia osobowości: psychoterapia we Wrocławiu i online', title: 'Terapia zaburzeń osobowości Wrocław | Plebaniak',
     description: 'Jaka terapia pomaga przy zaburzeniach osobowości, ile trwa i od czego zacząć. Psychoterapia psychodynamiczna i TFP we Wrocławiu i online, 200 zł za sesję.',
-    intro: 'Na konsultację można przyjść z rozpoznaniem zaburzenia osobowości i pytaniem, co dalej. Można też zgłosić się bez rozpoznania, jeśli od dłuższego czasu powtarzają się trudności w relacjach lub przeżywaniu emocji. Przyjmuję we Wrocławiu i online.',
+    intro: 'Na konsultację można przyjść z rozpoznaniem zaburzenia osobowości i pytaniem, co dalej. Można też zgłosić się bez rozpoznania, jeśli od dłuższego czasu powtarzają się trudności w relacjach lub przeżywaniu emocji.',
     sections: [
       ['Jak pracuję z tymi trudnościami?', 'Prowadzę psychoterapię w nurcie psychodynamicznym i TFP, pod regularną superwizją. Przyglądamy się temu, co powtarza się w relacjach: na przykład szybkiemu wycofywaniu się po rozczarowaniu albo przekonaniu, że bliskość zawsze skończy się odrzuceniem. Podobne reakcje mogą pojawić się także w rozmowie ze mną i wtedy możemy im się przyjrzeć na bieżąco.'],
     ],
@@ -81,7 +81,7 @@ const existingTopics: Topic[] = [
   {
     slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Borderline: psychoterapia we Wrocławiu i online', title: 'Terapia borderline Wrocław i online | Grzegorz Plebaniak',
     description: 'Jaka terapia pomaga przy borderline, ile trwa i co mówią badania. Psychoterapia psychodynamiczna i TFP we Wrocławiu i online, sesja 200 zł / 50 minut.',
-    intro: 'Po rozpoznaniu borderline można mieć pytania o dotychczasowe leczenie albo o to, jakiej pomocy szukać dalej. Przyjmuję we Wrocławiu i online, a w rozmowie można zacząć od tego, co w obecnej sytuacji jest najtrudniejsze.',
+    intro: 'Po rozpoznaniu borderline można mieć pytania o dotychczasowe leczenie albo o to, jakiej pomocy szukać dalej. W rozmowie można zacząć od tego, co w obecnej sytuacji jest najtrudniejsze.',
     sections: [
       ['O czym można porozmawiać po rozpoznaniu', 'Dla jednej osoby ważne będą gwałtowne zmiany emocji w bliskich relacjach, dla innej trudność w utrzymaniu stabilniejszego obrazu siebie. Takie doświadczenia występują także u osób bez tego rozpoznania. Na spotkaniu można omówić ich przebieg, wpływ na życie i to, czy potrzebna jest również opieka psychiatryczna lub kontynuacja trwającego leczenia.'],
       ['Co odróżnia pracę w TFP', 'W TFP można przyglądać się temu, jak przy silnym napięciu zmienia się postrzeganie siebie i drugiej osoby, również podczas spotkania. Przed rozpoczęciem omawiam zasady współpracy, cele i możliwość regularnych spotkań. Model TFP wykorzystuję w psychoterapii indywidualnej pod superwizją. Nie jest to jedyna możliwa forma leczenia borderline.'],
