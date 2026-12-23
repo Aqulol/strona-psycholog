@@ -21,3 +21,13 @@ test('LocalBusiness JSON-LD includes geo coordinates of the office', () => {
   assert.ok(Math.abs(office.geo.latitude - 51.1067) < 0.001);
   assert.ok(Math.abs(office.geo.longitude - 17.0429) < 0.001);
 });
+
+test('/o-mnie/ is a ProfilePage about the same Person as the rest of the site', async () => {
+  const about = await readFile(new URL('../out/o-mnie/index.html', import.meta.url), 'utf8');
+  const nodes = [...about.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).flatMap(block => block['@graph'] ?? [block]);
+  const person = nodes.find(node => node['@type'] === 'Person');
+  const profile = nodes.find(node => node['@type'] === 'ProfilePage');
+  assert.deepEqual(profile?.mainEntity, { '@type': 'Person', '@id': person['@id'], name: person.name });
+  assert.equal(profile.url, person.url);
+});

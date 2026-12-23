@@ -80,9 +80,9 @@
     "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/o-mnie/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:9f16f08cfaaff90efab1994f20f229b9173c906a9aa659ac4daee83fae2123b3",
-    "evidence": "Zaktualizowano prezentację specjalisty i odnośnik do jego profilu"
+    "date": "2026-12-23",
+    "fingerprint": "v1:028b4f88d0bbcd3d2d476571ae99397c80df1761badf9bd4f49827db8fbbfdec",
+    "evidence": "Tytuł z nazwiskiem, etap szkolenia i superwizja na O mnie, dane ProfilePage"
   },
   "/oferta/": {
     "date": "2026-11-26",

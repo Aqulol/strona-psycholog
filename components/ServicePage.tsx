@@ -11,7 +11,7 @@ import { services } from '../lib/services';
 import { contextLinks } from '../lib/context-links';
 import { servicePaths } from '../lib/service-paths';
 import YouthConsultationTopics from './YouthConsultationTopics';
-import {webPage} from '../lib/entities';
+import {personId, webPage} from '../lib/entities';
 import {Booking, Crumbs, Json, Questions, SeeAlso} from './Site';
 import ExternalFrame from './ExternalFrame';
 import {pages} from '../lib/pages';
@@ -75,7 +75,7 @@ export default function ServicePage({kind}:{kind:Kind}){
    })}
  </>;
  const [intro, sections] = contextLinks(paths[kind], prose.props.children) as [React.ReactNode, React.ReactNode];
- return <main id="tresc" className="reading practice-editorial" data-practice-page={kind}><Json data={webPage(paths[kind], page.h1, page.description, service?.name, service?.rate ?? undefined)}/><Crumbs path={paths[kind]} title={page.h1}/>
+ return <main id="tresc" className="reading practice-editorial" data-practice-page={kind}><Json data={{...webPage(paths[kind], page.h1, page.description, service?.name, service?.rate ?? undefined), ...(kind==='about' ? {'@type':'ProfilePage', mainEntity:{'@type':'Person', '@id':personId, name:config.name}} : {})}}/><Crumbs path={paths[kind]} title={page.h1}/>
  {kind==='about' ? <header className="about-hero">
    <div>
      <p className="page-kicker">Psycholog i psychoterapeuta</p>
@@ -84,7 +84,7 @@ export default function ServicePage({kind}:{kind:Kind}){
      <dl className="home-facts about-facts">
        <div><dt>Wykształcenie</dt><dd>psychologia, Uniwersytet Wrocławski</dd></div>
        <div><dt>Nurt</dt><dd>psychodynamiczny, TFP</dd></div>
-       <div><dt>Szkolenie</dt><dd>MSPPD, 4 lata</dd></div>
+       <div><dt>Szkolenie</dt><dd>psychoterapia, drugi rok z czterech</dd></div>
        <div><dt>Superwizja</dt><dd>regularna</dd></div>
      </dl>
      <Booking/>
