@@ -16,7 +16,7 @@ try {
  // Exercise the actual exported dataset in an isolated copy, never mutate out.
  cpSync('out',tmp,{recursive:true,filter:src=>!src.includes('/_next')&&!src.includes('/images')});
  const before=readExport(tmp,{}).pages;
- const route=[...before].find(([path,page])=>path.startsWith('/blog/')&&page.editorialDate)?.[0];
+ const route=[...before].find(([path,page])=>path.startsWith('/blog/')&&page.editorialDate<'2026-11-26')?.[0]; // starszy niż data w rekordzie poniżej
  assert.ok(route);
  const article=join(tmp,route,'index.html');
  const original=readFileSync(article,'utf8');
@@ -31,7 +31,7 @@ try {
  const added='/nowa-strona-testowa/';
  cpSync(join(tmp,'jaka-forme-pomocy-wybrac'),join(tmp,added),{recursive:true});
  const addedFile=join(tmp,added,'index.html');
- writeFileSync(addedFile,readFileSync(addedFile,'utf8').replaceAll('https://psychologplebaniak.pl/jaka-forme-pomocy-wybrac/','https://psychologplebaniak.pl'+added).replace('</main>','<p>Unikalna treść strony testowej.</p></main>'));
+ writeFileSync(addedFile,readFileSync(addedFile,'utf8').replaceAll('https://psychologplebaniak.pl/jaka-forme-pomocy-wybrac/','https://psychologplebaniak.pl'+added).replace('</main>','<p>Unikalna treść strony testowej.</p></main>').replace(/<title>|<h1[^>]*>|<meta name="description" content="/g,'$&Test: '));
  records[added]=record(readExport(tmp,{}).pages.get(added));
  assert.equal(dates().get(added),today);
  rmSync(join(tmp,added),{recursive:true});
