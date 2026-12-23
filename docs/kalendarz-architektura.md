@@ -8,7 +8,7 @@ Admin to wyłącznie konto Google `gpplebaniak@gmail.com` z potwierdzonym adrese
 
 | Kolekcja | Zawartość | Czyta | Zapisuje |
 |---|---|---|---|
-| `calendarAvailabilityRules` | reguła `daily-default`: codziennie 10:00–20:00, sesje 50 min | admin (reguły pozwalają czytać każdemu, strona publiczna z tego nie korzysta) | admin |
+| `calendarAvailabilityRules` | reguła `daily-default`: zakres 10:00–20:00, sesje 50 min; otwarte dni i godziny: `lib/calendar/schedule.mjs` | admin (reguły pozwalają czytać każdemu, strona publiczna z tego nie korzysta) | admin |
 | `calendarSlots` | wyjątki od reguły: terminy zablokowane i zajęte | admin | admin; sesja anonimowa tylko zmiana wolny → zajęty w transakcji rezerwacji |
 | `calendarPublicSlots` | wyłącznie wolne terminy, kopia dla pacjentów | każdy (`get`; lista tylko z `limit` ≤ 500, admin bez limitu) | admin (tylko `status: available`); sesja anonimowa tylko usuwa termin, który właśnie rezerwuje |
 | `calendarBookings` | dane rezerwacji: imię, e-mail, telefon, opcjonalnie `service: 'rozmowa'`, `expireAt` | admin | sesja anonimowa (tworzenie, walidacja pól w regułach); admin aktualizuje i usuwa |

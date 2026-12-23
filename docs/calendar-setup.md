@@ -30,8 +30,8 @@ Nie umieszczaj w `.env` kluczy serwerowych ani danych logowania. Konfiguracja We
 
 ## Test ręczny
 
-1. Wejdź na `/admin/kalendarz/` i zaloguj się kontem administratora. Przy pierwszym logowaniu panel zapisuje regułę dostępności (codziennie 10:00–20:00, sesje 50 min) i publikuje wolne terminy na 730 dni do przodu; przy każdym kolejnym wejściu dopisuje brakujące dni, żeby horyzont stale wynosił 730 dni. Poczekaj na komunikat o synchronizacji.
-2. Terminów nie dodaje się ręcznie: wszystkie godziny z reguły są wolne, dopóki ich nie zablokujesz.
+1. Wejdź na `/admin/kalendarz/` i zaloguj się kontem administratora. Przy pierwszym logowaniu panel zapisuje regułę dostępności (zakres 10:00–20:00, sesje 50 min; dni i godziny otwarte określa `lib/calendar/schedule.mjs`) i publikuje wolne terminy na 730 dni do przodu; przy każdym kolejnym wejściu dopisuje brakujące dni, żeby horyzont stale wynosił 730 dni. Poczekaj na komunikat o synchronizacji.
+2. Terminów nie dodaje się ręcznie: godziny z grafiku są wolne, dopóki ich nie zablokujesz; pozostałe są zablokowane, dopóki ich nie udostępnisz.
 3. Otwórz `/rezerwacja/` w oknie prywatnym, wybierz termin i wyślij formularz bez opisu trudności.
 4. Sprawdź, że termin zmienił się na „Zajęty”, pojawiła się rezerwacja w panelu i dotarła wiadomość z istniejącego endpointu Resend.
 5. W panelu wybierz dzień i godzinę, a potem „Zablokuj wybrany termin” albo „Udostępnij wybrany termin”. Zajętego terminu panel nie zwalnia (nie ma akcji odwołania rezerwacji).
