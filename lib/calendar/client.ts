@@ -13,7 +13,7 @@ import {
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
 import { isBookableWithLead } from './model.mjs';
-import { isOpenSlot, isWeekendSlot, scheduleSlotInputs, WEEKEND_SCHEDULE_ID } from './schedule.mjs';
+import { isOpenSlot, isWeekendSlot, SCHEDULE_VERSION, scheduleSlotInputs, WEEKEND_SCHEDULE_ID } from './schedule.mjs';
 import { reservationMessage } from './notification.mjs';
 import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
@@ -247,7 +247,7 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
   const { db } = services();
   const metaRef = doc(db, 'calendarPublicSync', 'daily-default');
   const meta = await getDoc(metaRef);
-  if (!force && meta.exists()) return extendPublicAvailability(db, metaRef, meta.data(), onProgress);
+  if (!force && meta.exists() && meta.data().schedule === SCHEDULE_VERSION) return extendPublicAvailability(db, metaRef, meta.data(), onProgress);
   const horizon = horizonAfter(new Date());
 
   const [ruleSnapshot, concreteSnapshot, publicSnapshot] = await Promise.all([
@@ -268,7 +268,7 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
   publicSnapshot.docs.forEach(item => { if (!desiredIds.has(item.id)) operations.push({ kind: 'delete', ref: doc(db, 'calendarPublicSlots', item.id) }); });
 
   const { written, deleted } = await commitPublicOperations(db, operations, onProgress);
-  await setDoc(metaRef, { version: 1, syncedAt: serverTimestamp(), horizon, written, deleted });
+  await setDoc(metaRef, { version: 1, schedule: SCHEDULE_VERSION, syncedAt: serverTimestamp(), horizon, written, deleted });
   return { skipped: false, written, deleted };
 }
 
