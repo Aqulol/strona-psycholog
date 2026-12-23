@@ -6,7 +6,7 @@ import ArticleBookingCta from '../../components/ArticleBookingCta';
 export const faq: [string, string][] = [
   [
     'Czy każdy psychoterapeuta jest psychologiem?',
-    'Nie. O certyfikat psychoterapeuty może ubiegać się także lekarz lub magister innego kierunku. Ustawa o ochronie zdrowia psychicznego wymaga do niego między innymi podyplomowego szkolenia obejmującego co najmniej 1200 godzin i zdanego egzaminu.',
+    'Nie. Psychoterapeutą może być także lekarz lub magister innego kierunku. Ustawa o ochronie zdrowia psychicznego opisuje, kto może prowadzić psychoterapię w ramach opieki zdrowotnej nad osobami z zaburzeniami psychicznymi. Od osoby z certyfikatem wymaga zwykle co najmniej 1200 godzin szkolenia podyplomowego i zdanego egzaminu.',
   ],
   [
     'Czy droższy terapeuta znaczy lepszy?',
