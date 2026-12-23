@@ -17,7 +17,7 @@ const metadataByKind = {
   },
   therapist: {
     h1: 'Psychoterapeuta we Wrocławiu', title: 'Psychoterapeuta we Wrocławiu | Grzegorz Plebaniak',
-    description: 'Jak zaczyna się psychoterapia we Wrocławiu lub online? Poznaj zasady pracy, rolę konsultacji oraz miejsce podejścia TFP w psychoterapii psychodynamicznej.',
+    description: 'Kim jestem jako psychoterapeuta: wykształcenie, szkolenie i superwizja. Jak przejść od pierwszej konsultacji do regularnych spotkań, we Wrocławiu i online.',
   },
   diagnostic: {
     h1: 'Konsultacja diagnostyczna', title: 'Konsultacja diagnostyczna: zakres i dalsze kroki',
@@ -74,7 +74,7 @@ function Psychologist() {
 }
 function Therapist() {
   return <>
-    <p className="hero-copy">Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną w nurcie psychodynamicznym oraz skoncentrowanym na przeniesieniu (TFP). Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
+    <p className="hero-copy">Jestem psychoterapeutą i psychologiem po studiach na Uniwersytecie Wrocławskim. Szkolę się w czteroletnim programie Międzynarodowej Szkoły Psychoterapii Psychodynamicznej, obecnie na drugim roku, i regularnie korzystam z superwizji. Przyjmuję dorosłych i młodzież od 15. roku życia, we Wrocławiu i online.</p>
     <VisitDetails therapy/>
     <Section title="Kiedy warto rozważyć psychoterapię?">
       <p>Psychoterapia to regularne spotkania, podczas których przyglądamy się temu, jak przeżywa Pan/Pani emocje i relacje. Warto ją rozważyć, gdy mimo prób zmiany wraca na przykład <a href="/w-czym-pomagam/lek-przed-odrzuceniem/">lęk przed odrzuceniem</a> albo utrzymują się <a href="/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/">trudności w relacjach</a>. Sama nazwa problemu nie przesądza, czy psychoterapia jest właściwą formą pomocy; to ustalamy na konsultacjach.</p>
@@ -84,7 +84,7 @@ function Therapist() {
       <p>Zaczynamy od <a href={paths.consult}>konsultacji wstępnych</a>, zwykle czterech. Jeśli po nich zdecydujemy się kontynuować, ustalamy kontrakt terapeutyczny, czyli zasady współpracy. Spotkania odbywają się raz lub dwa razy w tygodniu, a psychoterapia jest długoterminowa, bez z góry ustalonej liczby sesji.</p>
     </Section>
     <Section title="Szkolenie i superwizja">
-      <p>Ukończyłem psychologię na Uniwersytecie Wrocławskim. Szkolę się w Międzynarodowej Szkole Psychoterapii Psychodynamicznej i regularnie korzystam z superwizji. Więcej o tych ramach piszę na stronie <a href={`${paths.about}#superwizja`}>O mnie</a>. Ważna jest dla mnie <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/">relacja terapeutyczna</a>: na sesjach można rozmawiać także o tym, jak przebiega nasza rozmowa.</p>
+      <p>Program szkolenia obejmuje psychoterapię skoncentrowaną na przeniesieniu (TFP). Superwizja to omawianie swojej pracy z doświadczonym specjalistą, z zachowaniem poufności. Więcej o jednym i drugim piszę na stronie <a href={`${paths.about}#superwizja`}>O mnie</a>. Ważna jest dla mnie <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/">relacja terapeutyczna</a>: na sesjach można rozmawiać także o tym, jak przebiega nasza rozmowa.</p>
     </Section>
     <Section title="Dla kogo?">
       <p>Prowadzę <a href={paths.adults}>psychoterapię dorosłych</a> oraz <a href={paths.youth}>psychoterapię młodzieży od 15. roku życia</a>. Jeśli dojazd jest trudny, można sprawdzić, jak wyglądają <a href={paths.online}>spotkania online</a>.</p>

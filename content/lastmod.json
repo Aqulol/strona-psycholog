@@ -124,20 +124,35 @@
     "fingerprint": "v1:05efd31e10ecb1603eeee26893d08c6b2b00ede66d356e4fbfdc21b01c6b4ee7",
     "evidence": "Doprecyzowano nagłówek i tytuł oferty psychologicznej"
   },
+  "/psychoterapeuta-wroclaw/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:e56d9d9c4b970c610d5c85ec46d7a5b48ab91db7d22ec4265ccbbb5f27e997b0",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
+  "/psychoterapia-dorosli/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:95699bf662b7fbf040ff6ad8c92d4c794f5699d3b0196b0e6d5412b0d3333072",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
   "/psychoterapia-indywidualna-wroclaw/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:adba46574b449fa03393a2c29f052dcaaa3e19c35f7caea4291e283c89bae020",
-    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+    "date": "2026-12-23",
+    "fingerprint": "v1:2946cc84de574704e8bcc3046f4ab691d2a69d686d7290014add1da85abe8616",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
     "date": "2026-12-23",
     "fingerprint": "v1:6b1f0f50440f7ffbaa3f71cbff27f100116782074193a349018a7d7a0ecae6c6",
     "evidence": "Młodzież: kiedy się zgłosić, zgoda i udział rodzica, poufność, koszt"
   },
+  "/psychoterapia-online/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:317641728c12f01e93c10b147a147c3e52cf8bf79483bc4f7e0619f8aefdfb22",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
   "/psychoterapia-psychodynamiczna-wroclaw/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:f1bbfbe3618e4a71bfbe5f60e12555c74c9d9c38b0d947d238dc66ad8b0a8837",
-    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+    "date": "2026-12-23",
+    "fingerprint": "v1:90680cd16db6a1f3826c5a083b06d6918e444df3e39db38e658ab76479281101",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/slownik-psychologiczny/agresja-posrednia/": {
     "date": "2026-12-23",
