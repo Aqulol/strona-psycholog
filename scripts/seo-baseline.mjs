@@ -67,7 +67,8 @@ for (const [url, old] of Object.entries(before)) {
   if (!old.noindex && cur.noindex) errors.push(`${url}: nowy noindex`);
   if (old.canonical !== cur.canonical) errors.push(`${url}: canonical ${old.canonical} -> ${cur.canonical}`);
   if (cur.h1.length !== 1 && old.h1.length === 1) errors.push(`${url}: liczba H1 = ${cur.h1.length}`);
-  for (const s of old.schemas) if (!cur.schemas.includes(s)) errors.push(`${url}: brak danych strukturalnych ${s}`);
+  // ProfilePage to w schema.org podtyp WebPage, więc zamiana na niego nie jest utratą danych.
+  for (const s of old.schemas) if (!cur.schemas.includes(s) && !(s === 'WebPage' && cur.schemas.includes('ProfilePage'))) errors.push(`${url}: brak danych strukturalnych ${s}`);
   if (cur.internalLinks < old.internalLinks * 0.7) errors.push(`${url}: linki wewnętrzne ${old.internalLinks} -> ${cur.internalLinks}`);
   for (const key of ['title', 'description']) if (old[key] !== cur[key]) changes.push(`${url}: ${key} „${old[key]}” -> „${cur[key]}”`);
   if (old.h1.join() !== cur.h1.join()) changes.push(`${url}: h1 „${old.h1.join()}” -> „${cur.h1.join()}”`);
