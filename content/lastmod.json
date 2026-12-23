@@ -1,8 +1,8 @@
 {
   "/": {
-    "date": "2026-11-29",
-    "fingerprint": "v1:606f6bcdc271c1e97cc6f4cb76479e1f87ce43d92cf248cbc607fd935d627f93",
-    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
+    "date": "2026-12-23",
+    "fingerprint": "v1:c252b1f2d33ba6f68a4ea9c8bb9d27f630be44bf01cd6752ad80e54091043a31",
+    "evidence": "Godziny przyjęć w tygodniu 16:00–20:00, zgodnie z kalendarzem"
   },
   "/baza-wiedzy/": {
     "date": "2026-11-26",
@@ -31,12 +31,12 @@
   },
   "/diagnoza-adhd-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:bc087dcc7ff5378503b081b7f094e58919f18b003240831d454c5a5df208cf3a",
-    "evidence": "Diagnoza ADHD: cena, efekt końcowy, rola psychologa i psychiatry"
+    "fingerprint": "v1:9ece27abb2c46f109f342dc80f036df632001f9b6e9ed5bdfbd61c6fb7f5a850",
+    "evidence": "Omówienie wyników diagnozy ADHD w cenie; nowe odpowiedzi na pytania pacjentów"
   },
   "/diagnoza-osobowosci-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:522249102d4d4520db2bacfcc0290902a6e26cbc9ac5b3983bd7e6185ca0f1a6",
+    "fingerprint": "v1:0b06b9460b26946c6e2c5402cc26ed56a4b9618f44bc44ecabc581552e293f50",
     "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/diagnoza-psychologiczna-wroclaw/": {
@@ -50,9 +50,9 @@
     "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/gabinet-wroclaw/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:4f9c76f583fe17a098efb11b7babe18c5052866e4685a1dbe33daaad134a4e6b",
-    "evidence": "Rozbudowa informacji diagnostycznych i pacjenckich, cennika, prezentacji gabinetu, profilu naukowego oraz redakcyjne materiały i narzędzia."
+    "date": "2026-12-23",
+    "fingerprint": "v1:51b278444638b26e550efff5278d604d3322a3cce71d756d5ef00fd59fe4ad23",
+    "evidence": "Godziny przyjęć w tygodniu 16:00–20:00, zgodnie z kalendarzem"
   },
   "/informacje-dla-pacjentow/": {
     "date": "2026-11-26",
@@ -85,9 +85,9 @@
     "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
   },
   "/kontakt/": {
-    "date": "2026-11-29",
-    "fingerprint": "v1:1137fa2a49011463d2d860a1c4407f48b2499674b21ad13a82ad49ce9baff59e",
-    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
+    "date": "2026-12-23",
+    "fingerprint": "v1:e5a73c25711601901fb1208c8647f553adf4ace5b0f8650c2cc942f82e8fb3e4",
+    "evidence": "Godziny przyjęć w tygodniu 16:00–20:00, zgodnie z kalendarzem"
   },
   "/o-mnie/": {
     "date": "2026-12-23",
@@ -126,62 +126,62 @@
   },
   "/psychoterapeuta-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:e56d9d9c4b970c610d5c85ec46d7a5b48ab91db7d22ec4265ccbbb5f27e997b0",
+    "fingerprint": "v1:324452d0d0699ce876d19cb53fafe65770ef642c19dc7109dc9a5952aa4bd962",
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-dorosli/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:95699bf662b7fbf040ff6ad8c92d4c794f5699d3b0196b0e6d5412b0d3333072",
+    "fingerprint": "v1:cb8b324fda2c2d99c55c6545a92f888a8d93adf5e6d3ce261de570a070f27bef",
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-indywidualna-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:2946cc84de574704e8bcc3046f4ab691d2a69d686d7290014add1da85abe8616",
+    "fingerprint": "v1:118ece678d67ca0e45a3639771170534bcbab90ea28e2c8981a9c269631e4847",
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:6b1f0f50440f7ffbaa3f71cbff27f100116782074193a349018a7d7a0ecae6c6",
+    "fingerprint": "v1:b8e7491c25e59b997ad5aaaaedb0f18d8f0c5715857f0692d860d2536903ecba",
     "evidence": "Młodzież: kiedy się zgłosić, zgoda i udział rodzica, poufność, koszt"
   },
   "/psychoterapia-online/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:317641728c12f01e93c10b147a147c3e52cf8bf79483bc4f7e0619f8aefdfb22",
+    "fingerprint": "v1:da851354d565f9fe198e45d624a00d3c39290696dc13f1acd1728d6b927e17b3",
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-psychodynamiczna-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:90680cd16db6a1f3826c5a083b06d6918e444df3e39db38e658ab76479281101",
+    "fingerprint": "v1:c2853f705073dfc663cfb1bab14a73a376e42f73bfb88c49b839e9a78ebc259b",
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/slownik-psychologiczny/agresja-posrednia/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:0a76d95543d702168427585469e58e7e311fe7e9b98e292f48711042187dc76e",
+    "fingerprint": "v1:c4e00a15e08b321f09721476f9554176312e9e449ce482c9f4b4356c1da564d9",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/slownik-psychologiczny/dewaluacja/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:8feb91ed387dbafe43c583a1827ebbacfad00d5f667c8ffc57394d091e02d453",
+    "fingerprint": "v1:843363d51ca05b4e8df5457238779bf6ac6cb621678d6e6081edd36251317adb",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/slownik-psychologiczny/kontenerowanie/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:20325997dad1261cdbdaa7518dc1876aca58447661b65b685ad1c145bad530ad",
+    "fingerprint": "v1:7fa388056d63f73a2d5845222974d7e06d35a98de5316ba4e564b0f26a1d0057",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/slownik-psychologiczny/obrona-maniakalna/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:42d0c3347a2049c8d006f6c6de4ba08208c3f00c22e589a4e5fed99118f84b28",
+    "fingerprint": "v1:4d03a2e035d00efb00e73d1de53ece0bf4d8449143562ae84de1bef61325c43c",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/slownik-psychologiczny/pozycja-depresyjna/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:46d84fe014ad0c6f271076c8dbc19ddd3170c2f0a971f36144749ae014b1011d",
+    "fingerprint": "v1:194ebbe33cd4cadce338b966f991e34952934a8fd7ea7654d7871a7c9143105b",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/slownik-psychologiczny/relacja-interpersonalna/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:688df9692eb1a22bef05c904b7c824e8c0b9022265472ca926104b1efcc81514",
+    "fingerprint": "v1:9e6b4f0b3258e301234c7ee4c250dc65e3b4bd70c7b855b2ffa05990662f0f3c",
     "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
@@ -191,7 +191,7 @@
   },
   "/w-czym-pomagam/borderline/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:74ab4225921fed53a8fb7b62296479d0ed73deb267291c5007581f7573f886f3",
+    "fingerprint": "v1:508b95fe214a6f9d9000bb9f1e6ab96af83bff5597a11fa006a38816dd22021e",
     "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/w-czym-pomagam/wypalenie-zawodowe/": {
