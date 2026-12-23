@@ -30,7 +30,7 @@ const existingTopics: Topic[] = [
   },
   {
     slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Terapia lęku i zaburzeń lękowych we Wrocławiu',
-    description: 'Gdy zamartwianie się, napięcie lub unikanie ograniczają codzienne życie. Konsultacja i psychoterapia lęku we Wrocławiu lub online; kiedy potrzebny jest psychiatra.',
+    description: 'Gdy zamartwianie się, napięcie lub unikanie ograniczają codzienne życie. Psychoterapia lęku we Wrocławiu lub online; kiedy potrzebny jest psychiatra.',
     intro: 'Czasem lęk sprawia, że coraz więcej decyzji podejmuje się z myślą o tym, jak uniknąć trudnej sytuacji. Innym razem trudno przerwać rozważanie tego, co może pójść nie tak, nawet gdy nic szczególnego się nie wydarzyło.',
     sections: [
       ['Kiedy lęk zaczyna ograniczać codzienność', 'Lęk bywa zwykłą reakcją na zagrożenie lub niepewność. Warto omówić go, jeśli często powraca i utrudnia sen, pracę, podróżowanie albo spotkania. Znaczenie ma to, czego dotyczy i jak wpływa na życie. Żaden z tych przykładów sam w sobie nie oznacza zaburzenia lękowego.'],
