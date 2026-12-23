@@ -42,7 +42,7 @@ const reviewed: Record<string, Record<string, string>> = {
     "klasycznego modelu tfp": "/terapia-skoncentrowana-na-przeniesieniu-tfp/"
   },
   "/psychoterapia-dorosli/": {
-    "psychoterapię psychodynamiczną": "/psychoterapia-psychodynamiczna-wroclaw/",
+    "psychoterapię indywidualną": "/psychoterapia-indywidualna-wroclaw/",
     "lęk przed odrzuceniem": "/w-czym-pomagam/lek-przed-odrzuceniem/",
     "trudność z zaufaniem": "/w-czym-pomagam/trudnosci-z-zaufaniem/"
   },

@@ -114,20 +114,35 @@
     "fingerprint": "v1:05efd31e10ecb1603eeee26893d08c6b2b00ede66d356e4fbfdc21b01c6b4ee7",
     "evidence": "Doprecyzowano nagłówek i tytuł oferty psychologicznej"
   },
+  "/psychoterapeuta-wroclaw/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:e56d9d9c4b970c610d5c85ec46d7a5b48ab91db7d22ec4265ccbbb5f27e997b0",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
+  "/psychoterapia-dorosli/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:415c9e55475f373bcb531fd7f3071185e4b9d31e7028c153d55a29df0824f431",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
   "/psychoterapia-indywidualna-wroclaw/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:adba46574b449fa03393a2c29f052dcaaa3e19c35f7caea4291e283c89bae020",
-    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+    "date": "2026-12-23",
+    "fingerprint": "v1:2946cc84de574704e8bcc3046f4ab691d2a69d686d7290014add1da85abe8616",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
     "date": "2026-11-29",
     "fingerprint": "v1:74f2e8d66d8af10002107285943c62b06eb9a25153a8b77e771c101f16e8ac02",
     "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
   },
+  "/psychoterapia-online/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:6f48dcf431eeee162a6b7f575a5fa04df7f7354329d125de57cc2bc4c2bcbfc1",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+  },
   "/psychoterapia-psychodynamiczna-wroclaw/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:f1bbfbe3618e4a71bfbe5f60e12555c74c9d9c38b0d947d238dc66ad8b0a8837",
-    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+    "date": "2026-12-23",
+    "fingerprint": "v1:90680cd16db6a1f3826c5a083b06d6918e444df3e39db38e658ab76479281101",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
     "date": "2026-12-23",

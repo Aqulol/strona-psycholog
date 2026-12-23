@@ -29,6 +29,10 @@ function NextStep({title, children}:{title:string; children:ReactNode}) {
 const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
   method: {
     'Z czym można się zgłosić?': <p>Więcej przykładów opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>. Osobno piszę o <a href={paths.adults}>psychoterapii dorosłych</a> i <a href={paths.youth}>młodzieży od 15. roku życia</a>.</p>,
+    'Czy psychoterapia psychodynamiczna pomaga?': <>
+      <p>Tak, w kilku grupach trudności potwierdzają to badania. Według <a href="https://doi.org/10.1002/wps.21104" rel="noreferrer">przeglądu metaanaliz z 2023 roku</a> w depresji, zaburzeniach lękowych i zaburzeniach osobowości dawała lepsze wyniki niż w grupach kontrolnych, a od innych aktywnych terapii nie różniła się istotnie.</p>
+      <p>To średnie wyniki grup, a część porównań opiera się na niewielu badaniach. Nie pozwalają przewidzieć przebiegu konkretnej terapii, dlatego podczas współpracy wracamy do pytania, co się zmienia, a co nie.</p>
+    </>,
     'Jak zaczynamy i jak długo trwa terapia?': <p>Przebieg konsultacji opisuję dokładniej na stronie <a href={paths.consult}>konsultacji psychologicznych</a>.</p>,
   },
   tfp: {
@@ -47,6 +51,11 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
     'Pierwsze spotkanie z rodzicem lub rodzicami': <p>Rodzic, który chce najpierw sam omówić trudności nastolatka, może przeczytać, jak wygląda <a data-context-link href={services.parents.href}>konsultacja dla rodziców</a>.</p>,
   },
   online: {
+    'Czy psychoterapia online działa?': <>
+      <p>Badania porównujące leczenie przez wideo i w gabinecie dają podobne wyniki. <a href="https://doi.org/10.2196/44790" rel="noreferrer">Metaanaliza z 2023 roku</a> zebrała 20 badań z losowym przydziałem. Skuteczność, zadowolenie pacjentów i odsetek rezygnacji nie różniły się istotnie. <a href="https://pubmed.ncbi.nlm.nih.gov/36974478/" rel="noreferrer">Druga metaanaliza</a>, obejmująca 18 publikacji, nie wykazała istotnej różnicy w relacji z terapeutą.</p>
+      <p>Te wyniki mają granice. Pierwsza analiza dotyczyła głównie PTSD i depresji, nie objęła zaburzeń osobowości, a wśród badanych metod nie było terapii psychodynamicznej. W <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10540621/" rel="noreferrer">ankiecie z 2020 roku</a> 479 psychoterapeutów, w większości pracujących w <a data-context-link href={paths.tfp}>TFP</a>, opisywało łatwiejszy dostęp do terapii, ale też słabszy odbiór sygnałów niewerbalnych i kłopoty z prywatnością w domu.</p>
+    </>,
+    'Online czy w gabinecie?': <p>Wyłącznie w gabinecie prowadzę <a data-context-link href={services.adhd.href}>diagnozę ADHD</a>. Spotkania online nie są też pomocą w nagłym kryzysie: wtedy proszę sprawdzić, <a data-context-link href="/pomoc-w-kryzysie/">gdzie szukać pilnej pomocy</a>.</p>,
     'Co, jeśli coś utrudnia rozmowę?': <p>Jeśli trudno znaleźć w domu warunki do spokojnej rozmowy, można rozważyć spotkania w <a href={paths.office}>gabinecie we Wrocławiu</a>.</p>,
   },
   office: {

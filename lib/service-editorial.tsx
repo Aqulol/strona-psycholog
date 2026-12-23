@@ -1,5 +1,6 @@
 import GlossaryLink from '../components/GlossaryLink';
 import type { ReactNode } from 'react';
+import { therapyRate } from './config';
 import { paths } from './site';
 import { adhdAssessment, adhdDuration, firstAssessmentConsult, psychoeducationTerms, services, type ServiceKey } from './services';
 
@@ -76,7 +77,7 @@ export const editorial = {
   individual: {
     title:'Psychoterapia Wrocław | Psychoterapia indywidualna', h1:'Psychoterapia indywidualna we Wrocławiu',
     description:'Jak zacząć psychoterapię indywidualną we Wrocławiu? Poznaj etapy od konsultacji wstępnych do kontraktu i regularnych sesji w gabinecie albo przez internet.',
-    intro:'Jestem psychologiem i psychoterapeutą. Prowadzę psychoterapię indywidualną dorosłych i młodzieży od 15. roku życia w nurcie psychodynamicznym oraz skoncentrowanym na przeniesieniu (TFP), pod superwizją.',
+    intro:'Psychoterapia indywidualna to regularne spotkania jednej osoby z psychoterapeutą. Sesja trwa 50 minut i odbywa się raz lub dwa razy w tygodniu, w gabinecie we Wrocławiu albo online. Przyjmuję dorosłych i młodzież od 15. roku życia. Pracuję w nurcie psychodynamicznym oraz skoncentrowanym na przeniesieniu (TFP), pod superwizją.',
     sections:[
       ['Z czym można zgłosić się na psychoterapię?',<p>Najczęściej powodem są trudności, które powtarzają się mimo prób poradzenia sobie z nimi: {topic('zaburzenia-lekowe','lęk i ciągłe zamartwianie się')}, {topic('depresja','obniżony nastrój')}, {topic('powtarzajace-sie-trudnosci-w-relacjach','podobne konflikty w kolejnych relacjach')}, {topic('niska-samoocena','niska samoocena')} albo {topic('kryzys-zyciowy','kryzys po ważnej zmianie')}. Nie trzeba mieć diagnozy ani umieć nazwać problemu. Wystarczy opisać, co dziś sprawia trudność. Więcej przykładów jest w katalogu <a data-context-link href={paths.signs}>„W czym pomagam?”</a>.</p>],
       ['Jak wygląda sesja?',<p>Sesja trwa 50 minut i jest rozmową, której tematu nie narzucam z góry. Zaczyna się od tego, co jest ważne dla Pana/Pani w danym tygodniu. W pracy psychodynamicznej przyglądamy się emocjom, myślom i temu, co powtarza się w relacjach, także w relacji z terapeutą. Celem jest lepsze rozumienie siebie i większa swoboda w wyborach, a nie gotowe rady.</p>],
@@ -85,6 +86,8 @@ export const editorial = {
       ['Jedna osoba i terapeuta',<p>To nie terapia par ani rodziny. W pracy z młodzieżą zachowuję opisane osobno <a data-context-link href={paths.youth}>zasady udziału rodziców i poufności</a>. O sposobie pracy i metodzie można przeczytać na stronie {service('method','psychoterapii psychodynamicznej')}, w tym o {service('tfp','modelu TFP')}, a o warunkach na odległość w opisie {service('onlineTherapy','psychoterapii online')}.</p>],
     ],
     faq:[
+      ['Ile kosztuje psychoterapia indywidualna?', `Sesja kosztuje ${therapyRate.price} zł i trwa ${therapyRate.duration.replace('min', 'minut')}, tak samo w gabinecie i online. Konsultacja wstępna ma tę samą cenę.`],
+      ['Czy można spotykać się co dwa tygodnie?', 'Psychoterapię prowadzę raz lub dwa razy w tygodniu. Jeśli taki rytm jest trudny do utrzymania, warto powiedzieć o tym na konsultacji, zanim zdecydujemy o dalszej formie pomocy.'],
       ['Czy potrzebne jest skierowanie?', 'Nie. To prywatny gabinet, więc skierowanie ani wcześniejsza diagnoza nie są potrzebne.'],
       ['Ile trwa psychoterapia indywidualna?', 'Psychoterapia psychodynamiczna jest zwykle długoterminowa i nie ma z góry ustalonej liczby sesji. Czas trwania zależy od celów i omawiamy go w trakcie współpracy.'],
       ['Czy można zacząć online?', 'Tak. Konsultacje i sesje mogą odbywać się w gabinecie we Wrocławiu albo online. Przy pierwszych spotkaniach ustalamy, która forma będzie odpowiednia.'],
