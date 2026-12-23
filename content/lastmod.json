@@ -14,6 +14,16 @@
     "fingerprint": "v1:e36a9f150cdd9eaf67c616563fe96b23d559fa6f5ec511a075b0b88854eb51b1",
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
   },
+  "/blog/jak-wybrac-psychoterapeute/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:95eb903e471158e7af40e6e3cb1c4d5c242196fe0363d11e0ac09435a0f99fc2",
+    "evidence": "Poradniki: odpowiedź na początku, role zawodów i leki, źródła"
+  },
+  "/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:4621fd877e38f99c37224a0e84502bc787807fe80ba931616afc2eeb6a57f032",
+    "evidence": "Poradniki: odpowiedź na początku, role zawodów i leki, czas terapii, źródła"
+  },
   "/cennik/": {
     "date": "2026-12-23",
     "fingerprint": "v1:c5535b8342a2a8e3024ce754dd3e04f548f3ea61b8328ba5dee978f0ec073902",
@@ -128,6 +138,36 @@
     "date": "2026-11-28",
     "fingerprint": "v1:f1bbfbe3618e4a71bfbe5f60e12555c74c9d9c38b0d947d238dc66ad8b0a8837",
     "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+  },
+  "/slownik-psychologiczny/agresja-posrednia/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:0a76d95543d702168427585469e58e7e311fe7e9b98e292f48711042187dc76e",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
+  },
+  "/slownik-psychologiczny/dewaluacja/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:8feb91ed387dbafe43c583a1827ebbacfad00d5f667c8ffc57394d091e02d453",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
+  },
+  "/slownik-psychologiczny/kontenerowanie/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:20325997dad1261cdbdaa7518dc1876aca58447661b65b685ad1c145bad530ad",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
+  },
+  "/slownik-psychologiczny/obrona-maniakalna/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:42d0c3347a2049c8d006f6c6de4ba08208c3f00c22e589a4e5fed99118f84b28",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
+  },
+  "/slownik-psychologiczny/pozycja-depresyjna/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:46d84fe014ad0c6f271076c8dbc19ddd3170c2f0a971f36144749ae014b1011d",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
+  },
+  "/slownik-psychologiczny/relacja-interpersonalna/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:688df9692eb1a22bef05c904b7c824e8c0b9022265472ca926104b1efcc81514",
+    "evidence": "Nowa definicja, przykład, różnice i źródła hasła"
   },
   "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
     "date": "2026-12-23",

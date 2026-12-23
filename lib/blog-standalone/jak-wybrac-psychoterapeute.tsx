@@ -1,11 +1,12 @@
 import BlogReading from '../../components/BlogReading';
 import {config} from '../config';
+import {crisisPath} from '../knowledge';
 import ArticleBookingCta from '../../components/ArticleBookingCta';
 
 export const faq: [string, string][] = [
   [
     'Czy każdy psychoterapeuta jest psychologiem?',
-    'Nie. Role psychologa i psychoterapeuty nie są tożsame. Warto zapytać o wykształcenie, etap szkolenia psychoterapeutycznego, superwizję i ewentualny certyfikat.',
+    'Nie. Psychoterapeutą może być także lekarz lub magister innego kierunku. Ustawa o ochronie zdrowia psychicznego opisuje, kto może prowadzić psychoterapię w ramach opieki zdrowotnej nad osobami z zaburzeniami psychicznymi. Od osoby z certyfikatem wymaga zwykle co najmniej 1200 godzin szkolenia podyplomowego i zdanego egzaminu.',
   ],
   [
     'Czy droższy terapeuta znaczy lepszy?',
@@ -19,24 +20,29 @@ export const faq: [string, string][] = [
 
 export const body = <>
         <p className="mt-6 leading-8 text-ink/80">
-          Wybór terapeuty to jedna z najbardziej osobistych decyzji, jakie można podjąć.
-          Odpowiedź na pytanie „do kogo pójść” rzadko jest jednoznaczna: nie ma jednego
-          „najlepszego” specjalisty dla wszystkich. Liczą się kompetencje, nurt pracy,
-          logistyka i przede wszystkim to, czy w kontakcie z daną osobą może Pan/Pani czuć się
-          wystarczająco bezpiecznie, aby mówić o trudnych sprawach. Poniżej praktyczny
-          przewodnik, który pomoże zawęzić wybór i dobrze wykorzystać pierwsze spotkanie.
+          Przy wyborze psychoterapeuty liczą się trzy rzeczy: przygotowanie do zawodu
+          (szkolenie w psychoterapii i superwizja), jasne zasady współpracy i to, czy przy tej osobie
+          można mówić o trudnych sprawach. Dwie pierwsze da się sprawdzić jeszcze przed wizytą,
+          trzecią zwykle po jednym lub kilku spotkaniach. Nie ma jednego „najlepszego”
+          specjalisty dla wszystkich.
         </p>
 
         <h2 className="mt-12 text-4xl text-accent">Psycholog, psychoterapeuta czy psychiatra?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Wykształcenie psychologiczne nie jest tym samym co szkolenie do prowadzenia psychoterapii.
-          Warto zapytać o etap takiego szkolenia, o superwizję i o certyfikat, jeśli ktoś się na niego powołuje.
-          Psychiatra jest lekarzem, który może m.in. zaproponować leczenie farmakologiczne.
+          Leki przepisuje lekarz, w leczeniu zaburzeń psychicznych najczęściej psychiatra. Psycholog i psychoterapeuta,
+          którzy nie są lekarzami, nie wystawiają recept. Zakres ich pracy też jest różny:
         </p>
+        <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-ink/80">
+          <li><strong>Psycholog</strong> ma ukończone studia psychologiczne. Prowadzi konsultacje i diagnozę psychologiczną. Same studia nie przygotowują do prowadzenia psychoterapii.</li>
+          <li><strong>Psychoterapeuta</strong> prowadzi psychoterapię. Uczy się tego na kilkuletnim szkoleniu podyplomowym. Może być psychologiem, lekarzem albo absolwentem innych studiów.</li>
+          <li><strong>Psychiatra</strong> jest lekarzem. Rozpoznaje zaburzenia psychiczne, ustala leczenie, także lekami, i może skierować na psychoterapię lub do szpitala.</li>
+        </ul>
         <p className="mt-4 leading-8 text-ink/80">
-          Te role często się uzupełniają: część osób korzysta równolegle z psychoterapii
-          i opieki psychiatrycznej. Nie ma „lepszych” i „gorszych” zawodów. Chodzi o to,
-          co jest potrzebne w Pana/Pani sytuacji.
+          Jeśli nie wiadomo, od kogo zacząć, można umówić konsultację u psychologa i tam ustalić dalsze kroki.
+          Z psychiatrą warto skonsultować się, gdy objawy są bardzo nasilone, mocno ograniczają codzienne życie
+          albo pojawia się pytanie o leki. Psychoterapię i leczenie u psychiatry można łączyć.
+          Przy bezpośrednim zagrożeniu życia nie należy czekać na wizytę:{' '}
+          <a href={crisisPath} className="text-accent underline">tu są numery pilnej pomocy</a>.
         </p>
 
         <h2 className="mt-12 text-4xl text-accent">Czy nurt terapii ma znaczenie?</h2>
@@ -70,9 +76,11 @@ export const body = <>
         </p>
         <ul className="mt-4 list-disc space-y-2 pl-6 leading-8 text-ink/80">
           <li>
-            <strong>Wykształcenie i szkolenie.</strong> Czy osoba ma ukończone studia
-            psychologiczne lub inne kierunkowe oraz akredytowane szkolenie
-            psychoterapeutyczne? Czy informacje o tym są publicznie dostępne?
+            <strong>Wykształcenie i szkolenie.</strong> Serwis pacjent.gov.pl radzi sprawdzić, czy psychoterapeuta
+            ma certyfikat albo jest w trakcie szkolenia organizowanego przez stowarzyszenie.
+            Warto też zapytać o nazwę szkoły i rok szkolenia. Ja jestem na drugim roku czteroletniego
+            szkolenia w Międzynarodowej Szkole Psychoterapii Psychodynamicznej. Więcej piszę na stronie{' '}
+            <a href="/o-mnie/" className="text-accent underline">o mnie</a>.
           </li>
           <li>
             <strong>Superwizja i etyka.</strong> Czy terapeuta regularnie korzysta z

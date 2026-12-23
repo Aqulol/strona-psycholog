@@ -127,7 +127,7 @@ const reviewed: Record<string, Record<string, string>> = {
 // These phrases were selected in the exported paragraphs, not inferred from labels or navigation.
 const glossaryMatches: Record<string, Record<string,string>> = {
  '/psychoterapia-psychodynamiczna-wroclaw/':{'kontrakt terapeutyczny':'kontrakt-terapeutyczny'},
- '/blog/jak-wybrac-psychoterapeute/':{'superwizję':'superwizja','superwizji':'superwizja'},
+ '/blog/jak-wybrac-psychoterapeute/':{'superwizja':'superwizja','superwizję':'superwizja','superwizji':'superwizja'},
  '/slownik-psychologiczny/przeciwprzeniesienie/':{'superwizja':'superwizja'},
  '/slownik-psychologiczny/kontrakt-terapeutyczny/':{'tfp':'tfp'},
  '/blog/adhd-u-doroslych/':{'funkcje wykonawcze':'funkcje-wykonawcze','ocenie różnicowej':'diagnoza-roznicowa'},
