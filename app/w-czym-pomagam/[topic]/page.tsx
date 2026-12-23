@@ -6,6 +6,7 @@ import { contextLinks } from '../../../lib/context-links';
 import ReadingTime from '../../../components/ReadingTime';
 import { readingMinutes } from '../../../lib/reading-time';
 import { topicDepth } from '../../../lib/help-topic-depth';
+import { therapyAnswers } from '../../../lib/therapy-answers';
 import { notFound } from 'next/navigation';
 import BookingSidebar from '../../../components/BookingSidebar';
 import { Crumbs, Json, SeeAlso } from '../../../components/Site';
@@ -37,6 +38,7 @@ export default async function TopicPage({ params }: Props) {
         {t.urgent && <p data-reading-ignore className="topic-safety"><strong>W bezpośrednim zagrożeniu życia lub zdrowia należy zadzwonić pod <a href="tel:112">112</a>.</strong> Planowa konsultacja nie zastępuje pilnej pomocy. Całodobowe wsparcie dla dorosłych: <a href="tel:116123">116 123</a>; dla dzieci i młodzieży: <a href="tel:116111">116 111</a>.</p>}
         <div data-reading-ignore className="topic-mobile-booking"><a className="booking" href={calendarPath}>Umów konsultację</a><p><a href="#rezerwacja">Informacje o konsultacji</a></p></div>
         {depth && <section data-topic-depth><h2>{depth[0]}</h2><p>{depth[1]}</p></section>}
+        {therapyAnswers[t.slug]}
         {t.sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
         {t.slug === 'radzenie-sobie-ze-zloscia' && <p>Więcej o różnicy między uczuciem, naruszeniem granic i krzywdzącym działaniem: <GlossaryLink slug="agresja">agresja w słowniku psychologicznym</GlossaryLink>.</p>}
         {t.slug === 'zrozumienie-siebie' && <section><h2>Samopoznanie bez rozpoznania klinicznego</h2><p>Powodem rozmowy może być chęć lepszego rozumienia swoich potrzeb, emocji i motywów, nie tylko cierpienie związane z rozpoznanym zaburzeniem. Można zacząć od jednej powtarzającej się sytuacji: co robię, gdy zależy mi jednocześnie na bliskości i niezależności? Jak odróżniam to, czego chcę, od tego, czego spodziewają się po mnie inni?</p><p>Zależnie od pytania przydatna może być <a data-context-link href="/psychoedukacja/">indywidualna rozmowa o emocjach i reakcjach</a> albo konsultacja skoncentrowana na konkretnej decyzji. Nie jest to coaching ani odrębny program rozwoju. Więcej kontekstu daje tekst o <a data-context-link href="/blog/poczucie-wlasnej-wartosci/">budowaniu stabilniejszego obrazu siebie</a>.</p></section>}

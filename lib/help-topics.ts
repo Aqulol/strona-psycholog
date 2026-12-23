@@ -73,18 +73,17 @@ const existingTopics: Topic[] = [
     related: [['/blog/samotnosc/', 'Więcej o różnych doświadczeniach samotności'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
   },
   {
-    slug: 'zaburzenia-osobowosci', group: helpGroups[6], label: 'Zaburzenia osobowości', h1: 'Zaburzenia osobowości: konsultacja i możliwości psychoterapii', title: 'Zaburzenia osobowości: konsultacja i psychoterapia',
-    description: 'Konsultacja przy rozpoznaniu zaburzenia osobowości lub trwałych trudnościach. Można omówić dotychczasową pomoc i zasadność psychoterapii psychodynamicznej.',
-    intro: 'Po rozpoznaniu zaburzenia osobowości można mieć pytania o jego znaczenie i dalsze możliwości leczenia. Na konsultację można też zgłosić się bez rozpoznania, jeśli od dłuższego czasu powtarzają się trudności w relacjach lub przeżywaniu emocji.',
+    slug: 'zaburzenia-osobowosci', group: helpGroups[6], label: 'Zaburzenia osobowości', h1: 'Zaburzenia osobowości: psychoterapia we Wrocławiu i online', title: 'Terapia zaburzeń osobowości Wrocław | Plebaniak',
+    description: 'Jaka terapia pomaga przy zaburzeniach osobowości, ile trwa i od czego zacząć. Psychoterapia psychodynamiczna i TFP we Wrocławiu i online, 200 zł za sesję.',
+    intro: 'Na konsultację można przyjść z rozpoznaniem zaburzenia osobowości i pytaniem, co dalej. Można też zgłosić się bez rozpoznania, jeśli od dłuższego czasu powtarzają się trudności w relacjach lub przeżywaniu emocji.',
     sections: [
-      ['Rozpoznanie a rozumienie trudności', 'Pojedyncza reakcja lub trudny okres nie wystarcza, by wnioskować o zaburzeniu osobowości. W rozmowie znaczenie ma to, co utrzymuje się z czasem, w jakich sytuacjach i z jakimi konsekwencjami. Organizacja osobowości to pojęcie psychodynamiczne opisujące sposób funkcjonowania, a nie zamiennik rozpoznania klinicznego. Konsultacja nie jest ofertą diagnostyki klinicznej.'],
-      ['Kiedy można rozważyć TFP?', 'W psychoterapii psychodynamicznej przyglądam się powtarzającym się sposobom przeżywania siebie i innych. W tej psychoterapii wykorzystuję model TFP pod superwizją. Na pierwszej konsultacji można omówić, co obecnie sprawia trudność i czego oczekuje się od pomocy. Wspólnie zastanawiamy się, czy TFP albo inna forma wsparcia pasuje do tej sytuacji.'],
+      ['Jak pracuję z tymi trudnościami?', 'Prowadzę psychoterapię w nurcie psychodynamicznym i TFP, pod regularną superwizją. Przyglądamy się temu, co powtarza się w relacjach: na przykład szybkiemu wycofywaniu się po rozczarowaniu albo przekonaniu, że bliskość zawsze skończy się odrzuceniem. Podobne reakcje mogą pojawić się także w rozmowie ze mną i wtedy możemy im się przyjrzeć na bieżąco.'],
     ],
     related: [tfp, [topicPath('borderline'), 'Zaburzenie osobowości borderline'], ['/blog/narcyzm-wrazliwy/', 'Artykuł o narcyzmie wrażliwym']], sources: [['https://www.who.int/publications/i/item/9789240077263', 'WHO: opisy kliniczne i wymagania diagnostyczne ICD-11']],
   },
   {
-    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Zaburzenie osobowości borderline', title: 'Borderline: konsultacja i psychoterapia we Wrocławiu',
-    description: 'Na konsultacji można omówić rozpoznanie borderline, dotychczasową pomoc i możliwości leczenia, w tym to, czy psychoterapia TFP odpowiada potrzebom.',
+    slug: 'borderline', group: helpGroups[6], label: 'Zaburzenie osobowości borderline', h1: 'Borderline: psychoterapia we Wrocławiu i online', title: 'Terapia borderline Wrocław i online | Grzegorz Plebaniak',
+    description: 'Jaka terapia pomaga przy borderline, ile trwa i co mówią badania. Psychoterapia psychodynamiczna i TFP we Wrocławiu i online, sesja 200 zł / 50 minut.',
     intro: 'Po rozpoznaniu borderline można mieć pytania o dotychczasowe leczenie albo o to, jakiej pomocy szukać dalej. W rozmowie można zacząć od tego, co w obecnej sytuacji jest najtrudniejsze.',
     sections: [
       ['O czym można porozmawiać po rozpoznaniu', 'Dla jednej osoby ważne będą gwałtowne zmiany emocji w bliskich relacjach, dla innej trudność w utrzymaniu stabilniejszego obrazu siebie. Takie doświadczenia występują także u osób bez tego rozpoznania. Na spotkaniu można omówić ich przebieg, wpływ na życie i to, czy potrzebna jest również opieka psychiatryczna lub kontynuacja trwającego leczenia.'],

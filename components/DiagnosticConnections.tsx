@@ -5,7 +5,6 @@ const serviceLink = (key:'general'|'personality'|'edu'|'diagnostic', label:strin
 const guides = {
   depresja:<>Gdy pytanie dotyczy tego, jak odróżnia się objawy depresyjne od innych trudności, więcej o roli wywiadu wyjaśniam w opisie {serviceLink('general','diagnozy psychologicznej')}.</>,
   'zaburzenia-lekowe':<>O tym, jak klinicznie porównuje się różne wyjaśnienia objawów lękowych, piszę w sekcji o {serviceLink('general','diagnozie różnicowej')}.</>,
-  'zaburzenia-osobowosci':<>Proces {serviceLink('personality','diagnozy osobowości')} różni się od opisu pojedynczych cech. Obejmuje m.in. pytania o trwałość wzorca, emocje i relacje.</>,
   borderline:<>Jeśli pytanie dotyczy nie tylko dalszej pomocy, ale też tego, na czym polega kliniczna ocena utrwalonych trudności, zobacz opis {serviceLink('personality','diagnozy osobowości')}.</>,
   narcyzm:<>Zamiast wyciągać wnioski z jednej cechy, w {serviceLink('personality','diagnozie osobowości')} przygląda się utrwalonemu sposobowi przeżywania siebie i innych. Nie można w ten sposób ocenić nieobecnej osoby.</>,
   impulsywnosc:<>O impulsywności wśród innych trudności i o roli historii rozwojowej więcej w artykule o <a data-context-link href="/blog/adhd-u-doroslych/">ADHD u dorosłych</a>. Sama impulsywność nie oznacza ADHD.</>,

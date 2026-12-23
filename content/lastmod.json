@@ -25,9 +25,9 @@
     "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
   },
   "/diagnoza-osobowosci-wroclaw/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:5205d623ba8ef3e298538c3a37532dd963d59cfbd19c38690e82a0088bb5837d",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-12-23",
+    "fingerprint": "v1:5f2f94f05d058e15588626dbc195dfb2e67e24348f6abf6c79f9590e83ee65d5",
+    "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/diagnoza-psychologiczna-wroclaw/": {
     "date": "2026-11-26",
@@ -130,14 +130,14 @@
     "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
   },
   "/terapia-skoncentrowana-na-przeniesieniu-tfp/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:93e523da211185ed5f4124333cb40c55b4b4febf5bc453f13e52cc7f42cd7827",
-    "evidence": "Doprecyzowano zakres pomocy i cel pierwszej konsultacji"
+    "date": "2026-12-23",
+    "fingerprint": "v1:0c8ab4c9a67b5cdae06874a07d568bbd8bbcaa722acc605a83340df59ba558e6",
+    "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/w-czym-pomagam/borderline/": {
-    "date": "2026-11-29",
-    "fingerprint": "v1:aa70500f543585ba7555c2276547b6d34a82b1333f5e7368b764cc6adbb9f93b",
-    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
+    "date": "2026-12-23",
+    "fingerprint": "v1:38ca506a71e0863688636b7031972392e098ebeccd06b313e02a8be800630510",
+    "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/w-czym-pomagam/wypalenie-zawodowe/": {
     "date": "2026-11-26",
@@ -150,9 +150,9 @@
     "evidence": "Odpowiedzi na pytania o cenę, czas i metodę terapii"
   },
   "/w-czym-pomagam/zaburzenia-osobowosci/": {
-    "date": "2026-11-29",
-    "fingerprint": "v1:fd542fb1974238e341ed3ab9280b4ba308e0eeba8af151461ebf53d13ce486a5",
-    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
+    "date": "2026-12-23",
+    "fingerprint": "v1:e69d2a28825065dd2b8c01c8033dae9dcc943ac54c3a33426526ae77707624c6",
+    "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
   "/w-czym-pomagam/zrozumienie-siebie/": {
     "date": "2026-11-26",
