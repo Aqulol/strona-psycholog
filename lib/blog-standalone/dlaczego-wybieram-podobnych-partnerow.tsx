@@ -50,7 +50,8 @@ export const body = <>
         Nie zawsze powtarza się typ partnera. Czasem powtarzana jest rola: ratownika, osoby podporządkowanej,
         kontrolującej albo tej, która pierwsza wycofuje się z obawy przed porzuceniem. Partnerzy współtworzą
         dynamikę, ale odpowiedzialność za przemoc, manipulację czy przekraczanie granic zawsze pozostaje po
-        stronie osoby, która się ich dopuszcza.
+        stronie osoby, która się ich dopuszcza. O tym, jak na konsultacji można prześledzić taki powracający przebieg, piszę na
+        stronie o <a href="/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/" className="text-link">powtarzających się trudnościach w relacjach</a>.
       </p>
 
       <h2 className="mt-12 text-4xl text-accent">Co może pomóc zauważyć schemat?</h2>
@@ -69,7 +70,7 @@ export const body = <>
 
       <h2 className="mt-12 text-4xl text-accent">Jak psychoterapia pomaga zobaczyć niewidoczne?</h2>
       <p className="mt-4 leading-8 text-ink/80">
-        W psychoterapii psychodynamicznej analizuje się nie tylko historię związków, lecz także emocje, fantazje,
+        W <a href={paths.method} className="text-link">psychoterapii psychodynamicznej</a> analizuje się nie tylko historię związków, lecz także emocje, fantazje,
         uniki i oczekiwania pojawiające się w bieżących relacjach. Szczególne znaczenie ma relacja terapeutyczna.
         Również w niej mogą ujawnić się obawy, że potrzeby okażą się nadmierne, różnica zdań zakończy kontakt
         albo akceptację trzeba sobie wypracować.
