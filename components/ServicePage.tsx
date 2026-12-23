@@ -44,6 +44,7 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
     'Jak korzystam z TFP w swojej pracy?': <p>TFP nie jest osobną usługą do wyboru przy rezerwacji, tylko częścią mojego sposobu pracy w <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a>. Jeśli pytanie dotyczy rozpoznania utrwalonych wzorców, więcej wyjaśniam w opisie <a data-context-link href={services.personality.href}>diagnozy osobowości</a>. Ocena nie oznacza automatycznie wskazania do TFP.</p>,
   },
   adults: {
+    'Jak wygląda praca na sesjach?': <p>Skąd bierze się taki sposób rozmowy, wyjaśniam na stronie <a data-context-link href={paths.method}>psychoterapii psychodynamicznej</a>.</p>,
     'Z czym dorośli zgłaszają się na psychoterapię?': <p>Nie trzeba przechodzić kryzysu, żeby rozważyć terapię. Więcej przykładów opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>, a do tematów relacji i emocji wracam w artykułach o <a href="/blog/samotnosc/">samotności</a> i <a href="/blog/poczucie-wlasnej-wartosci/">poczuciu własnej wartości</a>.</p>,
     'Jak zaczynamy i jak często się spotykamy?': <p>Szczegółowo opisuję to na stronie <a href={paths.consult}>konsultacji psychologicznych</a>. Jeśli nie wie Pan/Pani, czy wybrać spotkania w gabinecie czy <a href={paths.online}>online</a>, możemy to omówić na początku.</p>,
   },
