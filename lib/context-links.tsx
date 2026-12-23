@@ -106,6 +106,9 @@ const reviewed: Record<string, Record<string, string>> = {
   "/w-czym-pomagam/wypalenie-zawodowe/": {
     "przewlekłym stresem": "/w-czym-pomagam/stres/"
   },
+  "/w-czym-pomagam/zaburzenia-lekowe/": {
+    "cenniku": "/cennik/"
+  },
   "/w-czym-pomagam/zaburzenia-osobowosci/": {
     "trudności w relacjach": "/w-czym-pomagam/problemy-w-relacjach/",
     "psychoterapii psychodynamicznej": "/psychoterapia-psychodynamiczna-wroclaw/"

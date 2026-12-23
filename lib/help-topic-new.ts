@@ -17,7 +17,7 @@ export const newTopics: Addition[] = [
     sections: [
       ['Jak przewidywane niepowodzenie ogranicza wybory', 'Odkładanie zgłoszenia, wybieranie wyłącznie bezpiecznych zadań czy przygotowywanie się bez podjęcia próby dają krótką ulgę. Z czasem utrudniają sprawdzenie, z czym dana osoba potrafi sobie poradzić. Próba może być szczególnie trudna, jeśli przed porażką nie chroni nawet sukces: potwierdza on tylko, że następnym razem trzeba osiągnąć co najmniej tyle samo.'],
       ['Co w porażce jest najbardziej dotkliwe', 'Psychoterapia może pomóc rozdzielić ryzyko praktyczne od oczekiwania zawstydzenia, utraty więzi lub statusu. W pracy psychodynamicznej istotne jest znaczenie błędu w oczach własnych i ważnych osób, nie nakłanianie do podejmowania dowolnego ryzyka. Od perfekcjonizmu odróżnia ten temat nacisk na to, co przed próbą prowadzi do wycofania.'],
-    ], firstVisit: 'Przykład niewykorzystanej możliwości pomaga ustalić, czego dotyczył lęk i jakie były koszty rezygnacji.', links: ['perfekcjonizm', 'wstyd', 'lek-spoleczny'],
+    ], firstVisit: 'Przykład niewykorzystanej możliwości pomaga ustalić, czego dotyczył lęk i jakie były koszty rezygnacji.', links: ['perfekcjonizm', 'wstyd', 'lek-spoleczny', 'zaburzenia-lekowe'],
   },
   {
     group: 0, slug: 'nadmierne-poczucie-winy', label: 'Nadmierne poczucie winy',

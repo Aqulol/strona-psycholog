@@ -1,3 +1,4 @@
+import { therapyRate } from './config';
 import { consultationGroup, consultationTopics } from './consultation-topics';
 import { newTopics } from './help-topic-new';
 import { additions } from './help-topic-additions';
@@ -29,15 +30,17 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('kryzys-zyciowy'), 'Kryzys życiowy i trudne zmiany']], sources: [['https://www.nice.org.uk/guidance/ng222', 'NICE: depresja u dorosłych']],
   },
   {
-    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', title: 'Terapia lęku i zaburzeń lękowych we Wrocławiu',
+    slug: 'zaburzenia-lekowe', group: helpGroups[1], label: 'Lęk i zaburzenia lękowe', h1: 'Terapia lęku i zaburzeń lękowych we Wrocławiu', title: 'Terapia lęku i zaburzeń lękowych we Wrocławiu',
     description: 'Gdy zamartwianie się, napięcie lub unikanie ograniczają codzienne życie. Psychoterapia lęku we Wrocławiu lub online; kiedy potrzebny jest psychiatra.',
     intro: 'Czasem lęk sprawia, że coraz więcej decyzji podejmuje się z myślą o tym, jak uniknąć trudnej sytuacji. Innym razem trudno przerwać rozważanie tego, co może pójść nie tak, nawet gdy nic szczególnego się nie wydarzyło.',
     sections: [
       ['Kiedy lęk zaczyna ograniczać codzienność', 'Lęk bywa zwykłą reakcją na zagrożenie lub niepewność. Warto omówić go, jeśli często powraca i utrudnia sen, pracę, podróżowanie albo spotkania. Znaczenie ma to, czego dotyczy i jak wpływa na życie. Żaden z tych przykładów sam w sobie nie oznacza zaburzenia lękowego.'],
-      ['Jak można pracować z lękiem', 'Na konsultacji można opisać sytuację, w której pojawił się lęk, i to, co zmieniło się przez niego w zachowaniu. W pracy psychodynamicznej można badać, czy napięcie wiąże się na przykład z obawą przed oceną lub konsekwencjami wyrażenia sprzeciwu. Nie każdy lęk będzie miał taki kontekst. Zależnie od objawów potrzebna może być ocena lekarska albo inna metoda leczenia.'],
+      ['Jak można pracować z lękiem', 'Na konsultacji można opisać sytuację, w której pojawił się lęk, i to, co zmieniło się przez niego w zachowaniu. W pracy psychodynamicznej można badać, czy napięcie wiąże się na przykład z obawą przed oceną lub konsekwencjami wyrażenia sprzeciwu. Nie każdy lęk będzie miał taki kontekst.'],
+      ['Jaka terapia pomaga przy zaburzeniach lękowych?', 'To zależy od rodzaju i nasilenia objawów. Przy lęku uogólnionym i napadach paniki brytyjskie wytyczne NICE wymieniają przede wszystkim terapię poznawczo-behawioralną oraz leki. Pracuję w innym nurcie: psychodynamicznym i TFP. Można go rozważyć zwłaszcza wtedy, gdy lęk łączy się z trudnościami w relacjach lub z tym, jak przeżywa się siebie. Na konsultacji można omówić, czy to odpowiednia droga, czy lepiej zacząć od innej metody.'],
+      ['Ile trwa i ile kosztuje terapia lęku?', `Programy poznawczo-behawioralne przy lęku trwają zwykle kilkanaście spotkań. Psychoterapia psychodynamiczna, którą prowadzę, jest długoterminowa i nie ma z góry ustalonej liczby sesji. Poprzedzają ją zwykle cztery konsultacje, a potem spotkania odbywają się raz lub dwa razy w tygodniu. Konsultacja i sesja kosztują po ${therapyRate.price} zł za 50 minut, w gabinecie i online. Miesięczny koszt podaję w cenniku.`],
       ['Psycholog, psychoterapeuta czy psychiatra?', 'Psycholog i psychoterapeuta nie przepisują leków. Jeśli lęk jest bardzo nasilony, pojawiają się częste napady paniki, trudności ze snem utrzymują się od tygodni albo codzienne funkcjonowanie jest mocno ograniczone, warto skonsultować się także z lekarzem psychiatrą. Leczenie farmakologiczne i psychoterapię można łączyć. Na konsultacji psychologicznej można wspólnie ocenić, od czego zacząć.'],
     ],
-    related: [['/psychoterapia-indywidualna-wroclaw/', 'Psychoterapia indywidualna we Wrocławiu'], [topicPath('lek-spoleczny'), 'Lęk społeczny i obawa przed oceną'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']], sources: [['https://www.nice.org.uk/guidance/cg113', 'NICE: zaburzenie lękowe uogólnione i zaburzenie paniczne u dorosłych']],
+    related: [['/psychoterapia-indywidualna-wroclaw/', 'Psychoterapia indywidualna we Wrocławiu'], [topicPath('lek-spoleczny'), 'Lęk społeczny i obawa przed oceną'], [topicPath('lek-przed-porazka'), 'Lęk przed porażką'], [topicPath('lek-przed-odrzuceniem'), 'Lęk przed odrzuceniem'], [topicPath('lek-przed-bliskoscia'), 'Lęk przed bliskością'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']], sources: [['https://www.nice.org.uk/guidance/cg113', 'NICE: zaburzenie lękowe uogólnione i zaburzenie paniczne u dorosłych']],
   },
   {
     slug: 'problemy-w-relacjach', group: helpGroups[2], label: 'Problemy w relacjach', h1: 'Problemy w relacjach a psychoterapia indywidualna', title: 'Problemy w relacjach: psychoterapia indywidualna',
@@ -221,7 +224,7 @@ const existingTopics: Topic[] = [
       ['Co można zbadać podczas spotkań', 'Można przyjrzeć się chwili między niejasnym sygnałem a decyzją: czy pojawia się potrzeba natychmiastowego potwierdzenia więzi, czy raczej chęć wycofania się jako pierwsza osoba? W terapii można sprawdzać, co utrudnia pozostanie w rozmowie mimo niepewności, bez przekonywania siebie, że każde zachowanie drugiej osoby jest bezpieczne.'],
     ],
     faq: ['Czy lęk przed odrzuceniem oznacza borderline?', 'Nie. Jedno doświadczenie nie wystarcza do rozpoznania zaburzenia osobowości. Na konsultacji można porozmawiać o wpływie lęku bez przypisywania mu diagnozy.'],
-    related: [[topicPath('lek-przed-bliskoscia'), 'Lęk przed bliskością'], [topicPath('asertywnosc-i-granice'), 'Trudność z odmową i stawianiem granic']],
+    related: [[topicPath('lek-przed-bliskoscia'), 'Lęk przed bliskością'], [topicPath('zaburzenia-lekowe'), 'Terapia lęku i zaburzeń lękowych'], [topicPath('asertywnosc-i-granice'), 'Trudność z odmową i stawianiem granic']],
   },
   {
     slug: 'lek-przed-bliskoscia', group: helpGroups[2], label: 'Lęk przed bliskością', title: 'Lęk przed bliskością: konsultacja psychologiczna',
@@ -231,7 +234,7 @@ const existingTopics: Topic[] = [
       ['Kiedy zbliżenie staje się trudne', 'Nie każda potrzeba przestrzeni jest lękiem. Ważne może być to, czy chęć oddalenia odpowiada realnemu naciskowi lub naruszeniu granic, czy powraca również wtedy, gdy druga osoba szanuje odmowę. W odróżnieniu od obawy przed odrzuceniem pytanie może dotyczyć nie tyle tego, czy druga osoba odejdzie, ile tego, co się zmieni, jeśli pozostanie blisko.'],
       ['Rozmowa o bliskości bez nacisku', 'Na konsultacji można przyjrzeć się temu, co w praktyce oznacza zbliżenie: bycie widzianym, zależność, dzielenie się planami czy dzielenie odpowiedzialności. W perspektywie psychodynamicznej można sprawdzać, czy oczekiwania z wcześniejszych relacji powracają w nowych. Celem nie jest zmuszanie do większej bliskości, lecz rozróżnienie własnego wyboru od reakcji, która pozostawia poczucie utraty czegoś ważnego.'],
     ],
-    related: [[topicPath('lek-przed-odrzuceniem'), 'Lęk przed odrzuceniem'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
+    related: [[topicPath('lek-przed-odrzuceniem'), 'Lęk przed odrzuceniem'], [topicPath('zaburzenia-lekowe'), 'Terapia lęku i zaburzeń lękowych'], [topicPath('problemy-w-relacjach'), 'Problemy w relacjach']],
   },
   {
     slug: 'rozstanie-i-rozwod', group: helpGroups[7], label: 'Rozstanie i rozwód', title: 'Rozstanie i rozwód: konsultacja indywidualna',

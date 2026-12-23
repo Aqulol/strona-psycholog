@@ -15,9 +15,9 @@
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
   },
   "/cennik/": {
-    "date": "2026-11-29",
-    "fingerprint": "v1:cd993ca3ef45187c4c8fe5b3a3110387303e46b2b0d55e36c1964346d842e694",
-    "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
+    "date": "2026-12-23",
+    "fingerprint": "v1:c5535b8342a2a8e3024ce754dd3e04f548f3ea61b8328ba5dee978f0ec073902",
+    "evidence": "Odpowiedzi na pytania o cenę, czas i metodę terapii"
   },
   "/diagnoza-adhd-wroclaw/": {
     "date": "2026-11-26",
@@ -143,6 +143,11 @@
     "date": "2026-11-26",
     "fingerprint": "v1:39f907c089574050c6a2e13096216c4060874d315bef6aafa0dbcb488360c872",
     "evidence": "Zmiana redakcyjna tego etapu: porównanie form pomocy, przygotowanie do wizyty, opis zakresu, kontakt i dojazd; potwierdzona różnicą treści względem eksportu 35ce157."
+  },
+  "/w-czym-pomagam/zaburzenia-lekowe/": {
+    "date": "2026-12-23",
+    "fingerprint": "v1:bcb287ee49fb4073cb063176073016dc32e266d6f970679fcbb38522cf048efd",
+    "evidence": "Odpowiedzi na pytania o cenę, czas i metodę terapii"
   },
   "/w-czym-pomagam/zaburzenia-osobowosci/": {
     "date": "2026-11-29",
