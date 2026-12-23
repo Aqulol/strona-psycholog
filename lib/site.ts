@@ -31,7 +31,7 @@ export const paths = {
 };
 export const calendarPath = '/rezerwacja/';
 const snippets: Record<string, [string, string]> = {
- [paths.about]: ['O mnie: psycholog we Wrocławiu | Grzegorz Plebaniak', 'Grzegorz Plebaniak, psycholog i psychoterapeuta we Wrocławiu. Poznaj mój sposób pracy, wykształcenie, doświadczenie i zasady superwizji.'],
+ [paths.about]: ['Grzegorz Plebaniak: psycholog i psychoterapeuta Wrocław', 'Psychologia na Uniwersytecie Wrocławskim, drugi rok czteroletniego szkolenia w psychoterapii psychodynamicznej, regularna superwizja. Sprawdź, jak pracuję.'],
  [paths.signs]: ['W czym pomagam? | Grzegorz Plebaniak', 'Trudności w relacjach, lęk, obniżony nastrój lub silne emocje. Sprawdź, z czym można zgłosić się na konsultację psychologiczną we Wrocławiu lub online.'],
  '/oferta/': ['Oferta psychologa we Wrocławiu | Grzegorz Plebaniak', 'Sprawdź zakres konsultacji psychologicznych, psychoterapii psychodynamicznej i diagnostyki. Zobacz, jak wybrać pierwsze spotkanie i umówić wizytę.'],
  '/cennik/': ['Cennik: psycholog i psychoterapia Wrocław | Plebaniak', 'Konsultacja i sesja psychoterapii kosztują po 200 zł za 50 minut. Sprawdź też koszt diagnozy ADHD i bezpłatną 15-minutową rozmowę organizacyjną.'],
@@ -40,7 +40,7 @@ const snippets: Record<string, [string, string]> = {
  '/psychoterapia-indywidualna-wroclaw/': ['Psychoterapia indywidualna Wrocław | Grzegorz Plebaniak', 'Psychoterapia indywidualna dla dorosłych i młodzieży od 15. roku życia. Sprawdź przebieg konsultacji, zasady spotkań i stawkę we Wrocławiu oraz online.'],
  [paths.method]: ['Psychoterapia psychodynamiczna Wrocław | Plebaniak', 'Dowiedz się, na czym polega psychoterapia psychodynamiczna, jak pracuję z emocjami i relacjami oraz jak zacząć. Spotkania we Wrocławiu i online.'],
  [paths.online]: ['Psychoterapia online | Grzegorz Plebaniak', 'Sprawdź, jak wyglądają konsultacje i psychoterapia psychodynamiczna online, czego potrzeba do spotkania i jak ustalamy, czy ta forma jest odpowiednia.'],
- [paths.tfp]: ['Psychoterapia TFP: na czym polega? | Grzegorz Plebaniak', 'Czym jest terapia skoncentrowana na przeniesieniu? Dowiedz się, jak TFP wykorzystuje relację z terapeutą i jakie znaczenie ma rytm spotkań.'],
+ [paths.tfp]: ['Terapia TFP Wrocław i online | Grzegorz Plebaniak', 'TFP, czyli terapia skoncentrowana na przeniesieniu: na czym polega, dla kogo jest i ile trwa. Przyjmuję we Wrocławiu i online, sesja 200 zł / 50 minut.'],
  [paths.office]: ['Gabinet psychologiczny Wrocław: dojazd | Plebaniak', 'Adres gabinetu Grzegorza Plebaniaka we Wrocławiu. Sprawdź, jak trafić do oficyny Centrum Równowagi i jak otworzyć mapę dojazdu.'],
  [paths.contact]: ['Kontakt i rezerwacja: psycholog Wrocław | Plebaniak', 'Adres gabinetu, telefon i e-mail. Konsultację można zarezerwować w kalendarzu online, a bezpłatną 15-minutową rozmowę przez SMS lub e-mail.'],
  [paths.faq]: ['Pytania przed pierwszą wizytą | Grzegorz Plebaniak', 'Odpowiedzi na pytania o pierwszą konsultację, ceny, spotkania online i z młodzieżą. Sprawdź też, jak umówić krótką rozmowę organizacyjną.'],

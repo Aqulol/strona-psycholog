@@ -11,7 +11,7 @@ import { services } from '../lib/services';
 import { contextLinks } from '../lib/context-links';
 import { servicePaths } from '../lib/service-paths';
 import YouthConsultationTopics from './YouthConsultationTopics';
-import {webPage} from '../lib/entities';
+import {personId, webPage} from '../lib/entities';
 import {Booking, Crumbs, Json, Questions, SeeAlso} from './Site';
 import ExternalFrame from './ExternalFrame';
 import {pages} from '../lib/pages';
@@ -33,6 +33,10 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
   },
   tfp: {
     'Czym jest TFP?': <p>TFP należy do <a data-context-link href={paths.method}>nurtu psychodynamicznego</a> i wywodzi się z <GlossaryLink slug="relacje-z-obiektem">teorii relacji z obiektem</GlossaryLink>. Klasyczny przebieg terapii opisuje <a href="https://istfp.org/about-tfp/about-transference-focused-psychotherapy-tfp/" rel="noreferrer">International Society for Transference-Focused Psychotherapy</a>.</p>,
+    'Co mówią badania o TFP?': <>
+      <p>W <a href="https://doi.org/10.1176/ajp.2007.164.6.922" rel="noreferrer">amerykańskim badaniu z 2007 roku</a> 90 osób z rozpoznaniem borderline przydzielono losowo do rocznego leczenia: TFP, terapii dialektyczno-behawioralnej albo terapii podtrzymującej. Wyniki policzono dla 62 z nich. Poprawę odnotowano w każdej z tych grup, a w TFP objęła najwięcej mierzonych obszarów. W <a href="https://doi.org/10.1192/bjp.bp.109.070177" rel="noreferrer">badaniu z 2010 roku</a> wzięły udział 104 kobiety. Rzadziej przerywały TFP niż terapię u innych doświadczonych psychoterapeutów i rzadziej podejmowały próby samobójcze.</p>
+      <p>Te wyniki dotyczą grup dorosłych z jednym rozpoznaniem, więc nie pozwalają przewidzieć przebiegu konkretnej terapii. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10786009/" rel="noreferrer">Przegląd badań z 2024 roku</a> nie wskazuje jednej metody, która byłaby w borderline lepsza od pozostałych.</p>
+    </>,
     'Jak korzystam z TFP w swojej pracy?': <p>TFP nie jest osobną usługą do wyboru przy rezerwacji, tylko częścią mojego sposobu pracy w <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a>. Jeśli pytanie dotyczy rozpoznania utrwalonych wzorców, więcej wyjaśniam w opisie <a data-context-link href={services.personality.href}>diagnozy osobowości</a>. Ocena nie oznacza automatycznie wskazania do TFP.</p>,
   },
   adults: {
@@ -75,7 +79,7 @@ export default function ServicePage({kind}:{kind:Kind}){
    })}
  </>;
  const [intro, sections] = contextLinks(paths[kind], prose.props.children) as [React.ReactNode, React.ReactNode];
- return <main id="tresc" className="reading practice-editorial" data-practice-page={kind}><Json data={webPage(paths[kind], page.h1, page.description, service?.name, service?.rate ?? undefined)}/><Crumbs path={paths[kind]} title={page.h1}/>
+ return <main id="tresc" className="reading practice-editorial" data-practice-page={kind}><Json data={{...webPage(paths[kind], page.h1, page.description, service?.name, service?.rate ?? undefined), ...(kind==='about' ? {'@type':'ProfilePage', mainEntity:{'@type':'Person', '@id':personId, name:config.name}} : {})}}/><Crumbs path={paths[kind]} title={page.h1}/>
  {kind==='about' ? <header className="about-hero">
    <div>
      <p className="page-kicker">Psycholog i psychoterapeuta</p>
@@ -84,7 +88,7 @@ export default function ServicePage({kind}:{kind:Kind}){
      <dl className="home-facts about-facts">
        <div><dt>Wykształcenie</dt><dd>psychologia, Uniwersytet Wrocławski</dd></div>
        <div><dt>Nurt</dt><dd>psychodynamiczny, TFP</dd></div>
-       <div><dt>Szkolenie</dt><dd>MSPPD, 4 lata</dd></div>
+       <div><dt>Szkolenie</dt><dd>psychoterapia, drugi rok z czterech</dd></div>
        <div><dt>Superwizja</dt><dd>regularna</dd></div>
      </dl>
      <Booking/>
@@ -94,7 +98,7 @@ export default function ServicePage({kind}:{kind:Kind}){
 
  {/* What the reader needs first: rate, place and the booking button. */}
  {kind==='consult' && <VisitDetails/>}
- {(kind==='method' || kind==='adults' || kind==='youth' || kind==='online') && <VisitDetails therapy/>}
+ {(kind==='method' || kind==='tfp' || kind==='adults' || kind==='youth' || kind==='online') && <VisitDetails therapy/>}
  {kind==='method' && <p>W <a data-context-link href={services.individual.href}>psychoterapii indywidualnej</a> wykorzystuję <a data-context-link href={paths.tfp}>model skoncentrowany na przeniesieniu (TFP)</a> w ramach <GlossaryLink slug="psychoterapia-psychodynamiczna">nurtu psychodynamicznego</GlossaryLink>. To opis mojego sposobu pracy, nie osobna usługa do wyboru.</p>}
  {kind==='online' && <p>Online odbywa się ta sama <a data-context-link href={services.individual.href}>psychoterapia indywidualna</a> w <a href={paths.method}>nurcie psychodynamicznym</a> i TFP. Zmienia się forma spotkań, nie sposób pracy.</p>}
  {kind==='youth' && <YouthConsultationTopics/>}

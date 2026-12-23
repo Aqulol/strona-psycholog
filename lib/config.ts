@@ -19,7 +19,7 @@ export const config = {
   streetAddress,
   address,
   postal,
-  bookingUrl: 'https://www.znanylekarz.pl/grzegorz-plebaniak/psycholog/wroclaw',
+  bookingUrl: 'https://www.znanylekarz.pl/profil/grzegorz-plebaniak',
   officeUrl: 'https://centrumrownowagi.com/',
   // Mapa i link prowadzą do wizytówki gabinetu (CID), nie do wyszukiwania adresu, które pokazywało Centrum Równowagi.
   mapsUrl: `https://www.google.com/maps?cid=${googleCid}&output=embed`,

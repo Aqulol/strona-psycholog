@@ -1,5 +1,6 @@
 import ArticleSources from '../../components/ArticleSources';
 import ArticleBookingCta from '../../components/ArticleBookingCta';
+import {paths} from '../site';
 
 export const body = <>
         <p className="mt-6 leading-8 text-ink/80">
@@ -16,6 +17,7 @@ export const body = <>
         <p className="mt-4 leading-8 text-ink/80">
           W tekstach popularnonaukowych narcyzm wrażliwy bywa też nazywany „cichym” lub „ukrytym” narcyzmem.
           Są to określenia opisujące pewien sposób funkcjonowania, a nie nazwy odrębnych diagnoz.
+          Czym są <a href="/w-czym-pomagam/zaburzenia-osobowosci/" className="text-link">zaburzenia osobowości</a> i jaką terapię się wtedy rozważa, opisuję na osobnej stronie.
         </p>
 
         <h2 className="mt-12 text-4xl text-accent">Kiedy krytyka boli bardziej</h2>
@@ -180,7 +182,7 @@ export const body = <>
         </ul>
         <p className="mt-4 leading-8 text-ink/80">
           Nie chodzi o to, aby na tej podstawie samodzielnie stawiać sobie diagnozę. Takie reakcje mogą mieć wiele
-          różnych przyczyn.
+          różnych przyczyn. Jeśli takie sytuacje wracają i psują ważne relacje, można o nich porozmawiać na <a href={paths.consult} className="text-link">konsultacji psychologicznej</a>.
         </p>
 
         <h2 className="mt-12 text-4xl text-accent">Jak psychoterapia może pomóc?</h2>
