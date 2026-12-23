@@ -38,7 +38,7 @@ export function AdminRecords({ slots, bookings, changeStatus }: Props) {
               </div>
             </article>)}
           </div>
-        </details>) : <p>Nie ma jeszcze wyjątków. Dostępność bazowa działa codziennie od 10:00 do 20:00.</p>}
+        </details>) : <p>Nie ma jeszcze wyjątków. Dostępność wynika ze stałego grafiku.</p>}
       </div>}
     </details>
     <details className="calendar-admin-records-list calendar-admin-bookings" onToggle={event => setBookingsOpen((event.currentTarget as HTMLDetailsElement).open)}>

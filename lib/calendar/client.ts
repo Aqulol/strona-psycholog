@@ -12,7 +12,8 @@ import {
   runTransaction, serverTimestamp, setDoc, Timestamp, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
-import { dailySlotInputs, isBookableWithLead } from './model.mjs';
+import { isBookableWithLead } from './model.mjs';
+import { isOpenSlot, SCHEDULE_RESET_CUTOFF, SCHEDULE_RESET_ID, scheduleSlotInputs, shouldResetSlot } from './schedule.mjs';
 import { reservationMessage } from './notification.mjs';
 import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
@@ -93,7 +94,7 @@ export function watchAdminSlots(onChange: (slots: CalendarSlot[]) => void, onErr
     try {
       const nextVirtualKey = rule ? `${rule.startHour}-${rule.endHour}` : 'none';
       if (nextVirtualKey !== virtualKey) {
-        virtualSlots = rule ? dailySlotInputs(new Date(), 730, rule.startHour, rule.endHour).map(slot => ({ ...slot, virtual: true })) : [];
+        virtualSlots = rule ? scheduleSlotInputs(new Date(), 730, rule.startHour, rule.endHour).map(slot => ({ ...slot, virtual: true })) : [];
         virtualKey = nextVirtualKey;
       }
       const merged = new Map<string, CalendarSlot>(virtualSlots.map(slot => [slot.id, slot]));
@@ -255,8 +256,8 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
     getDocs(collection(db, 'calendarPublicSlots')),
   ]);
   const ruleValue = ruleSnapshot.exists() ? ruleSnapshot.data() : null;
-  const virtual = ruleValue ? dailySlotInputs(new Date(), 730, Number(ruleValue.startHour), Number(ruleValue.endHour)) : [];
-  const merged = new Map(virtual.map(slot => [slot.id, slot]));
+  const virtual = ruleValue ? scheduleSlotInputs(new Date(), 730, Number(ruleValue.startHour), Number(ruleValue.endHour)) : [];
+  const merged = new Map<string, CalendarSlot>(virtual.map(slot => [slot.id, slot]));
   concreteSnapshot.docs.forEach(item => merged.set(item.id, asSlot(item.id, item.data())));
   const desired = [...merged.values()].filter(slot => slot.status === 'available');
   const desiredIds = new Set(desired.map(slot => slot.id));
@@ -305,7 +306,7 @@ async function extendPublicAvailability(db: Firestore, metaRef: ReturnType<typeo
   // Bez reguły nie przesuwamy horyzontu, żeby po jej włączeniu dopisać pominięte dni.
   if (!ruleSnapshot.exists()) return skipped;
   const ruleValue = ruleSnapshot.data();
-  const virtual = dailySlotInputs(range.start, range.days, Number(ruleValue.startHour), Number(ruleValue.endHour));
+  const virtual = scheduleSlotInputs(range.start, range.days, Number(ruleValue.startHour), Number(ruleValue.endHour));
   const merged = new Map<string, CalendarSlot>(virtual.map(slot => [slot.id, slot]));
   if (virtual.length) {
     // Zajęte i zablokowane terminy z tego zakresu nie trafiają do publicznej listy (jak w pełnej synchronizacji).
@@ -376,13 +377,34 @@ export async function setSlotStatus(slot: Pick<CalendarSlot, 'id' | 'start' | 'e
   const slotRef = doc(db, 'calendarSlots', slot.id);
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const batch = writeBatch(db);
-  if (slot.virtual && status === 'available') batch.delete(slotRef);
+  if (slot.virtual && status === 'available' && isOpenSlot(slot.start)) batch.delete(slotRef);
   else batch.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status }, { merge: true });
   if (status === 'available') {
     batch.set(publicRef, { id: slot.id, start: slot.start, end: slot.end, status: 'available' });
     batch.delete(doc(db, 'calendarBookings', slot.id));
   } else batch.delete(publicRef);
   await batch.commit();
+}
+
+export async function scheduleResetDone() {
+  const { db } = services();
+  return (await getDoc(doc(db, 'calendarPublicSync', SCHEDULE_RESET_ID))).exists();
+}
+
+/** Jednorazowo: usuwa stare rezerwacje i blokady (patrz shouldResetSlot) i publikuje terminy według grafiku. Można bezpiecznie ponowić po błędzie. */
+export async function resetToSchedule(onProgress?: (progress: PublicSyncProgress) => void) {
+  const { db } = services();
+  if (await scheduleResetDone()) throw new Error('Nowy grafik jest już ustawiony.');
+  const cutoff = new Date(SCHEDULE_RESET_CUTOFF).getTime();
+  const [bookings, slots] = await Promise.all([getDocs(collection(db, 'calendarBookings')), getDocs(collection(db, 'calendarSlots'))]);
+  const oldBookings = bookings.docs.filter(item => !(item.data().createdAt instanceof Timestamp && item.data().createdAt.toMillis() > cutoff));
+  const oldIds = new Set(oldBookings.map(item => item.id));
+  const keptIds = new Set(bookings.docs.map(item => item.id).filter(id => !oldIds.has(id)));
+  const oldSlots = slots.docs.filter(item => shouldResetSlot(asSlot(item.id, item.data()), keptIds));
+  await commitPublicOperations(db, [...oldBookings, ...oldSlots].map(item => ({ kind: 'delete', ref: item.ref })), onProgress);
+  await syncPublicAvailability(onProgress, true);
+  await setDoc(doc(db, 'calendarPublicSync', SCHEDULE_RESET_ID), { doneAt: serverTimestamp(), bookings: oldBookings.length, slots: oldSlots.length });
+  return { bookings: oldBookings.length, slots: oldSlots.length };
 }
 
 export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, onError: (error: Error) => void) {

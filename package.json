@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test calendar-worker/calendar.test.mjs contact-worker/*.test.mjs analytics-worker/*.test.mjs lib/calendar/sync.test.mjs lib/calendar/admin-view.test.mjs",
+    "test": "node --test calendar-worker/calendar.test.mjs contact-worker/*.test.mjs analytics-worker/*.test.mjs lib/calendar/sync.test.mjs lib/calendar/admin-view.test.mjs lib/calendar/schedule.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "preview": "node scripts/preview.mjs",
