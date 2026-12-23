@@ -17,7 +17,7 @@ export const body = <>
         <p className="mt-4 leading-8 text-ink/80">
           W tekstach popularnonaukowych narcyzm wrażliwy bywa też nazywany „cichym” lub „ukrytym” narcyzmem.
           Są to określenia opisujące pewien sposób funkcjonowania, a nie nazwy odrębnych diagnoz.
-          Co bierze się pod uwagę przy rozpoznaniu, opisuję na stronie o <a href="/w-czym-pomagam/zaburzenia-osobowosci/" className="text-link">zaburzeniach osobowości</a>.
+          Czym są <a href="/w-czym-pomagam/zaburzenia-osobowosci/" className="text-link">zaburzenia osobowości</a> i jaką terapię się wtedy rozważa, opisuję na osobnej stronie.
         </p>
 
         <h2 className="mt-12 text-4xl text-accent">Kiedy krytyka boli bardziej</h2>
