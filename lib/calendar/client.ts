@@ -13,7 +13,7 @@ import {
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
 import { isBookableWithLead } from './model.mjs';
-import { isOpenSlot, SCHEDULE_RESET_CUTOFF, SCHEDULE_RESET_ID, scheduleSlotInputs, shouldResetSlot } from './schedule.mjs';
+import { isOpenSlot, isWeekendSlot, scheduleSlotInputs, WEEKEND_SCHEDULE_ID } from './schedule.mjs';
 import { reservationMessage } from './notification.mjs';
 import type { BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
@@ -262,7 +262,9 @@ export async function syncPublicAvailability(onProgress?: (progress: PublicSyncP
   const desired = [...merged.values()].filter(slot => slot.status === 'available');
   const desiredIds = new Set(desired.map(slot => slot.id));
   const operations: PublicOperation[] = [];
-  desired.forEach(slot => operations.push({ kind: 'set', slot, ref: doc(db, 'calendarPublicSlots', slot.id) }));
+  // Już opublikowanych nie zapisujemy ponownie: mniej zapisów i brak wskrzeszania terminu zarezerwowanego w trakcie.
+  const publicIds = new Set(publicSnapshot.docs.map(item => item.id));
+  desired.filter(slot => !publicIds.has(slot.id)).forEach(slot => operations.push({ kind: 'set', slot, ref: doc(db, 'calendarPublicSlots', slot.id) }));
   publicSnapshot.docs.forEach(item => { if (!desiredIds.has(item.id)) operations.push({ kind: 'delete', ref: doc(db, 'calendarPublicSlots', item.id) }); });
 
   const { written, deleted } = await commitPublicOperations(db, operations, onProgress);
@@ -386,25 +388,17 @@ export async function setSlotStatus(slot: Pick<CalendarSlot, 'id' | 'start' | 'e
   await batch.commit();
 }
 
-export async function scheduleResetDone() {
+/** Jednorazowo: usuwa stare blokady weekendowe i publikuje weekendy według grafiku. Rezerwacje i dni robocze bez zmian. */
+export async function applyWeekendSchedule(onProgress?: (progress: PublicSyncProgress) => void) {
   const { db } = services();
-  return (await getDoc(doc(db, 'calendarPublicSync', SCHEDULE_RESET_ID))).exists();
-}
-
-/** Jednorazowo: usuwa stare rezerwacje i blokady (patrz shouldResetSlot) i publikuje terminy według grafiku. Można bezpiecznie ponowić po błędzie. */
-export async function resetToSchedule(onProgress?: (progress: PublicSyncProgress) => void) {
-  const { db } = services();
-  if (await scheduleResetDone()) throw new Error('Nowy grafik jest już ustawiony.');
-  const cutoff = new Date(SCHEDULE_RESET_CUTOFF).getTime();
-  const [bookings, slots] = await Promise.all([getDocs(collection(db, 'calendarBookings')), getDocs(collection(db, 'calendarSlots'))]);
-  const oldBookings = bookings.docs.filter(item => !(item.data().createdAt instanceof Timestamp && item.data().createdAt.toMillis() > cutoff));
-  const oldIds = new Set(oldBookings.map(item => item.id));
-  const keptIds = new Set(bookings.docs.map(item => item.id).filter(id => !oldIds.has(id)));
-  const oldSlots = slots.docs.filter(item => shouldResetSlot(asSlot(item.id, item.data()), keptIds));
-  await commitPublicOperations(db, [...oldBookings, ...oldSlots].map(item => ({ kind: 'delete', ref: item.ref })), onProgress);
+  const markerRef = doc(db, 'calendarPublicSync', WEEKEND_SCHEDULE_ID);
+  if ((await getDoc(markerRef)).exists()) return false;
+  const slots = await getDocs(query(collection(db, 'calendarSlots'), where('start', '>=', new Date().toISOString()), orderBy('start')));
+  const old = slots.docs.filter(item => item.data().status !== 'booked' && isWeekendSlot(item.data().start));
+  await commitPublicOperations(db, old.map(item => ({ kind: 'delete', ref: item.ref })), onProgress);
   await syncPublicAvailability(onProgress, true);
-  await setDoc(doc(db, 'calendarPublicSync', SCHEDULE_RESET_ID), { doneAt: serverTimestamp(), bookings: oldBookings.length, slots: oldSlots.length });
-  return { bookings: oldBookings.length, slots: oldSlots.length };
+  await setDoc(markerRef, { doneAt: serverTimestamp(), slots: old.length });
+  return true;
 }
 
 export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, onError: (error: Error) => void) {

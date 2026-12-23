@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { blockSlots, isAdmin, purgeExpiredBookings, resetToSchedule, scheduleResetDone, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../../lib/calendar/client';
+import { applyWeekendSchedule, blockSlots, isAdmin, purgeExpiredBookings, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../../lib/calendar/client';
 
 type BlockResult = Awaited<ReturnType<typeof blockSlots>>;
 
@@ -20,7 +20,6 @@ export function useCalendarAdminData() {
   const [publicSyncing, setPublicSyncing] = useState(false);
   const [publicSyncProgress, setPublicSyncProgress] = useState<PublicSyncProgress | null>(null);
   const [slotsRefresh, setSlotsRefresh] = useState(0);
-  const [resetPending, setResetPending] = useState(false);
   const dailyRuleInitialized = useRef(false);
   const blockingRef = useRef(false);
 
@@ -61,11 +60,11 @@ export function useCalendarAdminData() {
     dailyRuleInitialized.current = true;
     setPublicSyncing(true);
     void setDailyAvailability(true)
-      .then(() => syncPublicAvailability(progress => setPublicSyncProgress(progress)))
-      .then(result => setNotice(result.skipped ? 'Publiczna dostępność jest aktualna.' : `Zsynchronizowano wolne terminy dla pacjentów (${result.written}).`))
+      .then(() => applyWeekendSchedule(progress => setPublicSyncProgress(progress)))
+      .then(async applied => ({ applied, ...await syncPublicAvailability(progress => setPublicSyncProgress(progress)) }))
+      .then(result => setNotice(result.applied ? 'Nowe godziny weekendowe są ustawione.' : result.skipped ? 'Publiczna dostępność jest aktualna.' : `Zsynchronizowano wolne terminy dla pacjentów (${result.written}).`))
       .catch(problem => setError(problem instanceof Error ? problem.message : 'Nie udało się zsynchronizować dostępności.'))
       .finally(() => setPublicSyncing(false));
-    void scheduleResetDone().then(done => setResetPending(!done)).catch(problem => setError(problem instanceof Error ? problem.message : 'Nie udało się sprawdzić grafiku.'));
   }, [user]);
 
   async function login() {
@@ -100,18 +99,6 @@ export function useCalendarAdminData() {
     await runBlock(candidates, setPlannedBlocking, result => `Zablokowano wskazane weekendy: ${result.blocked} terminów${result.skipped ? `; pominięto ${result.skipped} już zajętych` : ''}.`, 'Nie udało się zablokować wskazanych weekendów.');
   }
 
-  async function resetSchedule() {
-    setError(''); setNotice('');
-    blockingRef.current = true;
-    setBlocking(true); setPublicSyncing(true); setPublicSyncProgress(null);
-    try {
-      const result = await resetToSchedule(setPublicSyncProgress);
-      setResetPending(false);
-      setNotice(`Nowy grafik ustawiony. Usunięto rezerwacje: ${result.bookings}, zapisane terminy: ${result.slots}.`);
-    } catch (problem) { setError(`Nie udało się dokończyć zmiany grafiku, można ponowić: ${problem instanceof Error ? problem.message : 'nieznany błąd'}`); }
-    finally { blockingRef.current = false; setBlocking(false); setPublicSyncing(false); setSlotsRefresh(value => value + 1); }
-  }
-
   async function changeStatus(slot: CalendarSlot, status: SlotStatus) {
     setError(''); setNotice('');
     try { await setSlotStatus(slot, status); setNotice(status === 'blocked' ? 'Termin został zablokowany.' : 'Termin jest ponownie dostępny.'); }
@@ -121,6 +108,6 @@ export function useCalendarAdminData() {
   return {
     user, slots, bookings, error, notice, loading,
     blocking, plannedBlocking, blockProgress, publicSyncing, publicSyncProgress,
-    login, blockRange, blockPlannedWeekends, changeStatus, resetPending, resetSchedule,
+    login, blockRange, blockPlannedWeekends, changeStatus,
   };
 }
