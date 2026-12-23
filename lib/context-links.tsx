@@ -42,7 +42,7 @@ const reviewed: Record<string, Record<string, string>> = {
     "klasycznego modelu tfp": "/terapia-skoncentrowana-na-przeniesieniu-tfp/"
   },
   "/psychoterapia-dorosli/": {
-    "psychoterapię psychodynamiczną": "/psychoterapia-psychodynamiczna-wroclaw/",
+    "psychoterapię indywidualną": "/psychoterapia-indywidualna-wroclaw/",
     "lęk przed odrzuceniem": "/w-czym-pomagam/lek-przed-odrzuceniem/",
     "trudność z zaufaniem": "/w-czym-pomagam/trudnosci-z-zaufaniem/"
   },
@@ -127,7 +127,7 @@ const reviewed: Record<string, Record<string, string>> = {
 // These phrases were selected in the exported paragraphs, not inferred from labels or navigation.
 const glossaryMatches: Record<string, Record<string,string>> = {
  '/psychoterapia-psychodynamiczna-wroclaw/':{'kontrakt terapeutyczny':'kontrakt-terapeutyczny'},
- '/blog/jak-wybrac-psychoterapeute/':{'superwizję':'superwizja','superwizji':'superwizja'},
+ '/blog/jak-wybrac-psychoterapeute/':{'superwizja':'superwizja','superwizję':'superwizja','superwizji':'superwizja'},
  '/slownik-psychologiczny/przeciwprzeniesienie/':{'superwizja':'superwizja'},
  '/slownik-psychologiczny/kontrakt-terapeutyczny/':{'tfp':'tfp'},
  '/blog/adhd-u-doroslych/':{'funkcje wykonawcze':'funkcje-wykonawcze','ocenie różnicowej':'diagnoza-roznicowa'},

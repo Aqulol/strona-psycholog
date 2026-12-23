@@ -179,5 +179,25 @@
   "structural-review": {
     "label": "Three Dimensional Approaches to Personality Disorders: a Review on Personality Functioning, Personality Structure, and Personality Organization (2021). Sekcja „Personality Organization”.",
     "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8238706/"
+  },
+  "idp-manic": {
+    "label": "Manic Defenses. W: International Dictionary of Psychoanalysis. Encyclopedia.com.",
+    "href": "https://www.encyclopedia.com/psychology/dictionaries-thesauruses-pictures-and-press-releases/manic-defenses"
+  },
+  "archer-coyne": {
+    "label": "Archer, J., i Coyne, S. M. (2005). An integrated review of indirect, relational, and social aggression. Personality and Social Psychology Review, 9(3), 212–230.",
+    "href": "https://doi.org/10.1207/s15327957pspr0903_2"
+  },
+  "valles-knutson": {
+    "label": "Valles, N.-L., i Knutson, J. F. (2008). Contingent Responses of Mothers and Peers to Indirect and Direct Aggression in Preschool and School-Aged Children. Aggressive Behavior, 34(5), 497–510.",
+    "href": "https://doi.org/10.1002/ab.20268"
+  },
+  "musial2008": {
+    "label": "Musiał, M. (2008). Odzyskiwanie utraconych części siebie w procesie terapii psychoanalitycznej. Psychoterapia, 1(144), 43–54.",
+    "href": "https://www.psychoterapiaptp.pl/pdf-153718-78335?filename=78335.pdf"
+  },
+  "openstax-relacje": {
+    "label": "OpenStax. Psychologia (wydanie polskie), rozdz. 12.9: Tworzenie relacji.",
+    "href": "https://openstax.org/books/psychologia-polska/pages/12-9-tworzenie-relacji"
   }
 }

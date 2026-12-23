@@ -169,15 +169,15 @@
     "term": "Dewaluacja",
     "category": "Mechanizmy obronne",
     "status": "published",
-    "definition": "Skrajne obniżenie wartości przypisywanej sobie lub innej osobie, przy pominięciu bardziej złożonego obrazu.",
-    "explanation": "Może w ujęciu psychodynamicznym zmniejszać odczuwany wstyd lub potrzebę zależności. To możliwe wyjaśnienie funkcji, nie pewnik o motywacji.",
-    "distinction": "Realistyczna krytyka nie jest dewaluacją. Można nazwać krzywdzące zachowanie, nie redukując całego obrazu do jednej oceny.",
+    "definition": "Dewaluacja to mechanizm obronny, w którym ktoś nagle obniża w swoich oczach wartość drugiej osoby lub siebie i przestaje widzieć to, co dobre. Często pojawia się po rozczarowaniu kimś, kto wcześniej wydawał się wyjątkowy.",
+    "explanation": "W ujęciu psychodynamicznym dewaluowanie może chronić przed wstydem albo poczuciem, że się kogoś potrzebuje. Jeśli ktoś jest nic niewart, jego krytyka lub odejście mniej boli. To możliwe wyjaśnienie, a nie pewnik o czyichś motywach. Dewaluowanie zdarza się wielu osobom, zwłaszcza w złości, i samo nie świadczy o zaburzeniu osobowości.",
+    "distinction": "Krytyka dotyczy konkretnego zachowania i zostawia miejsce na zalety, a dewaluacja przekreśla całą osobę. Idealizacja działa w przeciwną stronę: widać same zalety. Gdy oba obrazy następują po sobie i trudno je połączyć, w teorii relacji z obiektem mówi się o rozszczepieniu.",
     "related": [
       "idealizacja",
       "rozszczepienie"
     ],
     "examples": [
-      "Po odmowie pomocy fikcyjna osoba uznaje, że cała znajomość była bezwartościowa, choć wcześniej wiele dla niej znaczyła."
+      "Magda podziwia nową przełożoną. Gdy ta odmawia jej urlopu, Magda mówi, że szefowa nigdy niczego nie umiała, i nie pamięta już, za co ją ceniła."
     ],
     "sources": [
       "tfp",
@@ -188,9 +188,16 @@
       {
         "href": "/w-czym-pomagam/narcyzm/",
         "label": "Trudności narcystyczne: co można omówić na konsultacji"
+      },
+      {
+        "href": "/blog/myslenie-czarno-biale-w-relacjach/",
+        "label": "Myślenie czarno-białe w relacjach: od zachwytu do rozczarowania"
       }
     ],
-    "synonyms": []
+    "synonyms": [
+      "dewaluowanie"
+    ],
+    "english": "devaluation"
   },
   {
     "slug": "przeniesienie",
@@ -614,27 +621,34 @@
     "term": "Agresja pośrednia",
     "category": "Emocje i relacje",
     "status": "published",
-    "definition": "Zachowanie ukierunkowane na skrzywdzenie kogoś bez bezpośredniej konfrontacji, np. przez inne osoby.",
-    "explanation": "Skutek może dotyczyć reputacji albo miejsca w grupie; nie każde nieporozumienie w zespole stanowi zamierzoną agresję.",
+    "definition": "Agresja pośrednia to krzywdzenie kogoś bez otwartej konfrontacji, na przykład przez plotki, wykluczanie z grupy lub nastawianie innych przeciwko tej osobie. Sprawca często pozostaje niewidoczny albo zachowuje się tak, jakby nie miał złych zamiarów.",
+    "explanation": "Celem bywa czyjaś reputacja, relacje lub miejsce w grupie. Archer i Coyne w przeglądzie badań z 2005 roku uznali, że nazwy „agresja pośrednia”, „relacyjna” i „społeczna” opisują w gruncie rzeczy to samo zjawisko. Według nich taka forma pojawia się wtedy, gdy otwarty atak zbyt wiele by kosztował. Nie każde pominięcie czy nieporozumienie jest agresją. Liczy się zamiar zaszkodzenia.",
     "examples": [
-      "Osoba rozpuszcza fałszywą pogłoskę, żeby koleżanka została pominięta w spotkaniu."
+      "Ewa jest zła na koleżankę z zespołu, ale jej o tym nie mówi. Pisze za to do innych, że na tamtej nie można polegać, i celowo nie zaprasza jej na wspólne spotkanie."
     ],
-    "distinction": "To sposób działania, a nie odpowiednik terminu „bierna agresja”, który opisuje inny wymiar zachowania.",
+    "distinction": "W agresji bezpośredniej wiadomo, kto atakuje: ktoś krzyczy, obraża albo uderza. Bierna agresja to inne pojęcie. Złość wyraża się w niej przez opór, na przykład odwlekanie lub milczenie, zwykle wobec samej osoby, której dotyczy.",
     "related": [
       "agresja",
       "agresja-reaktywna",
       "agresja-proaktywna"
     ],
     "sources": [
-      "indirect"
+      "indirect",
+      "archer-coyne",
+      "valles-knutson",
+      "dmrs"
     ],
     "links": [
       {
         "href": "/w-czym-pomagam/radzenie-sobie-ze-zloscia/",
-        "label": "Przeczytaj w szerszym kontekście"
+        "label": "Radzenie sobie ze złością: co można omówić na konsultacji"
       }
     ],
-    "synonyms": []
+    "synonyms": [
+      "agresja relacyjna",
+      "agresja społeczna"
+    ],
+    "english": "indirect aggression"
   },
   {
     "slug": "zlosc",
@@ -1100,28 +1114,36 @@
     "term": "Obrona maniakalna",
     "category": "Mechanizmy obronne",
     "status": "published",
-    "definition": "W teorii Klein: odwracanie się od zależności, straty lub winy poprzez kontrolę, triumf lub pogardę.",
-    "explanation": "Można ją rozumieć jako hipotezę o chronieniu się przed znaczeniem utraty, nie jako opis pobudzenia psychoruchowego.",
+    "definition": "Obrona maniakalna to w teorii Melanie Klein chronienie się przed bólem straty, winy lub zależności przez poczucie kontroli, triumfu albo pogardy. Ktoś przekonuje siebie, że niczego nie stracił i nikogo nie potrzebuje.",
+    "explanation": "Klein opisała ją w pracy o żałobie z 1940 roku. Kontrola pozwala czuć, że druga osoba nie może zranić, triumf, że jest się ponad nią, a pogarda, że jej utrata nic nie znaczy. Na krótko przynosi to ulgę, ale utrudnia przeżycie smutku i naprawienie relacji. To hipoteza o tym, co dzieje się w przeżywaniu. Nie da się jej potwierdzić na podstawie samego zachowania.",
     "examples": [
-      "Po rozstaniu osoba powtarza, że nikt nigdy nie był jej potrzebny, i wyśmiewa znaczenie dawnej więzi."
+      "Kilka dni po rozstaniu Adam mówi znajomym, że ten związek nic nie znaczył, planuje każdy wieczór i żartuje z osób, które tęsknią. Gdy zostaje sam, czuje smutek, od którego uciekał."
     ],
-    "distinction": "Nie jest to epizod maniakalny w rozumieniu klinicznym.",
+    "distinction": "Epizod maniakalny to pojęcie kliniczne. Oznacza między innymi utrzymujący się podwyższony lub drażliwy nastrój i wzrost energii, a jego rozpoznanie wymaga oceny specjalisty. Obrona maniakalna opisuje sposób radzenia sobie z bólem i nie jest rozpoznaniem. Zaprzeczanie polega na odsunięciu faktu lub uczucia, a w obronie maniakalnej dochodzi do tego poczucie przewagi.",
     "related": [
       "mechanizmy-obronne",
       "pozycja-paranoidalno-schizoidalna",
-      "pozycja-depresyjna"
+      "pozycja-depresyjna",
+      "zaprzeczanie"
     ],
     "sources": [
       "klein1940",
-      "mcwilliams"
+      "mcwilliams",
+      "idp-manic",
+      "who"
     ],
     "links": [
       {
-        "href": "/psychoedukacja/",
-        "label": "Przeczytaj w szerszym kontekście"
+        "href": "/psychoterapia-psychodynamiczna-wroclaw/",
+        "label": "Na czym polega psychoterapia psychodynamiczna"
+      },
+      {
+        "href": "/blog/przerwy-w-terapii/",
+        "label": "Przerwy w terapii: skąd biorą się złość, smutek i obojętność"
       }
     ],
-    "synonyms": []
+    "synonyms": [],
+    "english": "manic defence"
   },
   {
     "slug": "obiekt-wewnetrzny",
@@ -1185,27 +1207,34 @@
     "term": "Kontenerowanie",
     "category": "Teoria psychodynamiczna",
     "status": "published",
-    "definition": "W modelu Biona: przyjmowanie i przekształcanie trudnego do pomyślenia doświadczenia w coś, co można zacząć rozpoznawać.",
-    "explanation": "Model kontenera i zawartości opisuje funkcję psychiczną. Rozmówca nie tyle zgaduje, co ktoś czuje, ile pomaga wypracować możliwe znaczenie napięcia.",
+    "definition": "Kontenerowanie to przyjęcie czyichś trudnych emocji, próba ich zrozumienia i oddanie ich w formie, którą ta osoba może łatwiej znieść i nazwać. Pojęcie pochodzi z teorii psychoanalityka Wilfreda Biona.",
+    "explanation": "Wzorem jest tu relacja niemowlęcia z opiekunem. Dziecko przeżywa napięcie, którego nie rozumie, a opiekun je przyjmuje, domyśla się jego znaczenia i odpowiada w sposób, który uspokaja. W psychoterapii podobną funkcję może pełnić terapeuta. Nie przejmuje problemów pacjenta i nie zakłada, że zna jego uczucia lepiej niż on sam. Wytrzymuje napięcie bez pośpiesznej rady i pomaga szukać słów.",
     "examples": [
-      "Zamiast natychmiast rozstrzygać, kto zawinił, terapeuta i pacjent próbują znaleźć słowa dla poczucia bezradności."
+      "Na sesji Paweł mówi coraz szybciej i domaga się natychmiastowej rady. Terapeuta nie podaje gotowego rozwiązania, tylko zauważa: „Wygląda na to, że trudno teraz wytrzymać tę niepewność”. Paweł zwalnia i po chwili mówi, że się boi."
     ],
-    "distinction": "Holding kładzie nacisk na podtrzymujące warunki; kontenerowanie na przekształcanie przeżyć. Nie są wymienne.",
+    "distinction": "Holding, pojęcie Winnicotta, kładzie nacisk na stałe, podtrzymujące warunki, a kontenerowanie na przekształcanie przeżyć w coś, o czym można myśleć. Pocieszanie próbuje szybko usunąć emocję. Kontenerowanie najpierw ją przyjmuje i nazywa.",
     "related": [
       "relacje-z-obiektem",
       "holding",
       "obiekt-wewnetrzny"
     ],
     "sources": [
-      "bion1962"
+      "bion1962",
+      "musial2008"
     ],
     "links": [
       {
         "href": "/psychoterapia-psychodynamiczna-wroclaw/",
         "label": "Jak wygląda psychoterapia psychodynamiczna w gabinecie i online"
+      },
+      {
+        "href": "/blog/relacja-terapeutyczna-zrodlo-zmiany/",
+        "label": "Co dzieje się w relacji z terapeutą"
       }
     ],
-    "synonyms": [],
+    "synonyms": [
+      "kontenerowanie emocji"
+    ],
     "english": "containment"
   },
   {
@@ -1267,12 +1296,12 @@
     "term": "Pozycja depresyjna",
     "category": "Teoria psychodynamiczna",
     "status": "published",
-    "definition": "W teorii Klein: sposób przeżywania, który pozwala widzieć tę samą osobę jako kochaną i budzącą złość.",
-    "explanation": "Wraz z integracją pojawia się możliwość troski o obiekt i przeżywania odpowiedzialności za rzeczywistą lub wyobrażoną szkodę.",
+    "definition": "Pozycja depresyjna to w teorii Melanie Klein sposób przeżywania, w którym tę samą osobę można kochać i złościć się na nią, widząc ją jako całość. Wbrew nazwie nie oznacza depresji.",
+    "explanation": "Klein wiązała jej początek z pierwszym rokiem życia. Dziecko zaczyna wtedy przeżywać opiekuna, który daje, i tego, który zawodzi, jako jedną osobę. Pojawiają się troska, poczucie winy i chęć naprawienia szkody, nazywana reparacją. W tej teorii nie jest to etap zamknięty raz na zawsze: także dorosła osoba może w silnym stresie stracić taki złożony obraz i później do niego wrócić. To model teoretyczny, a nie narzędzie diagnozy.",
     "examples": [
-      "Po kłótni ktoś nadal jest zły, ale pamięta o więzi i chce naprawić własny krzywdzący komentarz."
+      "Po kłótni z siostrą Ola nadal jest zła, ale pamięta, że siostra wiele razy jej pomogła. Dzwoni i przeprasza za przykre słowa, a zarazem mówi, co ją zraniło."
     ],
-    "distinction": "Termin nie jest nazwą epizodu depresyjnego.",
+    "distinction": "W pozycji paranoidalno-schizoidalnej inni są przeżywani jako całkiem dobrzy albo całkiem źli, a lęk dotyczy głównie własnego zagrożenia. W pozycji depresyjnej lęk dotyczy raczej tego, że skrzywdziło się kogoś ważnego. Depresja jest pojęciem klinicznym i opisuje coś innego.",
     "related": [
       "relacje-z-obiektem",
       "pozycja-paranoidalno-schizoidalna",
@@ -1280,15 +1309,21 @@
     ],
     "sources": [
       "klein1940",
-      "klein-trust"
+      "klein-trust",
+      "klein1946"
     ],
     "links": [
       {
         "href": "/psychoterapia-psychodynamiczna-wroclaw/",
-        "label": "Szerszy kontekst"
+        "label": "Na czym polega psychoterapia psychodynamiczna"
+      },
+      {
+        "href": "/blog/myslenie-czarno-biale-w-relacjach/",
+        "label": "Myślenie czarno-białe w relacjach: od zachwytu do rozczarowania"
       }
     ],
-    "synonyms": []
+    "synonyms": [],
+    "english": "depressive position"
   },
   {
     "slug": "testowanie-rzeczywistosci",
@@ -2043,27 +2078,35 @@
     "term": "Relacja interpersonalna",
     "category": "Emocje i relacje",
     "status": "published",
-    "definition": "Więź lub względnie trwały sposób odnoszenia się do drugiej osoby.",
-    "explanation": "O relacji mówią nie tylko pojedyncze zachowania, ale też oczekiwania, wzajemne reakcje i znaczenie kontaktu dla obu stron. Nie musi być bliska: może być koleżeńska, zawodowa czy rodzinna.",
+    "definition": "Relacja interpersonalna to względnie trwała więź między co najmniej dwiema osobami, które wpływają na siebie i mają wobec siebie oczekiwania. Może być bliska, jak w rodzinie, przyjaźni i związku, albo bardziej formalna, jak w pracy.",
+    "explanation": "O relacji mówią nie tylko pojedyncze zachowania, ale też to, czego obie strony się spodziewają, jak na siebie reagują i co ten kontakt dla nich znaczy. Relacje interpersonalne różnią się bliskością, trwałością i układem ról. Inaczej odnosi się do siebie rodzeństwo, a inaczej szef i pracownik.",
     "examples": [
-      "Dwoje współpracowników z czasem ustala, że w razie rozbieżności najpierw sprawdzają, jak każde z nich rozumie zadanie."
+      "Anna i Marek pracują razem od roku. Po kilku nieporozumieniach ustalili, że zanim zaczną się spierać, sprawdzą, jak każde z nich rozumie zadanie."
     ],
-    "distinction": "Pojedyncza interakcja to zdarzenie, a relacja to szerszy kontekst. Reprezentacja relacji jest sposobem przeżywania, nie pełnym opisem drugiej osoby.",
+    "distinction": "Interakcja to pojedyncze zdarzenie, na przykład rozmowa w sklepie. Relacja powstaje z wielu takich zdarzeń i związanych z nimi oczekiwań. Relacja z obiektem w teorii psychoanalitycznej oznacza coś innego: wewnętrzny obraz siebie i drugiej osoby.",
     "related": [
       "relacje-z-obiektem",
       "przeniesienie",
       "regulacja-emocji"
     ],
     "sources": [
-      "apa-relacja-interpersonalna"
+      "apa-relacja-interpersonalna",
+      "openstax-relacje"
     ],
     "links": [
       {
         "href": "/w-czym-pomagam/problemy-w-relacjach/",
-        "label": "Szerszy kontekst"
+        "label": "Problemy w relacjach: co można omówić na konsultacji"
+      },
+      {
+        "href": "/blog/dlaczego-wybieram-podobnych-partnerow/",
+        "label": "Dlaczego ciągle wybieram podobnych partnerów?"
       }
     ],
     "english": "interpersonal relationship",
-    "synonyms": []
+    "synonyms": [
+      "relacje interpersonalne",
+      "relacje międzyludzkie"
+    ]
   }
 ]

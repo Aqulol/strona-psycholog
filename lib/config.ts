@@ -30,10 +30,10 @@ export const config = {
   // Formularz opinii w tej samej wizytówce (Place ID odpowiadający CID). Używa go strona /opinia/: link do kodu QR w gabinecie i do e-maila po diagnozie.
   googleReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJvRxHC01Jqa0RwBxMMC0Lz-I',
   // Godziny przyjęć: wtorek–czwartek.
-  openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['10:00', '14:00'], ['16:00', '20:00']] },
+  openingHours: { days: ['Tuesday', 'Wednesday', 'Thursday'], ranges: [['16:00', '20:00']] },
   // Współrzędne budynku Krasińskiego 13 (OpenStreetMap, węzeł 1200250501). Pinezka w wizytówce Google powinna stać w tym samym miejscu.
   geo: { latitude: 51.1066977, longitude: 17.0429464 },
-  openingHoursText: 'wtorek–czwartek, 10:00–14:00 i 16:00–20:00 oraz w wybrane weekendy',
+  openingHoursText: 'wtorek–czwartek, 16:00–20:00 oraz w wybrane weekendy',
 
   booksyUrl: 'https://booksy.com/pl-pl/357056_psycholog-grzegorz-plebaniak_psychoterapia_13750_wroclaw',
   twojPsychologUrl: 'https://twojpsycholog.pl/profil-psychologa/grzegorz-plebaniak-11609',

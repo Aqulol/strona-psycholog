@@ -35,6 +35,7 @@ export const standaloneArticles = {
     title: 'Jak wybrać psychoterapeutę?',
     headline: 'Jak wybrać psychoterapeutę? Praktyczny przewodnik',
     body: choosing,
+    updated: '2026-12-23',
     faq: choosingFaq,
   },
   'dlaczego-wybieram-podobnych-partnerow': {
