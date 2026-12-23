@@ -49,7 +49,7 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
     'Kiedy pomyśleć o konsultacji?': <p>W nagłym zagrożeniu nie należy czekać na wizytę: trzeba zadzwonić pod <a href="tel:112">112</a>. Bezpłatny telefon zaufania dla dzieci i młodzieży to <a href="tel:116111">116 111</a>. Więcej numerów jest na stronie o <a href={crisisPath}>pilnej pomocy</a>.</p>,
     'Udział rodziców i poufność': <>
       <h3>Czy potrzebna jest zgoda rodzica?</h3>
-      <p>Co do zasady tak. Do ukończenia 18 lat potrzebna jest zgoda rodzica lub innego przedstawiciela ustawowego. Od 16. roku życia liczy się także zgoda samego nastolatka. Taką zasadę dla świadczeń zdrowotnych zapisano w <a href="https://standardyprawa.pl/akt/299/art/38810" rel="noreferrer">art. 17 ustawy o prawach pacjenta</a>. Jeśli rodzice nie są zgodni co do spotkań albo o sprawach dziecka decyduje sąd, proszę o <a href={paths.contact}>kontakt przed wizytą</a>.</p>
+      <p>Co do zasady tak. Do ukończenia 18 lat potrzebna jest zgoda rodzica lub innego przedstawiciela ustawowego. Po ukończeniu 16 lat potrzebna jest także zgoda samego nastolatka. Taką zasadę dla świadczeń zdrowotnych opisuje <a href="https://www.gov.pl/web/rpp/prawo-do-wyrazenia-zgody-pacjent-maloletni2" rel="noreferrer">Rzecznik Praw Pacjenta</a>. Jeśli rodzice nie są zgodni co do spotkań albo o sprawach dziecka decyduje sąd, proszę o <a href={paths.contact}>kontakt przed wizytą</a>.</p>
     </>,
   },
   online: {
