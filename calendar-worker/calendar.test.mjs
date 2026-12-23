@@ -202,9 +202,8 @@ test('uses in-memory Firebase Auth persistence for privacy-restricted browsers',
 test('allows Firebase Google API loader in the Hosting CSP', () => {
   const hosting = readFileSync(new URL('../firebase.json', import.meta.url), 'utf8');
   assert.match(hosting, /script-src[^\n]*https:\/\/apis\.google\.com/);
-  assert.match(hosting, /script-src[^\n]*https:\/\/twojpsycholog\.pl/);
-  assert.match(hosting, /style-src[^\n]*https:\/\/twojpsycholog\.pl/);
-  assert.match(hosting, /connect-src[^\n]*https:\/\/twojpsycholog\.pl/);
+  // Widżet TwojPsycholog usunięty 17.12.2026: zostały zwykłe linki, więc CSP nie wpuszcza tej domeny.
+  assert.doesNotMatch(hosting, /twojpsycholog\.pl/);
 });
 
 test('blocks slots transactionally in chunks without overwriting conflicts', () => {
