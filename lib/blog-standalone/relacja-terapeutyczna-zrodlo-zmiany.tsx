@@ -1,5 +1,6 @@
 import BlogReading from '../../components/BlogReading';
 import ArticleBookingCta from '../../components/ArticleBookingCta';
+import {paths} from '../site';
 
 export const body = <>
       <p className="mt-6 leading-8 text-ink/80">
@@ -34,7 +35,7 @@ export const body = <>
       <p className="mt-4 leading-8 text-ink/80">
         Podobne procesy występują w codziennych relacjach. Gabinet pozwala jednak obserwować je uważniej.
         Pytanie nie brzmi wyłącznie: „Czy ta ocena jest prawdziwa?”, lecz także: „Co sprawia, że właśnie takie
-        znaczenie pojawia się teraz i jak wpływa na kontakt?”.
+        znaczenie pojawia się teraz i jak wpływa na kontakt?”. Rozmowa o takich chwilach ma centralne miejsce w <a href={paths.tfp} className="text-link">terapii skoncentrowanej na przeniesieniu (TFP)</a>.
       </p>
 
       <h2 className="mt-12 text-4xl text-accent">Terapeuta nie jest pustym ekranem</h2>

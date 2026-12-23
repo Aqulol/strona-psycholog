@@ -1,5 +1,6 @@
 import BlogReading from '../../components/BlogReading';
 import ArticleBookingCta from '../../components/ArticleBookingCta';
+import {paths} from '../site';
 
 export const body = <>
       <p className="mt-6 leading-8 text-ink/80">
@@ -30,7 +31,8 @@ export const body = <>
         Nie wszystkie ważne doświadczenia są dostępne jako wyraźne wspomnienia. Część utrwala się jako pamięć
         utajona: napięcie ciała, automatyczne oczekiwanie zagrożenia, trudność z przyjmowaniem pomocy albo
         przekonanie odczuwane jako oczywistość. Można nie pamiętać konkretnych scen, a jednocześnie reagować
-        według reguł ukształtowanych w dawnych relacjach.
+        według reguł ukształtowanych w dawnych relacjach. Inaczej jest, gdy trudne wydarzenia same wracają w myślach lub snach.
+        Tę sytuację opisuję na stronie o <a href="/w-czym-pomagam/powracajace-wspomnienia/" className="text-link">powracających wspomnieniach</a>.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
         Dlatego brak wspomnień z dzieciństwa nie uniemożliwia psychoterapii. Punktem wyjścia może być
@@ -84,7 +86,7 @@ export const body = <>
         historią. Dzięki temu dawne reguły przestają być traktowane jak niepodważalne fakty o świecie.
       </p>
       <p className="mt-4 leading-8 text-ink/80">
-        Psychoterapia psychodynamiczna nie powinna zatrzymywać osoby w
+        <a href={paths.method} className="text-link">Psychoterapia psychodynamiczna</a> nie powinna zatrzymywać osoby w
         przeszłości. Jej zadaniem jest zwiększenie swobody w teraźniejszości: możliwość budowania innych relacji,
         łagodniejszego traktowania siebie i bardziej adekwatnego reagowania na bieżące sytuacje. Przeszłość ma
         znaczenie, ale nie jest przeznaczeniem. Właśnie dlatego warto ją rozumieć: aby nie musiała nieświadomie
