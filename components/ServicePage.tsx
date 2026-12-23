@@ -12,11 +12,12 @@ import { contextLinks } from '../lib/context-links';
 import { servicePaths } from '../lib/service-paths';
 import YouthConsultationTopics from './YouthConsultationTopics';
 import {personId, webPage} from '../lib/entities';
+import {crisisPath} from '../lib/knowledge';
 import {Booking, Crumbs, Json, Questions, SeeAlso} from './Site';
 import ExternalFrame from './ExternalFrame';
 import {pages} from '../lib/pages';
 import {calendarPath, faq, paths} from '../lib/site';
-import {config} from '../lib/config';
+import {config, consultationRate} from '../lib/config';
 
 type Kind = Exclude<keyof typeof paths, 'signs'>;
 
@@ -44,7 +45,12 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
     'Jak zaczynamy i jak często się spotykamy?': <p>Szczegółowo opisuję to na stronie <a href={paths.consult}>konsultacji psychologicznych</a>. Jeśli nie wie Pan/Pani, czy wybrać spotkania w gabinecie czy <a href={paths.online}>online</a>, możemy to omówić na początku.</p>,
   },
   youth: {
-    'Pierwsze spotkanie z rodzicem lub rodzicami': <p>Rodzic, który chce najpierw sam omówić trudności nastolatka, może przeczytać, jak wygląda <a data-context-link href={services.parents.href}>konsultacja dla rodziców</a>.</p>,
+    'Pierwsze spotkanie z rodzicem lub rodzicami': <p>Rodzic, który chce najpierw sam omówić trudności nastolatka, może przeczytać, jak wygląda <a data-context-link href={services.parents.href}>konsultacja dla rodziców</a>. Osobny artykuł opisuje <a data-context-link href="/blog/pierwsze-spotkanie-mlodziez-rodzic/">pierwsze spotkanie nastolatka i rodzica</a>.</p>,
+    'Kiedy pomyśleć o konsultacji?': <p>W nagłym zagrożeniu nie należy czekać na wizytę: trzeba zadzwonić pod <a href="tel:112">112</a>. Bezpłatny telefon zaufania dla dzieci i młodzieży to <a href="tel:116111">116 111</a>. Więcej numerów jest na stronie o <a href={crisisPath}>pilnej pomocy</a>.</p>,
+    'Udział rodziców i poufność': <>
+      <h3>Czy potrzebna jest zgoda rodzica?</h3>
+      <p>Co do zasady tak. Do ukończenia 18 lat potrzebna jest zgoda rodzica lub innego przedstawiciela ustawowego. Od 16. roku życia liczy się także zgoda samego nastolatka. Taką zasadę dla świadczeń zdrowotnych zapisano w <a href="https://standardyprawa.pl/akt/299/art/38810" rel="noreferrer">art. 17 ustawy o prawach pacjenta</a>. Jeśli rodzice nie są zgodni co do spotkań albo o sprawach dziecka decyduje sąd, proszę o <a href={paths.contact}>kontakt przed wizytą</a>.</p>
+    </>,
   },
   online: {
     'Co, jeśli coś utrudnia rozmowę?': <p>Jeśli trudno znaleźć w domu warunki do spokojnej rozmowy, można rozważyć spotkania w <a href={paths.office}>gabinecie we Wrocławiu</a>.</p>,
@@ -125,6 +131,11 @@ export default function ServicePage({kind}:{kind:Kind}){
    <NextStep title="Umów pierwszą konsultację"><p>Termin można wybrać w <a href={calendarPath}>kalendarzu rezerwacji</a> lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli brakuje odpowiedniego terminu, zapraszam do <a href={paths.contact}>kontaktu</a>.</p></NextStep>
  </>}
  {kind==='youth' && <>
+   <section><h2>Najczęściej zadawane pytania</h2><Questions items={[
+     ['Ile kosztuje psycholog dla nastolatka?', `Konsultacja i sesja psychoterapii kosztują po ${consultationRate.price} zł za ${consultationRate.duration.replace('min', 'minut')}, tyle samo w gabinecie i online.`],
+     ['Jaki psycholog dla 17-latki lub 17-latka?', 'Taki, który pracuje z osobami w tym wieku i jasno mówi, jaki będzie udział rodziców i co pozostaje poufne. Warto o to zapytać przed pierwszą wizytą. Przyjmuję młodzież od 15. roku życia. O lekach decyduje psychiatra.'],
+     ['Co zrobić, jeśli nastolatek nie chce przyjść?', 'Rodzic może najpierw umówić własną konsultację i omówić, co go niepokoi i jak o tym rozmawiać w domu. Nie jest to diagnoza nastolatka pod jego nieobecność.'],
+   ]}/></section>
    <section><h2>Diagnoza i inne formy pomocy</h2><p>Punktem wyjścia może być rozmowa o tym, co dzieje się w szkole, w domu lub w relacjach, także w formie <a data-context-link href={services.onlineConsult.href}>konsultacji online</a>. Zakres psychoedukacji lub ewentualnej diagnozy ustalamy osobno: przyjmowanie młodzieży od 15. roku życia nie oznacza, że każda forma diagnostyki jest dla niej dostępna.</p></section>
    <NextStep title="Jak umówić pierwszą konsultację?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></NextStep>
  </>}
