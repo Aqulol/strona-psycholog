@@ -6,7 +6,11 @@ export const blogReading: Record<string, Reference[]> = {
     {author:'National Institute for Health and Care Excellence', year:2018, title:'Attention deficit hyperactivity disorder: diagnosis and management (NG87)', publisher:'NICE', href:'https://www.nice.org.uk/guidance/ng87/chapter/recommendations'},
     {author:'Adamou i wsp.', year:2024, title:'The adult ADHD assessment quality assurance standard', publisher:'Frontiers in Psychiatry', href:'https://doi.org/10.3389/fpsyt.2024.1380410'},
   ],
-  'psychoterapia-psychodynamiczna-pierwsze-spotkanie': [gabbard],
+  'psychoterapia-psychodynamiczna-pierwsze-spotkanie': [
+    gabbard,
+    { author: 'Abbass, A. A. i wsp.', year: 2014, title: 'Short-term psychodynamic psychotherapies for common mental disorders', publisher: 'Cochrane Database of Systematic Reviews', href: 'https://www.cochrane.org/evidence/CD004687_short-term-psychodynamic-psychotherapies-common-mental-disorders' },
+    { author: 'Leichsenring, F. i Rabung, S.', year: 2011, title: 'Long-term psychodynamic psychotherapy in complex mental disorders: update of a meta-analysis', publisher: 'The British Journal of Psychiatry', href: 'https://doi.org/10.1192/bjp.bp.110.082776' },
+  ],
   'pierwsze-spotkanie-mlodziez-rodzic': [{ author: 'World Health Organization', year: 2025, title: 'Mental health of adolescents', publisher: 'WHO', href: 'https://www.who.int/news-room/fact-sheets/detail/adolescent-mental-health' }],
   'tfp-dla-kogo': [
     { author: 'Yeomans, F. E., Clarkin, J. F. i Kernberg, O. F.', year: 2015, title: 'Transference-Focused Psychotherapy for Borderline Personality Disorder: A Clinical Guide', publisher: 'American Psychiatric Publishing' },
@@ -16,6 +20,8 @@ export const blogReading: Record<string, Reference[]> = {
   'dlaczego-sama-swiadomosc-nie-wystarcza': [mcWilliams, gabbard],
   'jak-wybrac-psychoterapeute': [
     { author: 'Polskie Towarzystwo Psychologiczne', year: 2018, title: 'Kodeks etyczny psychologa', publisher: 'PTP', href: 'https://psych.org.pl/dla-psychologow/kodeks-etyczny' },
+    { author: 'Serwis pacjent.gov.pl', year: 2024, title: 'Psycholog, psychoterapeuta czy psychiatra?', publisher: 'Gov.pl', href: 'https://pacjent.gov.pl/print/pdf/node/1997' },
+    { author: 'Sejm RP', year: 2024, title: 'Ustawa z dnia 19 sierpnia 1994 r. o ochronie zdrowia psychicznego (tekst jednolity, art. 5)', publisher: 'Dz.U. 2024 poz. 917', href: 'https://api.sejm.gov.pl/eli/acts/DU/2024/917/text.html' },
   ],
   'relacja-terapeutyczna-zrodlo-zmiany': [
     { author: 'Flückiger, C., Del Re, A. C., Wampold, B. E. i Horvath, A. O.', year: 2018, title: 'The Alliance in Adult Psychotherapy: A Meta-Analytic Synthesis', publisher: 'Psychotherapy', href: 'https://doi.org/10.1037/pst0000172' }, gabbard,
