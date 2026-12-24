@@ -102,11 +102,8 @@ for (const path of paths) {
     const article = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .flatMap(([, source]) => {const data = JSON.parse(source); return data['@graph'] ?? [data];}).find(node => node['@type'] === 'BlogPosting');
     assert.ok(article, `${path}: BlogPosting`);
-    if (html.includes('Materiał redakcyjny witryny')) assert.equal(article.author, undefined, `${path}: no assumed personal byline`);
-    else {
-      assert.match(html, /Autor: <a[^>]+href="\/o-mnie\/"/);
-      assert.deepEqual(article.author, {'@id':`${root}/#osoba`});
-    }
+    assert.match(html, /Autor: <a[^>]+href="\/o-mnie\/"/, `${path}: byline`);
+    assert.deepEqual(article.author, {'@id':`${root}/#osoba`}, `${path}: author`);
   }
 }
 

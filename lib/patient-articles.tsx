@@ -5,11 +5,11 @@ type Tag = 'adhd'|'diagnosis'|'personality'|'therapy'|'emotion'|'dynamics'|'rela
 type PatientArticle = {
   slug:string; title:string; h1:string; description:string; tags:Tag[];
   link:string; linkLabel:string; body:ReactNode;
-  published:undefined; sections:undefined; editorialByline:true;
+  published:undefined; sections:undefined;
 };
 const term=(slug:string,label:string)=><a href={`/slownik-psychologiczny/${slug}/`}>{label}</a>;
 const topic=(slug:string,label:string)=><a href={`/w-czym-pomagam/${slug}/`}>{label}</a>;
-const defaults = {published:undefined, sections:undefined, editorialByline:true} as const;
+const defaults = {published:undefined, sections:undefined} as const;
 export const patientArticles:PatientArticle[] = [
   {...defaults,slug:'jak-przygotowac-sie-do-diagnozy-adhd',title:'Jak przygotować się do diagnozy ADHD u dorosłych?',h1:'Jak przygotować się do diagnozy ADHD u dorosłych?',
     description:'Co warto zapisać przed oceną ADHD, jak przypomnieć sobie dzieciństwo i co zrobić, gdy brakuje dokumentów? Praktyczny poradnik bez testu do samodiagnozy.',tags:['adhd','diagnosis'],
