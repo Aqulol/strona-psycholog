@@ -7,7 +7,7 @@ import {officeId, webPage} from '../lib/entities';
 import {calendarPath, domain, meta, paths} from '../lib/site';
 
 const homeTitle = 'Psycholog Wrocław i online | Grzegorz Plebaniak';
-const homeDescription = 'Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia. Stacjonarnie we Wrocławiu lub online.';
+const homeDescription = `Prywatny gabinet: konsultacje psychologiczne i psychoterapia dla dorosłych i młodzieży od 15. roku życia. Stacjonarnie we Wrocławiu lub online. ${consultationRate.price} zł / ${consultationRate.duration}.`;
 export const metadata = meta('/', homeTitle, homeDescription);
 
 function More({href, children, icon}: {href: string; children: React.ReactNode; icon?: IconName}) {
@@ -46,7 +46,7 @@ export default function Home() {
         <div>
           <h1 id="home-name" className="home-eyebrow">Psycholog i psychoterapeuta we Wrocławiu</h1>
           <p className="home-claim">Lepiej rozumieć siebie i relacje z innymi</p>
-          <p className="hero-lead">Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia, a także diagnoza ADHD. Stacjonarnie we Wrocławiu, przy ul. Krasińskiego 13, lub online.</p>
+          <p className="hero-lead">Konsultacje psychologiczne i psychoterapia psychodynamiczna dla dorosłych i młodzieży od 15. roku życia, a także diagnoza ADHD. Stacjonarnie w prywatnym gabinecie we Wrocławiu, przy ul. Krasińskiego 13, lub online.</p>
           <div className="hero-actions" role="group" aria-label="Pierwszy kontakt">
             <a className="booking" href="#konsultacja">Umów konsultację</a>
             <a className="button-secondary" href="#bezplatna-rozmowa">Bezpłatna rozmowa, 15 min</a>
@@ -140,6 +140,7 @@ export default function Home() {
           <li><a href={`tel:${config.phoneInternational}`}>{config.phone}</a></li>
           <li><a href={`mailto:${config.email}`}>{config.email}</a></li>
           <li><a href={paths.office}>Dojazd do gabinetu</a></li>
+          <li><a href="/cennik/">Ceny konsultacji i psychoterapii</a></li>
           <li><a href={paths.contact}>Napisz wiadomość</a></li>
         </ul>
       </div>

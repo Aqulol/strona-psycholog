@@ -6,12 +6,13 @@ import {readConversionChoice, subscribeConversionChoice, saveConversionChoice} f
 import {measurementEnabled} from '../lib/analytics';
 
 // Jeden wybór dla statystyk. Panel pokazuje się przy pierwszej wizycie i po kliknięciu w stopce.
-// Na serwerze stan jest nieznany, więc panel pojawia się dopiero w przeglądarce (bez mignięcia dla osób, które już wybrały).
+// Na serwerze stan jest nieznany ('pending'): panel jest w HTML ukryty, a skrypt w app/layout.tsx odsłania go od razu osobom bez
+// zapisanego wyboru. Nie czeka więc na React (opóźniał LCP), a kto już wybrał, nie widzi mignięcia.
 export default function PrivacyPreferences() {
   const choice = useSyncExternalStore(subscribeConversionChoice, readConversionChoice, () => 'pending' as const);
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLElement>(null);
-  const visible = measurementEnabled && (choice === null || open);
+  const visible = measurementEnabled && (choice === 'pending' || choice === null || open);
   // Panel jest przyklejony do dołu ekranu: rezerwujemy pod stroną miejsce, żeby dało się przewinąć stopkę nad panel.
   // Dosuwanie elementu z fokusem robi KeepFocusVisible.
   useEffect(() => {
@@ -27,8 +28,8 @@ export default function PrivacyPreferences() {
   }, [visible]);
   if (!measurementEnabled) return null;
   return <>
-    <button type="button" className="privacy-preferences-trigger" aria-expanded={visible} onClick={() => setOpen(!open)}>Ustawienia prywatności</button>
-    {visible && <section ref={panel} className="privacy-preferences" aria-labelledby="privacy-preferences-title">
+    <button type="button" className="privacy-preferences-trigger" aria-expanded={visible && choice !== 'pending'} onClick={() => setOpen(!open)}>Ustawienia prywatności</button>
+    {visible && <section ref={panel} data-pending={choice === 'pending' || undefined} data-nosnippet="" className="privacy-preferences" aria-labelledby="privacy-preferences-title">
       <h2 id="privacy-preferences-title">Statystyki odwiedzin</h2>
       <p>Za zgodą strona korzysta z Google Analytics, żeby sprawdzić, które podstrony i przyciski są przydatne. Bez reklam i bez danych z formularzy. Decyzję można zmienić w stopce. <a href="/polityka-prywatnosci/#statystyki">Szczegóły</a></p>
       <div className="privacy-preferences-actions">
