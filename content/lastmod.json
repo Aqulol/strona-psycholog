@@ -1,8 +1,8 @@
 {
   "/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:c252b1f2d33ba6f68a4ea9c8bb9d27f630be44bf01cd6752ad80e54091043a31",
-    "evidence": "Godziny przyjęć w tygodniu 16:00–20:00, zgodnie z kalendarzem"
+    "date": "2026-12-24",
+    "fingerprint": "v1:40c9bcf13d511ab17da6d6b1d72783ee8c30a3721f855ca7fb38fca9a2e5d619",
+    "evidence": "Strona główna: opis z ceną, prywatny gabinet, link do cennika"
   },
   "/baza-wiedzy/": {
     "date": "2026-11-26",
@@ -80,9 +80,9 @@
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
   },
   "/konsultacje-psychologiczne-wroclaw/": {
-    "date": "2026-11-28",
-    "fingerprint": "v1:58a098a1f01e277774c5cb3e51762fa4a865bfdc77349b13f839eb52fb8e6d82",
-    "evidence": "Dodano informacje praktyczne i rezerwację pod wstępem"
+    "date": "2026-12-24",
+    "fingerprint": "v1:1671b5a88c4d9389e35625ce110250fcea7bcc390c89805486bc0ef2a594ddd9",
+    "evidence": "Konsultacje: odpowiedź i cena we wstępie, kiedy umówić, cztery nowe pytania"
   },
   "/kontakt/": {
     "date": "2026-12-23",

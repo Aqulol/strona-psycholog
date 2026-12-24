@@ -28,6 +28,9 @@ function NextStep({title, children}:{title:string; children:ReactNode}) {
 
 /** Linked paragraphs placed inside the section with the given heading (prose in lib/pages.ts stays plain text). */
 const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
+  consult: {
+    'Kiedy warto umówić konsultację?': <p>Przykłady trudności opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>. Konsultacja nie zastępuje pomocy w nagłym kryzysie: wtedy proszę sprawdzić, <a href={crisisPath}>gdzie szukać pilnej pomocy</a>.</p>,
+  },
   method: {
     'Z czym można się zgłosić?': <p>Więcej przykładów opisuję w katalogu <a href={paths.signs}>„W czym pomagam?”</a>. Osobno piszę o <a href={paths.adults}>psychoterapii dorosłych</a> i <a href={paths.youth}>młodzieży od 15. roku życia</a>.</p>,
     'Czy psychoterapia psychodynamiczna pomaga?': <>
@@ -128,6 +131,10 @@ export default function ServicePage({kind}:{kind:Kind}){
  {kind==='consult' && <>
    <section><h2>Gdy lepsza będzie inna forma pomocy</h2><p>Konsultacja nie musi prowadzić do psychoterapii. Czasem wystarczy kilka rozmów o jednej sprawie, na przykład o <a href="/w-czym-pomagam/stres/">przewlekłym stresie</a> albo <a href="/w-czym-pomagam/problemy-w-relacjach/">problemach w relacjach</a>. Jeżeli potrzebna jest <a data-context-link href={services.general.href}>pogłębiona ocena diagnostyczna</a> albo <a href={servicePaths.counselling}>wsparcie przy konkretnej decyzji</a>, ustalamy, gdzie najlepiej jej szukać.</p></section>
    <section><h2>Najczęściej zadawane pytania</h2><Questions items={[
+     ['Czym różni się konsultacja od psychoterapii?', 'Konsultacje pomagają zrozumieć sytuację i wybrać dalszy krok. Psychoterapia to regularna praca, raz lub dwa razy w tygodniu, zwykle długoterminowa. Zaczyna się dopiero po konsultacjach, jeśli wspólnie tak zdecydujemy.'],
+     ['Czy można przyjść tylko na jedno spotkanie?', 'Tak. Cztery konsultacje to zwykły rytm przed psychoterapią, a nie wymóg. Z jedną konkretną sprawą można umówić pojedynczą rozmowę.'],
+     ['Czy potrzebne jest skierowanie?', 'Nie. Na prywatną konsultację można umówić się bez skierowania.'],
+     ['Czy rozmowa jest poufna?', 'Tak. Psychologa obowiązuje tajemnica zawodowa. Wyjątkiem są między innymi sytuacje poważnego zagrożenia zdrowia lub życia.'],
      ['Czy można zgłosić się z wcześniejszym rozpoznaniem?', 'Tak. Warto powiedzieć o wcześniejszej ocenie i o pomocy, z której się obecnie korzysta. Nie trzeba jednak mieć diagnozy, aby umówić rozmowę.'],
      ['Czy pierwsze spotkanie zobowiązuje do kontynuacji?', 'Nie. Pierwsza rozmowa służy poznaniu sytuacji, a dalsze kroki uzgadniamy wspólnie.'],
      ['Czy konsultacja dotyczy też osób niepełnoletnich?', 'Tak, od 15. roku życia. Na pierwsze spotkanie z osobą niepełnoletnią zapraszam rodzica lub rodziców, a dalsze zasady ustalamy indywidualnie.'],
