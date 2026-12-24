@@ -20,8 +20,8 @@ const borderlineGuide: [string, string] = ['https://www.nice.org.uk/guidance/cg7
 
 const existingTopics: Topic[] = [
   {
-    slug: 'depresja', group: helpGroups[0], label: 'Depresja i obniżony nastrój', title: 'Depresja i obniżony nastrój: konsultacja we Wrocławiu',
-    description: 'Konsultacja psychologiczna we Wrocławiu przy obniżonym nastroju lub rozpoznanej depresji. O czym można porozmawiać i kiedy potrzebna jest inna pomoc?',
+    slug: 'depresja', group: helpGroups[0], label: 'Depresja i obniżony nastrój', h1: 'Psychoterapia depresji we Wrocławiu i online', title: 'Psychoterapia depresji Wrocław | Grzegorz Plebaniak',
+    description: 'Jaka terapia pomaga w depresji, kiedy potrzebne są leki, ile to trwa i ile kosztuje. Psychoterapia we Wrocławiu i online, sesja 200 zł / 50 minut.',
     intro: 'Zwykłe czynności mogą zacząć wymagać dużego wysiłku, a to, co wcześniej sprawiało przyjemność, przestaje cieszyć. Można porozmawiać o takiej zmianie także wtedy, gdy nie wiadomo, czy ma ona związek z depresją.',
     sections: [
       ['Kiedy przygnębienie zaczyna utrudniać codzienność', 'Nie każdy okres przygnębienia oznacza depresję. Istotne jest, od kiedy samopoczucie się zmieniło, czy trudniej się skupić, spać albo spotykać z ludźmi i jak przekłada się to na codzienne życie. W ocenie sytuacji mogą być ważne również stan zdrowia, stosowane leki i wcześniejsze epizody.'],
@@ -112,11 +112,10 @@ const existingTopics: Topic[] = [
     urgent: true, related: [[topicPath('zaloba'), 'Strata bliskiej osoby i żałoba'], [topicPath('samotnosc'), 'Samotność po zmianie lub stracie'], [topicPath('stres'), 'Przewlekły stres i przeciążenie']],
   },
   {
-    slug: 'wypalenie-zawodowe', group: helpGroups[1], label: 'Wypalenie zawodowe', h1: 'Wypalenie zawodowe i trudności związane z pracą', title: 'Wypalenie zawodowe: konsultacja we Wrocławiu',
-    description: 'Konsultacja psychologiczna, gdy wyczerpanie i dystans wobec pracy utrzymują się mimo odpoczynku. O warunkach pracy, granicach i możliwościach pomocy.',
+    slug: 'wypalenie-zawodowe', group: helpGroups[1], label: 'Wypalenie zawodowe', h1: 'Wypalenie zawodowe: psycholog we Wrocławiu i online', title: 'Wypalenie zawodowe: psycholog Wrocław | Plebaniak',
+    description: 'Czym wypalenie różni się od depresji, kto wystawia zwolnienie i jak może pomóc psycholog. Konsultacja we Wrocławiu lub online, 200 zł / 50 minut.',
     intro: 'Wolny weekend może nie wystarczyć, gdy w pracy od dawna brakuje czasu, wsparcia lub poczucia wpływu. Oprócz zmęczenia może pojawić się dystans do obowiązków, które wcześniej miały znaczenie.',
     sections: [
-      ['Co odróżnia wypalenie od przeciążenia w innych obszarach', 'WHO opisuje wypalenie jako zjawisko związane z przewlekłym stresem w pracy, a nie jednostkę chorobową. Podczas rozmowy warto ustalić, czy trudność dotyczy przede wszystkim pracy. Jeśli wyczerpanie, obniżony nastrój lub utrata zainteresowań wykraczają poza nią, może być potrzebna również konsultacja lekarska.'],
       ['Co można omówić, zanim zapadnie decyzja o zmianie', 'Można porozmawiać o obciążeniu, dostępnych możliwościach zmiany i tym, co utrudnia stawianie granic. W psychoterapii można sprawdzić, jaką rolę odgrywa potrzeba uznania lub obawa przed odmową. Taka praca nie zastępuje poprawy szkodliwych warunków zatrudnienia.'],
     ],
     related: [[topicPath('stres'), 'Przewlekły stres poza pracą'], [topicPath('depresja'), 'Depresja i obniżony nastrój']], sources: [['https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon', 'WHO: wypalenie jako zjawisko zawodowe w ICD-11']],
@@ -173,8 +172,8 @@ const existingTopics: Topic[] = [
     related: [['/blog/czy-przeszlosc-ma-znaczenie/', 'Czy przeszłość ma znaczenie?'], [topicPath('dda'), 'Dorastanie w rodzinie z problemem alkoholowym'], [topicPath('doswiadczenie-przemocy'), 'Doświadczenie przemocy']],
   },
   {
-    slug: 'dda', group: helpGroups[5], label: 'Dorastanie w rodzinie z problemem alkoholowym (DDA)', title: 'DDA: konsultacja po dorastaniu z problemem alkoholu',
-    description: 'Konsultacja dla osób, które dorastały w rodzinie z problemem alkoholowym. Można omówić znaczenie doświadczeń z domu dla obecnego życia, bez diagnozowania.',
+    slug: 'dda', group: helpGroups[5], label: 'Dorastanie w rodzinie z problemem alkoholowym (DDA)', h1: 'Terapia DDA we Wrocławiu i online', title: 'Terapia DDA Wrocław i online | Grzegorz Plebaniak',
+    description: 'Czy każde DDA potrzebuje terapii, jaką formę wybrać, ile trwa i gdzie szukać bezpłatnej pomocy. Terapia indywidualna, 200 zł za sesję.',
     intro: 'Jeśli w domu rodzinnym dużo zależało od tego, w jakim stanie wróci dorosły, uważne obserwowanie innych mogło być ważne dla codziennego bezpieczeństwa. Po latach niektóre osoby zauważają, że trudno im przestać brać odpowiedzialność za nastrój lub decyzje bliskich. Nie jest to doświadczenie każdej osoby wychowanej w takim domu.',
     sections: [
       ['Co oznacza skrót DDA?', 'Skrótu DDA używa się w odniesieniu do dorosłych dzieci alkoholików, czyli osób, które dorastały w rodzinie z problemem alkoholowym. Nie jest to formalna diagnoza psychiatryczna ani opis wspólnego zestawu cech. Na spotkaniu można używać tego określenia, jeśli pomaga nazwać własne doświadczenie, ale nie jest to konieczne.'],

@@ -194,10 +194,20 @@
     "fingerprint": "v1:508b95fe214a6f9d9000bb9f1e6ab96af83bff5597a11fa006a38816dd22021e",
     "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
   },
+  "/w-czym-pomagam/dda/": {
+    "date": "2026-12-24",
+    "fingerprint": "v1:ff051a16f1ae551bbcd4cc85c87c81d1d987fb123d3e75305c892a38f0696c6e",
+    "evidence": "Odpowiedzi na pytania o metodę, leki, zwolnienie, czas i koszt pomocy; tytuły i źródła"
+  },
+  "/w-czym-pomagam/depresja/": {
+    "date": "2026-12-24",
+    "fingerprint": "v1:da48b7d668963897749c206e7f60c26ff1738f9f48fff01ab6afd753540231b6",
+    "evidence": "Odpowiedzi na pytania o metodę, leki, zwolnienie, czas i koszt pomocy; tytuły i źródła"
+  },
   "/w-czym-pomagam/wypalenie-zawodowe/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:39f907c089574050c6a2e13096216c4060874d315bef6aafa0dbcb488360c872",
-    "evidence": "Zmiana redakcyjna tego etapu: porównanie form pomocy, przygotowanie do wizyty, opis zakresu, kontakt i dojazd; potwierdzona różnicą treści względem eksportu 35ce157."
+    "date": "2026-12-24",
+    "fingerprint": "v1:e885795750ea814a5cce53ee39e441dd6ce6db038aa68c28822474fc4e614f2b",
+    "evidence": "Odpowiedzi na pytania o metodę, leki, zwolnienie, czas i koszt pomocy; tytuły i źródła"
   },
   "/w-czym-pomagam/zaburzenia-lekowe/": {
     "date": "2026-12-23",
