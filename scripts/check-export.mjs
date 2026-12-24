@@ -95,6 +95,9 @@ checkRobots(read('out/robots.txt'));
 for (const path of paths) {
   const html = read(file(path));
   assert.match(html, /Zygmunta Krasińskiego 13, 50-449 Wrocław/);
+  // Panel zgody jest w HTML, a skrypt w <head> go odsłania: bez tego LCP czeka na React.
+  assert.match(html.split('</head>')[0], /dataset\.askConsent/, `${path}: consent script in head`);
+  assert.match(html, /<section data-pending="true" data-nosnippet="" class="privacy-preferences"/, `${path}: consent panel in HTML`);
   if (/^\/blog\/.+\/$/.test(path)) {
     const article = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
       .flatMap(([, source]) => {const data = JSON.parse(source); return data['@graph'] ?? [data];}).find(node => node['@type'] === 'BlogPosting');
