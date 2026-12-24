@@ -16,7 +16,6 @@ export function articleJsonLd(opts: {
   dateModified?: string;
   image: string;
   faq?: ArticleFaq;
-  editorialByline?: boolean;
 }): Record<string, unknown> {
   // Końcówka '/' zgodna z canonical i rzeczywistym adresem (trailingSlash: true).
   const url = domain + blogPath(opts.slug);
@@ -29,7 +28,7 @@ export function articleJsonLd(opts: {
         description: opts.description,
         inLanguage: 'pl-PL',
         '@id': `${url}#artykul`,
-        ...(!opts.editorialByline ? {author: { '@id': personId }} : {}),
+        author: { '@id': personId },
         publisher: { '@id': officeId },
         ...(opts.datePublished ? {datePublished: opts.datePublished} : {}),
         ...(opts.dateModified ? {dateModified: opts.dateModified} : {}),
