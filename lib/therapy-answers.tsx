@@ -5,6 +5,7 @@ import { paths } from './site';
 
 const review = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10786009/';
 const nice = 'https://www.nice.org.uk/guidance/ng222/chapter/recommendations';
+const outpatient = 'https://pacjent.gov.pl/archiwum/2021/leczenie-ambulatoryjne-doroslych';
 const cost = <>Sesja kosztuje {therapyRate.price} zł i trwa {therapyRate.duration.replace('min', 'minut')}, w gabinecie i online. Wszystkie stawki są w <a data-context-link href="/cennik/">cenniku</a>.</>;
 
 /** Answers with links to research, shown on a topic page before its plain-text sections. */
@@ -41,6 +42,7 @@ export const therapyAnswers: Record<string, ReactNode> = {
     </section>
     <section><h2>Ile trwa i ile kosztuje terapia?</h2>
       <p>Nie ustalam z góry liczby sesji. Najpierw odbywają się konsultacje, a jeśli zdecydujemy się na psychoterapię, spotykamy się raz lub dwa razy w tygodniu. {cost}</p>
+      <p>Gabinet jest prywatny. Na NFZ dorośli mogą zgłosić się do centrum zdrowia psychicznego, <a href={outpatient} rel="noreferrer">bez skierowania</a>.</p>
     </section>
   </>,
   dda: <>
@@ -53,15 +55,15 @@ export const therapyAnswers: Record<string, ReactNode> = {
     </section>
     <section><h2>Ile trwa i ile kosztuje terapia DDA?</h2>
       <p>Nie ustalam z góry liczby sesji. Pracuję długoterminowo, raz lub dwa razy w tygodniu. {cost}</p>
-      <p>Bezpłatnej pomocy można szukać w poradni leczenia uzależnień. Przyjmuje ona także bliskich osoby uzależnionej i <a href="https://pacjent.gov.pl/archiwum/2021/leczenie-ambulatoryjne-doroslych" rel="noreferrer">nie wymaga skierowania</a>. Warto wcześniej zapytać, czy prowadzi terapię dla DDA.</p>
+      <p>Bezpłatnej pomocy na NFZ można szukać w poradni leczenia uzależnień. Przyjmuje ona także bliskich osoby uzależnionej i <a href={outpatient} rel="noreferrer">nie wymaga skierowania</a>. Warto wcześniej zapytać, czy prowadzi terapię dla DDA.</p>
     </section>
   </>,
   'wypalenie-zawodowe': <>
     <section><h2>Czym wypalenie różni się od depresji?</h2>
       <p>Wypalenie wiąże się z przewlekłym stresem w pracy. Depresja obejmuje zwykle także inne części życia: odpoczynek, relacje i to, co wcześniej cieszyło. Granica nie zawsze jest wyraźna i jedno nie wyklucza drugiego. Jeśli obniżony nastrój utrzymuje się również poza pracą, warto porozmawiać z lekarzem i sprawdzić, czy nie chodzi o <a data-context-link href="/w-czym-pomagam/depresja/">depresję</a>.</p>
     </section>
-    <section><h2>Czy psycholog wystawi zwolnienie lekarskie?</h2>
-      <p>Nie. Zwolnienie może wystawić lekarz, na przykład rodzinny lub psychiatra, jeśli uzna, że stan zdrowia nie pozwala pracować. Samo wypalenie <a href="https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon" rel="noreferrer">nie jest według WHO chorobą</a>, dlatego lekarz ocenia objawy i to, co może za nimi stać.</p>
+    <section><h2>Psycholog czy psychiatra? Kto wystawi zwolnienie?</h2>
+      <p>Z psychologiem można porozmawiać o obciążeniu, granicach i decyzjach dotyczących pracy. Do lekarza warto zgłosić się, gdy objawy są nasilone albo potrzebne są leki lub zwolnienie. Psycholog go nie wystawia. Może to zrobić lekarz, na przykład rodzinny lub psychiatra, jeśli uzna, że stan zdrowia nie pozwala pracować. Samo wypalenie <a href="https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon" rel="noreferrer">nie jest według WHO chorobą</a>, dlatego lekarz ocenia objawy i to, co może za nimi stać.</p>
     </section>
     <section><h2>Co pomaga przy wypaleniu?</h2>
       <p>Warto zająć się dwiema sprawami: warunkami w pracy i tym, jak radzi się sobie z obciążeniem. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6981402/" rel="noreferrer">Przegląd 10 badań</a> opisuje korzyści z łączenia pomocy indywidualnej ze zmianami w miejscu pracy. Autorzy zalecają ostrożność, bo badania miały wysokie ryzyko błędu.</p>
