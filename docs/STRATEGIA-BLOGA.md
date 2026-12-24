@@ -26,6 +26,6 @@ Po dodaniu artykułu: `npm run redirects:sync-html`, build, `npm run check:redir
 | 8 | jak-zachecic-bliska-osobe-do-terapii | opublikowany w PR |
 | 9 | terapia-psychodynamiczna-a-poznawczo-behawioralna | odrzucony (autor: o CBT tylko bardzo ogólnie) |
 | 10 | przerwy-w-terapii | opublikowany w PR |
-| 11 | czy-psychoterapia-dziala | w PR, czeka na akceptację autora |
-| 12 | czy-psychoterapia-moze-zaszkodzic | w PR, czeka na akceptację autora |
-| 13 | jak-czesto-chodzic-na-psychoterapie | w PR, czeka na akceptację autora |
+| 11 | czy-psychoterapia-dziala | opublikowany 2026-12-24 |
+| 12 | czy-psychoterapia-moze-zaszkodzic | opublikowany 2026-12-24 |
+| 13 | jak-czesto-chodzic-na-psychoterapie | opublikowany 2026-12-24 |
