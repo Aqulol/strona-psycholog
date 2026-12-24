@@ -233,6 +233,16 @@
         "type": 301
       },
       {
+        "source": "/blog/czy-psychoterapia-dziala.html",
+        "destination": "/blog/czy-psychoterapia-dziala/",
+        "type": 301
+      },
+      {
+        "source": "/blog/czy-psychoterapia-moze-zaszkodzic.html",
+        "destination": "/blog/czy-psychoterapia-moze-zaszkodzic/",
+        "type": 301
+      },
+      {
         "source": "/blog/dlaczego-sama-swiadomosc-nie-wystarcza.html",
         "destination": "/blog/dlaczego-sama-swiadomosc-nie-wystarcza/",
         "type": 301
@@ -245,6 +255,11 @@
       {
         "source": "/blog.html",
         "destination": "/blog/",
+        "type": 301
+      },
+      {
+        "source": "/blog/jak-czesto-chodzic-na-psychoterapie.html",
+        "destination": "/blog/jak-czesto-chodzic-na-psychoterapie/",
         "type": 301
       },
       {

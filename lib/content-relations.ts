@@ -22,7 +22,13 @@ const jealousy=article('zazdrosc-w-zwiazku','Zazdrość w związku');
 const ending=article('jak-zakonczyc-psychoterapie','Jak zakończyć psychoterapię?');
 const breaks=article('przerwy-w-terapii','Przerwy w terapii');
 const encourage=article('jak-zachecic-bliska-osobe-do-terapii','Jak zachęcić bliską osobę do terapii?');
+const works=article('czy-psychoterapia-dziala','Czy psychoterapia działa?');
+const harm=article('czy-psychoterapia-moze-zaszkodzic','Czy psychoterapia może zaszkodzić?');
+const frequency=article('jak-czesto-chodzic-na-psychoterapie','Jak często chodzić na psychoterapię?');
 const relations:Record<string,Relation[]>={
+ '/blog/czy-psychoterapia-dziala/':[harm,frequency,progress],
+ '/blog/czy-psychoterapia-moze-zaszkodzic/':[works,anger,ending],
+ '/blog/jak-czesto-chodzic-na-psychoterapie/':[works,breaks,progress],
  '/blog/przerwy-w-terapii/':[feelings,ending,help('lek-przed-odrzuceniem','Lęk przed odrzuceniem')],
  '/blog/jak-zachecic-bliska-osobe-do-terapii/':[talk,form(crisisPath,'Pilna pomoc w kryzysie'),help('kryzys-w-zwiazku','Kryzys w związku')],
  [services.parents.href]:[encourage],
