@@ -26,7 +26,7 @@
   },
   "/cennik/": {
     "date": "2026-12-25",
-    "fingerprint": "v1:3bc545ba51db6284d20168cfef5c287bb9ed149bde8ee7dbf207c21461a88cfc",
+    "fingerprint": "v1:02b5b6c471075a01e7ece8c4e66140569977cba0de19dc78caf08fb7aec0a03a",
     "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/diagnoza-adhd-wroclaw/": {
@@ -35,9 +35,9 @@
     "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/diagnoza-osobowosci-wroclaw/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:0b06b9460b26946c6e2c5402cc26ed56a4b9618f44bc44ecabc581552e293f50",
-    "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
+    "date": "2026-12-25",
+    "fingerprint": "v1:11f3c03a776c306a2b33433b845680f643d2deae0bae01c49ca77029f3b911dc",
+    "evidence": "Podana typowa liczba spotkań diagnozy osobowości"
   },
   "/diagnoza-psychologiczna-wroclaw/": {
     "date": "2026-11-26",
@@ -51,7 +51,7 @@
   },
   "/gabinet-wroclaw/": {
     "date": "2026-12-25",
-    "fingerprint": "v1:eea25d28c5f2ef97d6fe31a63dd4e776b003d0c2e5f152510826d651bc208e74",
+    "fingerprint": "v1:db033160955f35e4cd845a711a3556a7da42da8ff263f8f1b33a159494fafc0e",
     "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/informacje-dla-pacjentow/": {

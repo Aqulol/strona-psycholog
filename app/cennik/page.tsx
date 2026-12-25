@@ -64,7 +64,7 @@ export default function CennikPage() {
         </div>
 
         <section className="diagnostic-note"><h2>Pozostałe diagnozy i psychoedukacja</h2>
-          <p>Pierwsza konsultacja w ramach <a href={services.general.href}>diagnozy psychologicznej</a> lub <a href={services.personality.href}>diagnozy osobowości</a>: {firstAssessmentConsult}. Dalszy zakres ustalamy indywidualnie.</p>
+          <p>Pierwsza konsultacja w ramach <a href={services.general.href}>diagnozy psychologicznej</a> lub <a href={services.personality.href}>diagnozy osobowości</a>: {firstAssessmentConsult}. Diagnoza osobowości zajmuje zwykle około 4 spotkań. Dalszy zakres ustalamy indywidualnie.</p>
           <p>{psychoeducationTerms} Nie ma odrębnej stawki.</p>
         </section>
         <Questions items={[
