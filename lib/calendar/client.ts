@@ -15,7 +15,7 @@ import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config
 import { isBookableWithLead } from './model.mjs';
 import { isOpenSlot, isWeekendSlot, SCHEDULE_VERSION, scheduleSlotInputs, WEEKEND_SCHEDULE_ID } from './schedule.mjs';
 import { reservationMessage } from './notification.mjs';
-import type { BookingService } from './services';
+import type { BookingPlace, BookingService } from './services';
 import { adminAuthFlow } from './auth.mjs';
 import { contactEndpoint } from '../contact-endpoint.mjs';
 import { validBookingContact } from '../booking-contact.mjs';
@@ -43,6 +43,8 @@ export type BookingDetails = {
   name: string;
   email: string;
   phone: string;
+  /** Tylko konsultacja; bezpłatna rozmowa jest zawsze telefoniczna. */
+  place?: BookingPlace;
 };
 
 export type CalendarBooking = BookingDetails & {
@@ -168,14 +170,15 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
   const publicRef = doc(db, 'calendarPublicSlots', slot.id);
   const bookingRef = doc(db, 'calendarBookings', slot.id);
   const clean = { name: details.name.trim(), email: details.email.trim(), phone: details.phone.trim() };
+  if (service === 'konsultacja' && !details.place) throw new Error('Proszę wybrać spotkanie w gabinecie albo online.');
   if (!validBookingContact(clean)) throw new Error('Proszę podać imię, poprawny e-mail i numer telefonu.');
   await runTransaction(db, async transaction => {
     const current = await transaction.get(publicRef);
     if (!current.exists() || current.data().status !== 'available') throw new Error('Ten termin został właśnie zajęty. Proszę wybrać inny.');
     transaction.delete(publicRef);
     transaction.set(slotRef, { id: slot.id, start: slot.start, end: slot.end, status: 'booked', bookedAt: serverTimestamp() }, { merge: true });
-    // Pole service zapisujemy tylko dla bezpłatnej rozmowy; konsultacja ma taki sam zapis jak dotąd.
-    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : {}), createdAt: serverTimestamp(), expireAt });
+    // Rozmowa ma pole service, konsultacja pole place (gabinet albo online).
+    transaction.set(bookingRef, { slotId: slot.id, ownerUid: user.uid, ...clean, ...(service === 'rozmowa' ? { service } : { place: details.place }), createdAt: serverTimestamp(), expireAt });
     transaction.set(bookerRef, { slotId: slot.id, createdAt: serverTimestamp(), expireAt });
   }).catch(error => {
     // Odrzucenie przez reguły (np. termin za mniej niż 2 h według zegara serwera) zamiast surowego błędu Firebase.
@@ -189,7 +192,7 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
     try {
       // Rezerwacja jest już zapisana; powiadomienie nie może zawiesić przycisku, więc ma limit czasu.
       const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        name: clean.name, email: clean.email, phone: clean.phone, subject: service === 'rozmowa' ? 'Bezpłatna rozmowa z kalendarza' : 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, clean, service),
+        name: clean.name, email: clean.email, phone: clean.phone, subject: service === 'rozmowa' ? 'Bezpłatna rozmowa z kalendarza' : 'Rezerwacja terminu z kalendarza', website: '', message: reservationMessage(slot, { ...clean, place: details.place }, service),
       }), signal: AbortSignal.timeout(18_000), credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store' });
       notified = response.ok;
     } catch { notified = false; }
@@ -407,7 +410,7 @@ export function watchBookings(onChange: (bookings: CalendarBooking[]) => void, o
     onChange(snapshot.docs.map(item => {
       const value = item.data();
       const createdAt = value.createdAt && typeof value.createdAt.toDate === 'function' ? value.createdAt.toDate().toISOString() : undefined;
-      return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), service: value.service === 'rozmowa' ? 'rozmowa' : 'konsultacja', createdAt };
+      return { slotId: item.id, name: String(value.name ?? ''), email: String(value.email ?? ''), phone: String(value.phone ?? ''), service: value.service === 'rozmowa' ? 'rozmowa' : 'konsultacja', place: value.place === 'gabinet' || value.place === 'online' ? value.place : undefined, createdAt };
     }));
   }, error => onError(error));
 }

@@ -89,7 +89,7 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
       const when = `${formatDay(dateKey(selectedSlot.start))}, ${timeFormatter.format(new Date(selectedSlot.start))}`;
       setMessage(isCall
         ? `Bezpłatna rozmowa zapisana: ${when}. Zadzwonię pod podany numer z numeru ${config.phone}.`
-        : result.notified ? `Termin zapisany: ${when}. Gabinet otrzymał zgłoszenie i potwierdzi szczegóły kontaktu.` : `Termin zapisany w kalendarzu: ${when}. W razie braku potwierdzenia proszę skontaktować się z gabinetem.`);
+        : `Termin zarezerwowany: ${when}, ${details.place === 'online' ? 'online' : `w gabinecie (${config.address})`}, ${serviceInfo.price}. Strona nie wysyła potwierdzenia e-mailem, więc warto zapisać datę. ${details.place === 'online' ? (result.notified ? 'Szczegóły połączenia przekażę przed spotkaniem. ' : 'W sprawie szczegółów połączenia proszę o kontakt z gabinetem. ') : ''}Zmiana terminu: ${config.phone}.`);
       setSelectedSlot(null);
     } catch (problem) {
       // Formularz zostaje z wpisanymi danymi; zamykamy go tylko, gdy termin zajęła inna osoba.
@@ -119,6 +119,6 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
     </>}
     {message && <p className="calendar-success" role="status">{message}</p>}
     {bookingError && <p className="calendar-message" role="alert">{bookingError}</p>}
-    {selectedSlot && <CalendarBookingForm key={selectedSlot.id} slot={selectedSlot} title={serviceInfo.label} sending={sending} onSubmit={submit} onCancel={() => setSelectedSlot(null)} />}
+    {selectedSlot && <CalendarBookingForm key={selectedSlot.id} slot={selectedSlot} title={serviceInfo.label} askPlace={!isCall} sending={sending} onSubmit={submit} onCancel={() => setSelectedSlot(null)} />}
   </section>;
 }

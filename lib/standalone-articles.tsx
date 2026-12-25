@@ -17,7 +17,6 @@ export type StandaloneArticle = {
   body: ReactNode;
   faq?: ArticleFaq;
   updated?: string;
-  timeTag?: boolean; // wrap the publication date in <time>
   after?: ReactNode; // rendered after the body
   related?: boolean; // render RelatedContent
 };
@@ -27,7 +26,6 @@ export const standaloneArticles = {
     title: 'Narcyzm wrażliwy (ukryty): cechy i wpływ na związek',
     headline: 'Narcyzm wrażliwy: czym jest i jak może wpływać na relacje?',
     body: narcissism,
-    timeTag: true,
     after: <p>To, co teoria opisuje jako narcyzm wrażliwy, nie jest wynikiem testu ani odrębnym rozpoznaniem. Jeśli pytanie dotyczy oceny klinicznej, osobno opisuję, jak wygląda <a data-context-link href={services.personality.href}>diagnoza osobowości</a>.</p>,
     related: true,
   },

@@ -1,7 +1,7 @@
 import AssessmentPanel from './AssessmentPanel';
 import RelatedContent from './RelatedContent';
 import VisitDetails from './VisitDetails';
-import { config } from '../lib/config';
+import { config, consultationRate } from '../lib/config';
 import { personId, webPage } from '../lib/entities';
 import { editorial, type EditorialKey } from '../lib/service-editorial';
 import { adhdAssessment, adhdPriceSplit, assessmentKeys, categoryNames, services } from '../lib/services';
@@ -27,7 +27,7 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
     <h1>{h1}</h1><p className="hero-copy">{intro}</p>
     <p className="offer-meta">{category === 'diagnosis' ? 'Gabinet prowadzi: ' : 'Opracowanie: '}<a href={paths.about}>{config.name}</a>, psycholog</p></div>
     {id === 'individual' && <VisitDetails therapy/>}
-    {status === 'guide' && <div className="diagnostic-note"><p>Materiał informacyjny. Nie jest to osobna pozycja do rezerwacji. Na <a data-context-link href={services.consult.href}>standardowej konsultacji psychologicznej</a> można omówić swoją sytuację i możliwy dalszy krok.</p></div>}
+    {status === 'guide' && <div className="diagnostic-note"><p>{id === 'parents' ? 'Rodzic może przyjść sam, bez nastolatka. ' : ''}W kalendarzu wybiera się zwykłą <a data-context-link href={services.consult.href}>konsultację psychologiczną</a>: {consultationRate.duration.replace('min','minut')}, {consultationRate.price} zł. Nie ma osobnej pozycji na ten temat.</p></div>}
     <AssessmentPanel id={id}/>
     {sections.map(([title,content],index) => <section key={title} id={category==='diagnosis'?`etap-${index+1}`:undefined}><h2>{title}</h2>{content}</section>)}
     {(id === 'general' || id === 'personality') && <section><h2>Jak się przygotować do diagnozy?</h2>
@@ -39,11 +39,11 @@ export default function EditorialServicePage({id}:{id:EditorialKey}) {
       {assessmentKeys.filter(key=>key!==id).map(key=><li key={key}><a href={services[key].href}>{services[key].name}</a></li>)}
       <li><a href={services.diagnostic.href}>Czym jest konsultacja diagnostyczna?</a></li>
     </ul></section>}
-    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <section><h2>Jak zacząć diagnozę ADHD?</h2><p>Proszę wybrać termin pierwszej konsultacji w <a href={calendarPath}>kalendarzu rezerwacji</a> i przed wizytą potwierdzić, że ma ona rozpocząć diagnostykę ADHD. Jeśli nie ma pewności, czy diagnoza ADHD jest właściwym krokiem, można o tym porozmawiać na <a href={services.diagnostic.href}>konsultacji diagnostycznej</a> albo <a href={paths.contact}>zadzwonić lub napisać</a>.</p></section> : id !== 'individual' &&
+    {category === 'education' ? <section><h2>Jak korzystam z psychoedukacji?</h2><p>Zakres omawiamy podczas <a href={services.consult.href}>konsultacji psychologicznej</a> lub <a href={services.individual.href}>psychoterapii</a>. Psychoedukacja nie ma osobnej ceny ani rezerwacji.</p></section> : id === 'adhd' ? <section><h2>Jak zacząć diagnozę ADHD?</h2><p>Proszę wybrać termin pierwszej konsultacji w <a href={calendarPath}>kalendarzu rezerwacji</a> i przed wizytą potwierdzić <a href={paths.contact}>telefonicznie lub mailowo</a>, że ma ona rozpocząć diagnozę ADHD. Jeśli nie ma pewności, czy diagnoza ADHD jest właściwym krokiem, można o tym porozmawiać na <a href={services.diagnostic.href}>konsultacji diagnostycznej</a> albo <a href={paths.contact}>zadzwonić lub napisać</a>.</p></section> : id !== 'individual' &&
     <section><h2>{category === 'diagnosis' ? 'Kontakt i konsultacja' : 'Informacje praktyczne'}</h2>
       {audience && <p>{audience}.</p>}
       {rate && <p>Stawka: {rate.price} zł / {rate.duration}. Więcej w <a href="/cennik/">cenniku</a>.</p>}
-      <p>{bookingUrl ? <a className="booking" href={bookingUrl}>Umów konsultację</a> : category === 'diagnosis' ? <><a className="booking" href={calendarPath}>Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={paths.contact}>Skontaktuj się z gabinetem</a>}</p>
+      <p>{bookingUrl ? <a className="booking" href={bookingUrl}>Umów konsultację</a> : category === 'diagnosis' ? <><a className="booking" href={calendarPath}>Umów standardową konsultację</a>{' · '}<a href={paths.contact}>Kontakt w sprawie diagnozy</a></> : <a className="booking" href={calendarPath}>Umów konsultację</a>}</p>
     </section>}
   </main>;
 }

@@ -10,6 +10,7 @@ export default function Page() {
     <main id="tresc" className="container section max-w-3xl">
       <Crumbs path="/polityka-prywatnosci/" title="Polityka prywatności"/>
       <h1 className="mt-8 text-6xl text-accent">Polityka prywatności</h1>
+      <p className="mt-3 leading-8">Ostatnia zmiana: <time dateTime="2026-12-25">25 grudnia 2026</time></p>
 
       <h2 className="mt-8 text-3xl">Administrator</h2>
       <p className="mt-3 leading-8">
@@ -29,7 +30,7 @@ export default function Page() {
         <li className="leading-8">telefon: {config.phone}</li>
       </ul>
       <p className="mt-3 leading-8">
-        To ten sam adres, na który można zgłaszać się w sprawach umówienia wizyty. Jeśli wiadomość dotyczy danych
+        Na ten sam adres e-mail można pisać w sprawie umówienia wizyty. Jeśli wiadomość dotyczy danych
         osobowych, proszę wpisać w temacie „RODO”.
       </p>
 
@@ -110,9 +111,9 @@ export default function Page() {
       <h2 className="mt-8 text-3xl">Formularz kontaktowy</h2>
       <p className="mt-3 leading-8">Dane formularza kontaktowego (imię, e-mail, opcjonalny telefon i temat oraz treść) i formularza rozmowy organizacyjnej (telefon i dogodna pora) są przekazywane przez Cloudflare Workers do Resend i dalej do skrzynki gabinetu. Cloudflare przetwarza też dane połączenia, w tym adres IP na potrzeby ochrony przed spamem. Dostawcy mogą przetwarzać dane poza EOG; do transferów stosuje się odpowiednie zabezpieczenia, w tym standardowe klauzule umowne, gdy są wymagane. Witryna nie zapisuje nowych zgłoszeń w Firestore ani nie przekazuje treści do analityki.</p>
       <h2 id="rezerwacja" className="mt-8 text-3xl">Rezerwacja w kalendarzu</h2>
-      <p className="mt-3 leading-8">Przy rezerwacji terminu przez kalendarz przetwarzamy imię, adres e-mail, numer telefonu, wybrany termin i rodzaj spotkania. Dane rezerwacji są przechowywane w Firebase/Firestore i są dostępne wyłącznie administratorowi gabinetu; służą do obsługi i potwierdzenia wizyty oraz są przekazywane przez Cloudflare i Resend w celu wysłania powiadomienia na skrzynkę gabinetu. Formularz rezerwacji nie służy do opisywania trudności ani przekazywania danych medycznych.</p>
+      <p className="mt-3 leading-8">Przy rezerwacji terminu przez kalendarz przetwarzamy imię, adres e-mail, numer telefonu, wybrany termin, rodzaj spotkania i jego miejsce (gabinet lub online). Dane rezerwacji są przechowywane w Firebase/Firestore i są dostępne wyłącznie administratorowi gabinetu; służą do obsługi i potwierdzenia wizyty oraz są przekazywane przez Cloudflare i Resend w celu wysłania powiadomienia na skrzynkę gabinetu. Formularz rezerwacji nie służy do opisywania trudności ani przekazywania danych medycznych.</p>
       <p className="mt-3 leading-8">Podstawą jest art. 6 ust. 1 lit. b RODO (umówienie wizyty na prośbę osoby). Ponieważ sam fakt umówienia wizyty u psychologa może ujawniać informacje o zdrowiu, stosujemy także art. 9 ust. 2 lit. h RODO. Dane rezerwacji w kalendarzu (bazie Firestore) przechowujemy przez około 12 miesięcy od terminu spotkania. Po tym czasie są usuwane z bazy podczas regularnego przeglądu kalendarza przez administratora. Powiadomienie e-mail o rezerwacji w skrzynce gabinetu podlega zasadom dla wiadomości organizacyjnych (nie dłużej niż 12 miesięcy od ostatniego kontaktu); dostawca wysyłki przechowuje techniczną kopię przez krótki czas zgodnie ze swoimi zasadami. Jeśli dojdzie do współpracy terapeutycznej, dalsze dane podlegają odrębnej klauzuli informacyjnej.</p>
-      <p className="mt-3 leading-8">Do zapisania rezerwacji przeglądarka tworzy w Firebase Authentication (Google) tymczasowe, anonimowe konto bez imienia, e-maila ani hasła. Przeglądarka nie zapamiętuje tego konta po zamknięciu lub odświeżeniu strony. W Firebase Authentication pozostaje rekord konta (losowy identyfikator, data utworzenia i ostatniego użycia), bez danych kontaktowych; Google otrzymuje przy tym dane połączenia, np. adres IP. Z jednej wizyty na stronie można zarezerwować jeden termin. Aby chronić kalendarz przed automatycznymi rezerwacjami (botami), wyłącznie na stronach z kalendarzem korzystamy z Google reCAPTCHA (Firebase App Check), który przetwarza dane techniczne przeglądarki i urządzenia, np. adres IP.</p>
+      <p className="mt-3 leading-8">Do zapisania rezerwacji przeglądarka tworzy w Firebase Authentication (Google) tymczasowe, anonimowe konto bez imienia, e-maila ani hasła. Przeglądarka nie zapamiętuje tego konta po zamknięciu lub odświeżeniu strony. W Firebase Authentication pozostaje rekord konta (losowy identyfikator, data utworzenia i ostatniego użycia), bez danych kontaktowych; Google otrzymuje przy tym dane połączenia, np. adres IP. Z jednej wizyty na stronie można zarezerwować jeden termin.{process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY && ' Aby chronić kalendarz przed automatycznymi rezerwacjami (botami), wyłącznie na stronach z kalendarzem korzystamy z Google reCAPTCHA (Firebase App Check), który przetwarza dane techniczne przeglądarki i urządzenia, np. adres IP.'}</p>
       <h2 className="mt-8 text-3xl">Okres przechowywania danych</h2>
       <ul className="mt-3 space-y-2">
         <li className="leading-8">
@@ -128,7 +129,7 @@ export default function Page() {
       </ul>
 
       <h2 className="mt-8 text-3xl">Prawa osób</h2>
-      <p className="mt-3 leading-8">W związku z przetwarzaniem danych przysługują Pani/Panu następujące prawa:</p>
+      <p className="mt-3 leading-8">W związku z przetwarzaniem danych przysługują Panu/Pani następujące prawa:</p>
       <ul className="mt-3 space-y-2">
         <li className="leading-8">prawo dostępu do danych,</li>
         <li className="leading-8">prawo do sprostowania danych,</li>
@@ -151,7 +152,7 @@ export default function Page() {
 
       <h2 className="mt-8 text-3xl">Skarga do UODO</h2>
       <p className="mt-3 leading-8">
-        Jeśli uważa Pani/Pan, że przetwarzanie danych narusza przepisy RODO, przysługuje prawo wniesienia skargi do
+        Jeśli uważa Pan/Pani, że przetwarzanie danych narusza przepisy RODO, przysługuje prawo wniesienia skargi do
         Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa,{' '}
         <a className="text-accent underline" href="https://uodo.gov.pl" rel="noopener noreferrer">
           https://uodo.gov.pl
@@ -161,7 +162,7 @@ export default function Page() {
 
       <h2 id="cookies" className="mt-8 text-3xl">Cookies</h2>
       <p className="mt-3 leading-8">{gaEnabled ? 'Strona nie uruchamia narzędzi marketingowych ani reklamowych. Statystyki odwiedzin (Google Analytics) działają tylko po wyrażeniu zgody.' : conversionEndpoint(process.env.NEXT_PUBLIC_CONVERSION_ENDPOINT) ? 'Strona nie uruchamia narzędzi marketingowych. Pomiar skuteczności jest domyślnie wyłączony.' : 'Strona nie uruchamia analityki ani narzędzi marketingowych.'}</p>
-      <p className="mt-3 leading-8">Na stronie „O mnie” logo profilu Zaufany Psycholog wczytuje się z serwera zaufany-psycholog.pl, więc dostawca otrzymuje dane połączenia, np. adres IP i informacje o przeglądarce. Pozostałe profile zawodowe są zwykłymi linkami: po kliknięciu użytkownik przechodzi do serwisu dostawcy bez nagłówka Referer. Dalsze przetwarzanie podlega zasadom tego serwisu, np. <a href="https://twojpsycholog.pl/polityka-prywatnosci/" rel="noreferrer">polityce prywatności TwojPsycholog</a> lub <a href="https://booksy.com/pl-pl/p/privacy" rel="noreferrer">polityce prywatności Booksy</a> w przypadku otwarcia profilu zawodowego.</p>
+      <p className="mt-3 leading-8">Profile zawodowe są zwykłymi linkami: po kliknięciu użytkownik przechodzi do serwisu dostawcy bez nagłówka Referer. Dalsze przetwarzanie podlega zasadom tego serwisu, np. <a href="https://twojpsycholog.pl/polityka-prywatnosci/" rel="noreferrer">polityce prywatności TwojPsycholog</a> lub <a href="https://booksy.com/pl-pl/p/privacy" rel="noreferrer">polityce prywatności Booksy</a> w przypadku otwarcia profilu zawodowego.</p>
       <p className="mt-3 leading-8">Mapa Google ładuje się dopiero po wybraniu opcji jej wyświetlenia. Przy wczytaniu mapy dostawca otrzymuje dane połączenia i może używać własnych plików cookies. Ustawienia cookies można zmienić w przeglądarce.</p>
 
       {gaEnabled && <>

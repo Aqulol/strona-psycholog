@@ -14,7 +14,7 @@ export default function Page() {
     <Json data={webPage(paths.signs, page.h1, page.description)}/>
     <div className="help-width help-crumbs"><Crumbs path={paths.signs} title={page.h1}/></div>
     <div className="help-hero">
-      <h1>W czym mogę pomóc?</h1>
+      <h1>W czym pomagam?</h1>
       <p>Pomagam dorosłym i młodzieży od 15. roku życia. Na konsultację można się zgłosić także bez diagnozy.</p>
     </div>
     <HelpTopicIndex scope={<div className="help-scope-copy">{page.sections[1].slice(1).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>}/>

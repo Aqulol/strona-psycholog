@@ -78,8 +78,9 @@ export default function CennikPage() {
 
         <h2 className="mt-12 text-4xl text-accent">Jak umówić wizytę?</h2>
         <p className="mt-4 leading-8 text-ink/80">
-          Termin konsultacji albo bezpłatnej 15-minutowej rozmowy telefonicznej można wybrać w kalendarzu, bez zakładania konta. W sprawie
-          diagnozy lub gdy żaden termin nie pasuje, zapraszam do <a className="text-accent underline" href="/kontakt/">kontaktu telefonicznego lub mailowego</a>.
+          Termin konsultacji albo bezpłatnej 15-minutowej rozmowy telefonicznej można wybrać w kalendarzu, bez zakładania konta. Od konsultacji
+          zaczyna się też każda diagnoza. Jeśli ma to być diagnoza ADHD, proszę wybrać spotkanie w gabinecie i przed wizytą potwierdzić to
+          telefonicznie lub mailowo. Gdy żaden termin nie pasuje, zapraszam do <a className="text-accent underline" href="/kontakt/">kontaktu telefonicznego lub mailowego</a>.
         </p>
         <p className="mt-6"><Booking/></p>
 

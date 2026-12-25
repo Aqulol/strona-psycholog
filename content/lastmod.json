@@ -1,8 +1,8 @@
 {
   "/": {
     "date": "2026-12-24",
-    "fingerprint": "v1:40c9bcf13d511ab17da6d6b1d72783ee8c30a3721f855ca7fb38fca9a2e5d619",
-    "evidence": "Strona główna: opis z ceną, prywatny gabinet, link do cennika"
+    "fingerprint": "v1:ac6ef2e00ca336a04d0902c8f6ed1cad580c312ec2d72ec820660231f914aa75",
+    "evidence": "Strona główna: opis z ceną, prywatny gabinet, link do cennika Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/baza-wiedzy/": {
     "date": "2026-11-26",
@@ -16,8 +16,8 @@
   },
   "/blog/jak-wybrac-psychoterapeute/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:95eb903e471158e7af40e6e3cb1c4d5c242196fe0363d11e0ac09435a0f99fc2",
-    "evidence": "Poradniki: odpowiedź na początku, role zawodów i leki, źródła"
+    "fingerprint": "v1:4eac912dd02408cff9f71a3912be7ceccf2a49fdf97ddb0cde8721353c896014",
+    "evidence": "Poradniki: odpowiedź na początku, role zawodów i leki, źródła Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/blog/psychoterapia-psychodynamiczna-pierwsze-spotkanie/": {
     "date": "2026-12-23",
@@ -25,14 +25,14 @@
     "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20)"
   },
   "/cennik/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:44d86a1eac3a6ec3638ce2492378e7f38daa9ecdc4baef3419fd446f0f961aee",
-    "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20)"
+    "date": "2026-12-25",
+    "fingerprint": "v1:3bc545ba51db6284d20168cfef5c287bb9ed149bde8ee7dbf207c21461a88cfc",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/diagnoza-adhd-wroclaw/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:9ece27abb2c46f109f342dc80f036df632001f9b6e9ed5bdfbd61c6fb7f5a850",
-    "evidence": "Omówienie wyników diagnozy ADHD w cenie; nowe odpowiedzi na pytania pacjentów"
+    "date": "2026-12-25",
+    "fingerprint": "v1:274e5d1afb01496b11afd16686298f70dbb2ed8dcbb25283fe81ee2fa762d5f6",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/diagnoza-osobowosci-wroclaw/": {
     "date": "2026-12-23",
@@ -50,9 +50,9 @@
     "evidence": "Dodano bezplatna rozmowe organizacyjna i zasady umawiania przez SMS lub e-mail"
   },
   "/gabinet-wroclaw/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:51b278444638b26e550efff5278d604d3322a3cce71d756d5ef00fd59fe4ad23",
-    "evidence": "Godziny przyjęć w tygodniu 16:00–20:00, zgodnie z kalendarzem"
+    "date": "2026-12-25",
+    "fingerprint": "v1:eea25d28c5f2ef97d6fe31a63dd4e776b003d0c2e5f152510826d651bc208e74",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/informacje-dla-pacjentow/": {
     "date": "2026-11-26",
@@ -71,13 +71,33 @@
   },
   "/kiedy-zglosic-sie-na-terapie/": {
     "date": "2026-11-29",
-    "fingerprint": "v1:772f35cffcf58b7222142583b0da5c88effcd944ccbc9307d6d468aeffc2965f",
-    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji"
+    "fingerprint": "v1:089e78673621162f608fbf201ba6f8d3bc9c1fa1b63b6a40f3f6b449f3c2c066",
+    "evidence": "Uproszczono opis wskazan i pierwszej konsultacji Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/konsultacja-diagnostyczna-wroclaw/": {
     "date": "2026-11-26",
     "fingerprint": "v1:4b928b79b3d5371f53ea5568dcdc437f3578833ee813849e8fbb8faf2cfd2c17",
     "evidence": "Uzupełniono informacje praktyczne, profile zawodowe lub linki i katalog artykułów; nie jest to zmiana dat publikacji artykułów."
+  },
+  "/konsultacja-dotyczaca-wyboru-psychoterapii/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:296c8a173a019a08a2fc774b9fcfaa64c98b2e54b58990c0c9f403effc02fc60",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/konsultacja-psychologiczna-dla-rodzicow/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:af0d42255e0da12af767bc7e42b044ccca678d15dc4d6f670da162cb60c7eeba",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/konsultacja-psychologiczna-problemy-w-relacjach/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:25054b16a01b8bceb6dfeacf04a97a2d29c6198d4f0bc7c522923da01391e5a9",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/konsultacje-psychologiczne-online/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:7a662614e4bbf8d6745426722976e380fda1c5abc495d8e06e60cee0003e18f8",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/konsultacje-psychologiczne-wroclaw/": {
     "date": "2026-12-24",
@@ -91,18 +111,28 @@
   },
   "/o-mnie/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:a18cceff15ae7e5acdacdfe1172f7db32129d591f0c9f010e00a6bfaf45b999a",
-    "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20)"
+    "fingerprint": "v1:1500338fa8643a24a756f15d9ba6f28ee6ac08d7f6c563a629cf3e696699da09",
+    "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20) Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/oferta/": {
     "date": "2026-11-26",
-    "fingerprint": "v1:5f2a7aa80d4aada95333eb603482f4afb2c48b501e540ce5889590bf567c6c4d",
-    "evidence": "Doprecyzowano zakres standardowej konsultacji po przeniesieniu treści z homepage"
+    "fingerprint": "v1:71053e8bb759daadac99bfdd768d8a79f34504460356c0013c28e2766adc8d46",
+    "evidence": "Doprecyzowano zakres standardowej konsultacji po przeniesieniu treści z homepage Później tylko drobna zmiana etykiet lub odnośników."
+  },
+  "/polityka-dostepu-ai/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:dedd55a8c10f74dc84ae5b4b8fc6634b8b6fdb609a80ce94f9d536535af25c53",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/polityka-prywatnosci/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:aa9d1c145f5aed50fe688d08bf096faad708b9676cdd47d6ff4f9e0506f157c3",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "date": "2026-12-25",
+    "fingerprint": "v1:05f5ed430f5b4bf4bf7beaffd3c9a0546092d9ee65eeb7a0c893f08a9e4f2dfa",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/pomoc-w-kryzysie/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:f0a7dea7e3e95f3cf220ea9b40d483f3e495107cd4e043d1d6fa7e19b2a824a0",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/poradnictwo-psychologiczne-wroclaw/": {
     "date": "2026-11-26",
@@ -116,18 +146,18 @@
   },
   "/psychoedukacja/": {
     "date": "2026-11-26",
-    "fingerprint": "v1:4851159f60a92d430a652a8a2000cba3f839ce1325d25a6b80102ca4f094b2e7",
-    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela"
+    "fingerprint": "v1:8b43944a5d9714f4d458a87a11691173efafaf72bcad1cd2ababfd00bb2605a5",
+    "evidence": "Aktualizacja oferty, diagnostyki, rezerwacji lub profili po konsultacjach właściciela Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/psycholog-wroclaw/": {
     "date": "2026-11-29",
-    "fingerprint": "v1:05efd31e10ecb1603eeee26893d08c6b2b00ede66d356e4fbfdc21b01c6b4ee7",
-    "evidence": "Doprecyzowano nagłówek i tytuł oferty psychologicznej"
+    "fingerprint": "v1:6defd2c051f9ecdc11d2dffa4c55591768a114469e29630f770c1d1599c6d09c",
+    "evidence": "Doprecyzowano nagłówek i tytuł oferty psychologicznej Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/psychoterapeuta-wroclaw/": {
     "date": "2026-12-23",
-    "fingerprint": "v1:324452d0d0699ce876d19cb53fafe65770ef642c19dc7109dc9a5952aa4bd962",
-    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
+    "fingerprint": "v1:6f730ad33eddca74dbe1001d0bc3ad4198ade525df0ef87eb0387e4245a593c5",
+    "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami Później tylko drobna zmiana etykiet lub odnośników."
   },
   "/psychoterapia-dorosli/": {
     "date": "2026-12-23",
@@ -140,9 +170,9 @@
     "evidence": "Rozdzielone zadania stron psychoterapii; odpowiedzi o koszcie, skuteczności i formie online ze źródłami"
   },
   "/psychoterapia-mlodziezy-od-15-roku-zycia/": {
-    "date": "2026-12-23",
-    "fingerprint": "v1:b8e7491c25e59b997ad5aaaaedb0f18d8f0c5715857f0692d860d2536903ecba",
-    "evidence": "Młodzież: kiedy się zgłosić, zgoda i udział rodzica, poufność, koszt"
+    "date": "2026-12-25",
+    "fingerprint": "v1:6fe2551cb11899a77284cd17545cd91efd19137b47c12c8eaa663ff702b1dcf0",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/psychoterapia-online/": {
     "date": "2026-12-23",
@@ -189,10 +219,25 @@
     "fingerprint": "v1:f82a923688168990fdc632d14f6510f79888b16a7998d5bab212e64aed4507e8",
     "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20)"
   },
+  "/w-czym-pomagam/asertywnosc-i-granice/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:bfdd8594db3aa6b8419666e14d93e5f969beb8729d028f4035c884dd1279be5f",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
   "/w-czym-pomagam/borderline/": {
     "date": "2026-12-23",
     "fingerprint": "v1:508b95fe214a6f9d9000bb9f1e6ab96af83bff5597a11fa006a38816dd22021e",
     "evidence": "Odpowiedzi na pytania o rodzaj, czas i koszt terapii lub diagnozy, źródła badań, rozdzielenie tematów stron"
+  },
+  "/w-czym-pomagam/brak-satysfakcji-z-zycia/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:1971b3419575b249c8e2d5762a23f344d3d8b387c31f5f3d9b261c78fc5702bc",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/budowanie-bliskich-relacji/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:c4709bd3788b60d0b25a6ecfc8346df9201c309f49d802a5cae6bb0c7c1590b6",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/w-czym-pomagam/dda/": {
     "date": "2026-12-24",
@@ -203,6 +248,246 @@
     "date": "2026-12-24",
     "fingerprint": "v1:c58aab2616affa0d76e91cad1ffdefc5fccd15cf14250fb782ba3816e51e117c",
     "evidence": "Odpowiedzi na pytania o metodę, leki, zwolnienie, NFZ, czas i koszt pomocy; tytuły i źródła"
+  },
+  "/w-czym-pomagam/dorastanie-i-tozsamosc/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:49ac4ddd5af54afbd602cb53dab9e6ba7c7e9b374cc646b9e1b25e9fd9bf4dfe",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/doswiadczenie-przemocy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:801e12fa9d54a293bbf8ea3559b36b4b5a21bf86e32b4cb5b7e9cc5f6d373fca",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/doswiadczenie-zdrady/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:aa27e7b9e282aff8b78730045603f0cbdd27e2f4ba1fb5eaebdd6c8aff664a32",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/impulsywnosc/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:de6f38bd35cc9615ed0b5cf41fa4a82d83080efb5bc4a7921c9675e8e322ee1c",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/intensywne-emocje/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:6050bbd2e831e98b15af7a86dee46764ae028a5ebcd6e110d1a7e5eaf5f39fff",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/kryzys-w-zwiazku/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:36b0348556011d59e760ba1338e01428f749a785ff55ebcfdb6793d3e1ecda8f",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/kryzys-zyciowy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:bcae13235b475f0338680ba90cf4799805a9c3b855a7b55637b2807e616b3ef9",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/lek-przed-bliskoscia/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:136e535b7cbcc0e47903f4d401fb67d1c00fa0027b1c8d341490b67e33c4d475",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/lek-przed-odrzuceniem/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:8fc4b0ce56cdeecdebd86a5714effd63e18764cbc02b9485f7c04dd714cded34",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/lek-spoleczny/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:6040b898509a0c58abcf6d046acb640ab519d91833df15571997516de5e1346d",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/nadmierne-analizowanie/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:2ae6b1066bd53c6ac51ca36775b0ab2ce9f87307a51b746293f8e25706a91fc1",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/nadmierny-samokrytycyzm/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:352b9f537170fc726304a44a426b94ba6b4e7ea4f9ac01179bab57968285c96e",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/nadwrazliwosc-na-krytyke/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:7ded2ef731ef7a188a93c2a72c1c979bf07fad1831602f7f677b181d8147600d",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/narcyzm/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:83c382bf61d7a673952637dfb59e6276beb78daa6278b08d5a9981a48fba6ef9",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/natlok-mysli/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:b7020f92696c7c4d3774fee406d599107ff1dd751abaac9a74ffd24f15d7e052",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/nawiazywanie-kontaktow-spolecznych/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:cab1f86b1875996c9b3730e0b9652a04cb36b1c77da9adba3ff98be3d02552d3",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/niestabilna-samoocena/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:82c2a4008d14b3b987a869e4b4f8fb5b6b2654b11431b407a25c6ece5ce8b950",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/niska-samoocena/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:a82f37203c8ab0924bccbedf8eec776729499afe1be81f7a081ccb386b8c1eeb",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/odpoczynek-i-przeciazenie/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:43fbd965a58b7c58faa2d62f85ac18eb40076845cdff9f2c72862eaa07569254",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/poczucie-niewystarczalnosci/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:e0c301e9f6cbe700f4b0e85454c98b3b268496cc06c8777cb238c62b9a1bba38",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/poczucie-pustki/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:bb9255fbcac9b587e70deb3ce836ee27f3088d384c46f5f4071f09cc8f34acc8",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/podobni-partnerzy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:b353446272d350dd664916c8234138bfb54ec71599aea908a6e92091ae4f5f3a",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/potrzeba-akceptacji/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:facc410a48ba05a2d99691703cf122331d046c3aa87fe3cb183270d0505d59fa",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/powracajace-wspomnienia/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:324be39b0c93f1440a8e1760e41a32f3524fe470ac39c85de1a28504853eac02",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/powtarzajace-sie-trudnosci-w-relacjach/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:edcd011b5e78151d8d25385a441de4d6ce2b43ab1bd3321ea36c0efac9938b77",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/problemy-w-relacjach/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:f814bcd43cffc65fbe8d1fec6e54ed805f88b42c1d5350dfd93cd579437ad9ea",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/radzenie-sobie-ze-zloscia/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:44c3125105c66cbc82e40d71a9c0793f0920b01514ecd76707541a1636ca3bd8",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/relacje-rodzinne-mlodziezy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:d9c7cec1e516789df9719d74a63d969662f5248c843069910a8734ca2a6a1224",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/relacje-z-rowiesnikami/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:65086b1230535691389d0d54feeec16d9ef0046242cb2a9d0a3996a09747b8d0",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/rozpoznawanie-emocji/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:376c6a5696db39d8b3c0aaa8cd0c02dd53d98cfe07cedae56adf2b17388dde0d",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/rozstanie-i-rozwod/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:76cedc943478ec4b3932064f2a1d2ce20f25c83c6090dea8a584d6b2203b684c",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/samoocena-mlodziezy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:4c0f781b68ebe128169cdd669920b90b8981f83d5b5230b8c8b67f23094f5f7b",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/samotnosc-w-zwiazku/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:af878d6eb3ffa16a8dfcf7a4256a6751b92da6eefd995ba36517ef1ed431fc4d",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/samotnosc/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:d5e41287fb9c18bfb0df12a008c599ab90da2cbd492a1b68da1750bfa1a3f42c",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/stabilny-obraz-siebie/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:59e1a4f8c554303043ed72e669d7a7510765ae0362204f541a7d60ba3ca2e228",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/stres-szkolny/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:9973e0dd0374567ecb99173265d797ac6346a68e2711864b9ec1679e164dd2b6",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/stres/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:6a782b37074011688ad3165d280fa27b7fa25007289c253f47aaf08bb9c03316",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudne-doswiadczenia-z-dziecinstwa/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:eb9e571266e00febdb317e3d4fcce080797f0491d410c63d5a649d9f0866a477",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-emocjonalne-mlodziezy/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:907c6990fe1505be1053105f24c653050523cca1e5dfdb67c19426d8f7f0cda9",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-emocjonalne/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:7b636b21ed2410a6808588e1b2c7d590e9749a45b833fbb1d9cc3a7874bd32de",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-komunikacyjne/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:57dcf447b372576e139de8727349f8c83e53579b88c2a179e92350966a1e2381",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-w-okresleniu-tozsamosci/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:32dc338cf61ed3faf9c3c0683f968ae468ebb1f73e10b99fe5ff8a7aacbbe277",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-z-zaufaniem/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:67678f756dc7a022bd1aa119ef3cb3e4a15ece2f28fd879962baef287b0e1ad8",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-ze-snem/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:fd4d4a5aaf547ba8c83237e8b8269979dda26c4143a1c4b39e28f742a886012f",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/trudnosci-zwiazane-z-choroba/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:43d48b0f3d71926d17e74f529b8149d4d499110e274105b306d9ffa4b7cab605",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/utrata-pracy-i-zmiany-zawodowe/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:e17cbefd565b1647cec6d9b20ca4d0b9dc9a72e0228b2ee7b0a2fe54b94e503e",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/wazne-zmiany-zyciowe/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:0cdcaddbc6f41b20457ca0787d89d3125ee582061f359ab0b35a52ae13f3c96f",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/wczesniejsze-doswiadczenia-a-relacje/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:355ebfa35aa48716cabcf9e08ac5174279e58568666e512726e11a234842ad9c",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   },
   "/w-czym-pomagam/wypalenie-zawodowe/": {
     "date": "2026-12-24",
@@ -219,9 +504,29 @@
     "fingerprint": "v1:43565e6879b2c5ad7e545b2f30fe9a8f46121d243bc460d3ba531e6ab43e5c6a",
     "evidence": "Nowe odpowiedzi i treść z 23.12.2026; odcisk odświeżony po zmianie wspólnych danych gabinetu (godziny 16–20)"
   },
+  "/w-czym-pomagam/zaburzenia-psychosomatyczne/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:2e56daccbaae37af9ee15d24d8330ad8f11e6c8587f94f0db1af1d3f553f69d8",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/zaleznosc-emocjonalna/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:1e05b267e516f332e1e57fda0b52c91fb2df1562325dfff121755bf0ee99911f",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/w-czym-pomagam/zaloba/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:5f0cf6cb1109dbc5d1b7a6db10833c12fab8b512f3c3875bc331895b7babf063",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
   "/w-czym-pomagam/zrozumienie-siebie/": {
-    "date": "2026-11-26",
-    "fingerprint": "v1:4049dc52d718ca14a29ec4e56940be165139278a80aa9a67c77df5094b1ef0f1",
-    "evidence": "Uzupełnienie samopoznania w istniejącym katalogu, bez nowej usługi; zweryfikowane względem 35ce157."
+    "date": "2026-12-25",
+    "fingerprint": "v1:8db2bbadc572e645d9ee5ac2575153f06393754d795aa3b9fcab7c8de55eec1b",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
+  },
+  "/wsparcie-psychologiczne-w-kryzysie/": {
+    "date": "2026-12-25",
+    "fingerprint": "v1:ee18c4d9bed81e35d5939a07c222288c47fd970e052490bcb25f7e6e34c98d61",
+    "evidence": "Audyt 25.12.2026: prostszy język, uzupełnione informacje praktyczne i numery pomocy"
   }
 }

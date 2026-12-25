@@ -1,6 +1,6 @@
-import {config} from '../lib/config';
-import {calendarPath} from '../lib/site';
-import {services, type ServiceKey, type AssessmentDetails} from '../lib/services';
+import {config, consultationRate} from '../lib/config';
+import {calendarPath, paths} from '../lib/site';
+import {adhdAssessment, services, type ServiceKey, type AssessmentDetails} from '../lib/services';
 
 const labels = {
   scope:'Zakres', method:'Sposób pracy', audience:'Dla kogo', setting:'Forma',
@@ -21,6 +21,6 @@ export default function AssessmentPanel({id}:{id:ServiceKey}) {
         {consultation.rate && <div><dt>Czas i koszt konsultacji</dt><dd>{consultation.rate.duration} · {consultation.rate.price} zł</dd></div>}
       </>}
     </dl>
-    {id === 'adhd' && <><p>Pierwszym krokiem jest standardowa konsultacja z kalendarza (lub z <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>). Przed wizytą warto potwierdzić z gabinetem, że ma się rozpocząć diagnostyka ADHD. W procesie ADHD pierwsze spotkanie nie jest dodatkowo płatne.</p><a className="booking" href={calendarPath}>Sprawdź terminy pierwszej konsultacji</a></>}
+    {id === 'adhd' && <><p>Pierwszym krokiem jest konsultacja w gabinecie, wybrana w kalendarzu (lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>). Przed wizytą proszę potwierdzić <a href={paths.contact}>telefonicznie lub mailowo</a>, że ma ona rozpocząć diagnozę ADHD. Kalendarz pokazuje cenę zwykłej konsultacji ({consultationRate.price} zł). Przy diagnozie ADHD pierwsze spotkanie wchodzi w cenę {adhdAssessment.price} zł i nie płaci się za nie osobno.</p><a className="booking" href={calendarPath}>Sprawdź terminy pierwszej konsultacji</a></>}
   </section>;
 }

@@ -73,7 +73,7 @@ const sectionExtras: Partial<Record<Kind, Record<string, ReactNode>>> = {
       <p>Adres: {config.address}. Gabinet znajduje się w oficynie <a href="https://centrumrownowagi.com" rel="noreferrer">Centrum Równowagi</a>.</p>
       <p>Godziny przyjęć: {config.openingHoursText}.</p>
       <p><a className="map-route-link" href={config.mapsLink} rel="noreferrer"><Icon name="pin" size={18}/>Wyznacz trasę w Mapach Google</a></p>
-      <p>Jeśli potrzebuje Pan/Pani informacji o wejściu lub dostępności architektonicznej, proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p>
+      <p>Gabinet nie jest dostosowany do potrzeb osób poruszających się na wózku. Konsultacje i psychoterapia mogą wtedy odbywać się online. W sprawie szczegółów wejścia proszę <a data-context-link href={paths.contact}>skontaktować się przed wizytą</a>.</p>
       <p>Po otwarciu mapy jej dostawca otrzyma informacje o połączeniu.</p>
       <ExternalFrame src={config.mapsUrl} title={`Mapa: gabinet przy ul. ${config.streetAddress}`} label="Pokaż mapę Google"/>
     </>,
@@ -153,7 +153,7 @@ export default function ServicePage({kind}:{kind:Kind}){
      ['Jaki psycholog dla 17-latki lub 17-latka?', 'Taki, który pracuje z osobami w tym wieku i jasno mówi, jaki będzie udział rodziców i co pozostaje poufne. Warto o to zapytać przed pierwszą wizytą. Przyjmuję młodzież od 15. roku życia. O lekach decyduje psychiatra.'],
      ['Co zrobić, jeśli nastolatek nie chce przyjść?', 'Rodzic może najpierw umówić własną konsultację i omówić, co go niepokoi i jak o tym rozmawiać w domu. Nie jest to diagnoza nastolatka pod jego nieobecność.'],
    ]}/></section>
-   <section><h2>Diagnoza i inne formy pomocy</h2><p>Punktem wyjścia może być rozmowa o tym, co dzieje się w szkole, w domu lub w relacjach, także w formie <a data-context-link href={services.onlineConsult.href}>konsultacji online</a>. Zakres psychoedukacji lub ewentualnej diagnozy ustalamy osobno: przyjmowanie młodzieży od 15. roku życia nie oznacza, że każda forma diagnostyki jest dla niej dostępna.</p></section>
+   <section><h2>Diagnoza i inne formy pomocy</h2><p>Punktem wyjścia może być rozmowa o tym, co dzieje się w szkole, w domu lub w relacjach, także w formie <a data-context-link href={services.onlineConsult.href}>konsultacji online</a>. Od 15. roku życia prowadzę też <a data-context-link href={services.adhd.href}>diagnozę ADHD</a>, <a data-context-link href={services.general.href}>diagnozę psychologiczną</a> i <a data-context-link href={services.personality.href}>diagnozę osobowości</a>, z metodami dobranymi do wieku. Zakres ustalamy na pierwszym spotkaniu.</p></section>
    <NextStep title="Jak umówić pierwszą konsultację?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>. Jeśli żaden termin nie pasuje, proszę <a href={paths.contact}>zadzwonić lub napisać</a>.</p></NextStep>
  </>}
  {kind==='online' && <NextStep title="Jak umówić konsultację online?"><p>Termin można wybrać w kalendarzu na stronie lub w <a href={config.twojPsychologUrl} rel="noreferrer">TwojPsycholog</a>, a w razie pytań <a href={paths.contact}>zadzwonić lub napisać</a>. Jeśli chce Pan/Pani najpierw omówić bieżącą sytuację, bez nastawienia na regularne spotkania, warto przeczytać o <a data-context-link href={services.onlineConsult.href}>konsultacjach psychologicznych online</a>.</p></NextStep>}

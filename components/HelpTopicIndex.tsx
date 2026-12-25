@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { helpTopics, topicPath } from '../lib/help-topics';
 import { paths } from '../lib/site';
+import { topicCount } from '../lib/plural';
 import HelpCategoryCard, { HelpBadge, HelpLinks, type HelpCategory } from './help/HelpCategoryCard';
 import { Icon } from './icons/Icon';
 
@@ -128,7 +129,7 @@ export default function HelpTopicIndex({ scope }: { scope: ReactNode }) {
     </section>
     <section id={`obszar-${categories.length-1}`} className="help-youth help-width" aria-labelledby="help-youth-heading">
       <div className="help-panel-heading"><HelpBadge {...youth}/><h2 id="help-youth-heading">{youth.title}</h2></div>
-      <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. {youth.topics.length} tematów</p>
+      <p className="help-category-description">Szkoła, dorastanie i relacje z rówieśnikami lub rodziną. {topicCount(youth.topics.length)}</p>
       <HelpLinks topics={youth.topics}/>
       <a className="help-youth-cta" href={paths.youth}>Jak wygląda konsultacja dla młodzieży? <Icon name="arrow-right" size={18}/></a>
     </section>

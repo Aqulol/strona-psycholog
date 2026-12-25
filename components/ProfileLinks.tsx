@@ -7,7 +7,7 @@ export default function ProfileLinks({onHome = false}: {onHome?:boolean}) {
         <Heading>Profile</Heading>
         <ul role="list">{[...professionalProfiles, ...socialProfiles].map(({label, href, icon}) => <li key={href}>
           <a href={href} rel="noreferrer">
-            <img src={icon.startsWith('http') ? icon : `/images/profiles/${icon}`} alt="" width="20" height="20" loading="lazy"/>
+            <img src={`/images/profiles/${icon}`} alt="" width="20" height="20" loading="lazy"/>
             <span>{label}</span>
           </a>
         </li>)}</ul>

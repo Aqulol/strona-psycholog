@@ -110,7 +110,7 @@ export default function Home() {
         </div>
         <ul className="home-quals">
           <li><strong>Psychologia</strong><span>Uniwersytet Wrocławski, specjalność psychologia kliniczna i zdrowia</span></li>
-          <li><strong>Nurt psychodynamiczny i TFP</strong><span><a href={paths.tfp}>Psychoterapia skoncentrowana na przeniesieniu</a> (Transference-Focused Psychotherapy)</span></li>
+          <li><strong>Nurt psychodynamiczny i TFP</strong><span><a href={paths.tfp}>Terapia skoncentrowana na przeniesieniu</a> (Transference-Focused Psychotherapy)</span></li>
           <li><strong>Superwizja</strong><span>Regularna superwizja pracy terapeutycznej</span></li>
         </ul>
       </div>

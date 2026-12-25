@@ -52,7 +52,7 @@ export function AdminRecords({ slots, bookings, changeStatus }: Props) {
               return <article className="calendar-admin-item" key={booking.slotId}>
                 <div>
                   <strong>{appointment ? dateFormatter.format(new Date(appointment.start)) : 'Termin: data niedostępna'}</strong>
-                  <span>{booking.service === 'rozmowa' ? `Bezpłatna rozmowa (15 min) · ${booking.name}` : booking.name}</span>
+                  <span>{booking.service === 'rozmowa' ? `Bezpłatna rozmowa (15 min) · ${booking.name}` : `${booking.name} · ${booking.place === 'online' ? 'online' : booking.place === 'gabinet' ? 'w gabinecie' : 'miejsce nieustalone'}`}</span>
                   <span>{booking.email}{booking.phone ? ` · ${booking.phone}` : ''}</span>
                   <small>{booking.createdAt ? `Zgłoszenie: ${dateFormatter.format(new Date(booking.createdAt))}` : 'Zgłoszenie: przed chwilą'}</small>
                 </div>

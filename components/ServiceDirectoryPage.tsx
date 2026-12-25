@@ -84,7 +84,7 @@ function Therapist() {
       <p>Zaczynamy od <a href={paths.consult}>konsultacji wstępnych</a>, zwykle czterech. Jeśli po nich zdecydujemy się kontynuować, ustalamy kontrakt terapeutyczny, czyli zasady współpracy. Spotkania odbywają się raz lub dwa razy w tygodniu, a psychoterapia jest długoterminowa, bez z góry ustalonej liczby sesji.</p>
     </Section>
     <Section title="Szkolenie i superwizja">
-      <p>Program szkolenia obejmuje psychoterapię skoncentrowaną na przeniesieniu (TFP). Superwizja to omawianie swojej pracy z doświadczonym specjalistą, z zachowaniem poufności. Więcej o jednym i drugim piszę na stronie <a href={`${paths.about}#superwizja`}>O mnie</a>. Ważna jest dla mnie <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/">relacja terapeutyczna</a>: na sesjach można rozmawiać także o tym, jak przebiega nasza rozmowa.</p>
+      <p>Program szkolenia obejmuje terapię skoncentrowaną na przeniesieniu (TFP). Superwizja to omawianie swojej pracy z doświadczonym specjalistą, z zachowaniem poufności. Więcej o jednym i drugim piszę na stronie <a href={`${paths.about}#superwizja`}>O mnie</a>. Ważna jest dla mnie <a href="/blog/relacja-terapeutyczna-zrodlo-zmiany/">relacja terapeutyczna</a>: na sesjach można rozmawiać także o tym, jak przebiega nasza rozmowa.</p>
     </Section>
     <Section title="Dla kogo?">
       <p>Prowadzę <a href={paths.adults}>psychoterapię dorosłych</a> oraz <a href={paths.youth}>psychoterapię młodzieży od 15. roku życia</a>. Jeśli dojazd jest trudny, można sprawdzić, jak wyglądają <a href={paths.online}>spotkania online</a>.</p>

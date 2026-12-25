@@ -189,7 +189,7 @@ const existingTopics: Topic[] = [
       ['Gdy zagrożenie nadal trwa', 'Najpierw liczy się bezpieczeństwo i dostęp do pomocy, nie analiza przyczyn własnych reakcji. Za przemoc odpowiada osoba, która ją stosuje. Jeśli nie ma bezpośredniego zagrożenia, ale potrzebne jest wsparcie w ustaleniu bezpiecznego dalszego działania, można skontaktować się ze specjalistyczną placówką pomocy osobom doświadczającym przemocy. Planowa wizyta w gabinecie nie zastępuje takiego wsparcia.'],
       ['O czym można rozmawiać, gdy jest już bezpiecznie', 'Powodem zgłoszenia może być trudność z zaufaniem, napięcie przy określonych rozmowach, powracające wspomnienia lub niepewność w ocenie własnych granic. Na konsultacji można ustalić, co jest najtrudniejsze teraz i jaka pomoc odpowiada aktualnym potrzebom. Jeśli potrzebna jest inna forma leczenia lub specjalistycznego wsparcia, można o tym porozmawiać bez zobowiązania do rozpoczęcia psychoterapii w gabinecie.'],
     ],
-    sources: [['https://nidzica.policja.gov.pl/o12/aktualnosci/141999,Jestes-swiadkiem-lub-doswiadczasz-przemocy-domowej-Reaguj.html', 'Policja: gdzie szukać pomocy w przypadku przemocy domowej']],
+    sources: [['https://www.wroclaw.pl/bez-przemocy/tutaj-znajdziesz-pomoc-infolinie-i-potrzebne-numery', 'Miasto Wrocław: infolinie i miejsca pomocy przy przemocy']],
     urgent: true, related: [[topicPath('powracajace-wspomnienia'), 'Powracające wspomnienia trudnych wydarzeń'], [topicPath('trudne-doswiadczenia-z-dziecinstwa'), 'Wpływ wcześniejszych doświadczeń']],
   },
   {

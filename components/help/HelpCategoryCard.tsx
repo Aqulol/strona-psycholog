@@ -1,4 +1,5 @@
 import { Icon, type AreaIconName } from '../icons/Icon';
+import { topicCount } from '../../lib/plural';
 
 export type HelpLink = { href: string; label: string };
 export type HelpCategory = { title: string; icon: AreaIconName; topics: HelpLink[] };
@@ -31,7 +32,7 @@ export default function HelpCategoryCard({ category,id }: { category: HelpCatego
   const { title, topics } = category;
   return <div id={id} className="help-category">
     <div className="help-category-heading"><HelpBadge {...category}/><h3>{title}</h3></div>
-    <p className="help-category-description">{descriptions[title]} <span>· {topics.length} tematów</span></p>
+    <p className="help-category-description">{descriptions[title]} <span>· {topicCount(topics.length)}</span></p>
     <HelpLinks topics={topics.slice(0, 4)}/>
     {topics.length > 4 && <details className="help-more">
       <summary><span className="sr-only">{title}: </span><span className="help-more-open">Zobacz wszystkie tematy ({topics.length})</span><span className="help-more-close">Zwiń tematy</span><Icon name="chevron-down" size={16}/></summary>
