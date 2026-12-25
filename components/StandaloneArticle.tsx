@@ -22,10 +22,8 @@ export default function StandaloneArticle({ slug }: { slug: StandaloneSlug }) {
         <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">{a.headline}</h1>
         <ArticleByline/>
         <p className="mt-4 text-sm text-ink/70">{a.updated
-          ? <>Opublikowano <time dateTime={published}>{formatPublicationDate(published)}</time> · Zaktualizowano <time dateTime={a.updated}>{formatPublicationDate(a.updated)}</time> {reading}</>
-          : a.timeTag
-            ? <><time dateTime={published}>{formatPublicationDate(published)}</time> {reading}</>
-            : <>{`${formatPublicationDate(published)} `}{reading}</>}</p>
+          ? <>Opublikowano: <time dateTime={published}>{formatPublicationDate(published)}</time> · Zaktualizowano: <time dateTime={a.updated}>{formatPublicationDate(a.updated)}</time> {reading}</>
+          : <>Opublikowano: <time dateTime={published}>{formatPublicationDate(published)}</time> {reading}</>}</p>
         {contextLinks(path, a.body)}
         {a.after}
         {a.related && <RelatedContent path={path}/>}

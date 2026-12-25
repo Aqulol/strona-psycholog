@@ -161,7 +161,7 @@ for (const id of ['emocje-mlodziezy', 'relacje-mlodziezy', 'dorastanie-i-tozsamo
   assert.ok(youthHtml.includes(`id="${id}"`));
 }
 
-assert.match(helpIndex, /<h1>W czym mogę pomóc\?<\/h1>/);
+assert.match(helpIndex, /<h1>W czym pomagam\?<\/h1>/);
 assert.equal((catalogue.match(/class="help-category"/g) || []).length, 9);
 assert.equal((catalogue.match(/<details\b/g) || []).length, 8);
 assert.match(helpIndex, /id="help-youth-heading"/);
@@ -217,7 +217,7 @@ for (const path of paths) {
     assert.doesNotMatch(html, /<h[2-4][^>]*>(Literatura(?: i źródła)?|Źródła(?: i dalsza lektura| naukowe)?|Bibliografia)<\/h[2-4]>/i, `${path}: no public bibliography`);
   }
 }
-assert.match(read(file('/w-czym-pomagam/doswiadczenie-przemocy/')), /href="https:\/\/nidzica\.policja\.gov\.pl\//);
+assert.match(read(file('/w-czym-pomagam/doswiadczenie-przemocy/')), /href="tel:800120002"/);
 
 // Reading estimates are part of the static HTML and consistent across cards.
 const readingLabels = html => [...html.matchAll(/<span class="reading-time"><svg\b[^>]*>.*?<\/svg>(?:<!-- -->)?([1-9]\d*)(?:<!-- -->)? min czytania<\/span>/gs)].map(([, minutes]) => Number(minutes));
@@ -311,7 +311,7 @@ for (const path of helpPaths) {
 }
 for (const path of ['/o-mnie/']) {
   const main = read(file(path)).replaceAll('<!-- -->','').match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? '';
-  for (const label of ['Booksy','ZnanyLekarz','TwójPsycholog','Psycheo','Facebook','Instagram']) {
+  for (const label of ['Booksy','ZnanyLekarz','TwojPsycholog','Psycheo','Facebook','Instagram']) {
     assert.ok(new RegExp(`<a href="https://[^\"]+" rel="noreferrer"><img[^>]*src="/images/profiles/[^\"]+"[^>]*><span>${label}</span></a>`).test(main), `${path}: ${label} link with icon`);
   }
 }

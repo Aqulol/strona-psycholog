@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dailySlotInputs, isBookableWithLead, matchesWeekInterval, MIN_BOOKING_LEAD_MINUTES, normalizeSlotInput, slotIdFor, SLOT_STATUSES, weeklySlotInputs } from '../lib/calendar/model.mjs';
+import { dailySlotInputs, isBookableWithLead, matchesWeekInterval, MIN_BOOKING_LEAD_MINUTES, normalizeSlotInput, slotIdFor, SLOT_STATUSES } from '../lib/calendar/model.mjs';
 import { reservationMessage } from '../lib/calendar/notification.mjs';
 import { adminAuthFlow } from '../lib/calendar/auth.mjs';
 import { publicCalendarSlots } from '../lib/calendar/public.mjs';
@@ -111,22 +111,6 @@ test('bulk retry backs off transient quota errors and stops after success', asyn
   assert.deepEqual(waits, [10, 20]);
 });
 
-test('creates the requested number of weekly slots at the same local time', () => {
-  const slots = weeklySlotInputs(
-    '2027-03-21T10:00:00+01:00',
-    '2027-03-21T10:50:00+01:00',
-    10,
-    'available',
-    new Date('2027-03-01T10:00:00+01:00'),
-  );
-
-  assert.equal(slots.length, 10);
-  assert.equal(slots[0].start, '2027-03-21T09:00:00.000Z');
-  assert.equal(slots[1].start, '2027-03-28T08:00:00.000Z');
-  assert.equal(slots[9].start, '2027-05-23T08:00:00.000Z');
-  assert.ok(slots.every(slot => slot.status === 'available'));
-});
-
 test('generates daily availability from 10:00 through 19:00 with 50-minute sessions', () => {
   const slots = dailySlotInputs(new Date('2027-01-04T00:00:00+01:00'), 2, 10, 20, 'available', new Date('2026-12-01T10:00:00+01:00'));
   assert.equal(slots.length, 20);
@@ -134,14 +118,6 @@ test('generates daily availability from 10:00 through 19:00 with 50-minute sessi
   assert.equal(slots[9].end, '2027-01-04T18:50:00.000Z');
   assert.equal(slots[10].start, '2027-01-05T09:00:00.000Z');
   assert.ok(slots.every(slot => slot.status === 'available'));
-});
-
-test('limits weekly series to 52 occurrences and rejects invalid counts', () => {
-  const slots = weeklySlotInputs('2027-01-04T10:00:00Z', '2027-01-04T10:50:00Z', 52, 'blocked', new Date('2026-12-01T10:00:00Z'));
-  assert.equal(slots.length, 52);
-  assert.ok(slots.every(slot => slot.status === 'blocked'));
-  assert.throws(() => weeklySlotInputs('2027-01-04T10:00:00Z', '2027-01-04T10:50:00Z', 53, 'available', new Date('2026-12-01T10:00:00Z')), /maksymalnie 52/);
-  assert.throws(() => weeklySlotInputs('2027-01-04T10:00:00Z', '2027-01-04T10:50:00Z', 0, 'available', new Date('2026-12-01T10:00:00Z')), /co najmniej 1/);
 });
 
 test('matches blocking weeks against the selected anchor for weekly, biweekly and triweekly rhythms', () => {
@@ -182,8 +158,12 @@ test('Firestore rules keep booking data private and admin writes protected', () 
 });
 
 test('reservation notification contains only scheduling and contact details', () => {
-  const message = reservationMessage({ start: '2026-12-02T08:00:00.000Z', end: '2026-12-02T08:50:00.000Z' }, { name: 'Jan', email: 'jan@example.com', phone: '' });
-  assert.match(message, /Termin: 2026-12-02T08:00:00\.000Z/);
+  const message = reservationMessage({ start: '2026-12-02T15:00:00.000Z', end: '2026-12-02T15:50:00.000Z' }, { name: 'Jan', email: 'jan@example.com', phone: '', place: 'online' });
+  // Godzina w czasie polskim, zimą i latem (slot.start jest w UTC).
+  assert.match(message, /Termin: środa, 2 grudnia 2026, 16:00–16:50/);
+  assert.match(reservationMessage({ start: '2027-07-06T14:00:00.000Z', end: '2027-07-06T14:50:00.000Z' }, { name: 'Jan', email: 'jan@example.com', phone: '', place: 'gabinet' }), /16:00–16:50\nMiejsce: gabinet/);
+  assert.match(message, /Miejsce: online/);
+  assert.doesNotMatch(reservationMessage({ start: '2026-12-02T15:00:00.000Z', end: '2026-12-02T15:50:00.000Z' }, { name: 'Jan', email: 'jan@example.com', phone: '' }, 'rozmowa'), /Miejsce/);
   assert.match(message, /jan@example\.com/);
   assert.doesNotMatch(message, /opis trudności|diagnoz|objaw/i);
 });
@@ -317,7 +297,7 @@ test('public calendar reads only materialized free slots while admin keeps the p
 test('public calendar uses a one-shot month read instead of a persistent Firestore listener', () => {
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
   const publicFunction = client.match(/export function watchPublicSlots[\s\S]*?\n}\n/)[0];
-  assert.match(publicFunction, /getDocs\(publicQuery\)/);
+  assert.match(publicFunction, /getDocsFromServer\(publicQuery\)/);
   assert.doesNotMatch(publicFunction, /onSnapshot\(/);
 });
 
@@ -335,15 +315,13 @@ test('contact booking links to the calendar and TwójPsycholog without the embed
   assert.match(bookingContact, /config\.twojPsychologUrl/);
 });
 
-test('professional profiles include the Zaufany Psycholog logo and profile', () => {
+test('professional profiles include Zaufany Psycholog and load no icons from other servers', () => {
   const profiles = readFileSync(new URL('../lib/professional-profiles.ts', import.meta.url), 'utf8');
-  const links = readFileSync(new URL('../components/ProfileLinks.tsx', import.meta.url), 'utf8');
   const hosting = readFileSync(new URL('../firebase.json', import.meta.url), 'utf8');
   assert.match(profiles, /Zaufany Psycholog/);
   assert.match(profiles, /zaufany-psycholog\.pl\/specjalista\/grzegorz-plebaniak/);
-  assert.match(profiles, /zaufany-psycholog-logo\.webp/);
-  assert.match(links, /icon\.startsWith\('http'\)/);
-  assert.match(hosting, /img-src[^\n]*https:\/\/www\.zaufany-psycholog\.pl/);
+  assert.doesNotMatch(profiles, /icon:'https?:/);
+  assert.doesNotMatch(hosting, /img-src[^\n]*https:\/\/www\.zaufany-psycholog\.pl/);
 });
 
 test('robots explicitly allow Google crawlers and do not block AI bots', () => {

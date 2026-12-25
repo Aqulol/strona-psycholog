@@ -1,7 +1,7 @@
 'use client';
 
 import { Icon } from './icons/Icon';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { isBookableWithLead } from '../lib/calendar/model.mjs';
 import { reserveSlot, watchPublicSlots, type BookingDetails, type CalendarSlot } from '../lib/calendar/client';
 import { measure } from '../lib/analytics';
@@ -46,11 +46,24 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [bookingError, setBookingError] = useState('');
+  const messageRef = useRef<HTMLParagraphElement>(null);
+  const firstLoad = useRef(true);
+  // Lista terminów nie odświeża się sama, więc zajęty termin usuwamy z niej od razu.
+  const removeSlot = (id: string) => setSlots(current => current.filter(slot => slot.id !== id));
+
+  // Formularz znika po rezerwacji: fokus i ekran przechodzą na potwierdzenie.
+  useEffect(() => { if (message) messageRef.current?.focus(); }, [message]);
 
   useEffect(() => {
     setLoading(true);
     try {
-      return watchPublicSlots(month, value => { setSlots(value); setLoading(false); setError(''); }, problem => { setLoading(false); setError(problem.message || 'Kalendarz jest chwilowo niedostępny.'); });
+      return watchPublicSlots(month, value => {
+        const first = firstLoad.current;
+        firstLoad.current = false;
+        // Pod koniec miesiąca może nie być już nic wolnego: od razu pokazujemy następny.
+        if (first && !value.some(slot => isBookableWithLead(slot.start))) { setMonth(changeMonth(month, 1)); return; }
+        setSlots(value); setLoading(false); setError('');
+      }, problem => { setLoading(false); setError(problem.message || 'Kalendarz jest chwilowo niedostępny.'); });
     } catch (problem) {
       setLoading(false);
       setError(problem instanceof Error ? problem.message : 'Kalendarz jest chwilowo niedostępny.');
@@ -87,14 +100,16 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
       const result = await reserveSlot(selectedSlot, details, service);
       measure(isCall ? 'intro_call_submit' : 'booking_submit',{method:'kalendarz'});
       const when = `${formatDay(dateKey(selectedSlot.start))}, ${timeFormatter.format(new Date(selectedSlot.start))}`;
-      setMessage(isCall
+      const unnotified = result.notified ? '' : ' Powiadomienie do gabinetu nie zostało wysłane, dlatego proszę dodatkowo zadzwonić lub napisać.';
+      setMessage((isCall
         ? `Bezpłatna rozmowa zapisana: ${when}. Zadzwonię pod podany numer z numeru ${config.phone}.`
-        : result.notified ? `Termin zapisany: ${when}. Gabinet otrzymał zgłoszenie i potwierdzi szczegóły kontaktu.` : `Termin zapisany w kalendarzu: ${when}. W razie braku potwierdzenia proszę skontaktować się z gabinetem.`);
+        : `Termin zarezerwowany: ${when}, ${details.place === 'online' ? 'online' : `w gabinecie (${config.address})`}, ${serviceInfo.price}. Strona nie wysyła potwierdzenia e-mailem, więc warto zapisać datę. ${details.place === 'online' ? 'Szczegóły połączenia przekażę przed spotkaniem. ' : ''}Zmiana terminu: ${config.phone}.`) + unnotified);
+      removeSlot(selectedSlot.id);
       setSelectedSlot(null);
     } catch (problem) {
       // Formularz zostaje z wpisanymi danymi; zamykamy go tylko, gdy termin zajęła inna osoba.
       const text = problem instanceof Error ? problem.message : 'Nie udało się zarezerwować terminu.';
-      if (text.includes('zajęty')) setSelectedSlot(null);
+      if (text.includes('zajęty')) { removeSlot(selectedSlot.id); setSelectedSlot(null); }
       setBookingError(text);
     } finally { setSending(false); }
   }
@@ -103,7 +118,7 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
 
   return <section className="availability-calendar" aria-labelledby="calendar-heading">
     <div className="calendar-heading-block"><p className="calendar-kicker">{serviceInfo.label}</p><h2 id="calendar-heading">Wybierz termin</h2><p>{serviceInfo.label} · {serviceInfo.duration}</p></div>
-    <div className="calendar-toolbar"><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, -1)); setSelectedSlot(null); }} aria-label="Poprzedni miesiąc"><Icon name="chevron-left" size={20}/></button><h3>{monthLabel(month)}</h3><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, 1)); setSelectedSlot(null); }} aria-label="Następny miesiąc"><Icon name="chevron-right" size={20}/></button></div>
+    <div className="calendar-toolbar"><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, -1)); setSelectedSlot(null); }} disabled={month <= monthKeyFormatter.format(new Date())} aria-label="Poprzedni miesiąc"><Icon name="chevron-left" size={20}/></button><h3>{monthLabel(month)}</h3><button type="button" className="calendar-month-button" onClick={() => { setMonth(changeMonth(month, 1)); setSelectedSlot(null); }} aria-label="Następny miesiąc"><Icon name="chevron-right" size={20}/></button></div>
     <div className="calendar-month-grid" role="group" aria-label={`Kalendarz, ${monthLabel(month)}`}>
       {weekdayLabels.map(label => <span className="calendar-weekday" key={label}>{label}</span>)}
       {grid.map((day, index) => { const canBook = day ? availableDays.has(day) : false; const dayNumber = day ? Number(day.slice(-2)) : ''; return day ? <button key={day} type="button" disabled={!canBook} aria-label={`${dayNumber}${canBook ? ', wolne terminy' : ', brak wolnych terminów'}`} className={`calendar-date-cell${selectedOrFirstDay === day ? ' is-selected' : ''}${canBook ? ' has-availability' : ''}`} onClick={() => { setSelectedDay(day); setSelectedSlot(null); }}><strong>{dayNumber}</strong></button> : <span className="calendar-date-cell is-empty" aria-hidden="true" key={`empty-${index}`} />; })}
@@ -117,8 +132,8 @@ export default function AvailabilityCalendar({ service = 'konsultacja' }: { serv
         {daySlots.map(slot => <button key={slot.id} type="button" className="calendar-slot calendar-slot-available" aria-label={`${timeFormatter.format(new Date(slot.start))}, ${serviceInfo.label.toLowerCase()} ${serviceInfo.duration}`} onClick={() => { setSelectedSlot(slot); setMessage(''); setBookingError(''); }}>{timeFormatter.format(new Date(slot.start))}</button>)}
       </div>
     </>}
-    {message && <p className="calendar-success" role="status">{message}</p>}
+    {message && <p className="calendar-success" role="status" ref={messageRef} tabIndex={-1}>{message}</p>}
+    {selectedSlot && <CalendarBookingForm key={selectedSlot.id} slot={selectedSlot} title={serviceInfo.label} askPlace={!isCall} sending={sending} onSubmit={submit} onCancel={() => setSelectedSlot(null)} />}
     {bookingError && <p className="calendar-message" role="alert">{bookingError}</p>}
-    {selectedSlot && <CalendarBookingForm key={selectedSlot.id} slot={selectedSlot} title={serviceInfo.label} sending={sending} onSubmit={submit} onCancel={() => setSelectedSlot(null)} />}
   </section>;
 }

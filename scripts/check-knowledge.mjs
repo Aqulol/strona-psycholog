@@ -14,7 +14,7 @@ const published=terms.filter(isPublishedTerm);
 assert.ok(published.some(row=>row.slug==='agresja'),'Agresja must be public');
 assert.equal([...sitemap.keys()].filter(path=>path.startsWith(prefix)&&path!==prefix).length,published.length);
 assert.equal(new Set(published.map(row=>pages.get(`${prefix}${row.slug}/`)?.titles[0])).size,published.length);
-assert.ok(glossaryIndex?.includes(`>${published.length}</strong> pełnych haseł`));
+assert.ok(glossaryIndex?.replaceAll('<!-- -->','').includes(`>${published.length}</strong> pełnych haseł`));
 for(const row of terms){
  const href=`/slownik-psychologiczny/${row.slug}/`;
  const present=pages.has(href);

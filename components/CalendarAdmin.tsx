@@ -35,6 +35,6 @@ export default function CalendarAdmin() {
     <PlannedWeekendsBlock slots={slots} blocking={admin.blocking} plannedBlocking={admin.plannedBlocking} blockPlannedWeekends={admin.blockPlannedWeekends} />
     {notice && <p className="calendar-success" role="status">{notice}</p>}
     {error && <p className="calendar-message" role="alert">{error}</p>}
-    <AdminRecords slots={slots} bookings={bookings} changeStatus={changeStatus} />
+    <AdminRecords slots={slots} bookings={bookings} changeStatus={changeStatus} cancel={admin.cancel} />
   </div>;
 }

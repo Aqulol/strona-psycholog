@@ -47,6 +47,25 @@ describe('publiczna rezerwacja', () => {
   test('poprawna konsultacja przechodzi', async () => { await assertSucceeds(book(anonymous('u1'), 'u1', await publicSlot())); });
   test('bezpłatna rozmowa (service=rozmowa) przechodzi', async () => { await assertSucceeds(book(anonymous('u1'), 'u1', await publicSlot(), { booking: { service: 'rozmowa' } })); });
   test('inna wartość service jest odrzucana', async () => { await assertFails(book(anonymous('u1'), 'u1', await publicSlot(), { booking: { service: 'inne' } })); });
+  test('miejsce: tylko gabinet albo online', async () => {
+    await assertSucceeds(book(anonymous('u1'), 'u1', await publicSlot(), { booking: { place: 'online' } }));
+    await assertSucceeds(book(anonymous('u2'), 'u2', await publicSlot(), { booking: { place: 'gabinet' } }));
+    await assertFails(book(anonymous('u3'), 'u3', await publicSlot(), { booking: { place: 'inne' } }));
+  });
+  test('odwołanie: admin usuwa rezerwację i zwalnia termin, pacjent nie może', async () => {
+    const slot = await publicSlot();
+    await assertSucceeds(book(anonymous('u1'), 'u1', slot));
+    const cancel = db => {
+      const batch = writeBatch(db);
+      batch.delete(doc(db, 'calendarSlots', slot.id));
+      batch.delete(doc(db, 'calendarBookings', slot.id));
+      batch.set(doc(db, 'calendarPublicSlots', slot.id), slot);
+      return batch.commit();
+    };
+    await assertFails(cancel(anonymous('u1')));
+    await assertSucceeds(cancel(admin()));
+    await assertSucceeds(book(anonymous('u2'), 'u2', slot));
+  });
   test('druga rezerwacja w tej samej sesji jest odrzucana', async () => {
     const db = anonymous('u1');
     await assertSucceeds(book(db, 'u1', await publicSlot(48)));
