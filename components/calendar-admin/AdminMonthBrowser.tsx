@@ -61,7 +61,7 @@ export function AdminMonthBrowser({ slots, changeStatus }: Props) {
         <span>Wybrano {time}.</span>
         {selectedSlot.status === 'available' && <button type="button" onClick={() => void changeStatus(selectedSlot, 'blocked')}>Zablokuj wybrany termin</button>}
         {selectedSlot.status === 'blocked' && <button type="button" onClick={() => void changeStatus(selectedSlot, 'available')}>Udostępnij wybrany termin</button>}
-        {selectedSlot.status === 'booked' && <span className="calendar-admin-booked-note">Rezerwacja blokuje ten termin.</span>}
+        {selectedSlot.status === 'booked' && <span className="calendar-admin-booked-note">Odwołać rezerwację można niżej, na liście „Rezerwacje”.</span>}
       </div>}
     </div>
   </section>;

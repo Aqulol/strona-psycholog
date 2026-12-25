@@ -37,6 +37,6 @@ Nie ma TTL (wymaga planu Blaze). `purgeExpiredBookings()` usuwa rezerwacje i zna
 ## Znane ograniczenia
 
 - Brak App Check: limit „jedna rezerwacja na sesję” obejdzie odświeżenie strony (nowy uid). Pełna ochrona wymagałaby App Check albo rezerwacji przez Worker z Turnstile.
-- Brak akcji odwołania rezerwacji w panelu: zajęty termin nie ma przycisku zwolnienia.
+- „Odwołaj rezerwację” w panelu usuwa dane i zwalnia termin, ale nie zawiadamia pacjenta.
 - Horyzont i czyszczenie danych zależą od logowania admina.
 - Zwykłe `firebase deploy` publikuje reguły i indeksy razem z Hostingiem; reguły publikuj świadomie (`npm run test:rules`, potem `firebase deploy --only firestore`).

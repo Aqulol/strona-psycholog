@@ -8,7 +8,7 @@ import {
   GoogleAuthProvider, type Auth, type User,
 } from 'firebase/auth';
 import {
-  collection, deleteDoc, doc, getDoc, getDocs, getFirestore, limit, onSnapshot, orderBy, query,
+  collection, deleteDoc, doc, getDoc, getDocs, getDocsFromServer, getFirestore, limit, onSnapshot, orderBy, query,
   runTransaction, serverTimestamp, setDoc, Timestamp, where, writeBatch, type Firestore,
 } from 'firebase/firestore';
 import { calendarAdminEmail, calendarConfigured, firebaseConfig } from './config';
@@ -143,12 +143,13 @@ export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]
     limit(PUBLIC_SLOTS_QUERY_LIMIT),
   );
   let cancelled = false;
-  void getDocs(publicQuery).then(snapshot => {
+  // Z serwera: przy braku połączenia getDocs() oddaje pustą listę, czyli fałszywe „brak terminów”.
+  void getDocsFromServer(publicQuery).then(snapshot => {
     if (cancelled) return;
     try { onChange(snapshot.docs.map(item => asSlot(item.id, item.data())).sort((left, right) => left.start.localeCompare(right.start))); }
     catch (error) { onError(error instanceof Error ? error : new Error('Nieprawidłowe dane dostępności.')); }
-  }).catch(error => {
-    if (!cancelled) onError(error instanceof Error ? error : new Error('Nie udało się pobrać terminów.'));
+  }).catch(() => {
+    if (!cancelled) onError(new Error('Nie udało się pobrać terminów. Proszę odświeżyć stronę albo skontaktować się z gabinetem.'));
   });
   return () => { cancelled = true; };
 }
@@ -157,13 +158,14 @@ export function watchPublicSlots(month: string, onChange: (slots: CalendarSlot[]
 const SESSION_LIMIT_MESSAGE = 'W jednej wizycie na stronie można zarezerwować jeden termin. Kolejny termin proszę umówić telefonicznie lub e-mailem.';
 // Dane rezerwacji usuwa purgeExpiredBookings() ok. 12 miesięcy po spotkaniu (patrz polityka prywatności).
 const BOOKING_RETENTION_DAYS = 365;
+const CONNECTION_MESSAGE = 'Nie udało się połączyć z kalendarzem i potwierdzić rezerwacji. Proszę spróbować ponownie albo skontaktować się z gabinetem.';
 let bookedThisSession = false;
 
 export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, service: BookingService = 'konsultacja') {
   const { auth, db } = services();
   if (!isBookableWithLead(slot.start)) throw new Error('Rezerwacji można dokonać najpóźniej 2 godziny przed sesją.');
   if (bookedThisSession) throw new Error(SESSION_LIMIT_MESSAGE);
-  const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+  const user = auth.currentUser ?? (await signInAnonymously(auth).catch(() => { throw new Error(CONNECTION_MESSAGE); })).user;
   const bookerRef = doc(db, 'calendarBookers', user.uid);
   const expireAt = Timestamp.fromMillis(new Date(slot.start).getTime() + BOOKING_RETENTION_DAYS * 24 * 60 * 60 * 1000);
   const slotRef = doc(db, 'calendarSlots', slot.id);
@@ -182,7 +184,9 @@ export async function reserveSlot(slot: CalendarSlot, details: BookingDetails, s
     transaction.set(bookerRef, { slotId: slot.id, createdAt: serverTimestamp(), expireAt });
   }).catch(error => {
     // Odrzucenie przez reguły (np. termin za mniej niż 2 h według zegara serwera) zamiast surowego błędu Firebase.
-    if ((error as { code?: string })?.code === 'permission-denied') throw new Error('Nie udało się zapisać tego terminu. Proszę wybrać termin co najmniej 2 godziny od teraz albo skontaktować się z gabinetem.');
+    const code = (error as { code?: string })?.code;
+    if (code === 'permission-denied') throw new Error('Nie udało się zapisać tego terminu. Proszę wybrać termin co najmniej 2 godziny od teraz albo skontaktować się z gabinetem.');
+    if (code) throw new Error(CONNECTION_MESSAGE);
     throw error;
   });
   bookedThisSession = true;
@@ -388,6 +392,16 @@ export async function setSlotStatus(slot: Pick<CalendarSlot, 'id' | 'start' | 'e
     batch.set(publicRef, { id: slot.id, start: slot.start, end: slot.end, status: 'available' });
     batch.delete(doc(db, 'calendarBookings', slot.id));
   } else batch.delete(publicRef);
+  await batch.commit();
+}
+
+/** Odwołanie: usuwa dane pacjenta, a termin wraca do stałego grafiku. Reguły nie pozwalają zmienić `booked` inaczej niż przez usunięcie. */
+export async function cancelBooking(slot: Pick<CalendarSlot, 'id' | 'start' | 'end'>) {
+  const { db } = services();
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'calendarSlots', slot.id));
+  batch.delete(doc(db, 'calendarBookings', slot.id));
+  if (isOpenSlot(slot.start)) batch.set(doc(db, 'calendarPublicSlots', slot.id), { id: slot.id, start: slot.start, end: slot.end, status: 'available' });
   await batch.commit();
 }
 

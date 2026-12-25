@@ -297,7 +297,7 @@ test('public calendar reads only materialized free slots while admin keeps the p
 test('public calendar uses a one-shot month read instead of a persistent Firestore listener', () => {
   const client = readFileSync(new URL('../lib/calendar/client.ts', import.meta.url), 'utf8');
   const publicFunction = client.match(/export function watchPublicSlots[\s\S]*?\n}\n/)[0];
-  assert.match(publicFunction, /getDocs\(publicQuery\)/);
+  assert.match(publicFunction, /getDocsFromServer\(publicQuery\)/);
   assert.doesNotMatch(publicFunction, /onSnapshot\(/);
 });
 

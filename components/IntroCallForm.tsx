@@ -46,7 +46,7 @@ export default function IntroCallForm() {
       form.reset();
       setFeedback({text:'Prośba została przyjęta do wysyłki. Skontaktuję się, żeby potwierdzić termin.'});
     } catch {
-      setFeedback({error:true,text:'Nie udało się potwierdzić wysłania prośby. Proszę sprawdzić połączenie i spróbować ponownie.'});
+      setFeedback({error:true,text:'Nie udało się potwierdzić wysłania prośby. Proszę sprawdzić połączenie i spróbować ponownie albo zadzwonić.'});
     } finally {
       inFlight.current = false;
       setSending(false);

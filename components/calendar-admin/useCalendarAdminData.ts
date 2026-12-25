@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
-import { applyWeekendSchedule, blockSlots, isAdmin, purgeExpiredBookings, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../../lib/calendar/client';
+import { plural } from '../../lib/plural';
+import { applyWeekendSchedule, blockSlots, cancelBooking, isAdmin, purgeExpiredBookings, setDailyAvailability, setSlotStatus, signInAdmin, syncPublicAvailability, watchAdminSlots, watchAuth, watchBookings, type BlockProgress, type CalendarBooking, type CalendarSlot, type PublicSyncProgress, type SlotStatus } from '../../lib/calendar/client';
 
 type BlockResult = Awaited<ReturnType<typeof blockSlots>>;
+
+const termCount = (count: number) => plural(count, ['termin', 'terminy', 'terminów']);
 
 /** Logowanie, subskrypcje Firestore, start-up sync i akcje zmieniające terminy panelu. */
 export function useCalendarAdminData() {
@@ -89,14 +92,14 @@ export function useCalendarAdminData() {
     setError(''); setNotice('');
     if (blockingRef.current) return;
     if (validationError) { setError(validationError); return; }
-    await runBlock(candidates, setBlocking, result => `Zablokowano ${result.blocked} terminów${result.skipped ? `; pominięto ${result.skipped} już zajętych` : ''}.`, 'Nie udało się zablokować terminów.');
+    await runBlock(candidates, setBlocking, result => `Zablokowano ${result.blocked} ${termCount(result.blocked)}${result.skipped ? `; pominięto ${result.skipped} już zajętych` : ''}.`, 'Nie udało się zablokować terminów.');
   }
 
   async function blockPlannedWeekends(candidates: CalendarSlot[]) {
     setError(''); setNotice('');
     if (blockingRef.current) return;
     if (!candidates.length) { setNotice('Wskazane weekendy są już zablokowane albo nie mają wolnych terminów.'); return; }
-    await runBlock(candidates, setPlannedBlocking, result => `Zablokowano wskazane weekendy: ${result.blocked} terminów${result.skipped ? `; pominięto ${result.skipped} już zajętych` : ''}.`, 'Nie udało się zablokować wskazanych weekendów.');
+    await runBlock(candidates, setPlannedBlocking, result => `Zablokowano wskazane weekendy: ${result.blocked} ${termCount(result.blocked)}${result.skipped ? `; pominięto ${result.skipped} już zajętych` : ''}.`, 'Nie udało się zablokować wskazanych weekendów.');
   }
 
   async function changeStatus(slot: CalendarSlot, status: SlotStatus) {
@@ -105,9 +108,16 @@ export function useCalendarAdminData() {
     catch (problem) { setError(problem instanceof Error ? problem.message : 'Nie udało się zmienić statusu.'); }
   }
 
+  async function cancel(slot: CalendarSlot) {
+    if (!window.confirm('Odwołać rezerwację? Dane pacjenta zostaną usunięte z kalendarza. Strona nie zawiadamia pacjenta.')) return;
+    setError(''); setNotice('');
+    try { await cancelBooking(slot); setNotice('Rezerwacja została odwołana, a termin wrócił do stałego grafiku.'); }
+    catch (problem) { setError(problem instanceof Error ? problem.message : 'Nie udało się odwołać rezerwacji.'); }
+  }
+
   return {
     user, slots, bookings, error, notice, loading,
     blocking, plannedBlocking, blockProgress, publicSyncing, publicSyncProgress,
-    login, blockRange, blockPlannedWeekends, changeStatus,
+    login, blockRange, blockPlannedWeekends, changeStatus, cancel,
   };
 }
