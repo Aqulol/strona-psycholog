@@ -44,7 +44,7 @@ export default function CennikPage() {
         <h1 className="mt-4 text-5xl leading-tight text-accent md:text-6xl">
           Cennik konsultacji, psychoterapii i diagnozy
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/80">
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-ink">
           Ta sama cena w gabinecie i online. Diagnoza ADHD tylko stacjonarnie.
         </p>
 
@@ -53,8 +53,8 @@ export default function CennikPage() {
             <div key={p.key} id={p.key} className="price-row">
               <h2 className="text-2xl text-accent"><a href={p.href}>{p.name}</a></h2>
               <p className="price-number">{p.price} zł</p>
-              <p className="mt-1 text-sm text-ink/70">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
-              <p className="mt-4 leading-7 text-ink/80">
+              <p className="mt-1 text-sm text-ink">{p.category === 'diagnosis' ? adhdDuration : `sesja ${p.duration}`}</p>
+              <p className="mt-4 leading-7 text-ink">
                 {p.category === 'diagnosis' ? `Cena całego procesu (${adhdPriceSplit}) obejmuje pierwszą konsultację. ${adhdDocumentation}` : p.key === 'konsultacja'
                   ? 'Spotkanie, na którym omawiamy trudności i oczekiwania. Nie zobowiązuje do rozpoczęcia psychoterapii. Psychoterapię poprzedzają zwykle cztery konsultacje, po których wspólnie ustalamy dalszą formę pomocy.'
                   : 'Regularne sesje psychoterapii indywidualnej w nurcie psychodynamicznym i TFP, raz lub dwa razy w tygodniu. Ta sama stawka obowiązuje w gabinecie i online.'}
@@ -77,7 +77,7 @@ export default function CennikPage() {
         ]}/>
 
         <h2 className="mt-12 text-4xl text-accent">Jak umówić wizytę?</h2>
-        <p className="mt-4 leading-8 text-ink/80">
+        <p className="mt-4 leading-8 text-ink">
           Termin konsultacji albo bezpłatnej 15-minutowej rozmowy telefonicznej można wybrać w kalendarzu, bez zakładania konta. Od konsultacji
           zaczyna się też każda diagnoza. Jeśli ma to być diagnoza ADHD, proszę wybrać spotkanie w gabinecie i przed wizytą potwierdzić to
           telefonicznie lub mailowo. Gdy żaden termin nie pasuje, zapraszam do <a className="text-accent underline" href="/kontakt/">kontaktu telefonicznego lub mailowego</a>.

@@ -81,3 +81,24 @@
 }
 @keyframes booking-door-out { to { opacity:0; } }
 @keyframes booking-rise { from { opacity:0; transform:translateY(6px); } }
+
+/* 11. Karta formy pomocy: strzałka mówi, że cały kafelek jest linkiem; reaguje na kursor, fokus i dotyk. */
+.home-forms h3 { padding-right:2.5rem; }
+.home-forms li::after { content:''; position:absolute; top:clamp(1.5rem,3vw,2.25rem); right:clamp(1.5rem,3vw,2.25rem); width:1.25rem; height:1.25rem; background:var(--accent); -webkit-mask:var(--icon-arrow) center/contain no-repeat; mask:var(--icon-arrow) center/contain no-repeat; transition:transform var(--motion); pointer-events:none; }
+.home-forms li:active { background:var(--navy-panel); }
+.home-concerns a:active { color:var(--accent); }
+/* 12. Tytuły na listach (blog, cennik): cienkie podkreślenie w kolorze akcentu. */
+@media (hover:hover) and (pointer:fine) {
+ .home-forms li:hover::after { transform:translateX(4px); }
+ :is(.journal-library h2,.price-row h2) a { text-decoration:underline 1px transparent; text-underline-offset:.18em; transition:text-decoration-color var(--motion); }
+ :is(.journal-library h2,.price-row h2) a:hover { text-decoration-color:var(--accent); }
+}
+/* 13. Pytania rozwijają się płynnie; starsze przeglądarki otwierają je od razu, jak dotąd. */
+@supports (interpolate-size:allow-keywords) {
+ @media (prefers-reduced-motion:no-preference) {
+  .questions details { interpolate-size:allow-keywords; }
+  .questions details::details-content { height:0; overflow:clip; transition:height 240ms var(--ease-out),content-visibility 240ms allow-discrete; }
+  .questions details[open]::details-content { height:auto; }
+ }
+}
+@media (prefers-reduced-motion:reduce) { .home-forms li::after { transform:none!important; } }

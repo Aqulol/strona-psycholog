@@ -15,6 +15,7 @@
  --fs-h1:clamp(2.35rem,4.8vw,4.25rem);
  --fs-h2:clamp(1.8rem,3.2vw,2.75rem);
  --fs-h3:clamp(1.2rem,1.6vw,1.45rem);
+ --fs-title:clamp(1.45rem,2.2vw,2rem);
  --fs-lead:clamp(1.12rem,1.45vw,1.3rem);
  --fs-body:1.125rem;
  --fs-small:1rem;
@@ -47,7 +48,7 @@ main.container.max-w-3xl:not(.price-editorial)>h1 { font-size:var(--fs-h1); line
 .topic-page h1 { font-size:var(--fs-h1); line-height:1.06; }
 .service-masthead h1 { font-size:var(--fs-h1); line-height:1.06; }
 .home-block h2,.reading h2,.editorial-home h2,.help-catalogue-page h2 { font-size:var(--fs-h2); line-height:1.12; letter-spacing:-.02em; }
-.topic-page h2 { font-size:clamp(1.5rem,2.4vw,2.1rem); line-height:1.18; margin-top:2.75rem; }
+.topic-page h2 { font-size:var(--fs-title); line-height:1.18; margin-top:2.75rem; }
 main h3,.editorial-home h3 { font-weight:500; }
 .reading .hero-copy{ font-size:var(--fs-lead); line-height:1.6; }
 .reading :is(section,article)>p,.reading>p { line-height:1.75; }
@@ -115,7 +116,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 .site-header .nav-items>li>a,.site-header .nav-parent>a { transition:color var(--motion); }
 .site-header .nav-items>li>a:hover,.site-header .nav-parent>a:hover { color:var(--ivory); }
 .site-header .nav-submenu { border-color:var(--rule-section); box-shadow:none; }
-.site-header .mast-actions .booking { min-height:44px; height:44px; padding-inline:1.1rem; font-size:.875rem; }
+.site-header .mast-actions .booking { min-height:44px; height:44px; padding-inline:1.1rem; font-size:var(--fs-meta); }
 .site-menu>summary { border-radius:var(--edge); border-color:var(--rule-section); transition:border-color var(--motion),background-color var(--motion); }
 .site-menu>summary:hover,.site-menu[open]>summary { background:transparent; border-color:var(--mist); }
 
@@ -161,7 +162,7 @@ main a.booking:hover::after,main a.button-secondary:hover::after,.site-footer a.
 
 /* ---------- Podstrony tematów i usług ---------- */
 .reading.topic-page { width:min(100% - 2 * var(--gutter),var(--shell)); }
-@media(min-width:68rem){ .topic-layout { grid-template-columns:minmax(0,1fr) minmax(22rem,25rem); column-gap:clamp(2.5rem,5vw,5rem); } }
+@media(min-width:68rem){ .topic-layout { grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--col-gap); } .topic-layout>* { grid-column:1 / span 8; } .topic-layout>.topic-booking { grid-column:9 / -1; } }
 .topic-booking { padding:clamp(1.25rem,2.5vw,1.75rem); }
 .topic-safety,.diagnostic-note,.lexicon-definition,.glossary-intro { border-radius:var(--edge-card); }
 .diagnostic-note { background:transparent; border-color:var(--rule-section); padding:clamp(1.25rem,2.5vw,1.75rem); }
@@ -227,7 +228,7 @@ a,button,summary,label { -webkit-tap-highlight-color:transparent; }
 /* Jeden kontener: wąskie kolumny tekstu zaczynają się na tej samej linii co logo, nie na środku. */
 :is(.reading,main.price-editorial,main.container.max-w-3xl) { margin-left:max(var(--gutter),calc((100% - var(--shell)) / 2)); margin-right:auto; }
 main.container.max-w-3xl { max-width:min(48rem,calc(100% - 2 * var(--gutter))); padding-inline:0; }
-main.container.max-w-3xl:not(.price-editorial) > h2 { font-size:var(--fs-h2); }
+main.container.max-w-3xl > h2 { font-size:var(--fs-h2); }
 main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 /* Spis treści i inne rozwijane bloki: ten sam chevron co w FAQ. */
 :is(.help-more,.nav-mega-grid details) > summary { list-style:none; }
@@ -240,7 +241,7 @@ main.container.max-w-3xl:not(.price-editorial) > h3 { font-size:var(--fs-h3); }
 
 /* ---------- Kierunek B: granat, kość słoniowa, łuk (10.12) ---------- */
 em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
-.tone-light { --ink:#071426; --deep:#071426; --muted:#46505E; --pine:#2E4A68; --rule:#D3C6B3; --rule-section:#C6B79F; --mist:#56708C; --link-color:#2E4A68; background:#ECE0D0; color:var(--ink); }
+.tone-light { --ink:#071426; --deep:#071426; --muted:#46505E; --pine:#2E4A68; --rule:#D3C6B3; --rule-section:#C6B79F; --mist:#2E4A68; --link-color:#2E4A68; background:#ECE0D0; color:var(--ink); }
 
 .tone-light :is(.personal-link,.footer-closing-actions>a:not(.booking)) { color:var(--pine); }
 .tone-light .personal-link:hover { color:var(--deep); }
@@ -269,7 +270,7 @@ em { font-family:var(--font-heading); font-style:italic; font-weight:400; }
 .topic-page .diagnostic-note { max-width:var(--measure); border:0; border-top:1px solid var(--rule-section); border-radius:0; padding:var(--s5) 0 0; margin-block:var(--s7) 0; }
 /* Menu Oferta na komputerze: nagłówek kolumny jest linkiem, bez rozwijania. */
 .nav-mega-column { min-width:0; padding:.35rem .85rem; }
-.nav-mega-column .menu-category-link { display:block; padding:.6rem 0; font-family:var(--font-heading); font-size:1.05rem; font-weight:400; color:var(--ivory); }
+.nav-mega-column .menu-category-link { display:block; padding:.6rem 0; font-family:var(--font-heading); font-size:var(--fs-body); font-weight:400; color:var(--ivory); }
 .topic-page .see-also { max-width:var(--measure); }
 
 /* ---------- v5: bliżej Miry (10.12, 22:51) ---------- */
@@ -296,17 +297,16 @@ body:has(.editorial-home) .site-header.is-scrolled { background:var(--paper); bo
 
 /* Rezerwacja: tekst po lewej, kalendarz po prawej, na pełnej szerokości. */
 .reservation-layout { display:grid; gap:clamp(2rem,5vw,5rem); margin-top:var(--s5); align-items:start; }
-@media(min-width:960px){ .reservation-layout { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); } }
 .reservation-page .reservation-layout .availability-calendar { margin-top:0; }
 .reservation-intro h1 { font-size:var(--fs-h1); line-height:1.06; }
 .reservation-facts { display:flex; flex-wrap:wrap; gap:var(--s4) var(--s7); margin:var(--s6) 0; padding-block:var(--s5); border-block:1px solid var(--rule-section); }
 .reservation-facts dt { font-size:var(--fs-meta); color:var(--muted); }
-.reservation-facts dd { margin:0; font-family:var(--font-heading); font-size:1.35rem; color:var(--ivory); }
+.reservation-facts dd { margin:0; font-family:var(--font-heading); font-size:var(--fs-h3); color:var(--ivory); }
 .reservation-alt { margin-top:var(--s6); }
 .reservation-alt h2 { font-size:var(--fs-h3); margin:0 0 var(--s3); }
 .reservation-alt ul { list-style:none; padding:0; margin:0 0 var(--s4); display:grid; gap:var(--s2); }
 body:has(.reservation-page) .footer-closing { display:none; }
-main.reservation-page { width:min(100% - 2 * var(--gutter),76rem); max-width:none; }
+main.reservation-page { width:min(100% - 2 * var(--gutter),var(--shell)); max-width:none; }
 .reservation-page .reservation-intro h1 { font-size:var(--fs-h1); margin-bottom:var(--s4); }
 @media(max-width:959px){ .reservation-intro { display:contents; } .reservation-alt { order:2; } }
 body:has(.reservation-page) .site-footer { padding-top:var(--s7); }
@@ -327,9 +327,9 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 
 /* Podstrony usług: na szerokim ekranie „Informacje przed wizytą” stoją w prawej kolumnie i jadą z tekstem. */
 @media(min-width:75rem){
- main.reading:has(>.visit-details) { width:min(100% - 2 * var(--gutter),var(--shell)); display:grid; grid-template-columns:minmax(0,52rem) minmax(20rem,24rem); column-gap:clamp(3rem,6vw,7rem); align-items:start; }
- main.reading:has(>.visit-details)>* { grid-column:1; }
- main.reading:has(>.visit-details)>.visit-details { grid-column:2; grid-row:1 / span 60; position:sticky; top:6.5rem; margin:0; }
+ main.reading:has(>.visit-details) { width:min(100% - 2 * var(--gutter),var(--shell)); display:grid; align-items:start; }
+ main.reading:has(>.visit-details)>* { grid-column:1 / span 8; }
+ main.reading:has(>.visit-details)>.visit-details { grid-column:9 / -1; grid-row:1 / span 60; position:sticky; top:6.5rem; margin:0; }
  main.reading:has(>.visit-details) .visit-details-actions { flex-direction:column; align-items:flex-start; }
  main.reading:has(>.visit-details) .visit-details dl { grid-template-columns:1fr; gap:var(--s3); }
 }
@@ -342,10 +342,9 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
  main.practice-editorial[data-practice-page=contact]>section:has(.booking-contact-layout) { grid-column:2; grid-row:2 / span 60; margin-top:var(--s5); }
  main.practice-editorial[data-practice-page=contact] .booking-contact-layout { grid-template-columns:1fr; margin-top:0; }
 }
-/* O mnie: kadr, panel i kolumny na tej samej szerokości co oferta (76rem). */
+/* O mnie: kadr, panel i kolumny na tej samej szerokości co reszta strony. */
 @media(min-width:64rem){
- .practice-editorial[data-practice-page=about] .about-hero { grid-template-columns:minmax(0,40rem) minmax(0,24rem); justify-content:space-between; max-inline-size:76rem; }
- .practice-editorial[data-practice-page=about] .about-details,.practice-editorial[data-practice-page=about]>.home-professional { max-inline-size:76rem; }
+ .practice-editorial[data-practice-page=about] :is(.about-hero,.about-details),.practice-editorial[data-practice-page=about]>.home-professional { max-inline-size:none; }
  .practice-editorial[data-practice-page=about] .about-hero .practice-portrait { width:100%; }
 }
 /* Oferta: karta psychoterapii tak szeroka jak pozostałe grupy, panele z zaokrągleniem jak reszta kart. */
@@ -369,22 +368,22 @@ button,summary,a.booking,a.button-secondary { -webkit-user-select:none; user-sel
 .booking-choice { display:flex; align-items:center; gap:var(--s3); min-height:56px; padding:var(--s3); text-align:left; border:1px solid var(--rule); border-radius:var(--edge); background:transparent; color:var(--ink); font:inherit; cursor:pointer; transition:border-color var(--motion),background var(--motion),color var(--motion); }
 .booking-choice-icon { flex:none; color:var(--pine); }
 .booking-choice-text { display:grid; gap:.1rem; min-width:0; }
-.booking-choice strong { font-weight:600; font-size:.95rem; line-height:1.25; color:var(--deep); }
+.booking-choice strong { font-weight:600; font-size:var(--fs-small); line-height:1.25; color:var(--deep); }
 .booking-choice small { font-size:.8rem; color:var(--muted); font-variant-numeric:lining-nums tabular-nums; }
 .booking-choice:is(:hover,:focus-visible) { border-color:var(--card-hover); }
 .booking-choice[aria-pressed="true"] { background:var(--ivory); border-color:var(--ivory); }
 .booking-choice[aria-pressed="true"] :is(strong,.booking-choice-icon) { color:#040E17; }
 .booking-choice[aria-pressed="true"] small { color:#4C5068; }
-.booking-picker-note { margin:0; color:var(--muted); font-size:.9rem; }
+.booking-picker-note { margin:0; color:var(--muted); font-size:var(--fs-meta); }
 .booking-picker .availability-calendar { margin-top:0; }
 .booking-doors { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); z-index:1; }
 .booking-door { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s3); padding:var(--s5) var(--s4); text-align:center; border:1px solid var(--rule); border-radius:var(--edge-card); background:var(--surface); color:var(--ink); font:inherit; cursor:pointer; transition:border-color var(--motion),background var(--motion); }
 .booking-door:is(:hover,:focus-visible) { border-color:var(--ivory); }
 .booking-door-icon { color:var(--ivory); margin-bottom:var(--s2); }
-.booking-door strong { font-family:var(--font-heading); font-weight:400; font-size:clamp(1.3rem,2.4vw,1.9rem); line-height:1.15; color:var(--deep); }
+.booking-door strong { font-family:var(--font-heading); font-weight:400; font-size:var(--fs-title); line-height:1.15; color:var(--deep); }
 .booking-door-meta { font-weight:650; color:var(--pine); font-variant-numeric:lining-nums tabular-nums; }
-.booking-door-place { max-width:22ch; color:var(--muted); font-size:.95rem; }
-.booking-door-action { margin-top:var(--s3); padding:.5rem 1rem; border:1px solid var(--strong-rule); border-radius:10px; font-size:.9rem; font-weight:600; color:var(--deep); }
+.booking-door-place { max-width:22ch; color:var(--muted); font-size:var(--fs-small); }
+.booking-door-action { margin-top:var(--s3); padding:.5rem 1rem; border:1px solid var(--strong-rule); border-radius:10px; font-size:var(--fs-meta); font-weight:600; color:var(--deep); }
 .booking-door:is(:hover,:focus-visible) .booking-door-action { background:var(--ivory); border-color:var(--ivory); color:#040E17; }
 @media(max-width:40rem){ .booking-door { padding:var(--s4) var(--s2); } .booking-door-place { display:none; } .booking-door-action { padding:.5rem .75rem; } }
 /* Godziny: jedna linia, sama godzina rozpoczęcia. */
