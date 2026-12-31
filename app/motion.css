@@ -102,3 +102,14 @@
  }
 }
 @media (prefers-reduced-motion:reduce) { .home-forms li::after { transform:none!important; } }
+
+/* 14. Góra strony głównej: elementy wchodzą raz, po kolei, przy otwarciu (decyzja 31.12.2026). Całość ok. 0,8 s, bez związku z przewijaniem.
+   Start od opacity .01, nie 0: przeglądarka od razu liczy tytuł jako wyświetlony (LCP). */
+@media (prefers-reduced-motion:no-preference) {
+ .home-hero :is(.home-eyebrow,.home-claim,.hero-lead,.hero-actions,.home-facts) { animation:hero-enter 520ms var(--ease-out) backwards; }
+ .home-hero .home-claim { animation-delay:60ms; }
+ .home-hero .hero-lead { animation-delay:130ms; }
+ .home-hero .hero-actions { animation-delay:200ms; }
+ .home-hero .home-facts { animation-delay:280ms; }
+}
+@keyframes hero-enter { from { opacity:.01; transform:translateY(12px); } }

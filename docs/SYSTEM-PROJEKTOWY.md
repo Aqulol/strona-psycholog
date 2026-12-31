@@ -95,3 +95,4 @@ Ta sekcja zastępuje wcześniejsze wartości w tym dokumencie.
 - **Jeden akcent:** stalowy błękit `#88A1BB` (`--accent` = `--mist` = `--pine`) dla linków, etykiet, ikon i strzałek; na kremowym tle jego ciemna wersja `#2E4A68`. Krem to kolor tytułów i przycisku głównego, nie akcent.
 - **Hierarchia:** „Umów konsultację” nad stopką ma rozmiar h2, zawsze mniejszy od tytułu strony.
 - **Mikrointerakcje:** strzałka na kafelkach form pomocy, podkreślenie tytułów na blogu i w cenniku, płynnie rozwijane pytania (240 ms). Bez efektów przy przewijaniu.
+- **Wejście:** tylko góra strony głównej, raz przy otwarciu, elementy po kolei co 60–80 ms (`hero-enter` w `app/motion.css`). Bez WebGL i bez ruchu przy przewijaniu.
