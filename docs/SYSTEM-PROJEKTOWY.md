@@ -85,3 +85,14 @@ Mechanizm odtworzony z kodu Miry (`assets/main.js`, `assets/scene.js`): stała w
 - Kolejne zdjęcia pobierają się 1,2 s po wczytaniu strony (pierwsze ma `fetchpriority="high"`).
 - Telefon i tablet (< 64rem): jeden kadr nad tytułem, bez sceny. `prefers-reduced-motion`: bez przybliżania i przesuwania, przejście bez bezwładności.
 - **Nowe zdjęcia** (np. gabinet): wpis w `stageViews` i numer w `HOME_VIEW` (`lib/home-stage.ts`). Tylko prawdziwe zdjęcia, bez ludzi poza właścicielem, bez stocku i AI.
+
+## Porządki 30.12.2026: siatka, skala, akcent
+
+Ta sekcja zastępuje wcześniejsze wartości w tym dokumencie.
+
+- **Siatka 12 kolumn** od 64rem, odstęp `--col-gap`, jedna szerokość `--shell` na wszystkich stronach (koniec `app/redesign.css`). Tytuł 5 kolumn, treść 6, panel boczny 4 (kolumny 9–12). Oferta 4 + 8. Przycisk w nagłówku kończy się na prawej krawędzi siatki.
+- **Skala pisma** (komputer 1440 px): 14 `--fs-meta` · 16 `--fs-small` · 18 `--fs-body` · 21 `--fs-lead` · 23 `--fs-h3` · 32 `--fs-title` · 43 `--fs-h2` · 63 `--fs-h1` · 80 `--fs-display`. Nowy tekst bierze token, nie własną liczbę. Wyjątki: znak firmowy i drobne napisy w siatce kalendarza.
+- **Jeden akcent:** stalowy błękit `#88A1BB` (`--accent` = `--mist` = `--pine`) dla linków, etykiet, ikon i strzałek; na kremowym tle jego ciemna wersja `#2E4A68`. Krem to kolor tytułów i przycisku głównego, nie akcent.
+- **Hierarchia:** „Umów konsultację” nad stopką ma rozmiar h2, zawsze mniejszy od tytułu strony.
+- **Mikrointerakcje:** strzałka na kafelkach form pomocy, podkreślenie tytułów na blogu i w cenniku, płynnie rozwijane pytania (240 ms). Bez efektów przy przewijaniu.
+- **Wejście:** tylko góra strony głównej, raz przy otwarciu, elementy po kolei co 60–80 ms (`hero-enter` w `app/motion.css`). Bez WebGL i bez ruchu przy przewijaniu.

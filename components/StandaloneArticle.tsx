@@ -21,7 +21,7 @@ export default function StandaloneArticle({ slug }: { slug: StandaloneSlug }) {
         <Crumbs path={path} title={a.headline}/>
         <h1 className="mt-8 text-5xl leading-tight text-accent md:text-6xl">{a.headline}</h1>
         <ArticleByline/>
-        <p className="mt-4 text-sm text-ink/70">{a.updated
+        <p className="mt-4 text-sm text-ink">{a.updated
           ? <>Opublikowano: <time dateTime={published}>{formatPublicationDate(published)}</time> · Zaktualizowano: <time dateTime={a.updated}>{formatPublicationDate(a.updated)}</time> {reading}</>
           : <>Opublikowano: <time dateTime={published}>{formatPublicationDate(published)}</time> {reading}</>}</p>
         {contextLinks(path, a.body)}
